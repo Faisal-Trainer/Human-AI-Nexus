@@ -3,8 +3,8 @@
 A modular semantic multi-agent operating framework  
 with dynamic capability orchestration and production-grade stability guardrails.
 
-> **Version**: v3.4.11 (Plan 0-7 sandbox hardening: deterministic gen, guards+telemetry, blueprint grammar, distiller tagging, release tooling)
-> **Updated**: 14/10/2026
+> **Version**: v3.5.1 (Distill & Forge overhaul)
+> **Updated**: 19/10/2026
 
 [![Quick Guide](https://img.shields.io/badge/PANDUAN-BACA%20DULU-blueviolet?style=for-the-badge)](documentation/nexus_rules/PANDUAN_CEPAT.md)
 [![Status](https://img.shields.io/badge/STATUS-ACTIVE%20DEVELOPMENT-orange?style=for-the-badge)]()
@@ -304,15 +304,29 @@ nexus dlq                      # 🆕 Lihat Dead Letter Queue (task gagal perman
 
 # ── KNOWLEDGE PIPELINE ─────────────────────────────────────
 nexus harvest <dir>            # Panen dokumen dari proyek lain ke Golden HUB
-nexus distill                  # Shelving → Hub Index → Neural Map
+nexus distill                  # Shelving → Linking → Repair → Hub Index → Neural Map
 nexus distill --rack <name>    # Distilasi hanya pada rak tertentu (e.g. security)
 nexus refactor                 # Sinkronisasi massal Golden → HUB
 nexus update-skills            # Sinkronisasi massal HUB → Agent Skills
 
 # ── AI TOOLING ─────────────────────────────────────────────
-nexus forge <Name> <file.md>   # Forge scanner baru dari wisdom file (path-guarded)
+nexus forge <Name> <file.md>       # Forge satu scanner baru dari wisdom file (path-guarded)
+nexus forge --auto [--dry-run] [--force]  # 🆕 Tempa SEMUA wisdom HUB yang belum punya scanner
 nexus think <query>            # Tanya local AI (Qwen) untuk saran arsitektur
 nexus review <file>            # Review kode spesifik via local AI (Qwen Coder)
+
+# ── KNOWLEDGE INSPECTION (GraphRAG & Vault) ────────────────
+nexus graph [query]            # 🆕 Inspeksi Knowledge Graph (wikilink/backlink/GraphRAG)
+nexus graph --rebuild          # 🆕 Paksa bangun ulang graf sebelum inspeksi
+nexus vault                    # 🆕 Status Obsidian Vault + hitung blueprint (new/archive/100/3qwen)
+nexus blueprint [project]      # 🆕 Preview arsitektur blueprint sebuah proyek
+nexus lessons                  # 🆕 Lihat pelajaran self-correction dari feedback TDD otomatis
+
+# ── MODEL & DATASET (Fine-tuning) ──────────────────────────
+nexus dataset                  # 🆕 Analitik dataset CUDA/Colab di 3 qwen/
+nexus train [flags]            # 🆕 Latih LoRA dari dataset → GGUF (--rank/--epochs/--base-model/--output/--cpu)
+nexus extract-dataset          # 🆕 Ekstrak dataset percakapan dari memori agent
+nexus retro-extract            # 🆕 Ekstraksi dataset retroaktif
 
 # ── SANDBOX PIPELINE ───────────────────────────────────────
 nexus sandbox                  # 🆕 Jalankan seluruh 100 project sandbox secara mandiri
@@ -321,7 +335,11 @@ nexus sandbox --distill        # Jalankan + distilasi otomatis ke Golden HUB
 
 # ── MANAGEMENT ─────────────────────────────────────────────
 nexus skills                   # List semua skill yang tersedia
-nexus dell                     # Lepas Nexus Engine (dokumentasi tetap aman)
+nexus agents                   # 🆕 List agen internal & eksternal yang terdaftar
+nexus install [--target <dir>] # 🆕 Install Nexus External Brain ke proyek (perintah default)
+nexus update [--target <dir>]  # 🆕 Sinkronkan prompt/workflow eksternal yang sudah ter-install
+nexus clear-cache              # 🆕 Backup semua cache ke Vault & bersihkan cache lokal
+nexus dell | uninstall         # Lepas Nexus Engine (dokumentasi tetap aman)
 nexus help                     # Tampilkan semua perintah
 ```
 
@@ -371,4 +389,4 @@ _Dikelola oleh Faisal-Trainer & AI Assistant. Mari bangun masa depan kolaborasi 
 
 ---
 
-_Terakhir Dioptimasi: 14/10/2026 (v3.4.11 - Plan 0-7 sandbox hardening + null-safe guards)_
+_Terakhir Dioptimasi: 19/10/2026 (v3.5.1 - Distill & Forge overhaul)_

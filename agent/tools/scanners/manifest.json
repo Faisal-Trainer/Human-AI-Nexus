@@ -69,6 +69,126 @@
       "entrypoint": "branding-scanner.js",
       "execution_timeout": 30000,
       "output_schema": "findings[]"
+    },
+    {
+      "name": "api-wisdom-compliance-scanner",
+      "version": "1.0.0",
+      "permissions": [
+        "read_files"
+      ],
+      "entrypoint": "api-wisdom-compliance-scanner.js",
+      "execution_timeout": 30000,
+      "output_schema": "findings[]"
+    },
+    {
+      "name": "database-wisdom-scanner",
+      "version": "1.0.0",
+      "permissions": [
+        "read_files"
+      ],
+      "entrypoint": "database-wisdom-scanner.js",
+      "execution_timeout": 30000,
+      "output_schema": "findings[]"
+    },
+    {
+      "name": "performance-wisdom-scanner",
+      "version": "1.0.0",
+      "permissions": [
+        "read_files"
+      ],
+      "entrypoint": "performance-wisdom-scanner.js",
+      "execution_timeout": 30000,
+      "output_schema": "findings[]"
+    },
+    {
+      "name": "tdd-wisdom-scanner",
+      "version": "1.0.0",
+      "permissions": [
+        "read_files"
+      ],
+      "entrypoint": "tdd-wisdom-scanner.js",
+      "execution_timeout": 30000,
+      "output_schema": "findings[]"
+    },
+    {
+      "name": "ui-ux-wisdom-scanner",
+      "version": "1.0.0",
+      "permissions": [
+        "read_files"
+      ],
+      "entrypoint": "ui-ux-wisdom-scanner.js",
+      "execution_timeout": 30000,
+      "output_schema": "findings[]"
+    },
+    {
+      "name": "vcs-wisdom-scanner",
+      "version": "1.0.0",
+      "permissions": [
+        "read_files"
+      ],
+      "entrypoint": "vcs-wisdom-scanner.js",
+      "execution_timeout": 30000,
+      "output_schema": "findings[]"
+    },
+    {
+      "name": "chaos-engineering-wisdom-scanner",
+      "version": "1.0.0",
+      "permissions": [
+        "read_files"
+      ],
+      "entrypoint": "chaos-engineering-wisdom-scanner.js",
+      "execution_timeout": 30000,
+      "output_schema": "findings[]"
+    },
+    {
+      "name": "cyber-security-wisdom-scanner",
+      "version": "1.0.0",
+      "permissions": [
+        "read_files"
+      ],
+      "entrypoint": "cyber-security-wisdom-scanner.js",
+      "execution_timeout": 30000,
+      "output_schema": "findings[]"
+    },
+    {
+      "name": "security-wisdom-scanner",
+      "version": "1.0.0",
+      "permissions": [
+        "read_files"
+      ],
+      "entrypoint": "security-wisdom-scanner.js",
+      "execution_timeout": 30000,
+      "output_schema": "findings[]"
+    },
+    {
+      "name": "ethics-compliance-wisdom-scanner",
+      "version": "1.0.0",
+      "permissions": [
+        "read_files"
+      ],
+      "entrypoint": "ethics-compliance-wisdom-scanner.js",
+      "execution_timeout": 30000,
+      "output_schema": "findings[]"
+    },
+    {
+      "name": "security-architect-wisdom-scanner",
+      "version": "1.0.0",
+      "permissions": [
+        "read_files"
+      ],
+      "entrypoint": "security-architect-wisdom-scanner.js",
+      "execution_timeout": 30000,
+      "output_schema": "findings[]"
+    },
+    {
+      "name": "other-wisdom-scanner",
+      "version": "1.0.0",
+      "permissions": [
+        "read_files"
+      ],
+      "entrypoint": "other-wisdom-scanner.js",
+      "execution_timeout": 30000,
+      "output_schema": "findings[]"
     }
   ]
 }

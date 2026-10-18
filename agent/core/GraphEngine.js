@@ -60,7 +60,10 @@ class GraphEngine {
       if (!trimmed || trimmed.startsWith("#")) continue;
 
       if (trimmed.startsWith("- ") && currentKey && isArray) {
-        const val = trimmed.slice(2).trim().replace(/^['"]|['"]$/g, "");
+        const val = trimmed
+          .slice(2)
+          .trim()
+          .replace(/^['"]|['"]$/g, "");
         if (val) frontmatter[currentKey].push(val);
         continue;
       }
@@ -141,6 +144,27 @@ class GraphEngine {
   }
 
   /**
+   * Extract standard markdown links [text](target.md) dari content.
+   * FIX distill-effectiveness: GraphEngine dulu hanya mengenali wikilink [[...]],
+   * sehingga seluruh cross-link hasil Distiller (format md) menjadi 0 edges.
+   * @param {string} content
+   * @returns {Array<{ raw: string, target: string, targetId: string }>}
+   */
+  extractMarkdownLinks(content) {
+    if (!content) return [];
+    const links = [];
+    const mdLinkRegex = /\[[^\]]*\]\(([^):#?]+?\.md)(?:[#?][^)]*)?\)/gi;
+    let m;
+    while ((m = mdLinkRegex.exec(content)) !== null) {
+      const target = m[1].trim();
+      // Abaikan link eksternal (http/https) — hanya note lokal yang bisa di-resolve
+      if (/^(https?:|file:)/i.test(target)) continue;
+      links.push({ raw: m[0], target, targetId: this.normalizeId(target) });
+    }
+    return links;
+  }
+
+  /**
    * Build the complete knowledge graph from an array of file entries
    * @param {Array<{ file: string, fullPath: string, source: string }>} fileEntries
    */
@@ -187,12 +211,18 @@ class GraphEngine {
 
         // Preview snippet (first non-empty 300 characters of body)
         const cleanBody = body.replace(/\[\[([^\]|]+)(?:\|[^\]]+)?\]\]/g, "$1");
-        const firstParagraph = cleanBody
-          .split(/\r?\n\r?\n/)
-          .map((p) => p.trim())
-          .find((p) => p.length > 20 && !p.startsWith("#") && !p.startsWith("-")) || "";
+        const firstParagraph =
+          cleanBody
+            .split(/\r?\n\r?\n/)
+            .map((p) => p.trim())
+            .find(
+              (p) => p.length > 20 && !p.startsWith("#") && !p.startsWith("-"),
+            ) || "";
         const preview = firstParagraph.slice(0, 300).trim();
-        const contentSnippet = cleanBody.replace(/\r?\n{3,}/g, "\n\n").slice(0, 800).trim();
+        const contentSnippet = cleanBody
+          .replace(/\r?\n{3,}/g, "\n\n")
+          .slice(0, 800)
+          .trim();
 
         // Register Node
         const node = {
@@ -224,9 +254,12 @@ class GraphEngine {
           this.tagIndex.get(tag).add(id);
         }
 
-        // Extract wikilinks
-        const wikilinks = this.extractWikilinks(content);
-        const targetIds = wikilinks.map((wl) => wl.targetId);
+        // Extract wikilinks + standard markdown links (FIX: md links ikut jadi edge)
+        const links = [
+          ...this.extractWikilinks(content),
+          ...this.extractMarkdownLinks(content),
+        ];
+        const targetIds = [...new Set(links.map((wl) => wl.targetId))];
         rawLinkMap.set(id, targetIds);
       } catch (err) {
         // Skip unreadable files gracefully
@@ -234,6 +267,21 @@ class GraphEngine {
     }
 
     // PASS 2: Link edges, resolve aliases, and populate backlinks
+    // Index bantu: basename-note -> nodeId, untuk mere resolve link "NEXUS_FOO.MD"
+    // (normalizeId membuang prefix NEXUS_ saat membuat node ID).
+    const idByPlainBasename = new Map();
+    for (const [nodeId, node] of this.nodes.entries()) {
+      const plain = path
+        .basename(node.file)
+        .replace(/^NEXUS_/i, "")
+        .replace(/\.md$/i, "")
+        .toLowerCase()
+        .trim();
+      if (plain && !this.nodes.has(plain)) {
+        idByPlainBasename.set(plain, nodeId);
+      }
+    }
+
     for (const [sourceId, targetIds] of rawLinkMap.entries()) {
       const sourceNode = this.nodes.get(sourceId);
       if (!sourceNode) continue;
@@ -242,6 +290,10 @@ class GraphEngine {
         // Resolve alias if direct target doesn't match a node
         if (!this.nodes.has(targetId) && this.aliasIndex.has(targetId)) {
           targetId = this.aliasIndex.get(targetId);
+        }
+        // Resolve basename non-prefixed (mis. link "sanctum" -> node "nexus_sanctum")
+        if (!this.nodes.has(targetId) && idByPlainBasename.has(targetId)) {
+          targetId = idByPlainBasename.get(targetId);
         }
 
         const targetNode = this.nodes.get(targetId);
@@ -307,7 +359,9 @@ class GraphEngine {
           const neighbor = this.nodes.get(outId);
           if (neighbor) {
             const isBidi = neighbor.outlinks.has(seedId);
-            const commonTags = seedNode.tags.filter((t) => neighbor.tags.includes(t)).length;
+            const commonTags = seedNode.tags.filter((t) =>
+              neighbor.tags.includes(t),
+            ).length;
             const score = (isBidi ? 3.0 : 1.5) + commonTags * 0.5;
             neighborCandidates.push({
               node: neighbor,
@@ -323,8 +377,13 @@ class GraphEngine {
       for (const backId of seedNode.backlinks) {
         if (!visited.has(backId)) {
           const neighbor = this.nodes.get(backId);
-          if (neighbor && !neighborCandidates.some((c) => c.node.id === backId)) {
-            const commonTags = seedNode.tags.filter((t) => neighbor.tags.includes(t)).length;
+          if (
+            neighbor &&
+            !neighborCandidates.some((c) => c.node.id === backId)
+          ) {
+            const commonTags = seedNode.tags.filter((t) =>
+              neighbor.tags.includes(t),
+            ).length;
             const score = 1.2 + commonTags * 0.5;
             neighborCandidates.push({
               node: neighbor,
@@ -361,10 +420,18 @@ class GraphEngine {
       budgetLeft -= seedsHeader.length;
 
       for (const seed of resolvedSeeds) {
-        const tagStr = seed.tags.length > 0 ? ` [Tags: ${seed.tags.map((t) => `#${t}`).join(", ")}]` : "";
+        const tagStr =
+          seed.tags.length > 0
+            ? ` [Tags: ${seed.tags.map((t) => `#${t}`).join(", ")}]`
+            : "";
         const seedTitleLine = `- 📄 **[[${seed.title}]]** (${seed.file})${tagStr}\n`;
         const bodySnippet = seed.contentSnippet || seed.preview || "";
-        const cleanSnippet = bodySnippet ? bodySnippet.replace(/\r?\n+/g, " ").slice(0, 450).trim() : "";
+        const cleanSnippet = bodySnippet
+          ? bodySnippet
+              .replace(/\r?\n+/g, " ")
+              .slice(0, 450)
+              .trim()
+          : "";
         const seedBody = cleanSnippet ? `  > "${cleanSnippet}..."\n` : "";
 
         const entryLen = seedTitleLine.length + seedBody.length;
@@ -384,10 +451,18 @@ class GraphEngine {
         budgetLeft -= connHeader.length;
 
         for (const item of connectedNotes) {
-          const connTagStr = item.node.tags.length > 0 ? ` (${item.node.tags.map((t) => `#${t}`).join(", ")})` : "";
+          const connTagStr =
+            item.node.tags.length > 0
+              ? ` (${item.node.tags.map((t) => `#${t}`).join(", ")})`
+              : "";
           const header = `- 🔗 **[[${item.node.title}]]** [${item.direction} from ${item.linkedBy}]${connTagStr}\n`;
 
-          let previewText = item.node.preview ? `  > "${item.node.preview.replace(/\r?\n+/g, " ").slice(0, 250).trim()}"\n` : "";
+          let previewText = item.node.preview
+            ? `  > "${item.node.preview
+                .replace(/\r?\n+/g, " ")
+                .slice(0, 250)
+                .trim()}"\n`
+            : "";
 
           const entryLength = header.length + previewText.length;
           if (budgetLeft - entryLength < 0) {
@@ -451,8 +526,39 @@ class GraphEngine {
 
     // Stopwords filter for natural language conversational questions
     const STOPWORDS = new Set([
-      "apa", "itu", "ini", "dan", "atau", "bagaimana", "dengan", "cara", "kerja", "yang", "di", "ke", "dari", "pada", "untuk",
-      "what", "is", "are", "how", "does", "do", "the", "a", "an", "and", "or", "in", "on", "at", "to", "for", "with", "about"
+      "apa",
+      "itu",
+      "ini",
+      "dan",
+      "atau",
+      "bagaimana",
+      "dengan",
+      "cara",
+      "kerja",
+      "yang",
+      "di",
+      "ke",
+      "dari",
+      "pada",
+      "untuk",
+      "what",
+      "is",
+      "are",
+      "how",
+      "does",
+      "do",
+      "the",
+      "a",
+      "an",
+      "and",
+      "or",
+      "in",
+      "on",
+      "at",
+      "to",
+      "for",
+      "with",
+      "about",
     ]);
 
     const queryTokens = q
@@ -474,7 +580,10 @@ class GraphEngine {
         score = 60;
       } else if (node.id.includes(q) || titleLower.includes(q)) {
         score = 40;
-      } else if (q.includes(node.id) || (node.id.length > 3 && q.includes(idLower))) {
+      } else if (
+        q.includes(node.id) ||
+        (node.id.length > 3 && q.includes(idLower))
+      ) {
         score = 45;
       }
 
@@ -486,7 +595,11 @@ class GraphEngine {
           score = Math.max(score, 40);
         } else if (node.aliases.some((a) => a.toLowerCase().includes(token))) {
           score = Math.max(score, 35);
-        } else if (node.tags.some((t) => t.toLowerCase() === token || t.toLowerCase().includes(token))) {
+        } else if (
+          node.tags.some(
+            (t) => t.toLowerCase() === token || t.toLowerCase().includes(token),
+          )
+        ) {
           score = Math.max(score, 30);
         }
       }

@@ -46,6 +46,8 @@ golden/harvest/*
 
 # Ignore scratch files and temporary test scripts
 scratch/
+# Maintenance/harness tooling (distill_score, rack_audit, reshelve, dll) — lokal saja
+scripts/
 tests/sandboxes/*
 !tests/sandboxes/url-shortener/
 tests/tmp/
@@ -59,6 +61,9 @@ memory/short_term/records/*
 memory/short_term/summary/*
 memory/short_term/cache/
 !memory/short_term/**/*.gitkeep
+# Reversible trash dari scripts/reshelve_hub.js --apply (salinan korpus redundant);
+# jangan pernah di-commit — restore pakai `node scripts/reshelve_hub.js --restore`.
+memory/short_term/reshelve_backup/
 
 # Keep the Long Term HUB (Knowledge racks)
 # !memory/long_term/
@@ -90,7 +95,7 @@ NEXUS_PUBLIC_DISTRIBUTION/
 # Ignore session history archives that are generated during runtime
 knowledge/*_SESSION_HISTORY_ARCHIVE.md
 knowledge/*_LOG.md
-memory/distilled/performance/*.MD
+memory/distilled/**/*.MD
 memory/operational/records/*.json
 
 # --- NEXUS Generated Artifacts (regenerated at runtime, never version) ---

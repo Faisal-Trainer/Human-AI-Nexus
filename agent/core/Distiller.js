@@ -250,12 +250,47 @@ ${oldContent.trim()}
     const categoryData = {}; // { category: content }
 
     const filteredFiles = files.filter((file) => {
-      const lowerFile = file.toLowerCase();
+      // FIX: keyword hanya dicocokkan ke BASENAME — sebelumnya whole rel path,
+      // sehingga semua file di rack "ui-ux/" ikut kena keyword "ux" dan didistil
+      // berulang-ulang setiap run.
+      const lowerBase = path.basename(file).toLowerCase();
       return (
-        academicKeywords.some((kw) => lowerFile.includes(kw)) &&
-        !path.basename(file).startsWith("NEXUS_DISTILLATION")
+        academicKeywords.some((kw) => lowerBase.includes(kw)) &&
+        !lowerBase.startsWith("nexus_distillation") &&
+        !file.replace(/\\/g, "/").includes("/academics/")
       );
     });
+
+    // FIX distill-effectiveness — dedupe: sumber yang sudah pernah didistilasi (dikenali
+    // dari marker **Origin** di output eksisting) dilewati, supaya tidak append membengkak.
+    // Kunci = basename ternormalisasi (buang prefix NEXUS_ & ekstensi, lowercase) agar tetap
+    // kena walau standardizeNames me-rename file.
+    const normKey = (p) =>
+      path
+        .basename(p)
+        .replace(/^NEXUS_/i, "")
+        .replace(/\.md$/i, "")
+        .toLowerCase();
+    const academicsDir = path.join(this.knowledgePath, "academics");
+    const alreadyDistilled = new Set();
+    if (await fs.pathExists(academicsDir)) {
+      for (const of of await fs.readdir(academicsDir)) {
+        if (!of.startsWith("NEXUS_DISTILLATION") || !of.endsWith(".md"))
+          continue;
+        const oc = await fs.readFile(path.join(academicsDir, of), "utf8");
+        for (const mm of oc.matchAll(/\*\*Origin\*\*: `([^`]+)`/g)) {
+          alreadyDistilled.add(normKey(mm[1]));
+        }
+      }
+    }
+    const pendingFiles = filteredFiles.filter(
+      (f) => !alreadyDistilled.has(normKey(f)),
+    );
+    if (filteredFiles.length - pendingFiles.length > 0) {
+      console.log(
+        `   ♻️ Skipping ${filteredFiles.length - pendingFiles.length} academic source(s) already distilled.`,
+      );
+    }
 
     const chunkArray = (arr, size) =>
       Array.from({ length: Math.ceil(arr.length / size) }, (v, i) =>
@@ -263,7 +298,7 @@ ${oldContent.trim()}
       );
     const CONCURRENCY = 2;
 
-    for (const chunk of chunkArray(filteredFiles, CONCURRENCY)) {
+    for (const chunk of chunkArray(pendingFiles, CONCURRENCY)) {
       await Promise.all(
         chunk.map(async (file) => {
           const filePath = path.join(this.memoryPath, file);
@@ -319,7 +354,15 @@ ${oldContent.trim()}
               block += `#### 💡 Content Summary:\n${body.substring(0, 1200)}...\n\n`;
           }
 
-          block += `#### 🔗 Traceability:\n- [Source Context](${path.basename(file)})\n- [Related Standards](NEXUS_CORE_PRINCIPLES.md)\n\n---\n`;
+          // FIX: jangan tautkan Traceability ke file sumber yang sama dengan file
+          // output (menimbulkan self-link di rack academics).
+          const srcBase = path.basename(file);
+          const outBase = `NEXUS_DISTILLATION_${category.toUpperCase()}.md`;
+          block += `#### 🔗 Traceability:\n`;
+          if (srcBase.toUpperCase() !== outBase.toUpperCase()) {
+            block += `- [Source Context](${srcBase})\n`;
+          }
+          block += `- [Related Standards](NEXUS_CORE_PRINCIPLES.md)\n\n---\n`;
 
           categoryData[category] += block;
         }),
@@ -388,6 +431,11 @@ ${oldContent.trim()}
       "planning",
       "audit",
       "academics",
+      // FIX distill-effectiveness — "ui-ux" dan "vcs" adalah tag utama hasil semantic
+      // tagging tapi belum terdaftar sebagai rack, sehingga file terkait selalu dibuang
+      // ke rack "other".
+      "ui-ux",
+      "vcs",
     ]);
 
     for (const file of files) {
@@ -396,6 +444,14 @@ ${oldContent.trim()}
 
       if (["raw", "operational", "archived"].includes(rootFolder)) {
         continue; // Do not shelve files that belong in raw or operational
+      }
+
+      // FIX distill-effectiveness — artefak hasil distilasi (NEXUS_DISTILLATION_*)
+      // adalah OUTPUT, bukan knowledge mentah. Dulu ikut di-shelve berdasarkan isi
+      // sehingga tersebar ke banyak rack dengan basename senama (menyulitkan link).
+      // Sekarang dibiarkan di rack tempat generator menaruhnya (academics/audit).
+      if (/^NEXUS_DISTILLATION_/i.test(path.basename(file))) {
+        continue;
       }
 
       if (
@@ -460,7 +516,37 @@ ${oldContent.trim()}
       let content = await fs.readFile(filePath, "utf8");
 
       // Gunakan multi-label detection
-      const foundTags = this.identifyCategories(content);
+      let foundTags = this.identifyCategories(content);
+
+      if (foundTags.length === 0) {
+        // FALLBACK tagging — ada file (catatan pendek, translasi, log) yang
+        // tidak memuat keyword domain apa pun sehingga selamanya tak ter-tag,
+        // padahal ia sudah berada di rack valid. Rack itu sendiri adalah
+        // kategori semantik yang sah → pakai sebagai tag agar file tidak jadi
+        // yatim (mustahil dapat Related Knowledge / ikut graph clustering).
+        const parts = file.replace(/\\/g, "/").split("/");
+        if (parts.length > 2 && parts[0] === "distilled") {
+          const rackTag = parts[1].toLowerCase();
+          const RACK_TAGS = new Set([
+            "core",
+            "laravel",
+            "frontend",
+            "api",
+            "database",
+            "security",
+            "tdd",
+            "devops",
+            "performance",
+            "planning",
+            "audit",
+            "academics",
+            "ui-ux",
+            "vcs",
+            "other",
+          ]);
+          if (RACK_TAGS.has(rackTag)) foundTags = [rackTag];
+        }
+      }
 
       if (foundTags.length > 0) {
         const tagStr = `\n\n---\n> **METADATA (NEXUS SEMANTIC TAGS)**: [${foundTags.join(", ")}]\n`;
@@ -493,16 +579,173 @@ ${oldContent.trim()}
       if (!(await fs.pathExists(fastLinkerBin)))
         throw new Error("fast_linker binary not found");
 
-      const output = await this._native.callCpp("fast_linker", [
-        this.memoryPath,
-      ]);
+      // ✅ Timeout dinaikkan 60s→300s: first run native harus me-link ribuan
+      // file yang belum pernah diproses; 60s default bikin timeout → JS fallback.
+      const output = await this._native.callCpp(
+        "fast_linker",
+        [this.memoryPath],
+        300000,
+      );
       console.log(output);
+      // FIX distill-effectiveness — native linker tidak menulis link_cache.json,
+      // sehingga fallback JS mengulang semua file di run berikutnya. Persist
+      // timestamp setelah native sukses agar cache tetap akurat.
+      await this.persistLinkCache();
     } catch (e) {
       console.warn(
         `   ⚠️ Native linking failed, falling back to JS: ${e.message}`,
       );
       await this.applySemanticLinkingJS();
     }
+  }
+
+  /**
+   * BUG-3-JS — Range teks yang tidak boleh disentuh linker (padan dengan
+   * collectProtected() di fast_linker.cpp v2.1):
+   *   URL link ](...), teks link [..], inline code `..`, blok kode ```..```,
+   *   dan blok Related Knowledge (artefak generated yang sudah berisi link).
+   */
+  getProtectedLinkRanges(text) {
+    const ranges = [];
+    const push = (a, b) => {
+      for (const r of ranges) if (a < r[1] && b > r[0]) return; // hindari tumpang tindih
+      ranges.push([a, b]);
+    };
+    let i = 0;
+    let openFence = -1;
+    while (i < text.length) {
+      const ch = text[i];
+      if (ch === "`") {
+        if (text.startsWith("```", i)) {
+          if (openFence < 0) openFence = i;
+          else {
+            push(openFence, i + 3);
+            openFence = -1;
+          }
+          i += 3;
+          continue;
+        }
+        if (openFence < 0) {
+          const close = text.indexOf("`", i + 1);
+          const end = close < 0 ? text.length : close + 1;
+          push(i, end);
+          i = end;
+          continue;
+        }
+      }
+      if (ch === "<" && text.startsWith("<!-- NEXUS_RELATED_START", i)) {
+        const e = text.indexOf("NEXUS_RELATED_END", i);
+        const stop =
+          e < 0 ? text.length : text.indexOf("-->", e) + 3 || text.length;
+        push(i, stop);
+        i = stop;
+        continue;
+      }
+      if (ch === "]" && text[i + 1] === "(") {
+        const close = text.indexOf(")", i + 2);
+        const end = close < 0 ? text.length : close + 1;
+        push(i, end);
+        i = end;
+        continue;
+      }
+      if (ch === "[") {
+        const close = text.indexOf("]", i + 1);
+        let end = close < 0 ? i + 1 : close + 1;
+        // Konsumsi link UTUH [text](url) — kalau tidak, kata di dalam (url)
+        // ikut ter-link dan menumpuk (bug yang sama seperti native pra-2.1).
+        if (close >= 0 && text[close + 1] === "(") {
+          const paren = text.indexOf(")", close + 2);
+          end = paren < 0 ? text.length : paren + 1;
+        }
+        push(i, end);
+        i = end;
+        continue;
+      }
+      i++;
+    }
+    if (openFence >= 0) push(openFence, text.length); // blok kode tak tertutup
+    return ranges;
+  }
+
+  isPositionProtected(start, end, text, ranges) {
+    for (const [a, b] of ranges) if (start < b && end > a) return true;
+    const prev = text[start - 1];
+    const next = text[end];
+    if (prev === "[" || next === "]" || next === "(") return true; // sudah ter-link
+    return false;
+  }
+
+  /** Terapkan suntingan per-posisi (buang yang tumpang tindih, urut dari kiri). */
+  applyLinkEdits(text, edits) {
+    const sorted = edits.slice().sort((a, b) => a.s - b.s || b.e - a.e);
+    let out = "";
+    let last = 0;
+    for (const e of sorted) {
+      if (e.s < last) continue;
+      out += text.slice(last, e.s) + e.rep;
+      last = e.e;
+    }
+    return out + text.slice(last);
+  }
+
+  /**
+   * BUG-3 (repair) — Bongkar ekor sampah warisan linker lama. Linker pra-2.1
+   * ikut me-link kata di DALAM target link, sehingga kurung penutup link lebih
+   * dulu bertemu path baru:
+   *      [agent](../database/NEXUS_DATABASE.MD)/NEXUS_AGENT.MD)/NEXUS_AGENT.MD)
+   * Link-nya tetap valid, tapi ekornya menumpuk tiap `nexus distill` dan bikin
+   * salinan file di berbagai rak punya isi berbeda. Ekor dibuang; nama file
+   * terakhir dibiarkan polos supaya repairBrokenLinks / re-shelve yang
+   * memutuskan, bukan linker menebak-nebak.
+   */
+  async repairLinkStacks() {
+    console.log("🧵 Distiller: Unraveling stacked markdown links...");
+    const files = this.getFiles();
+    const STACK_RE = new RegExp(
+      "(\\[[^\\]\\n]*\\]\\([^()\\n]*?\\.(?:md|MD)\\))((?:/[^()\\n\\s\\]]{2,}\\.)+(?:md|MD)\\))",
+      "g",
+    );
+    let fixedFiles = 0,
+      fixedLinks = 0;
+
+    for (const file of files) {
+      if (
+        /^(raw|archived|short_term|cache|references|datasets|normalized|semantic|operational)[/]/i.test(
+          file,
+        )
+      )
+        continue;
+      if (
+        this.activeRack &&
+        !file.replace(/\\/g, "/").includes(`distilled/${this.activeRack}/`)
+      )
+        continue;
+      const filePath = path.join(this.memoryPath, file);
+      const content = await fs.readFile(filePath, "utf8");
+      if (!content.includes("])") && !content.includes("](")) continue;
+
+      let hits = 0;
+      let out = content;
+      // Ulangi sampai stabil: aman untuk bentuk rantai yang belum ketangkap
+      // sekali jalan (idempoten, maksimal 5 pass).
+      for (let pass = 0; pass < 5; pass++) {
+        const before = out;
+        out = out.replace(STACK_RE, (_whole, link) => {
+          hits++;
+          return link;
+        });
+        if (out === before) break;
+      }
+      if (hits > 0) {
+        await fs.writeFile(filePath, out);
+        fixedFiles++;
+        fixedLinks += hits;
+      }
+    }
+    console.log(
+      `   🧵 Selesai: ${fixedLinks} link ditambal di ${fixedFiles} file.`,
+    );
+    return { fixedFiles, fixedLinks };
   }
 
   async applySemanticLinkingJS() {
@@ -525,15 +768,47 @@ ${oldContent.trim()}
 
     const files = this.getFiles();
 
+    // ✅ Incremental linking — folder non-HUB tidak boleh di-link (raw = sumber
+    // asli, archived = backup, Obsidian Vault = salinan backup). Samakan scope
+    // dengan native fast_linker v2. CATATAN PENTING: path dari getFiles() relatif
+    // terhadap memoryPath, jadi file vault bisa berbunyi "distilled/Obsidian
+    // Vault/..." → prefix startsWith saja TIDAK cukup, harus juga includes('/'+s).
+    const SKIP_LINK_SCOPES = [
+      "raw/",
+      "archived/",
+      "datasets/",
+      "normalized/",
+      "semantic/",
+      "references/",
+      "operational/",
+      "short_term/",
+      "cache/",
+      "Obsidian Vault/",
+      "obsidian/",
+    ];
+    // Artefak generated tidak boleh jadi target/sumber link, di mana pun ia
+    // duduk (termasuk NEXUS_HUB_INDEX.md hasil distill di dalam rack).
+    const SKIP_LINK_ARTIFACTS =
+      /^(INDEX.*|NEXUS_HUB_INDEX|NEXUS_NEURAL_MAP)\.md$/i;
+    const isSkipLinkPath = (rel) => {
+      const base = rel.slice(rel.lastIndexOf("/") + 1);
+      if (SKIP_LINK_ARTIFACTS.test(base)) return true;
+      return SKIP_LINK_SCOPES.some(
+        (s) => rel.startsWith(s) || rel.includes("/" + s),
+      );
+    };
+
     // FIX #26 — Pre-compile keyword→file map AND keyword regexes ONCE
     // Eliminates O(n²) by avoiding per-file regex construction
     const linkMap = new Map();
     files.forEach((f) => {
+      const rel = f.replace(/\\/g, "/");
+      if (isSkipLinkPath(rel)) return;
       const clean = path
         .basename(f)
         .replace(this.prefix, "")
-        .replace(".md", "")
-        .toLowerCase();
+        .replace(/\.md$/i, "") // BUG-3-JS: 3453/3536 file HUB ber-ekstensi ".MD" —
+        .toLowerCase(); // case-sensitive ".md" bikin mereka tak pernah jadi target link
       if (clean.length > 3) linkMap.set(clean, f);
     });
 
@@ -542,11 +817,13 @@ ${oldContent.trim()}
     for (const keyword of linkMap.keys()) {
       compiledKeywords.push({
         keyword,
+        simple: /^[a-z0-9_-]+$/.test(keyword), // bisa dicek via token prefilter
         targetRelPath: linkMap.get(keyword),
-        regex: new RegExp(
-          `(?<!\\[)\\b${this.escapeRegExp(keyword)}\\b(?![\\]\\(])`,
-          "gi",
-        ),
+        // BUG-3-JS — pola lama `(?![\]\(])` hanya melarang karakter tepat setelah
+        // kata, sehingga kata di DALAM URL link "](../api/NEXUS_API.md)" tetap
+        // kena replace → target rusak dan menumpuk tiap distill. Sekarang regex
+        // cuma jadi detektor, penggantiannya berbasis posisi + range terlindungi.
+        regex: new RegExp(`\\b${this.escapeRegExp(keyword)}\\b`, "gi"),
       });
     }
 
@@ -556,9 +833,11 @@ ${oldContent.trim()}
     let totalLinked = 0;
 
     for (const file of files) {
+      const fileRel = file.replace(/\\/g, "/");
+      if (isSkipLinkPath(fileRel)) continue;
       if (
         this.activeRack &&
-        !file.replace(/\\/g, "/").includes(`distilled/${this.activeRack}/`)
+        !fileRel.includes(`distilled/${this.activeRack}/`)
       ) {
         continue;
       }
@@ -572,22 +851,46 @@ ${oldContent.trim()}
       let content = await fs.readFile(filePath, "utf8");
       let modified = false;
 
-      // FIX #26 — Use pre-compiled regexes instead of creating new ones per file
-      for (const { keyword, targetRelPath, regex } of compiledKeywords) {
-        if (file === targetRelPath) continue;
+      // ✅ Token prefilter (sama seperti native v2): kumpulkan kata sekali,
+      // lewati regex mahal untuk keyword yang jelas tidak ada di file.
+      const tokens = new Set(
+        (content.match(/[a-z0-9][a-z0-9_-]{3,}/gi) || []).map((t) =>
+          t.toLowerCase(),
+        ),
+      );
+      const protectedRanges = this.getProtectedLinkRanges(content);
 
-        // Reset regex lastIndex for each use (global flag)
+      // FIX #26 + BUG-3-JS — regex pre-compiled, tapi penggantian dilakukan
+      // per-posisi supaya bagian yang sudah berbentuk link / code bisa dilewati.
+      for (const {
+        keyword,
+        simple,
+        targetRelPath,
+        regex,
+      } of compiledKeywords) {
+        if (file === targetRelPath) continue;
+        if (simple && !tokens.has(keyword)) continue;
+
+        const relativeTarget = this.getRelativePath(file, targetRelPath);
+        if (!relativeTarget) continue;
         regex.lastIndex = 0;
-        if (regex.test(content)) {
-          const relativeTarget = this.getRelativePath(file, targetRelPath);
-          if (!content.includes(`](${relativeTarget})`)) {
-            regex.lastIndex = 0;
-            content = content.replace(
-              regex,
-              (match) => `[${match}](${relativeTarget})`,
-            );
-            modified = true;
+        let m;
+        const edits = [];
+        while ((m = regex.exec(content)) !== null) {
+          if (m[0].length === 0) {
+            regex.lastIndex++;
+            continue;
           }
+          const s = m.index,
+            e = s + m[0].length;
+          if (this.isPositionProtected(s, e, content, protectedRanges))
+            continue;
+          edits.push({ s, e, rep: `[${m[0]}](${relativeTarget})` });
+          regex.lastIndex = e;
+        }
+        if (edits.length) {
+          content = this.applyLinkEdits(content, edits);
+          modified = true;
         }
       }
 
@@ -599,7 +902,223 @@ ${oldContent.trim()}
       cache[file] = Date.now();
     }
 
+    // FIX: ensureDir sebelum writeJson — kalau folder cache tidak ada, seluruh kerja
+    // linking sebelumnya akan gagal ditulis ke cache (throw ENOENT di akhir loop).
+    await fs.ensureDir(path.dirname(cachePath));
     await fs.writeJson(cachePath, cache, { spaces: 2 });
+  }
+
+  /**
+   * INCR-3 — Sinkronkan link_cache_native.json (milik fast_linker) di akhir
+   * pipeline TANPA me-link, supaya step post-link tidak membuat seluruh HUB
+   * dianggap berubah pada run berikutnya. Best-effort: tanpa native = no-op.
+   */
+  async syncNativeLinkCache() {
+    try {
+      if (!this._native) {
+        this._native = new NativeBridge(this._rootPath);
+      }
+      const ext = process.platform === "win32" ? ".exe" : "";
+      const bin = path.join(this._native.binPath, "fast_linker" + ext);
+      if (!(await fs.pathExists(bin))) return;
+      await this._native.callCpp("fast_linker", [
+        this.memoryPath,
+        "--sync-cache",
+      ]);
+      console.log(
+        "   💾 link_cache_native disinkronkan (mode sync, tanpa linking).",
+      );
+    } catch (e) {
+      console.warn(`   (sync native cache dilewati: ${e.message})`);
+    }
+  }
+
+  /**
+   * Tulis/refresh link_cache.json untuk semua file HUB (dipakai guard mtime JS linker).
+   */
+  async persistLinkCache() {
+    const cachePath = path.join(
+      this.memoryPath,
+      "short_term",
+      "cache",
+      "link_cache.json",
+    );
+    let cache = {};
+    if (await fs.pathExists(cachePath)) {
+      try {
+        cache = await fs.readJson(cachePath);
+      } catch (_) {
+        cache = {};
+      }
+    }
+    const now = Date.now();
+    for (const f of this.getFiles()) cache[f] = now;
+    await fs.ensureDir(path.dirname(cachePath));
+    await fs.writeJson(cachePath, cache, { spaces: 2 });
+    console.log(
+      `   💾 link_cache persisted for ${Object.keys(cache).length} files.`,
+    );
+  }
+
+  /**
+   * FIX distill-effectiveness — Cross-linking berbasis overlap METADATA TAGS.
+   * Linking keyword-by-nama-file sangat sparses (~20% file terhubung), dan native
+   * fast_linker sering tidak tersedia. Metode ini menjamin setiap file bertag punya
+   * tetangga semantic lewat blok "Related Knowledge" yang idempoten (di-regenerate
+   * antar marker, bukan append terus-menerus).
+   */
+  async applyRelatedKnowledgeLinks() {
+    console.log("🕸️ Distiller: Weaving tag-based Related Knowledge links...");
+    const START = "<!-- NEXUS_RELATED_START -->";
+    const END = "<!-- NEXUS_RELATED_END -->";
+    const TAG_RE = /\*\*METADATA \(NEXUS SEMANTIC TAGS\)\*\*: \[(.*?)\]/i;
+
+    const files = this.getFiles();
+    const docs = [];
+    for (const file of files) {
+      if (
+        this.activeRack &&
+        !file.replace(/\\/g, "/").includes(`distilled/${this.activeRack}/`)
+      ) {
+        continue;
+      }
+      const content = await fs.readFile(
+        path.join(this.memoryPath, file),
+        "utf8",
+      );
+      const m = content.match(TAG_RE);
+      const tags = m
+        ? m[1]
+            .split(",")
+            .map((t) => t.trim().toLowerCase())
+            .filter(Boolean)
+        : [];
+      docs.push({ file, content, tags });
+    }
+
+    let linked = 0;
+    for (const doc of docs) {
+      if (doc.tags.length === 0) continue;
+
+      const scored = docs
+        .filter((d) => d !== doc && d.tags.length > 0)
+        .map((d) => ({
+          d,
+          overlap: d.tags.filter((t) => doc.tags.includes(t)).length,
+        }))
+        .filter((x) => x.overlap >= 2)
+        .sort(
+          (a, b) => b.overlap - a.overlap || a.d.file.localeCompare(b.d.file),
+        )
+        .slice(0, 3);
+      if (scored.length === 0) continue;
+
+      const lines = scored.map(
+        (x) =>
+          `- [${path
+            .basename(x.d.file, path.extname(x.d.file))
+            .replace(/^NEXUS_/i, "")}](${this.getRelativePath(
+            doc.file,
+            x.d.file,
+          )}) \`${x.overlap} tags\``,
+      );
+      const inner = `## 🕸️ Related Knowledge (Auto-Linked)\n${lines.join("\n")}`;
+      const newBlock = `${START}\n${inner}\n${END}`;
+
+      let content = doc.content;
+      const si = content.indexOf(START);
+      const ei = content.indexOf(END);
+      if (si !== -1 && ei !== -1 && ei > si) {
+        const current = content.slice(si, ei + END.length);
+        if (current === newBlock) continue; // sudah sama → tidak tulis, hindari version churn
+        content =
+          content.slice(0, si) + newBlock + content.slice(ei + END.length);
+      } else {
+        content = `${content.trimEnd()}\n\n${newBlock}\n`;
+      }
+
+      await this.updateVersionHeader(
+        path.join(this.memoryPath, doc.file),
+        content,
+      );
+      linked++;
+    }
+    console.log(`   🕸️ Related-Knowledge sections written: ${linked}`);
+  }
+
+  /**
+   * FIX distill-effectiveness — Repair tautan .md yang patah (ghost links).
+   * Terjadi saat file dipindah/di-rename antar rack: link lama masih menunjuk
+   * path lama. Strategi: resolve ulang berdasarkan basename di seluruh HUB;
+   * kalau target benar-benar tidak ditemukan, tautan diluruhkan menjadi teks
+   * biasa (label dipertahankan) supaya index/graph tidak terpolusi link hantu.
+   */
+  async repairBrokenLinks() {
+    console.log("🔧 Distiller: Repairing broken markdown links...");
+    const files = this.getFiles();
+
+    // Peta basename-lowercase → relPath (file pertama menang; deterministik)
+    const byBasename = new Map();
+    for (const f of files) {
+      const key = path.basename(f).toLowerCase();
+      if (!byBasename.has(key)) byBasename.set(key, f);
+    }
+
+    let repaired = 0;
+    let pruned = 0;
+
+    for (const file of files) {
+      if (
+        this.activeRack &&
+        !file.replace(/\\/g, "/").includes(`distilled/${this.activeRack}/`)
+      ) {
+        continue;
+      }
+      const filePath = path.join(this.memoryPath, file);
+      const content = await fs.readFile(filePath, "utf8");
+
+      const linkRe = /\[([^\]]*)\]\(([^)]+?\.md)( "[^\"]*")?\)/gi;
+      let modified = false;
+      const newContent = content.replace(
+        linkRe,
+        (whole, label, target, title) => {
+          // Lewati link yang memang valid (relatif terhadap file ini), kecuali
+          // self-link sejati (target resolve ke file yang SAMA). Perbandingan pakai
+          // path penuh — bukan basename — agar link sah ke file beda-rack yang
+          // kebetulan senama tidak salah dibuang.
+          const resolved = path.resolve(path.dirname(filePath), target);
+          if (fs.existsSync(resolved)) {
+            if (resolved.toLowerCase() === filePath.toLowerCase()) {
+              modified = true;
+              pruned++;
+              return label;
+            }
+            return whole;
+          }
+
+          modified = true;
+          const hit = byBasename.get(path.basename(target).toLowerCase());
+          if (hit && hit !== file) {
+            repaired++;
+            return `[${label}](${this.getRelativePath(file, hit)}${title || ""})`;
+          }
+          if (hit && hit === file) {
+            // Self-link — luruhkan jadi teks biasa
+            pruned++;
+            return label;
+          }
+          pruned++;
+          return label; // target tidak ada lagi → pertahankan teks, buang link
+        },
+      );
+
+      if (modified) {
+        await this.updateVersionHeader(filePath, newContent);
+      }
+    }
+    console.log(
+      `   🔧 Repaired: ${repaired} link(s) re-pointed | Pruned: ${pruned} ghost link(s)`,
+    );
   }
 
   getRelativePath(fromFile, toFile) {
@@ -755,8 +1274,23 @@ ${oldContent.trim()}
     await this.applySemanticTagging();
     await this.shelve();
     await this.applySemanticLinking();
+    // BUG-3 — Bongkar dulu sisa link bertumpuk warisan linker lama, baru
+    // rapikan link yang patah/ghost.
+    await this.repairLinkStacks();
+    // Repair dijalankan SETELAH semua linker (native/JS) agar self-link & ghost link
+    // yang baru saja ditambahkan linker ikut dibersihkan.
+    await this.repairBrokenLinks();
+    await this.applyRelatedKnowledgeLinks();
     await this.generateHubIndex();
     await this.generateNeuralMap();
+
+    // ✅ INCREMENTAL: step post-link (repair, related-blocks, tagging header)
+    // mengubah mtime file SETELAH linker jalan, sehingga run berikutnya
+    // mengira semua file "baru" dan me-link ulang dari nol. Refresh cache
+    // di akhir pipeline supaya guard mtime linker (JS & persist native)
+    // akurat: file yang tidak berubah sejak distill terakhir = dilewati.
+    await this.syncNativeLinkCache();
+    await this.persistLinkCache();
 
     // BARU: Rebuild vector index setelah distillation selesai
     await this.semanticEngine.invalidateCache();
@@ -764,5 +1298,7 @@ ${oldContent.trim()}
     console.log("🧠 Vector index rebuilt after distillation.");
   }
 }
+
+module.exports = Distiller;
 
 module.exports = Distiller;

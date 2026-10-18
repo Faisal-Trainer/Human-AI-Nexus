@@ -19,6 +19,22 @@ const SEARCH_CACHE_TTL =
     : 3600;
 
 class SemanticEngine {
+  // FIX distill-effectiveness — artefak generated Distiller tidak boleh ikut ter-index
+  // (dulu INDEX.md / NEXUS_HUB_INDEX.md di subfolder muncul sebagai hasil search,
+  //  karena pola ignore hanya cocok di root). Pola "**/" = semua kedalaman.
+  static GENERATED_IGNORE = [
+    "**/INDEX.md",
+    "**/NEXUS_HUB_INDEX.md",
+    "**/NEXUS_NEURAL_MAP.md",
+    "**/INDEX_NEURAL_MAP.md",
+    "**/NEXUS_SEMANTIC_INDEX.json",
+    "**/link_cache.json",
+    "short_term/**",
+    "cache/**",
+    "operational/indexes/**",
+    "references/**",
+  ];
+
   constructor(knowledgePath) {
     this.knowledgePath = knowledgePath;
     this.tfidf = new natural.TfIdf();
@@ -208,16 +224,7 @@ class SemanticEngine {
     const localFiles = fg
       .sync("**/*.{md,MD}", {
         cwd: this.knowledgePath.replace(/\\/g, "/"),
-        ignore: [
-          "NEXUS_HUB_INDEX.md",
-          "NEXUS_NEURAL_MAP.md",
-          "INDEX_NEURAL_MAP.md",
-          "NEXUS_SEMANTIC_INDEX.json",
-          "short_term/**",
-          "cache/**",
-          "operational/indexes/**",
-          "references/**",
-        ],
+        ignore: SemanticEngine.GENERATED_IGNORE,
         onlyFiles: true,
       })
       .map((f) => ({
@@ -314,16 +321,7 @@ class SemanticEngine {
     try {
       const local = fg.sync("**/*.{md,MD}", {
         cwd: this.knowledgePath.replace(/\\/g, "/"),
-        ignore: [
-          "NEXUS_HUB_INDEX.md",
-          "NEXUS_NEURAL_MAP.md",
-          "INDEX_NEURAL_MAP.md",
-          "NEXUS_SEMANTIC_INDEX.json",
-          "short_term/**",
-          "cache/**",
-          "operational/indexes/**",
-          "references/**",
-        ],
+        ignore: SemanticEngine.GENERATED_IGNORE,
         onlyFiles: true,
       });
       for (const f of local) bump(this.knowledgePath, f);

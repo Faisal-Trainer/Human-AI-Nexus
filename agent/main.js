@@ -225,13 +225,23 @@ async function main() {
       break;
     }
     case "forge": {
-      const machineName = args[1];
-      const wisdomPath = args[2];
-      if (!machineName || !wisdomPath) {
-        console.log("Error: Machine name and wisdom path are required.");
-        console.log("Usage: nexus forge <MachineName> </path/to/wisdom.md>");
+      // nexus forge --auto [--dry-run] [--force]  → tempa semua wisdom HUB yang belum punya mesin
+      // nexus forge <MachineName> <wisdom.md>     → tempa satu mesin manual (seperti sebelumnya)
+      if (args[1] === "--auto") {
+        await engine.machinist.autoForge({
+          dryRun: args.includes("--dry-run"),
+          force: args.includes("--force"),
+        });
       } else {
-        await engine.machinist.forge(machineName, path.resolve(wisdomPath));
+        const machineName = args[1];
+        const wisdomPath = args[2];
+        if (!machineName || !wisdomPath) {
+          console.log("Error: Machine name and wisdom path are required.");
+          console.log("Usage: nexus forge <MachineName> </path/to/wisdom.md>");
+          console.log("       nexus forge --auto [--dry-run] [--force]");
+        } else {
+          await engine.machinist.forge(machineName, path.resolve(wisdomPath));
+        }
       }
       rl.close();
       break;
@@ -751,6 +761,7 @@ Usage:
   nexus agents        - List available internal and external agents
   nexus distill       - Distill and standardize the HUB (NEXUS_ prefix)
   nexus forge <name> <file> - Forge a new machine from wisdom file
+  nexus forge --auto [--dry-run] [--force] - Auto-forge all un-forged HUB wisdom
   nexus think <query> - Ask local AI for architectural advice
   nexus review <file> - Review specific code using local AI
   nexus train         - Train custom LoRA model from Nexus dataset → GGUF

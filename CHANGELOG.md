@@ -2,6 +2,26 @@
 
 Semua perubahan dan update penting pada framework Human-AI Nexus akan didokumentasikan di sini.
 
+## [v3.5.1] - 2026-10-19 (Distill & Forge overhaul)
+
+### Fixed
+
+- **Korupsi tautan semantik pada Distiller (BUG-3)** — linker me-link kata yang berada DI DALAM target tautan, sehingga kurung penutup `)` lebih dulu bertemu path baru dan menghasilkan ekor sampah bertumpuk `](../a/X.MD)/X.MD)` yang menebal tiap `nexus distill` (penyebab salinan file lintas-rak saling menyimpang). Linker native `fast_linker.cpp` v2.0 → v2.1 kini membangun daftar rentang terlindungi (URL `](...)`, teks `[...]`, inline code, blok ` ``` `, dan blok Related Knowledge) dan melewati token yang bersinggungan; konsumsi tautan `[teks](url)` dilakukan atomik. Padanan JS (`Distiller.getProtectedLinkRanges` / `isPositionProtected` / `applyLinkEdits`) menyusul dengan logika yang sama, plus target link kini case-insensitive (`/\.md$/i`) sehingga 3.400+ korpus `.MD` ikut ter-taut.
+- **Pass perbaikan `Distiller.repairLinkStacks()` (baru)** — membongkar sisa ekor sampah warisan linker lama memakai `STACK_RE`, dipanggil di `run()` antara `applySemanticLinking` dan `repairBrokenLinks`; dibuktikan membersihkan 225.063 ekor di 2.550 file dan idempoten.
+- **`standardizeNames`/ext-case pada HUB** — harness `distill_score.js` & `rack_audit.js` dinormalisasi agar menghitung ulang ekstensi besar/kecil (`.md`/`.MD`), menutup blind spot yang sebelumnya membuat audit salah menyimpulkan.
+
+### Added
+
+- **Gate struktural baru pada `scripts/distill_score.js`** — "No cross-rack duplicate names" dan "No stacked link tails" (kini 11 gerbang); `scripts/rack_audit.js --strict` ikut menggandakan indikator duplikat lintas-rak + ekor tautan ke exit code. Kedua harness mencapai 100/100 / exit 0.
+- **`scripts/reshelve_hub.js` (permanen)** — menegakkan "1 dokumen = 1 rak": menggolongkan salinan by basename, memilih kanonik lewat `SemanticEngine.domainVocab` + `RACK_DOMAIN`, memindah salinan redundant ke backup reversibel (`--dry`/`--apply`/`--restore`). 286 salinan redundant dibersihkan; artefak `NEXUS_DISTILLATION_*` kini selalu berkanonik di `academics/` agar tidak kembali terduplikasi tiap distill.
+- **`nexus forge --auto`** — alur forge→scanner langsung untuk membangkitkan/memperbarui manifest scanner tanpa langkah manual terpisah.
+
+### Changed
+
+- **`Distiller.shelve()`** tidak lagi memindah artefak hasil distilasi (`NEXUS_DISTILLATION_*`) — artefak adalah OUTPUT, dibiarkan di rak tempat generator menaruhnya, sehingga basename senama tak tersebar ke banyak rak.
+- **Higiene repo** — `.gitignore` mengabaikan korpus mentah `memory/distilled/**/*.MD` dan folder `scripts/`; 364 korpus `.MD` + 3 script di-`git rm --cached` (untrack, file tetap di disk). Catatan: pada filesystem `core.ignorecase=true`, pola `*.MD` juga menyembunyikan `.md` untracked — file yang sudah tracked tidak terpengaruh, dan `.md` baru dapat di-`git add -f`.
+
+
 ## [v3.4.11] - 2026-10-14 (Plan 0-7 sandbox hardening)
 
 ### Added

@@ -1,5 +1,5 @@
 # Contracts
-> **VERSION**: v1 | **Last Updated**: 27/05/2026
+> **VERSION**: v12 | **Last Updated**: 18/10/2026
 
 
 
@@ -164,3 +164,10 @@ This table provides a quick reference to all of the Laravel contracts and their 
 
 ---
 > **METADATA (NEXUS SEMANTIC TAGS)**: [security, database, ui-ux, performance, tdd, api]
+
+<!-- NEXUS_RELATED_START -->
+## 🕸️ Related Knowledge (Auto-Linked)
+- [STANDARD WORKFLOW PROJECT TES](NEXUS_STANDARD WORKFLOW PROJECT TES.MD) `6 tags`
+- [HUB_INDEX](../../distilled/laravel/NEXUS_HUB_INDEX.md) `6 tags`
+- [MCP](../../distilled/security/NEXUS_MCP.MD) `6 tags`
+<!-- NEXUS_RELATED_END -->

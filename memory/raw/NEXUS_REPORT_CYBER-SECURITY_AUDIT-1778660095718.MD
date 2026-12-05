@@ -1,10 +1,10 @@
-> **VERSION**: v1 | **Last Updated**: 28/05/2026
+> **VERSION**: v2 | **Last Updated**: 18/10/2026
 
 
 # 🎓 Specialist Audit: CYBER-SECURITY
 **Focus**: Keamanan & Autentikasi
 **Agent**: cyber-security
-**Standard**: [Educational Audit Protocol](../../skill/internal/educational-audit.md)
+**Standard**: Educational Audit Protocol
 
 ---
 

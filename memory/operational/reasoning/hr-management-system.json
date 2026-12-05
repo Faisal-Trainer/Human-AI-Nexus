@@ -1,0 +1,194 @@
+{
+  "hypotheses": [
+    {
+      "id": "hyp-001",
+      "statement": "Blueprint 'hr-management-system' lolos guard deterministik",
+      "evidence": [
+        "blueprint:hr-management-system",
+        "blueprint_score:85"
+      ],
+      "status": "supported"
+    }
+  ],
+  "information_gaps": [],
+  "verification_plan": [
+    "validator.validate(blueprint)",
+    "blueprint_score >= MIN_BLUEPRINT_SCORE"
+  ],
+  "task_id": "hr-management-system",
+  "problem_summary": "# hr-management-system\n\nSection 9: Enterprise-Level Architectures - Laravel TALL Stack Sandbox.\nTags: enterprise, hr, school, hospital, phase-4\n\n## Domain Context\nPrimary domain (derived from name): **hr management**.\nInfer the concrete business entity/entities this app manages from the name and tag",
+  "strategies": [
+    {
+      "id": "strategy-001",
+      "description": "generate-blueprint + schema-guard + score-gate",
+      "expected_outcome": "NEXUS_BLUEPRINT.json tervalidasi siap scaffolding",
+      "risk": "low"
+    }
+  ],
+  "selected_strategy": "strategy-001",
+  "artifact_type": "blueprint",
+  "artifact": {
+    "project_name": "hr-management-system",
+    "description": "A Laravel TALL Stack application focusing on managing HR processes.",
+    "models": [
+      "User",
+      "Record",
+      "HrManagement",
+      "Expense"
+    ],
+    "schema": {
+      "User": {
+        "name": "string",
+        "email": "string:unique",
+        "password": "text",
+        "role": "string:default(user)"
+      },
+      "HrManagement": {
+        "title": "string",
+        "description": "text:nullable",
+        "user_id": "foreignId:constrained",
+        "is_active": "boolean:default(true)"
+      },
+      "Expense": {
+        "amount": "decimal:8,2",
+        "spent_at": "date",
+        "category_id": "foreignId",
+        "receipt_path": "string"
+      },
+      "Record": {
+        "user_id": "foreignId:constrained"
+      }
+    },
+    "migrations": [
+      "create_users_table",
+      "create_records_table",
+      "create_hr_managements_table",
+      "create_expenses_table"
+    ],
+    "routes": [
+      "/dashboard",
+      "/records",
+      "/records/create",
+      "/records/{id}"
+    ],
+    "livewire_components": [
+      "record-table",
+      "record-form"
+    ],
+    "seeders": [
+      "UserSeeder",
+      "RecordSeeder",
+      "HrManagementSeeder",
+      "ExpenseSeeder"
+    ],
+    "factories": [
+      "UserFactory",
+      "RecordFactory",
+      "HrManagementFactory",
+      "ExpenseFactory"
+    ],
+    "pivot_tables": [],
+    "middleware": [
+      "auth",
+      "verified",
+      "throttle:60,1"
+    ],
+    "relationships": [
+      {
+        "model": "User",
+        "type": "hasMany",
+        "target": "Record"
+      },
+      {
+        "model": "User",
+        "type": "hasMany",
+        "target": "HrManagement"
+      },
+      {
+        "model": "HrManagement",
+        "type": "belongsTo",
+        "target": "User"
+      },
+      {
+        "model": "User",
+        "type": "hasMany",
+        "target": "Expense"
+      },
+      {
+        "model": "Expense",
+        "type": "belongsTo",
+        "target": "User"
+      }
+    ],
+    "api_endpoints": [
+      {
+        "method": "GET",
+        "path": "/api/v1/records",
+        "controller": "RecordController@index",
+        "middleware": [
+          "auth:sanctum"
+        ]
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/records",
+        "controller": "RecordController@store",
+        "middleware": [
+          "auth:sanctum"
+        ]
+      }
+    ],
+    "security_policies": {
+      "roles": [
+        "admin",
+        "user"
+      ],
+      "permissions": [
+        "manage-items",
+        "view-dashboard"
+      ],
+      "rate_limiting": {
+        "api": "60,1",
+        "auth": "5,1"
+      },
+      "middleware_map": {
+        "/admin/*": [
+          "auth",
+          "role:admin"
+        ],
+        "/dashboard": [
+          "auth",
+          "verified"
+        ]
+      }
+    },
+    "async_jobs": [],
+    "ui_design_system": {
+      "color_palette": {
+        "primary": "#4f46e5",
+        "secondary": "#64748b",
+        "accent": "#f59e0b",
+        "background": "#f8fafc",
+        "surface": "#ffffff"
+      },
+      "typography": {
+        "heading_font": "Inter",
+        "body_font": "Inter",
+        "scale": "1.25"
+      },
+      "layout": "sidebar-main",
+      "theme": "light",
+      "component_style": "rounded-2xl shadow-sm border border-slate-200"
+    },
+    "_typeSafeIssues": [
+      "schema model 'User' dimaterialisasi dari kanonik User",
+      "schema model 'Record' dimaterialisasi dari relasi"
+    ],
+    "_shapeIssues": [
+      "schema tipis (<3 kolom): Record"
+    ],
+    "_readmeHash": "d57f77a386856bdcbe645849cca7443a"
+  },
+  "_attempts": 1,
+  "_savedAt": "2026-10-29T05:43:08.288Z"
+}

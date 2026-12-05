@@ -1,5 +1,4 @@
 const { workerData, parentPort } = require("worker_threads");
-const path = require("path");
 
 /**
  * Isolated Worker for Plugin Execution

@@ -154,3 +154,8 @@ memory/cache/
 /blob-report/
 /playwright/.cache/
 /playwright/.auth/
+
+# Nexus Office assets
+# GLB + ikon sudah pindah ke agent/office/ui/public/assets/ (ikut di-track & ke-bundle).
+# Paket mentah branding (redundan dgn PNG hasil ekstrak) tak usah masuk repo.
+agent/office/branding/*.zip

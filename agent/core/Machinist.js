@@ -1,6 +1,5 @@
 const fs = require("fs-extra");
 const path = require("path");
-const NexusClock = require("./NexusClock");
 
 // ⛔ PAGAR 3 — PATH WHITELIST: Hanya folder ini yang boleh di-write Machinist
 const FORGE_ALLOWED_PATHS = [
@@ -518,28 +517,8 @@ class Machinist {
       );
     }
 
-    const checkpoints = rules
-      .map((rule) => {
-        const terms = this._significantTerms(rule);
-        return { rule, terms, label: terms.join(" ") };
-      })
-      .filter((cp) => cp.terms.length > 0);
-
-    // ✅ Loop#3 — anti-bloat: dedup label, utamakan checkpoint SEIMBANG
-    // (2 term = paling diskriminatif sekaligus bisa dibuktikan; 3 term AND
-    // terlalu strict sehingga scanner tak pernah menemukan evidence), cap 20.
-    const MAX_CHECKPOINTS = 20;
-    const seenLabels = new Set();
-    const rank = (cp) =>
-      cp.terms.length === 2 ? 0 : cp.terms.length === 1 ? 1 : 2;
-    const lean = checkpoints
-      .filter((cp) => {
-        if (seenLabels.has(cp.label)) return false;
-        seenLabels.add(cp.label);
-        return true;
-      })
-      .sort((a, b) => rank(a) - rank(b))
-      .slice(0, MAX_CHECKPOINTS);
+    // ✅ Loop#3 — anti-bloat: dedup label, utamakan checkpoint SEIMBANG, cap 20.
+    const lean = this._buildCheckpoints(rules, 20);
 
     if (lean.length === 0) {
       throw new Error(
@@ -548,48 +527,94 @@ class Machinist {
       );
     }
 
-    // ⛔ GUARD 2: Validate output path
+    const res = await this._writeScanner(name, lean, {
+      source: path.basename(knowledgeFilePath),
+      force: options.force,
+    });
+    if (res.skipped) {
+      console.log(
+        `   ⏭️  '${name}' sudah ada — lewati (pakai --force untukimpa).`,
+      );
+      return res;
+    }
+    return res;
+  }
+
+  /**
+   * Tulis satu scanner dari checkpoint yang sudah disiapkan (dipakai forge()
+   * manual & autoForgeThemed). Semua guard (path, anti-timpa, no-core-import,
+   * manifest, TDD) terpusat di sini. skipExisting=true → lewati tanpa error.
+   */
+  async _writeScanner(name, lean, opts = {}) {
+    const {
+      source = "",
+      theme = "",
+      docsCount = 0,
+      force,
+      skipExisting,
+    } = opts;
     const scannerName = this.toKebabCase(name);
     const outputRelPath = `agent/tools/scanners/${scannerName}.js`;
     this._validateForgePath(outputRelPath);
-
     const scannerPath = path.join(this.rootPath, outputRelPath);
 
-    // ⛔ GUARD 3 (F3): jangan pernah menimpa scanner existing secara diam-diam
-    if ((await fs.pathExists(scannerPath)) && !options.force) {
-      throw new Error(
-        `💥 MACHINIST COLLISION: '${scannerName}.js' sudah ada di agent/tools/scanners/. ` +
-          `Pakai nama lain atau pass { force: true } untuk menimpa.`,
-      );
+    // ⛔ GUARD 3 (F3): jangan timpa diam-diam; skipExisting → lewati halus.
+    if (await fs.pathExists(scannerPath)) {
+      if (skipExisting && !force) return { skipped: true, scannerPath };
+      if (!force)
+        throw new Error(
+          `💥 MACHINIST COLLISION: '${scannerName}.js' sudah ada di agent/tools/scanners/. ` +
+            `Pakai nama lain atau pass { force: true } untuk menimpa.`,
+        );
     }
 
-    const scannerContent = this.getScannerTemplate(
-      name,
-      lean,
-      path.basename(knowledgeFilePath),
-    );
-
+    const scannerContent = this.getScannerTemplate(scannerName, lean, {
+      source,
+      theme,
+      docsCount,
+    });
     // ⛔ GUARD 4: Validate generated code (no core imports)
-    this._validateGeneratedCode(scannerContent, name);
+    this._validateGeneratedCode(scannerContent, scannerName);
 
-    // All guards passed — safe to write
     await fs.ensureDir(path.dirname(scannerPath));
     await fs.writeFile(scannerPath, scannerContent);
     console.log(`   📂 File forged: ${scannerPath}`);
 
-    // ✅ F4: daftarkan ke allowlist SandboxExecutor
     await this._registerInManifest(scannerName);
-
     if (this.tddScaffolder) {
       const relScannerPath = path.relative(this.rootPath, scannerPath);
       await this.tddScaffolder.generate(relScannerPath);
-      console.log(`   🧪 Auto-TDD: Test scaffolded for ${name}.`);
+      console.log(`   🧪 Auto-TDD: Test scaffolded for ${scannerName}.`);
     }
-
     console.log(
-      `✅ Machinist Forge: '${name}' is now alive with ${lean.length} wisdom checkpoints.`,
+      `✅ Machinist Forge: '${scannerName}' hidup dengan ${lean.length} checkpoint.`,
     );
     return { scannerPath, checkpointCount: lean.length };
+  }
+
+  /**
+   * Bangun checkpoint (rule→terms) ter-dedup & ter-rank dari sekumpulan rule.
+   * Dipakai oleh forge() (satu doc) & autoForgeThemed (banyak doc per tema).
+   */
+  _buildCheckpoints(rules, max) {
+    const MAX = max || 20;
+    const cps = rules
+      .map((rule) => {
+        const terms = this._significantTerms(rule);
+        return { rule, terms, label: terms.join(" ") };
+      })
+      .filter((cp) => cp.terms.length > 0);
+    const seen = new Set();
+    const rank = (cp) =>
+      cp.terms.length === 2 ? 0 : cp.terms.length === 1 ? 1 : 2;
+    return cps
+      .filter((cp) => {
+        if (seen.has(cp.label)) return false;
+        seen.add(cp.label);
+        return true;
+      })
+      .sort((a, b) => rank(a) - rank(b))
+      .slice(0, MAX);
   }
 
   /**
@@ -686,10 +711,10 @@ class Machinist {
       }
       namesInBatch.add(name);
 
-      const scannerFile = `${this.toKebabCase(name)}.js`;
+      const kebab = this.toKebabCase(name);
       if (
         !force &&
-        (existingNames.has(scannerFile.replace(/\.js$/, "")) ||
+        (existingNames.has(kebab) ||
           existingSources.has(path.basename(doc).toLowerCase()))
       ) {
         already.push({ doc, name });
@@ -753,8 +778,465 @@ class Machinist {
     };
   }
 
-  getScannerTemplate(name, checkpoints, source) {
+  /**
+   * Nama scanner bertema: theme "security" → "SecurityThemedScanner".
+   */
+  _themeScannerName(theme) {
+    const cap = String(theme)
+      .split(/[^A-Za-z0-9]+/)
+      .filter(Boolean)
+      .map((w) => w[0].toUpperCase() + w.slice(1).toLowerCase())
+      .join("");
+    return `${cap || "Hub"}ThemedScanner`;
+  }
+
+  /**
+   * nexus forge --themed — KONSOLIDASI: satu scanner per tema (rak HUB),
+   * bukan satu per dokumen. Rules dari SEMUA doc di rak yang sama digabung
+   * → checkpoint dedup (cap maxCheckpoints) → 1 scanner bertema. Hasilnya
+   * sedikit scanner, masing-masing fokus satu tema materi.
+   * @param {{minRules?:number,dryRun?:boolean,force?:boolean,maxCheckpoints?:number}} [options]
+   */
+  async autoForgeThemed(options = {}) {
+    const {
+      minRules = 3,
+      dryRun = false,
+      force = false,
+      maxCheckpoints = 24,
+    } = options;
+    console.log(
+      `🧩 Machinist Themed-Forge: menyatukan wisdom per rak ${this.wisdomPath} ...`,
+    );
+
+    const hubAbs = path.resolve(this.wisdomPath);
+    const SKIP_DIRS = new Set(["short_term", "cache", "raw", "archived"]);
+    // Kelompokkan doc per tema (rak langsung di bawah memory/distilled).
+    const themes = new Map(); // theme -> { docs:[], rules:[] }
+    (function walk(d, theme) {
+      for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+        if (e.isDirectory()) {
+          if (SKIP_DIRS.has(e.name)) continue;
+          walk(path.join(d, e.name), theme || e.name);
+        } else if (/\.(md|MD)$/.test(e.name)) {
+          const t = theme || "general";
+          if (!themes.has(t)) themes.set(t, { docs: [], rules: [] });
+          themes.get(t).docs.push(path.join(d, e.name));
+        }
+      }
+    })(hubAbs, "");
+
+    // Kumpulkan SEMUA rule per tema (gabung antar-doc) — ambang minRules
+    // diberlakukan ke TOTAL tema, bukan per dokumen, agar doc kecil yang
+    // seraku tetap menyumbang checkpoint selama temanya cukup berisi.
+    for (const [, grp] of themes) {
+      for (const doc of grp.docs) {
+        grp.rules.push(...this._extractRules(fs.readFileSync(doc, "utf8")));
+      }
+    }
+
+    const forged = [];
+    const already = [];
+    const skipped = [];
+    const failed = [];
+
+    for (const [theme, grp] of [...themes.entries()].sort()) {
+      const lean = this._buildCheckpoints(grp.rules, maxCheckpoints);
+      if (grp.rules.length < minRules || lean.length === 0) {
+        if (grp.docs.length)
+          skipped.push({
+            theme,
+            reason: `rule tema kurang dari ${minRules} / tanpa checkpoint`,
+          });
+        continue;
+      }
+      const name = this._themeScannerName(theme);
+      if (dryRun) {
+        forged.push({ theme, name, checkpoints: lean.length });
+        continue;
+      }
+      const res = await this._writeScanner(name, lean, {
+        theme,
+        docsCount: grp.docs.length,
+        force,
+        skipExisting: true,
+      });
+      if (res.skipped) already.push({ theme, name });
+      else if (res.checkpointCount != null)
+        forged.push({ theme, name, checkpoints: res.checkpointCount });
+      else failed.push({ theme, error: "write failed" });
+    }
+
+    console.log("\n════ THEMED-FORGE SUMMARY ════");
+    console.log(`  Tema (rak)         : ${themes.size}`);
+    console.log(
+      `  ${dryRun ? "Akan ditempa" : "Ditempa"}         : ${forged.length}`,
+    );
+    console.log(`  Sudah ada (skip)   : ${already.length}`);
+    console.log(`  Dilewati           : ${skipped.length}`);
+    console.log(`  Gagal/abort        : ${failed.length}`);
+    forged.forEach((f) =>
+      console.log(
+        `   ✅ ${f.name} ← tema '${f.theme}' (${f.checkpoints} ckpt)`,
+      ),
+    );
+    return { themes: themes.size, forged, already, skipped, failed };
+  }
+
+  // Jalan rekursif pengumpulan .md (nama file bisa berspasi/karakter glob).
+  _walkMd(dir, rel, out, SKIP) {
+    if (!fs.existsSync(dir)) return;
+    for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+      if (e.isDirectory()) {
+        if (SKIP.has(e.name)) continue;
+        this._walkMd(
+          path.join(dir, e.name),
+          rel ? `${rel}/${e.name}` : e.name,
+          out,
+          SKIP,
+        );
+      } else if (/\.(md|MD)$/.test(e.name)) {
+        out.push(rel ? `${rel}/${e.name}` : e.name);
+      }
+    }
+  }
+
+  // Buang satu entri scanner dari manifest.json (best-effort).
+  async _removeFromManifest(name) {
+    const manifestPath = path.join(
+      this.rootPath,
+      "agent",
+      "tools",
+      "scanners",
+      "manifest.json",
+    );
+    if (!(await fs.pathExists(manifestPath))) return false;
+    const man = await fs.readJson(manifestPath);
+    if (!Array.isArray(man.scanners)) return false;
+    const before = man.scanners.length;
+    man.scanners = man.scanners.filter(
+      (s) => String(s.entrypoint || "").replace(/\.js$/, "") !== name,
+    );
+    if (man.scanners.length === before) return false;
+    await fs.writeJson(manifestPath, man, { spaces: 2 });
+    return true;
+  }
+
+  /**
+   * PERILAKU BARU `nexus forge`: KONSOLIDASI & UPDATE scanner yang SUDAH ada,
+   * bukan membuat scanner baru. Pemetaan:
+   *   • scanner 'Source Theme: T'    → rak T
+   *   • scanner 'Source Wisdom: X'   → rak tempat doc X berada (cari rekursif)
+   *   • scanner manual (tanpa penanda) → tidak disentuh, selalu disimpan
+   * Untuk setiap rak yang ADA scanner pemetaannya DAN punya rule terbaca:
+   * tulis ulang scanner bertema rak tsb (satu per rak). Beberapa scanner per-doc
+   * pada rak yang sama MERGER jadi satu scanner bertema; scanner per-doc lama
+   * yang tergantikan diarsipkan ke archived/. Jumlah scanner tidak bertambah —
+   * justru merampingkan. Default DRY-RUN (hanya laporan); --apply mengesekusi.
+   * @param {{dryRun?:boolean,force?:boolean,minRules?:number,maxCheckpoints?:number}} [options]
+   */
+  async reforgeThemed(options = {}) {
+    const {
+      dryRun = true,
+      force = false,
+      minRules = 3,
+      maxCheckpoints = 24,
+    } = options;
+    console.log(
+      `🔧 Machinist Re-Forge (per-rak, update scanner existing) ${this.wisdomPath} ...`,
+    );
+    const hubAbs = path.resolve(this.wisdomPath);
+    const scannersDir = path.join(this.rootPath, "agent", "tools", "scanners");
+    const archiveDir = path.join(scannersDir, "archived");
+    const SKIP = new Set(["short_term", "cache", "raw", "archived"]);
+
+    // rak -> daftar doc (relatif hub); plus index basename(lower) -> rel untuk
+    // resolusi 'Source Wisdom' ke rak pemiliknya.
+    const rackDocs = new Map();
+    const docIndex = new Map();
+    const allRel = [];
+    this._walkMd(hubAbs, "", allRel, SKIP);
+    for (const rel of allRel) {
+      const rack = rel.includes("/")
+        ? rel.split("/")[0].toLowerCase()
+        : "general";
+      if (!rackDocs.has(rack)) rackDocs.set(rack, []);
+      rackDocs.get(rack).push(path.join(hubAbs, rel));
+      const bn = path.basename(rel).toLowerCase();
+      if (!docIndex.has(bn)) docIndex.set(bn, rel);
+    }
+
+    // Peta scanner existing → rak (via theme atau resolusi doc sumber).
+    const coveredRacks = new Set();
+    const perDocToRack = new Map(); // file .js per-doc -> rack (kandidat konsolidasi)
+    let manualCount = 0;
+    const existingFiles = new Set(
+      fs.existsSync(scannersDir)
+        ? fs.readdirSync(scannersDir).filter((x) => x.endsWith(".js"))
+        : [],
+    );
+    const themedFileFor = (r) =>
+      `${this.toKebabCase(this._themeScannerName(r))}.js`;
+    for (const f of existingFiles) {
+      let src;
+      try {
+        src = fs.readFileSync(path.join(scannersDir, f), "utf8");
+      } catch (_) {
+        continue;
+      }
+      const tM = src.match(/Source Theme:\s*(\S+)/);
+      const wM = src.match(/Source Wisdom:\s*(\S+)/);
+      if (tM) {
+        coveredRacks.add(String(tM[1]).toLowerCase());
+      } else if (wM) {
+        const rel = docIndex.get(wM[1].toLowerCase());
+        const rack = rel
+          ? rel.includes("/")
+            ? rel.split("/")[0].toLowerCase()
+            : "general"
+          : null;
+        if (rack) {
+          coveredRacks.add(rack);
+          perDocToRack.set(f, rack);
+        } else {
+          manualCount++; // doc tak ditemukan → anggap manual, simpan
+        }
+      } else {
+        manualCount++;
+      }
+    }
+
+    const forged = [];
+    const skipped = [];
+    const replaced = [];
+    for (const rack of [...coveredRacks].sort()) {
+      const docs = rackDocs.get(rack) || [];
+      const rules = [];
+      for (const d of docs)
+        rules.push(...this._extractRules(fs.readFileSync(d, "utf8")));
+      const lean = this._buildCheckpoints(rules, maxCheckpoints);
+      if (rules.length < minRules || lean.length === 0) {
+        skipped.push({
+          rack,
+          reason: "tidak ada rule terbaca — scanner existing dipertahankan",
+        });
+        continue;
+      }
+      const name = this._themeScannerName(rack);
+      const oldDocs = [...perDocToRack.entries()]
+        .filter(([, r]) => r === rack)
+        .map(([f]) => f);
+      replaced.push(...oldDocs);
+      if (dryRun) {
+        forged.push({
+          rack,
+          name,
+          checkpoints: lean.length,
+          mergedDocs: oldDocs.length,
+        });
+        continue;
+      }
+      await this._writeScanner(name, lean, {
+        theme: rack,
+        docsCount: docs.length,
+        force,
+        skipExisting: !force,
+      });
+      forged.push({
+        rack,
+        name,
+        checkpoints: lean.length,
+        mergedDocs: oldDocs.length,
+      });
+    }
+
+    // Arsipkan scanner per-doc yang tergantikan scanner bertema (beda nama file).
+    const archived = [];
+    if (!dryRun) {
+      await fs.ensureDir(archiveDir);
+      for (const f of replaced) {
+        const target = themedFileFor(perDocToRack.get(f));
+        if (!target || target === f) continue;
+        if (!(await fs.pathExists(path.join(scannersDir, f)))) continue;
+        await fs.move(path.join(scannersDir, f), path.join(archiveDir, f), {
+          overwrite: true,
+        });
+        await this._removeFromManifest(f.replace(/\.js$/, ""));
+        archived.push(f);
+      }
+    }
+
+    const nowCount = fs.existsSync(scannersDir)
+      ? fs.readdirSync(scannersDir).filter((x) => x.endsWith(".js")).length
+      : 0;
+    let afterCount;
+    if (dryRun) {
+      const finalSet = new Set(existingFiles);
+      for (const f of replaced) {
+        const t = themedFileFor(perDocToRack.get(f));
+        if (t && t !== f) finalSet.delete(f);
+      }
+      for (const fg of forged) finalSet.add(`${this.toKebabCase(fg.name)}.js`);
+      afterCount = finalSet.size;
+    } else {
+      afterCount = nowCount; // sudah mencerminkan tulis + arsip
+    }
+    console.log("\n════ RE-FORGE (per-rak) SUMMARY ════");
+    console.log(`  Rak tercakup     : ${coveredRacks.size}`);
+    console.log(
+      `  Scanner existing : ${existingFiles.size} (+${manualCount} manual tak disentuh)`,
+    );
+    console.log(
+      `  ${dryRun ? "Akan di-reforge" : "Di-reforge"}    : ${forged.length}`,
+    );
+    console.log(`  Dilewati         : ${skipped.length}`);
+    console.log(
+      `  tergantikan→arsip: ${replaced.length}${dryRun ? " (dry)" : ` → ${archived.length} diarsipkan`}`,
+    );
+    console.log(`  Perkiraan sesudah: ${afterCount} scanner`);
+    forged.forEach((f) =>
+      console.log(
+        `   ✅ ${f.name} ← rak '${f.rack}' (${f.checkpoints} ckpt, gabung ${f.mergedDocs} doc)`,
+      ),
+    );
+    return {
+      coveredRacks: coveredRacks.size,
+      existingCount: existingFiles.size,
+      afterCount,
+      forged,
+      skipped,
+      replaced,
+      archived,
+      dryRun,
+    };
+  }
+
+  /**
+   * Arsipkan scanner YATIM — hanya scanner HASIL TEMPA yang sumbernya hilang:
+   *  • 'Source Wisdom: X'  tapi X tidak ada lagi di HUB (cari rekursif per rak).
+   *  • 'Source Theme: T'   tapi rak T kosong/hilang.
+   * Scanner MANUAL tanpa penanda (cyber-security.js, ux-engineer.js, dst)
+   * SELALU disimpan. Default dry-run agar tidak menghapus diam-diam.
+   * @param {{dryRun?:boolean}} [options]
+   */
+  async pruneOrphanScanners(options = {}) {
+    const { dryRun = true } = options;
+    const scannersDir = path.join(this.rootPath, "agent", "tools", "scanners");
+    const archiveDir = path.join(scannersDir, "archived");
+    const hubAbs = path.resolve(this.wisdomPath);
+    if (!fs.existsSync(scannersDir))
+      return { orphans: [], archived: [], manifestRemoved: [] };
+
+    const manifestPath = path.join(scannersDir, "manifest.json");
+    const manifest = (await fs.pathExists(manifestPath))
+      ? await fs.readJson(manifestPath)
+      : { scanners: [] };
+    if (!Array.isArray(manifest.scanners)) manifest.scanners = [];
+    const manifestNames = new Set(
+      manifest.scanners.map((s) =>
+        String(s.entrypoint || "").replace(/\.js$/, ""),
+      ),
+    );
+
+    // Indeks SEMUA doc HUB (rekursif) → basename(lower) -> abs path. Doc wisdom
+    // disimpan DI DALAM rak (mis. security/NEXUS_X.MD), jadi pengecekan flat
+    // hubAbs/<basename> akan salah menyebut scanner yatim. Index ini memper-
+    // bolehkan pemindaian 'Source Wisdom' di rak mana pun. Rangkai tema sekaligus.
+    const docIndex = new Map();
+    const themeDirs = new Set();
+    const SKIP_SCAN = new Set(["short_term", "cache", "raw", "archived"]);
+    (function idx(d, top) {
+      if (!fs.existsSync(d)) return;
+      for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+        if (e.isDirectory()) {
+          const t = top || e.name;
+          if (!SKIP_SCAN.has(e.name)) {
+            if (!top) themeDirs.add(e.name.toLowerCase());
+            idx(path.join(d, e.name), t);
+          }
+        } else if (/\.(md|MD)$/.test(e.name) && !SKIP_SCAN.has(top || "")) {
+          if (!docIndex.has(e.name.toLowerCase()))
+            docIndex.set(e.name.toLowerCase(), path.join(d, e.name));
+        }
+      }
+    })(hubAbs, "");
+
+    const themeHasDocs = (t) => {
+      const pre = path
+        .join(hubAbs, String(t))
+        .replace(/\\/g, "/")
+        .toLowerCase();
+      return [...docIndex.values()].some((p) =>
+        p.replace(/\\/g, "/").toLowerCase().startsWith(pre),
+      );
+    };
+
+    const orphans = [];
+    for (const f of fs.readdirSync(scannersDir)) {
+      if (!f.endsWith(".js")) continue;
+      let src;
+      try {
+        src = fs.readFileSync(path.join(scannersDir, f), "utf8");
+      } catch (_) {
+        continue;
+      }
+      const mTheme = src.match(/Source Theme:\s*(\S+)/);
+      const mWis = src.match(/Source Wisdom:\s*(\S+)/);
+      let reason = "";
+      if (mTheme) {
+        if (!themeHasDocs(mTheme[1]))
+          reason = `tema '${mTheme[1]}' kosong/hilang`;
+      } else if (mWis) {
+        // yatim hanya bila doc sumbernya benar-benar tak ada di HUB (rak mana pun)
+        if (!docIndex.has(mWis[1].toLowerCase()))
+          reason = `doc '${mWis[1]}' hilang dari HUB`;
+      }
+      // tanpa kedua penanda = scanner manual → selalu disimpan
+      if (reason)
+        orphans.push({ file: f, name: f.replace(/\.js$/, ""), reason });
+    }
+
+    const archived = [];
+    const manifestRemoved = [];
+    if (!dryRun && orphans.length) {
+      await fs.ensureDir(archiveDir);
+      for (const o of orphans) {
+        await fs.move(
+          path.join(scannersDir, o.file),
+          path.join(archiveDir, o.file),
+          { overwrite: true },
+        );
+        archived.push(o.file);
+        if (manifestNames.has(o.name)) {
+          manifest.scanners = manifest.scanners.filter(
+            (s) => String(s.entrypoint || "").replace(/\.js$/, "") !== o.name,
+          );
+          manifestRemoved.push(o.name);
+        }
+      }
+      await fs.writeJson(manifestPath, manifest, { spaces: 2 });
+    }
+
+    console.log("\n════ PRUNE SCANNER ════");
+    console.log(`  Scanner yatim   : ${orphans.length}`);
+    console.log(
+      `  Mode            : ${dryRun ? "DRY-RUN (tidak menghapus)" : "ARSIPKAN"}`,
+    );
+    orphans.forEach((o) => console.log(`   🗂  ${o.file} — ${o.reason}`));
+    if (!dryRun && archived.length)
+      console.log(
+        `   ✅ Diarsipkan ${archived.length}, manifest dibersihkan ${manifestRemoved.length}.`,
+      );
+    return { orphans, archived, manifestRemoved, dryRun };
+  }
+
+  getScannerTemplate(name, checkpoints, meta = {}) {
     const builtAt = new Date().toISOString();
+    const { source = "", theme = "", docsCount = 0 } = meta;
+    // Baris sumber: tema memakai 'Source Theme' (dipakai prune), dokumen lama
+    // tetap 'Source Wisdom' agar scanner existing/selaras tetap terbaca.
+    const sourceLine = theme
+      ? ` * Source Theme: ${theme}\n * Forged from ${docsCount} docs in rak '${theme}'`
+      : ` * Source Wisdom: ${source}`;
     // NOTE: Template sengaja TIDAK import modul core — GUARD 4 menegakkan ini.
     // ✅ F2: deteksi pelanggaran (checkpoint TANPA bukti → WARNING), bukan lagi
     // sekadar "kata ditemukan = SUCCESS". Matching pakai word-boundary regex.
@@ -764,7 +1246,7 @@ const fg = require('fast-glob');
 
 /**
  * ${name} - Automatically Forged by Nexus Machinist
- * Source Wisdom: ${source}
+${sourceLine}
  * Built At: ${builtAt}
  * Wisdom checkpoints: ${checkpoints.length}
  */

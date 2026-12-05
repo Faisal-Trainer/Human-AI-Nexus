@@ -2,13 +2,16 @@ const fs = require("fs-extra");
 const path = require("path");
 const BasePhase = require("./BasePhase");
 const localAI = require("../LocalIntelligence");
-const NexusError = require("../NexusError");
 // 🛡️ Guards module (metrics plan #3): every deterministic artifact guard lives
 // in agent/core/guards/, is sequenced by ONE GuardRunner, and its firing
 // frequency is telemetered to logs/guard-telemetry/ (#4). The methods below
 // stay as thin same-name delegates so behavior and call sites are unchanged.
 const Guards = require("../guards");
 const GUtils = Guards.utils;
+// 🧱 Reasoning stream per-artefak — reuse Think Stream run (via engine._r2Think)
+// agar tiap artefak yang ditulis ImplementationPhase tercatat di file stamped yang
+// sama dengan loop blueprint. Event deterministik gratis (tanpa LLM); narasi WHY
+// per-artefak di balik NEXUS_IMPL_NALAR (default ON; =0 mati, fail-soft).
 
 // Runner + host disimpan di luar kelas (helper modul + WeakMap). Delegate TIDAK
 // boleh memanggil `this.<metodePrototipe>` (mis. this.guardRunner /
@@ -56,6 +59,106 @@ class ImplementationPhase extends BasePhase {
     return buildHost(this);
   }
 
+  // ─── 🧱 Reasoning stream per-artefak (advisory, fail-soft, tak sentuh bentuk kode) ──
+
+  // Konteks Think Stream run ini (disusun blueprintApp di engine._r2Think). null
+  // → reasoning OFF / cache-HIT tanpa stream → tracing jadi no-op murni.
+  _implThinkCtx() {
+    const t = this.engine && this.engine._r2Think;
+    return t && t.RN && t.dir && t.stamp ? t : null;
+  }
+
+  // Ringkasan deterministic-but-honest dari sebuah item blueprint untuk baris event.
+  // Hanya menyebut fakta yang ada di item (jumlah kolom/relasi/properti) — tak
+  // mengarang. Kosong bila tak ada yang bisa dilaporkan.
+  _implDetail(kind, item) {
+    if (!item || typeof item !== "object") return "";
+    const parts = [];
+    const cols = item.columns || item.fields || item.fillable;
+    if (Array.isArray(cols)) parts.push(`${cols.length} kolom/field`);
+    if (Array.isArray(item.relations) && item.relations.length)
+      parts.push(`${item.relations.length} relasi`);
+    if (Array.isArray(item.properties) && item.properties.length)
+      parts.push(`${item.properties.length} properti`);
+    if (Array.isArray(item.methods) && item.methods.length)
+      parts.push(`${item.methods.length} method`);
+    return parts.join(", ");
+  }
+
+  _implName(kind, item) {
+    if (item && typeof item === "object") {
+      return item.name || item.class || item.table || item.view || "";
+    }
+    return "";
+  }
+
+  // Tulis satu baris event deterministik (GRATIS, tanpa LLM) ke stream run ini.
+  _traceArtifact(kind, item) {
+    const t = this._implThinkCtx();
+    if (!t) return;
+    try {
+      t.RN.appendThink({
+        dir: t.dir,
+        project: t.project,
+        stamp: t.stamp,
+        line: t.RN.thinkLine({
+          at: new Date(),
+          event: "impl",
+          kind,
+          name: this._implName(kind, item),
+          detail: this._implDetail(kind, item),
+        }),
+      });
+    } catch {
+      /* fail-soft: stream adalah lapisan penjelasan, tak pernah menjatuhkan run */
+    }
+  }
+
+  // Narasi WHY per-artefak dari model ASLI (task reasoning_nalar), di balik
+  // NEXUS_IMPL_NALAR (default ON; =0 mati). Dibatasi NEXUS_IMPL_NALAR_MAX (default
+  // 40) agar run raksasa tak tak-terbatas. Sepenuhnya fail-soft: tanpa localAI /
+  // tanpa stream / error inferensi → diam, kode tetap ditulis.
+  async _traceArtifactNalar(kind, item) {
+    const t = this._implThinkCtx();
+    if (!t) return;
+    if (process.env.NEXUS_IMPL_NALAR === "0") return;
+    if (!localAI || typeof localAI.generate !== "function") return;
+    const max = Number(process.env.NEXUS_IMPL_NALAR_MAX) || 40;
+    this._implNalarDone = this._implNalarDone || 0;
+    if (this._implNalarDone >= max) return;
+    this._implNalarDone += 1;
+    const name = this._implName(kind, item);
+    try {
+      const raw = await localAI.generate(
+        t.RN.buildImplNalarPrompt({
+          kind,
+          name,
+          project: t.project,
+          detail: this._implDetail(kind, item),
+        }),
+        "reasoning_nalar",
+        t.RN.NALAR_SYSTEM,
+        { expectJson: false },
+      );
+      const clean = t.RN.sanitizeNalar(raw);
+      if (!clean) return;
+      t.RN.appendThink({
+        dir: t.dir,
+        project: t.project,
+        stamp: t.stamp,
+        line: t.RN.thinkLine({
+          at: new Date(),
+          event: "impl_nalar",
+          kind,
+          name,
+          detail: clean,
+        }),
+      });
+    } catch {
+      /* fail-soft: nalar tak pernah menjatuhkan implementasi */
+    }
+  }
+
   async run() {
     this.log(`🏗️ Phase 2.5: Implementation (Code Generation)...`, "info");
 
@@ -69,6 +172,7 @@ class ImplementationPhase extends BasePhase {
     }
 
     const blueprint = await fs.readJson(blueprintPath);
+    this._currentBlueprint = blueprint; // CRUD rules context for prompt enrichment
 
     // TypeSafe Blueprint Gate (fail-open validation before code generation)
     if (
@@ -109,41 +213,70 @@ class ImplementationPhase extends BasePhase {
       await this.generateModel(model, blueprint);
       await this.generatePolicy(model, blueprint);
       await this.generateApiController(model, blueprint);
+      this._traceArtifact("Model", model);
+      await this._traceArtifactNalar("Model", model);
+    }
+
+    // 1b. MVC Controllers (Laravel murni) — only when archetype includes MVC
+    const crudRules = require("../guards/crud-rules");
+    const archetype = crudRules.detectArchetype(blueprint);
+    if (archetype.isMvc) {
+      const ctrlList = blueprint.controllers?.length
+        ? blueprint.controllers
+        : models.filter((m) => m !== "User").map((m) => `${m}Controller`);
+      for (const ctrlName of ctrlList) {
+        await this.generateMvcController(ctrlName, blueprint);
+      }
     }
 
     // 2. Generate Migrations
     const migrations = blueprint.migrations || [];
     for (const migration of migrations) {
       await this.generateMigration(migration, blueprint);
+      this._traceArtifact("Migration", migration);
+      await this._traceArtifactNalar("Migration", migration);
     }
 
     // Generate Factories
     const factories = blueprint.factories || [];
     for (const factory of factories) {
       await this.generateFactory(factory, blueprint);
+      this._traceArtifact("Factory", factory);
+      await this._traceArtifactNalar("Factory", factory);
     }
 
     // Generate Seeders
     const seeders = blueprint.seeders || [];
     for (const seeder of seeders) {
       await this.generateSeeder(seeder, blueprint);
+      this._traceArtifact("Seeder", seeder);
+      await this._traceArtifactNalar("Seeder", seeder);
     }
     // Wire DatabaseSeeder to invoke all individual seeders
     await this.wireDatabaseSeeder(seeders);
 
     // Generate Layout (Shell foundation before Livewire components & views)
     await this.generateLayout(blueprint);
+    this._traceArtifact("Layout", { name: "layout" });
+    await this._traceArtifactNalar("Layout", { name: "layout" });
 
     // 3. Generate Livewire Components
     const components = blueprint.livewire_components || [];
     for (const component of components) {
       await this.generateLivewireComponent(component, blueprint);
+      this._traceArtifact("Livewire", component);
+      await this._traceArtifactNalar("Livewire", component);
     }
 
     // Generate Routes
     const routes = blueprint.routes || [];
     if (routes.length > 0) {
       await this.generateRoutes(routes, blueprint);
+      this._traceArtifact("Routes", { name: "web", methods: routes });
+      await this._traceArtifactNalar("Routes", {
+        name: "web",
+        methods: routes,
+      });
     }
 
     // R-02: Bootstrap application dependencies, migrations, and assets
@@ -240,6 +373,29 @@ class ImplementationPhase extends BasePhase {
           "success",
         );
       }
+
+      // FIX #12 — composer install (kalauden timeout di vendor junction) meninggalkan
+      // compiled manifest setengah-masak: bootstrap/cache/services.php me-register
+      // provider eager (mis. Spatie\Activitylog) yang class-nya belum ada -> fatal
+      // "Provider not found" di SETIAP boot (key:generate/migrate/route:test), dan
+      // optimize:clear deadlock (boot-before-clear). Hapus fisik cache php supaya
+      // auto-discovery rebuild manifest dari installed.json yang benar. Jalankan
+      // SEBELUM perintah artisan pertama (line 409 key:generate).
+      try {
+        const compiledCacheDir = path.join(root, "bootstrap", "cache");
+        if (await fs.pathExists(compiledCacheDir)) {
+          const cFiles = await fs.readdir(compiledCacheDir);
+          for (const f of cFiles) {
+            if (f.endsWith(".php")) {
+              await fs.remove(path.join(compiledCacheDir, f)).catch(() => {});
+            }
+          }
+          this.log(
+            `      🧹 FIX#12 cleared compiled service/package manifest (post-composer).`,
+            "info",
+          );
+        }
+      } catch (_) {}
 
       // Phase B #8: Auth Scaffolding — deterministic guard for laravel/ui
       // BUGFIX: Auth::routes() belongs to laravel/ui (UiServiceProvider), NOT Breeze.
@@ -388,16 +544,26 @@ class ImplementationPhase extends BasePhase {
           if (!prev || mtime > prev.mtime) byBase.set(base, { f, mtime });
         }
         const list = [];
+        const rawEntries = [];
         for (const { f } of [...byBase.values()].sort(
           (a, b) => b.mtime - a.mtime,
         )) {
           const content = await fs.readFile(f, "utf8").catch(() => null);
           if (!content) continue;
+          rawEntries.push({ title: path.basename(f, ".md"), content });
+          if (rawEntries.length >= 8) break; // cukup pool 8 lesson terbaru
+        }
+        // 🧠 R4 (opt-in NEXUS_REASONING=1): hanya lesson TERBUKTI yang boleh
+        // jadi few-shot — candidate (hipotesis pasca-gagal) dikarantina dari
+        // retrieval; legacy tanpa cap tetap lolos (grandfathered). Flag OFF →
+        // enforce false → semua lolos, perilaku lama byte-identik.
+        const ER = require("../learning/ExperienceRecorder");
+        const enforceR4 = require("../reasoning/ReasoningContract").isEnabled();
+        for (const r of ER.filterRecords(rawEntries, { enforce: enforceR4 })) {
           list.push({
-            title: path.basename(f, ".md"),
-            excerpt: content.replace(/\s+/g, " ").slice(0, 260),
+            title: r.title,
+            excerpt: r.content.replace(/\s+/g, " ").slice(0, 260),
           });
-          if (list.length >= 8) break; // cukup pool 8 lesson terbaru
         }
         this._lessonPool = { expiresAt: now + 300000, list };
       }
@@ -424,6 +590,23 @@ class ImplementationPhase extends BasePhase {
       return `PAST LESSONS FROM PREVIOUS RUNS (do NOT repeat these mistakes):\n${block}`;
     } catch {
       return null; // fail-open: lesson injection tidak boleh mematikan generate
+    }
+  }
+
+  /**
+   * CRUD Rules block untuk prompt enrichment (Part A).
+   * Sync, fail-open. Tidak memengaruhi cache key (hash tetap dari prompt asli).
+   */
+  _getCRUDContext(taskType) {
+    try {
+      const crudRules = require("../guards/crud-rules");
+      const bp = this._currentBlueprint;
+      if (!bp) return null;
+      const archetype = crudRules.detectArchetype(bp);
+      const block = crudRules.buildPromptContext(taskType, archetype);
+      return block || null;
+    } catch {
+      return null; // fail-open
     }
   }
 
@@ -492,9 +675,10 @@ class ImplementationPhase extends BasePhase {
     // Lesson RAG: blok lesson ditempel HANYA ke prompt efektif yang dikirim ke
     // model — hash cache tetap dari prompt asli, jadi cache lintas proyek utuh.
     const lessonBlock = await this._collectLessonGuidance(taskType);
-    const effectivePrompt = lessonBlock
-      ? `${lessonBlock}\n\n${prompt}`
-      : prompt;
+    const crudBlock = this._getCRUDContext(taskType);
+    const effectivePrompt = [crudBlock, lessonBlock, prompt]
+      .filter(Boolean)
+      .join("\n\n");
     const response = await localAI.generate(effectivePrompt, taskType);
     if (response) {
       await fs.ensureDir(globalCacheDir);
@@ -1265,6 +1449,72 @@ Output ONLY the raw HTML/Blade code. No markdown blocks.`;
       this.log(`      ✅ Saved ${kebabName}.blade.php`, "success");
     }
 
+    // ── FIX #29 — HARD GATE LLM-down: kelas ATAU view tidak pernah tertulis
+    // (circuit breaker OPEN / response kosong — regen #13: 0 komponen, welcome
+    // meng-embed phantom shorts-* → HOME 500 ComponentNotFound). Sintesis
+    // archetype deterministik dari blueprint.schema — pola sama _buildModelClass
+    // dkk: komponen utuh + wiring benar (save/delete/View/New) tanpa LLM.
+    try {
+      if (Guards.registry.isEnabled("livewire-archetype-synth")) {
+        const LW = Guards.livewireGuards;
+        const clsPath = path.join(
+          this.engine.rootPath,
+          "app",
+          "Livewire",
+          `${className}.php`,
+        );
+        const viewPath = path.join(
+          this.engine.rootPath,
+          "resources",
+          "views",
+          "livewire",
+          `${kebabName}.blade.php`,
+        );
+        const clsOk = await fs.pathExists(clsPath);
+        const viewOk = await fs.pathExists(viewPath);
+        if (!clsOk || !viewOk) {
+          const modelName = LW.pickArchetypeModel(
+            kebabName,
+            blueprint.models || [],
+          );
+          const schemaObj =
+            modelName && blueprint.schema ? blueprint.schema[modelName] : null;
+          const parsed = schemaObj
+            ? this._parseSchemaColumns(schemaObj)
+            : { columns: [] };
+          const arch = LW.synthesizeArchetypeComponent({
+            className,
+            kebabName,
+            modelName,
+            columns: parsed.columns,
+          });
+          if (!clsOk) {
+            await fs.ensureDir(path.dirname(clsPath));
+            await fs.writeFile(clsPath, arch.classCode);
+            if (!(await this.validatePHPSyntax(clsPath))) {
+              await fs.writeFile(
+                clsPath,
+                this._safeFallbackLivewire(className, kebabName),
+              );
+            }
+          }
+          if (!viewOk) {
+            await fs.ensureDir(path.dirname(viewPath));
+            await fs.writeFile(viewPath, arch.bladeCode);
+          }
+          this.log(
+            `      🧬 [FIX#29] LLM unavailable — synthesized "${arch.archetype}" archetype for ${className} (schema-locked, wired)`,
+            "warning",
+          );
+        }
+      }
+    } catch (e) {
+      this.log(
+        `      ⚠️ [FIX#29] Archetype synth skipped: ${String(e.message).slice(0, 80)}`,
+        "warning",
+      );
+    }
+
     // Deterministic reconciliation: guarantee the class provides every variable
     // the view consumes and null-guard property reads, so the rendered page can
     // never 500 with "undefined variable" / "Attempt to read property on null".
@@ -1344,7 +1594,7 @@ Output ONLY the raw HTML/Blade code. No markdown blocks.`;
     viewCode,
     knownModels,
   ) {
-    // URUTAN kini tinggal di SATU tempat: guards/livewireGuards.js →
+    // URUTAN kini tinggal di SATU tempat: guards/livewire.js →
     // reconcileGuards (pengganti langkah bernomor 0/0.5/2.5/3/3.5/3.6/4).
     // Runner mencatat telemetri frekuensi menyala tiap guard (#4), dan
     // pasangan rusak→terperbaiki ke logs/guard-telemetry/pairs.jsonl.
@@ -1357,6 +1607,9 @@ Output ONLY the raw HTML/Blade code. No markdown blocks.`;
         classCode,
         viewCode,
         knownModels: knownModels || [],
+        // FIX#30b — form-completeness butuh akses blueprint.schema; guard membaca
+        // NEXUS_BLUEPRINT.json dari root proyek bila columnsMap tidak dikirim.
+        projectPath: this.engine && this.engine.rootPath,
       },
       buildHost(this),
     );
@@ -1385,7 +1638,7 @@ Output ONLY the raw HTML/Blade code. No markdown blocks.`;
   }
 
   // (steps action-methods / model-imports / property-init kini hidup sebagai
-  // guard di guards/livewireGuards.js dan dijalankan oleh GuardRunner.)
+  // guard di guards/livewire.js dan dijalankan oleh GuardRunner.)
 
   _injectMountInits(classCode, assignments) {
     return Guards.livewireGuards.injectMountInits(classCode, assignments);
@@ -1542,13 +1795,6 @@ Output ONLY raw PHP code starting with <?php. No markdown blocks.`;
     const existingControllers = await this._discoverExistingControllers();
     const existingLivewire = await this._discoverExistingLivewireComponents();
 
-    const livewireListStr =
-      existingLivewire.length > 0
-        ? existingLivewire
-            .map((c) => `- ${c.fullClass} (Route URL: /${c.kebab})`)
-            .join("\n")
-        : "None";
-
     const prompt = `Write the content for routes/web.php in a Laravel 12 application called "${blueprint.project_name}".
 
 Required routes from blueprint: ${(routesList || []).map((r) => (typeof r === "string" ? r : r.path)).join(", ")}
@@ -1572,7 +1818,7 @@ CRITICAL ARCHITECTURE RULES:
 4. DO NOT add namespace App\\Http; at the top of routes/web.php.
 5. Route::get('/x', ComponentClass::class) with NO closure is ONLY for Livewire components listed above; static pages keep closures returning view('welcome').
 6. REDIRECT / LOOKUP ROUTES: if a required route contains a path parameter (e.g. /{shortCode}, /{slug}, /{code}) that represents a public short-link or lookup, it MUST be the LAST route and its closure must query the matching model by that key and return redirect()->to(<stored url>) with a 404 fallback, e.g.:
-   Route::get('/{shortCode}', function (string $shortCode) { $u = App\\Models\\ShortUrl::where('shortened_url', $shortCode)->first(); return $u ? redirect()->to($u->original_url ?? $u->shortened_url) : abort(404); })->name('short-code');
+   Route::get('/{shortCode}', function (string $shortCode) { $u = App\\Models\\ShortUrl::where('short_code', $shortCode)->first(); return $u ? redirect()->to($u->original_url ?? $u->short_code) : abort(404); })->name('short-code');
    Do NOT return a Blade view for such parameterized redirect routes.
 7. Start with <?php. Output ONLY raw PHP code, no markdown blocks.`;
 
@@ -1591,7 +1837,68 @@ CRITICAL ARCHITECTURE RULES:
 
       // Deterministic heal FIRST — the global code cache may still serve older
       // generations that used the closure + view('livewire.*') anti-pattern.
+      cleanCode = resolveRunner(this).runOne(Guards.phpGuards.phpOpenTag, {
+        code: cleanCode,
+      }).ctx.code;
       cleanCode = this._healLivewireRoutes(cleanCode, existingLivewire);
+      // FIX #11 (generation-time) — the LLM writes Livewire v2 legacy namespace
+      // `use App\Http\Livewire\X;` / inline `App\Http\Livewire\X::class`, but Livewire
+      // 4 stores page components in `App\Livewire\X`. If left un-corrected here, the
+      // FIRST artisan boot in the Bootstrap step (key:generate/migrate:fresh) dies with
+      // "Invalid route action" BEFORE ExecutionPhase pre-heal can run — a bootstrap
+      // deadlock. Rewrite the namespace deterministically at generation.
+      cleanCode = Guards.routeGuards.fixLivewireNamespace(cleanCode);
+      // 'auth:sanctum' without the package fatals every guarded request
+      // ("Auth guard [sanctum] is not defined") — downgrade deterministically.
+      cleanCode = Guards.routeGuards.downgradeSanctumMiddleware(
+        cleanCode,
+        this.engine.rootPath,
+      );
+      // FIX #24 (generation-time) — a catch-all `Route::get('/{param}', ...)`
+      // emitted BEFORE the named routes swallows /login, /about, etc. (home =
+      // about = login). Move any single-segment wildcard to the end. Pure +
+      // idempotent; the pre-heal pass re-applies it for cache-hit generations.
+      cleanCode = Guards.routeGuards.moveCatchAllRoutesLast(cleanCode);
+      // FIX#59 — /dashboard yang hanya alias view('welcome') tidak pernah
+      // menampilkan datanya sendiri; diarahkan ke view dashboard nyata bila
+      // berkasnya ada (deterministik, idempoten).
+      let dashViews = [];
+      try {
+        const vDir = path.join(this.engine.rootPath, "resources", "views");
+        if (fs.existsSync(path.join(vDir, "dashboard.blade.php")))
+          dashViews = ["dashboard"];
+      } catch (_) {}
+      cleanCode = Guards.routeGuards.healDashboardRoute(cleanCode, {
+        views: dashViews,
+        livewire: existingLivewire.map((c) => c.kebab),
+      }).code;
+      // AUDIT#60 — catch-all /{shortCode} hanya render welcome = fitur inti
+      // pemendek URL mati; disembuhkan jadi redirect engine blueprint-aware.
+      cleanCode = Guards.routeGuards.healCatchAllRedirect(cleanCode, {
+        projectPath: this.engine.rootPath,
+      }).code;
+      cleanCode = resolveRunner(this).runOne(
+        Guards.routeGuards.routePhantomModel,
+        { code: cleanCode, projectPath: this.engine.rootPath },
+      ).ctx.code;
+      cleanCode = resolveRunner(this).runOne(
+        Guards.routeGuards.routeBreezeAuth,
+        { code: cleanCode, projectPath: this.engine.rootPath },
+      ).ctx.code;
+      cleanCode = resolveRunner(this).runOne(
+        Guards.ecommerceGuards.ecommerceRouteThrottleGuard,
+        { code: cleanCode, projectPath: this.engine.rootPath },
+      ).ctx.code;
+      cleanCode = resolveRunner(this).runOne(
+        Guards.ecommerceGuards.ecommerceAdminRouteAuthGuard,
+        { code: cleanCode, projectPath: this.engine.rootPath },
+      ).ctx.code;
+      cleanCode = resolveRunner(this).runOne(
+        Guards.routeGuards.hierarchyRouteAuthGuard,
+        { code: cleanCode, blueprint, projectPath: this.engine.rootPath },
+        {},
+        "route-generation",
+      ).ctx.code;
 
       await fs.writeFile(p, cleanCode);
       const syntaxOk = await this.validatePHPSyntax(p);
@@ -1599,6 +1906,12 @@ CRITICAL ARCHITECTURE RULES:
       const phantoms = this._findPhantomControllers(
         cleanCode,
         existingControllers,
+      );
+      // HARD GATE: Route pointing at a Livewire component that was never
+      // generated = same boot-fatality class as phantom controllers.
+      const phantomLivewire = this._findPhantomLivewireComponents(
+        cleanCode,
+        existingLivewire,
       );
       // HARD GATE: closure-rendered livewire.* Blade bypasses the component
       // class (url-shortener-app: 500 "Undefined variable $shortUrls").
@@ -1608,6 +1921,7 @@ CRITICAL ARCHITECTURE RULES:
         syntaxOk &&
         !hasMissingViews &&
         phantoms.length === 0 &&
+        phantomLivewire.length === 0 &&
         !livewireBypass
       ) {
         routesSaved = true;
@@ -1630,6 +1944,12 @@ CRITICAL ARCHITECTURE RULES:
         if (phantoms.length > 0) {
           this.log(
             `      ⚠️ Generated routes referenced non-existent controller(s): ${phantoms.join(", ")}. Applying robust fallback for web.php`,
+            "warning",
+          );
+        }
+        if (phantomLivewire.length > 0) {
+          this.log(
+            `      ⚠️ Generated routes referenced non-existent Livewire component(s): ${phantomLivewire.join(", ")}. Applying robust fallback for web.php`,
             "warning",
           );
         }
@@ -1729,6 +2049,18 @@ CRITICAL ARCHITECTURE RULES:
    */
   _findPhantomControllers(code, existingControllers) {
     return Guards.routeGuards.findPhantomControllers(code, existingControllers);
+  }
+
+  /**
+   * Routes referencing App\Livewire\X::class where X was never forged crash
+   * boot ("Invalid route action") — detected against the live component
+   * roster, mirrors _findPhantomControllers for the Livewire-page case.
+   */
+  _findPhantomLivewireComponents(code, existingLivewire) {
+    return Guards.routeGuards.findPhantomLivewireComponents(
+      code,
+      existingLivewire,
+    );
   }
 
   /**
@@ -1865,7 +2197,10 @@ Output ONLY the raw PHP code, starting with <?php. No markdown blocks.`;
     await fs.ensureDir(path.dirname(apiP));
 
     if (apiResponse) {
-      const apiCleanCode = this.cleanLLMOutput(apiResponse);
+      const apiCleanCode = Guards.routeGuards.downgradeSanctumMiddleware(
+        this.cleanLLMOutput(apiResponse),
+        this.engine.rootPath,
+      );
       await fs.writeFile(apiP, apiCleanCode);
       const apiSyntaxOk = await this.validatePHPSyntax(apiP);
       const apiPhantoms = this._findPhantomControllers(
@@ -1955,10 +2290,13 @@ Output ONLY the raw PHP code, starting with <?php. No markdown blocks.`;
           `    Route::apiResource('${this._toSnakePlural(m)}', ${m}Controller::class);`,
       )
       .join("\n");
-    await fs.writeFile(
-      apiPath,
+    // Deterministic: 'auth:sanctum' fatals every API request when the package
+    // is not installed (template default) — downgrade to the 'auth' middleware.
+    const apiCode = Guards.routeGuards.downgradeSanctumMiddleware(
       `<?php\n\nuse Illuminate\\Support\\Facades\\Route;\n${imports}\n\nRoute::middleware('auth:sanctum')->group(function () {\n${routes}\n});\n`,
+      this.engine.rootPath,
     );
+    await fs.writeFile(apiPath, apiCode);
   }
 
   /**
@@ -2200,9 +2538,25 @@ RULES:
       "build_model_migration",
     );
     if (response) {
-      const cleanCode = this._ensureFacadeImports(
-        this.cleanLLMOutput(response),
-      );
+      let cleanCode = resolveRunner(this).runOne(Guards.phpGuards.phpOpenTag, {
+        code: this._ensureFacadeImports(this.cleanLLMOutput(response)),
+      }).ctx.code;
+      // AUDIT#63 — heal 'unique' sadar-tabel + route-model binding saat generate
+      try {
+        const { healApiController } = require("../guards/consolidation");
+        const healed = healApiController(
+          cleanCode,
+          modelName,
+          this._toSnakePlural(modelName),
+        );
+        if (healed.changed) {
+          cleanCode = healed.code;
+          this.log(
+            `      \u{1F6E7}️ [AUDIT#63] healed API controller ${modelName}: ${healed.notes.join(", ")}`,
+            "warning",
+          );
+        }
+      } catch (_) {}
       await fs.writeFile(controllerPath, cleanCode);
       const syntaxOk = await this.validatePHPSyntax(controllerPath);
       if (!syntaxOk) {
@@ -2225,7 +2579,86 @@ RULES:
         this._safeFallbackController(modelName),
       );
     }
-    this.log(`      ✅ Saved ${modelName}Controller.php`, "success");
+    this.log(`      \u2705 Saved ${modelName}Controller.php`, "success");
+  }
+
+  /**
+   * Generate an MVC CRUD Controller (Laravel murni, bukan API-only).
+   * Triggered when detectArchetype(blueprint).isMvc.
+   */
+  async generateMvcController(ctrlName, blueprint) {
+    // Derive model name: "ShortUrlController" -> "ShortUrl"
+    const modelName = ctrlName.replace(/Controller$/i, "");
+    this.log(`   \udccb Generating MVC Controller: ${ctrlName}...`, "info");
+
+    const modelSchema =
+      blueprint.schema && blueprint.schema[modelName]
+        ? JSON.stringify(blueprint.schema[modelName], null, 2)
+        : "{}";
+    const { kebabPlural } = require("../guards/consolidation")._synthMigration
+      ? {
+          kebabPlural:
+            modelName.replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase() +
+            "s",
+        }
+      : { kebabPlural: "items" };
+
+    const prompt = `Write a complete Laravel 12 resource CRUD controller for '${modelName}'.
+Namespace: App\\Http\\Controllers. Class: ${ctrlName} extends Controller.
+
+CRUD contract: index (paginate), create (form view), store (validate+create+redirect), show, edit, update (validate+update+redirect), destroy (delete+redirect).
+All views go to view('${kebabPlural}.{action}').
+Redirect to route('${kebabPlural}.index') with flash 'success'.
+Use implicit route-model binding for show/edit/update/destroy.
+
+SCHEMA REFERENCE:
+${modelSchema}
+
+RULES:
+- MUST include Illuminate\\Http\\Request import.
+- Validation rules MUST cover every non-FK column from schema.
+- store() MUST add 'user_id' => auth()->id().
+- Output ONLY raw PHP code starting with <?php. No markdown.`;
+
+    const response = await this.getCachedOrGenerate(prompt, "build_controller");
+    const ctrlPath = path.join(
+      this.engine.rootPath,
+      "app",
+      "Http",
+      "Controllers",
+      `${ctrlName}.php`,
+    );
+    await fs.ensureDir(path.dirname(ctrlPath));
+
+    if (response) {
+      const clean = resolveRunner(this).runOne(Guards.phpGuards.phpOpenTag, {
+        code: this.cleanLLMOutput(response),
+      }).ctx.code;
+      await fs.writeFile(ctrlPath, clean);
+      const ok = await this.validatePHPSyntax(ctrlPath);
+      if (!ok) {
+        this.log(
+          `      \u26a0\ufe0f Syntax error. Writing deterministic MVC controller fallback for ${ctrlName}.php`,
+          "warning",
+        );
+        const { _synthController } = require("../guards/consolidation");
+        const cols = Object.entries(blueprint.schema?.[modelName] || {}).map(
+          ([name, type]) => ({ name, type: String(type) }),
+        );
+        await fs.writeFile(ctrlPath, _synthController(modelName, cols));
+      }
+    } else {
+      this.log(
+        `      \u26a0\ufe0f LLM empty. Deterministic MVC fallback for ${ctrlName}.php`,
+        "warning",
+      );
+      const { _synthController } = require("../guards/consolidation");
+      const cols = Object.entries(blueprint.schema?.[modelName] || {}).map(
+        ([name, type]) => ({ name, type: String(type) }),
+      );
+      await fs.writeFile(ctrlPath, _synthController(modelName, cols));
+    }
+    this.log(`      \u2705 Saved ${ctrlName}.php (MVC)`, "success");
   }
 
   _safeFallbackController(modelName) {
@@ -2292,12 +2725,14 @@ class ${seederName} extends Seeder
 {
     public function run(): void
     {
-        $modelClass = "\\\\App\\\\Models\\\\${modelName}";
+        $modelClass = "\\App\\Models\\${modelName}";
         if (class_exists($modelClass)) {
             $table = (new $modelClass)->getTable();
+            $uuidKeyed = in_array(Illuminate\\Database\\Eloquent\\Concerns\\HasUuids::class, class_uses_recursive($modelClass), true);
             if (Schema::hasTable($table) && DB::table($table)->count() === 0) {
                 for ($i = 1; $i <= 5; $i++) {
                     $row = ['created_at' => now(), 'updated_at' => now()];
+                    if ($uuidKeyed) $row = ['id' => (string) Illuminate\\Support\\Str::uuid()] + $row;
                     if (Schema::hasColumn($table, 'name')) $row['name'] = "${modelName} Item #" . $i;
                     if (Schema::hasColumn($table, 'title')) $row['title'] = "${modelName} Item #" . $i;
                     if (Schema::hasColumn($table, 'description')) $row['description'] = "Realistic sample description for item #" . $i . " demonstrating active state in UI.";
@@ -2396,6 +2831,26 @@ Output ONLY the raw HTML/Blade code. No markdown blocks.`;
           "    @livewireScripts\n</body>",
         );
       }
+      // 🛡️ Guard SEO head (deterministik, idempoten, non-destruktif): pastikan
+      // layout yang di-generate selalu membuka <head> dengan SEO dinamis penuh
+      // ala templat kanonis (@yield title/description/canonical, OG lengkap,
+      // Twitter card, robots, csrf-token, kantung structured_data). Tidak ada
+      // PII yang di-hardcode — semua default dari config('app.name')/url().
+      try {
+        if (Guards.registry.isEnabled("seo-head-dynamic")) {
+          const seoRes = Guards.SEO_HEAD.run(
+            { html: cleanCode },
+            this._guardHost(),
+          );
+          if (seoRes && seoRes.ctx && typeof seoRes.ctx.html === "string") {
+            cleanCode = seoRes.ctx.html;
+          }
+        } else {
+          Guards.registry.observe({ id: "seo-head-dynamic", skipped: true });
+        }
+      } catch {
+        /* guard SEO best-effort — jangan pernah gagalkan penulisan layout */
+      }
       const p = path.join(
         this.engine.rootPath,
         "resources",
@@ -2484,7 +2939,7 @@ Output ONLY the raw HTML/Blade code. No markdown blocks.`;
   // and crashes with ParseError "unexpected token =".
   // Repairs: @foreach topped by @empty/@endforelse -> @forelse;
   //          @forelse closed by @endforeach -> @endforelse.
-  // (extracted to guards/livewireGuards — metrics plan #3)
+  // (extracted to guards/livewire — metrics plan #3)
   _fixBladeLoopDirectives(code) {
     return Guards.livewireGuards.fixBladeLoopDirectives(code);
   }
@@ -2540,6 +2995,13 @@ Output ONLY the raw HTML/Blade code. No markdown blocks.`;
 
   // Inject any real schema columns missing from a generated migration body.
   _ensureMigrationColumns(tableName, schemaObj, code) {
+    if (!Guards.registry.isEnabled("migration-columns-ensure")) {
+      Guards.registry.observe({
+        id: "migration-columns-ensure",
+        skipped: true,
+      });
+      return { code, injected: [] };
+    }
     const r = Guards.schemaGuards.ensureMigrationColumns(
       tableName,
       schemaObj,
@@ -2560,6 +3022,10 @@ Output ONLY the raw HTML/Blade code. No markdown blocks.`;
 
   // Enforce $fillable + relationship methods on a generated model.
   _ensureModelFillable(modelName, schemaObj, knownModels, code) {
+    if (!Guards.registry.isEnabled("model-fillable-lock")) {
+      Guards.registry.observe({ id: "model-fillable-lock", skipped: true });
+      return code;
+    }
     const out = Guards.schemaGuards.ensureModelFillable(
       modelName,
       schemaObj,
@@ -2655,6 +3121,25 @@ Output ONLY the raw HTML/Blade code. No markdown blocks.`;
     const tableName = this._toSnakePlural(modelName);
     const { columns } = this._parseSchemaColumns(schemaObj);
     const needsHash = columns.some((c) => c.name === "password");
+    // Raw DB::table()->insert bypasses Eloquent HasUuids — a uuid/ulid-keyed
+    // model (incrementing=false) would seed NULL ids and die on the NOT NULL
+    // constraint (url-shortener-app 2026-10-31: short_urls.id). Detect the
+    // generated model and give every row an explicit uuid id at the source.
+    let uuidKeyed = false;
+    try {
+      const modelFile = path.join(
+        this.engine.rootPath,
+        "app",
+        "Models",
+        `${modelName}.php`,
+      );
+      if (fs.existsSync(modelFile)) {
+        const src = fs.readFileSync(modelFile, "utf8");
+        uuidKeyed = /HasUuids|HasUlids/.test(src);
+      }
+    } catch {
+      /* model not on disk yet — pre-heal FIX 9 remains the safety net */
+    }
     const fkVars = [];
     const rows = [];
     for (const c of columns) {
@@ -2731,7 +3216,11 @@ Output ONLY the raw HTML/Blade code. No markdown blocks.`;
     const hashImport = needsHash
       ? "use Illuminate\\Support\\Facades\\Hash;\n"
       : "";
-    return `<?php\n\nnamespace Database\\Seeders;\n\nuse Illuminate\\Database\\Seeder;\n${hashImport}use Illuminate\\Support\\Facades\\DB;\nuse Illuminate\\Support\\Facades\\Schema;\n\nclass ${seederName} extends Seeder\n{\n    public function run(): void\n    {\n        if (!Schema::hasTable('${tableName}')) {\n            return;\n        }\n        if (DB::table('${tableName}')->count() > 0) {\n            return;\n        }\n${fkVars.length > 0 ? fkVars.join("\n") + "\n" : ""}        $rows = [];\n        for ($i = 1; $i <= 8; $i++) {\n            $rows[] = [\n${rows.join("\n")}\n                'created_at' => now(),\n                'updated_at' => now(),\n            ];\n        }\n        DB::table('${tableName}')->insert($rows);\n    }\n}\n`;
+    const idImport = uuidKeyed ? "use Illuminate\\Support\\Str;\n" : "";
+    const idRow = uuidKeyed
+      ? "                'id' => (string) Str::uuid(),\n"
+      : "";
+    return `<?php\n\nnamespace Database\\Seeders;\n\nuse Illuminate\\Database\\Seeder;\n${hashImport}${idImport}use Illuminate\\Support\\Facades\\DB;\nuse Illuminate\\Support\\Facades\\Schema;\n\nclass ${seederName} extends Seeder\n{\n    public function run(): void\n    {\n        if (!Schema::hasTable('${tableName}')) {\n            return;\n        }\n        if (DB::table('${tableName}')->count() > 0) {\n            return;\n        }\n${fkVars.length > 0 ? fkVars.join("\n") + "\n" : ""}        $rows = [];\n        for ($i = 1; $i <= 8; $i++) {\n            $rows[] = [\n${idRow}${rows.join("\n")}\n                'created_at' => now(),\n                'updated_at' => now(),\n            ];\n        }\n        DB::table('${tableName}')->insert($rows);\n    }\n}\n`;
   }
 
   // Shared persistence for generated migrations: dated unique filename, remove
@@ -2764,6 +3253,10 @@ Output ONLY the raw HTML/Blade code. No markdown blocks.`;
 
   // Deterministic cleanup of hallucinated Faker usage in seeders/factories.
   _sanitizeSeeder(code) {
+    if (!Guards.registry.isEnabled("seeder-sanitize")) {
+      Guards.registry.observe({ id: "seeder-sanitize", skipped: true });
+      return code;
+    }
     const out = Guards.schemaGuards.sanitizeSeeder(code);
     resolveRunner(this).record("seeder-generation", "seeder-sanitize", {
       fired: out !== code,
@@ -2774,8 +3267,12 @@ Output ONLY the raw HTML/Blade code. No markdown blocks.`;
   }
 
   // Deterministic cleanup of hallucinated migration code (bare Blueprint
-  // modifiers) — see guards/schemaGuards.js for the full rationale.
+  // modifiers) — see guards/schema.js for the full rationale.
   _sanitizeMigration(code) {
+    if (!Guards.registry.isEnabled("migration-sanitize")) {
+      Guards.registry.observe({ id: "migration-sanitize", skipped: true });
+      return code;
+    }
     const out = Guards.schemaGuards.sanitizeMigration(code);
     resolveRunner(this).record("migration-generation", "migration-sanitize", {
       fired: out !== code,
@@ -2788,6 +3285,10 @@ Output ONLY the raw HTML/Blade code. No markdown blocks.`;
   // Collapse duplicate column/helper calls inside every Schema::create block
   // (created_at/updated_at vs timestamps(), deleted_at vs softDeletes()).
   _dedupeMigrationColumns(code) {
+    if (!Guards.registry.isEnabled("migration-dedupe")) {
+      Guards.registry.observe({ id: "migration-dedupe", skipped: true });
+      return code;
+    }
     const out = Guards.schemaGuards.dedupeMigrationColumns(code);
     resolveRunner(this).record("migration-generation", "migration-dedupe", {
       fired: out !== code,
@@ -2850,8 +3351,12 @@ ${drops}
   // reading `$user->shortUrls` get null and chained calls crash with
   // "Call to a member function first() on null". Generic & schema-driven:
   // any model with a *_user_id/user_id FK gets a camelPlural() relation.
-  // (extracted to guards/schemaGuards — metrics plan #3)
+  // (extracted to guards/schema — metrics plan #3)
   _ensureUserRelations(code, blueprint) {
+    if (!Guards.registry.isEnabled("user-relations")) {
+      Guards.registry.observe({ id: "user-relations", skipped: true });
+      return { code, added: [] };
+    }
     const r = Guards.schemaGuards.ensureUserRelations(code, blueprint);
     resolveRunner(this).record("user-generation", "user-relations", {
       fired: r.added.length > 0,
@@ -2864,8 +3369,12 @@ ${drops}
 
   // Additively register extra columns in the preserved User model's fillable,
   // supporting both Laravel 12 `#[Fillable([...])]` and `protected $fillable`.
-  // (extracted to guards/schemaGuards — metrics plan #3)
+  // (extracted to guards/schema — metrics plan #3)
   _ensureUserFillable(code, extraNames) {
+    if (!Guards.registry.isEnabled("user-fillable-lock")) {
+      Guards.registry.observe({ id: "user-fillable-lock", skipped: true });
+      return code;
+    }
     const out = Guards.schemaGuards.ensureUserFillable(code, extraNames);
     resolveRunner(this).record("user-generation", "user-fillable-lock", {
       fired: out !== code,

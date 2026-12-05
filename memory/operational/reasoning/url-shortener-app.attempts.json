@@ -1,0 +1,15 @@
+{
+  "criteria": [
+    {
+      "name": "attempt1:no_slot_leaks (token <<...>> masih ada)",
+      "passed": false,
+      "evidence_ref": "a5439c097034"
+    }
+  ],
+  "failure_kind": "unknown",
+  "next_action": "done",
+  "task_id": "url-shortener-app.attempts",
+  "status": "partial",
+  "failure_summary": "1 percobaan gagal sebelum hasil akhir",
+  "_savedAt": "2026-11-02T05:54:21.129Z"
+}

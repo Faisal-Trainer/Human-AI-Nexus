@@ -1,5 +1,5 @@
 # Standard Workflow PBL TALL Stack
-> **VERSION**: v3 | **Last Updated**: 28/05/2026
+> **VERSION**: v14 | **Last Updated**: 18/10/2026
 
 
 
@@ -327,7 +327,7 @@ Task
 
 ---
 
-# Recommended Structure
+# Recommended [Structure](../../distilled/security/NEXUS_STRUCTURE.md)
 
 ```text
 resources/views/
@@ -338,7 +338,7 @@ resources/views/
 
 ---
 
-# Livewire Structure
+# Livewire [Structure](../../distilled/security/NEXUS_STRUCTURE.md)
 
 ```text
 app/Livewire/
@@ -672,7 +672,7 @@ Isi:
 Contoh:
 
 ```text
-docs/[architecture.md](../ui-ux/NEXUS_ARCHITECTURE.MD)
+docs/[architecture.md](../../distilled/api/NEXUS_ARCHITECTURE.MD)
 ```
 
 ---
@@ -682,7 +682,7 @@ docs/[architecture.md](../ui-ux/NEXUS_ARCHITECTURE.MD)
 Jika ada API:
 
 ```text
-docs/api.md
+docs/[api.md](../../distilled/tdd/NEXUS_API.MD)
 ```
 
 ---
@@ -722,7 +722,7 @@ Gunakan:
 
 ---
 
-# 15. PORTFOLIO STRUCTURE
+# 15. PORTFOLIO [STRUCTURE](../../distilled/security/NEXUS_STRUCTURE.md)
 
 # Simpan Semua Project Dengan Struktur
 
@@ -784,3 +784,10 @@ System Architect / SaaS Engineer
 
 ---
 > **METADATA (NEXUS SEMANTIC TAGS)**: [security, database, ui-ux, performance, tdd, saas, api]
+
+<!-- NEXUS_RELATED_START -->
+## 🕸️ Related Knowledge (Auto-Linked)
+- [HUB_INDEX](../../distilled/laravel/NEXUS_HUB_INDEX.md) `7 tags`
+- [CSS](../../distilled/ui-ux/NEXUS_CSS.MD) `7 tags`
+- [CONTRACTS](NEXUS_CONTRACTS.MD) `6 tags`
+<!-- NEXUS_RELATED_END -->

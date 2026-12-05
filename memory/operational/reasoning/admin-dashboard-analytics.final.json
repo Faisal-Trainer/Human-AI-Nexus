@@ -1,0 +1,30 @@
+{
+  "criteria": [
+    {
+      "name": "migration_fresh_seeded",
+      "passed": false,
+      "evidence_ref": "failed:php artisan migrate:fresh --force --seed"
+    },
+    {
+      "name": "route_smoke",
+      "passed": false,
+      "evidence_ref": "failed:php artisan route:list"
+    },
+    {
+      "name": "log_clean",
+      "passed": true,
+      "evidence_ref": "ok:storage/logs/laravel.log"
+    },
+    {
+      "name": "tdd_green",
+      "passed": false,
+      "evidence_ref": "failed:\r\n  \u001b[41;1m UnexpectedValueException \u001b[49;22m\r\n\r\n\u001b[39;1m  Invalid route action: [Dashboard].\u001b[39;22m\r\n\r\n  at \u001b[32mC:\\Use"
+    }
+  ],
+  "failure_kind": "migration",
+  "next_action": "stop",
+  "task_id": "admin-dashboard-analytics.final",
+  "status": "failed",
+  "failure_summary": "Bukti agregat: gagal=migration_fresh_seeded,route_smoke,tdd_green tanpa bukti=-",
+  "_savedAt": "2026-10-30T15:48:48.611Z"
+}

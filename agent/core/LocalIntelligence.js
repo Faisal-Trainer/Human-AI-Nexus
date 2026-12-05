@@ -26,6 +26,16 @@ const ALLOWED_TASKS = Object.freeze([
   "build_application",
   "build_routes",
   "generate_post_mortem",
+  // 🧠 Nalar (R5-B, kini DEFAULT ON): penjelasan teks-bebas atas keputusan desain.
+  // BUKAN BUILDER_TASK → bebas-grammar, tidak dipaksa JSON; dipanggil saat
+  // nalar aktif (RC.isNalarEnabled()) sebagai inferensi terisoli di luar jalur blueprint.
+  "reasoning_nalar",
+  // 🔁 Harness refinement loop (adaptasi google-research/harness2): usulkan SATU
+  // aturan guard sebagai descriptor JSON ter-grammar-constrain dari cluster
+  // kontrast telemetry. BUKAN BUILDER_TASK (output kecil, suhu reviewer) dan hanya
+  // dipanggil HarnessProposer saat NEXUS_HARNESS_LLM=1 — opt-in, sama seperti
+  // gerbang scanner-LLM. Tidak pernah berjalan di jalur build.
+  "propose_guard_rule",
 ]);
 
 // Task yang menghasilkan kode/blueprint (temperature & budget token lebih besar)
@@ -155,6 +165,27 @@ const resolveTierOverride = (tier) => {
   return tier === TIER0_LABEL || tier === "tier_0" ? 0 : 1;
 };
 
+/**
+ * Ekstrak isi blok <think>…</think> (Qwen3+) dari output model SEBELUM dibuang.
+ * Mengembalikan array string (tiap blok satu elemen); kosong bila tak ada.
+ * Blok terbuka tanpa penutup (model terpotong) tetap ditangkap.
+ */
+const extractThinking = (text) => {
+  const blocks = [];
+  // Blok lengkap <think>…</think>
+  for (const m of text.matchAll(/<think>([\s\S]*?)<\/think>/gi)) {
+    const t = m[1].trim();
+    if (t) blocks.push(t);
+  }
+  // Blok terbuka (model terpotong sebelum </think>)
+  const open = text.match(/<think>([\s\S]*)$/i);
+  if (open) {
+    const t = open[1].replace(/<\/think>\s*$/i, "").trim();
+    if (t && !blocks.some((b) => t.startsWith(b))) blocks.push(t);
+  }
+  return blocks;
+};
+
 const stripThinking = (text) =>
   text
     .replace(/<think>[\s\S]*?<\/think>/gi, "")
@@ -191,7 +222,10 @@ const stringMap = { type: "object", additionalProperties: { type: "string" } };
 // schema: { "<Model>": { "<column>": "<migrationCall>" } } — dua level kunci bebas.
 const blueprintSchemaMap = {
   type: "object",
-  additionalProperties: { type: "object", additionalProperties: { type: "string" } },
+  additionalProperties: {
+    type: "object",
+    additionalProperties: { type: "string" },
+  },
 };
 
 const SCHEMAS = Object.freeze({
@@ -249,6 +283,33 @@ const SCHEMAS = Object.freeze({
           middleware_map: { type: "object", additionalProperties: stringArray },
         },
       },
+      access_control: {
+        type: "object",
+        properties: {
+          has_admin_panel: { type: "boolean" },
+          admin_prefix: { type: "string" },
+          roles: {
+            type: "object",
+            additionalProperties: {
+              type: "object",
+              properties: {
+                role: { type: "string" },
+                access: {
+                  type: "object",
+                  properties: {
+                    admin_panel: { type: "boolean" },
+                  },
+                },
+                permissions: {
+                  type: "object",
+                  additionalProperties: stringArray,
+                },
+                scope: stringMap,
+              },
+            },
+          },
+        },
+      },
       async_jobs: {
         type: "array",
         items: {
@@ -284,6 +345,9 @@ const SCHEMAS = Object.freeze({
       "relationships",
     ],
   },
+  // ── Kontrak data reasoning (Roadmap R1) — definisi di ReasoningContract;
+  // masuk ke SCHEMAS agar suatu saat bisa dikompilasi grammar GBNF juga.
+  ...require("./reasoning/ReasoningContract").CONTRACT_SCHEMAS,
   postMortem: {
     type: "object",
     properties: {
@@ -295,6 +359,32 @@ const SCHEMAS = Object.freeze({
       preventive_measures: stringArray,
     },
     required: ["title", "severity", "root_cause", "resolution"],
+  },
+  // 🔁 Kandidat aturan guard untuk loop Propose-Probe-Compose. Bentuknya
+  // DESCRIPTOR DATA, bukan kode: CounterfactualProbe menguji `detect_regex`
+  // terhadap korpus tanpa eval/spawn, dan HarnessComposer merender guard jadi
+  // dari template kontrak (model tidak pernah menulis file JS utuh).
+  // negative_samples WAJIB: tanpanya tidak ada bukti guard tidak salah tuduh.
+  guardRule: {
+    type: "object",
+    properties: {
+      id: { type: "string" },
+      domain: { type: "string" },
+      file: { type: "string" },
+      pipeline: { type: "string" },
+      description: { type: "string" },
+      detect_regex: { type: "string" },
+      rationale: { type: "string" },
+      // Perbaikan deterministik (opsional): kontrak guard NEXUS mewajibkan
+      // "fix", bukan cuma "detect" — dan GuardRunner mencatat pasangan
+      // before/after. Tanpa dua kunci ini kandidat hanya jadi detector
+      // (bukan guard) dan Composer menolaknya saat adopsi.
+      fix_regex: { type: "string" },
+      fix_replacement: { type: "string" },
+      positive_samples: stringArray,
+      negative_samples: stringArray,
+    },
+    required: ["id", "detect_regex", "positive_samples", "negative_samples"],
   },
   codeReview: {
     type: "object",
@@ -450,6 +540,12 @@ class LocalIntelligence {
     this.MAX_OUTPUT_LENGTH = MAX_OUTPUT_LENGTH;
     this.MAX_TOKENS = MAX_TOKENS_DEFAULT; // diagnostik / test contract (Fix #01)
     this.isAvailable = false;
+    // FIX#39 — output JSON invalid terakhir (terpotong maxTokens dsb), untuk
+    // telemetri harness; dinolkan setiap output valid.
+    this._lastInvalidJson = null;
+    // 🧠 Native Thinking — isi blok <think>…</think> terakhir dari model Qwen3+;
+    // null bila model tidak mengeluarkan thinking (Qwen 2.5, dsb).
+    this._lastThinking = null;
 
     // Cache TTL ketersediaan model (hindari race condition pada singleton)
     this._availabilityCache = { value: false, expiresAt: 0 };
@@ -461,8 +557,12 @@ class LocalIntelligence {
     this.llama = null;
     this.model = null;
     this.currentGpuLayers = null;
+    // 🔄 TAHAP 4: path model yang AKTIF termuat di RAM — basis keputusan swap
+    // (this.modelPath sendiri bisa ditimpa checkAvailability tanpa reload).
+    this._loadedModelPath = null;
     this._initPromise = null;
     this._grammarCache = new Map();
+    this._sharedContext = null; // 🔁 context Vulkan bersama (lihat _getSharedContext)
 
     // Inferensi diserialkan: satu model lokal, RAM terbatas, dan _reloadModel()
     // tidak boleh berjalan saat context lain sedang dipakai.
@@ -475,6 +575,18 @@ class LocalIntelligence {
     return (
       process.env.NEXUS_MODEL_NAME || path.basename(this.modelPath, ".gguf")
     );
+  }
+
+  /**
+   * 🧠 Konsumsi thinking native terakhir (blok <think> dari Qwen3+).
+   * Mengembalikan array string lalu MENGOSONGKAN — pola consume-once agar
+   * caller berikutnya tidak menganggap thinking lama miliknya. null bila
+   * model terakhir tidak mengeluarkan thinking (Qwen 2.5, dsb).
+   */
+  consumeThinking() {
+    const t = this._lastThinking;
+    this._lastThinking = null;
+    return t;
   }
 
   initSchemas() {
@@ -551,6 +663,66 @@ class LocalIntelligence {
     }
   }
 
+  /**
+   * 🔄 TAHAP 4: swap model resident — mis. GGUF adapter hasil `nexus scan-train`
+   * per-scanner (visi muat-on-demand, tetap SATU model di RAM pada satu waktu).
+   * Diserialkan lewat _enqueue agar tidak pernah menabrak generate aktif.
+   * Fail-soft: file hilang / load gagal → model saat ini tetap dipakai dan
+   * method mengembalikan false — pipeline scanner tidak mati karena adapter.
+   * Pola Vega 8 dipertahankan: context lama DIDETACH (bukan dispose native)
+   * sebelum model lama dilepas (dispose context besar = segfault ggml-vulkan).
+   * @param {string|null} modelPathOrNull path GGUF target, null = pulihkan base.
+   * @returns {Promise<boolean>} true bila model termuat sesuai target.
+   */
+  async setModelOverride(modelPathOrNull) {
+    return this._enqueue(async () => {
+      const base = this.getModelPath();
+      const target = modelPathOrNull
+        ? path.isAbsolute(modelPathOrNull)
+          ? modelPathOrNull
+          : path.resolve(this.projectRoot, modelPathOrNull)
+        : base;
+      if (this.model && this._loadedModelPath === target) return true; // sudah termuat
+      if (modelPathOrNull && !fs.existsSync(target)) {
+        log.warn(
+          `Adapter model tidak ada: ${path.basename(target)} — tetap memakai ${path.basename(this._loadedModelPath || base)}.`,
+        );
+        return false;
+      }
+      const prevPath = this._loadedModelPath;
+      try {
+        await this.disposeSharedContext(); // detach JS; native reclaim oleh OS (pola Vulkan)
+        if (this.model) {
+          try {
+            this.model.release();
+          } catch (_) {
+            /* mungkin sudah lepas */
+          }
+          this.model = null;
+        }
+        this.modelPath = target;
+        await this._initialize();
+        log.info(
+          `🔄 Model resident: ${path.basename(target)}${prevPath ? ` (sebelumnya ${path.basename(prevPath)})` : ""}`,
+        );
+        return true;
+      } catch (e) {
+        log.warn(
+          `Swap model gagal (${String(e.message).slice(0, 160)}) — memulihkan base model.`,
+        );
+        try {
+          this.modelPath = base;
+          if (!this.model) await this._initialize();
+        } catch (_) {
+          this.model = null;
+          this._loadedModelPath = null;
+          this._invalidateAvailability();
+        }
+        return false;
+      }
+    });
+  }
+
   async _initialize() {
     const { getLlama } = await loadLlamaModule();
     const cpuOnly = process.env.NEXUS_CPU_ONLY === "true";
@@ -565,6 +737,7 @@ class LocalIntelligence {
       gpuLayers,
     });
     this.currentGpuLayers = gpuLayers;
+    this._loadedModelPath = this.modelPath;
     log.info(
       `Model [${this.modelName}] loaded successfully (gpuLayers: ${gpuLayers}).`,
     );
@@ -585,6 +758,8 @@ class LocalIntelligence {
       /* abaikan: model mungkin sudah ter-dispose */
     }
     this.model = null;
+    // context bersama terikat pada model lama — buang agar dibuat ulang
+    this._sharedContext = null;
 
     try {
       if (fallbackToCpuEngine) {
@@ -605,6 +780,7 @@ class LocalIntelligence {
         gpuLayers,
       });
       this.currentGpuLayers = gpuLayers;
+      this._loadedModelPath = this.modelPath;
       log.info(`Model reloaded successfully with gpuLayers: ${gpuLayers}.`);
     } catch (err) {
       this._invalidateAvailability(); // model null → paksa init ulang pada panggilan berikutnya
@@ -892,6 +1068,69 @@ class LocalIntelligence {
   }
 
   /**
+   * 🔁 Vulkan driver workaround (Vega 8 / Bun 1.3.14):
+   * create/dispose LlamaContext berulang kali memicu use-after-free di
+   * ggml-vulkan.dll (segfault address 0x34, crash report bun #27320) setelah
+   * ±3–4 rotasi. Karena itu context dibuat SEKALI dan dipakai bersama;
+   * sequence baru dibuat per generasi (L159 pattern) sehingga riwayat antar
+   * task tidak bercampur. Context dibuang hanya saat gagal/error, dan dapat
+   * dilepas manual lewat disposeSharedContext() antar sesi sandbox.
+   */
+  async _getSharedContext() {
+    if (this._sharedContext && !this._sharedContext.disposed)
+      return this._sharedContext;
+    this._sharedContext = await this._createContext();
+    return this._sharedContext;
+  }
+
+  /**
+   * Lepas context bersama (mis. antar project sandbox).
+   * Default HANYA detach referensi JS — JANGAN memanggil dispose native:
+   * LlamaContext.dispose() pada Vulkan dg context besar (16k) terbukti
+   * segfault ggml-vulkan (use-after-free); OS reclaim saat proses berganti.
+   * native=true hanya dipakai bila pemanggil sengaja ingin frees VRAM
+   * (context kecil/per eksperimen).
+   */
+  async disposeSharedContext({ native = false } = {}) {
+    const ctx = this._sharedContext;
+    this._sharedContext = null;
+    if (ctx && native) {
+      try {
+        await ctx.dispose();
+      } catch (_) {
+        /* abaikan: mungkin sudah ter-dispose */
+      }
+    }
+  }
+
+  /**
+   * Ambil sequence dari pool context. Reclaim sequenceId bersifat ASINKRON
+   * (withLock di lifecycle-utils, selesai ±50ms setelah dispose), jadi jika
+   * pool kosong, tunggu sebentar lalu coba lagi — bukan error permanen.
+   */
+  async _acquireSequence(context) {
+    const delays = [0, 100, 250, 500, 1000, 2000];
+    for (const d of delays) {
+      if (d > 0) await new Promise((r) => setTimeout(r, d));
+      try {
+        return context.getSequence();
+      } catch (err) {
+        if (!/No sequences left/i.test(err.message)) throw err;
+        log.warn(
+          `Pool sequence kosong (menunggu reclaim${d ? ` setelah ${d}ms` : ""})...`,
+        );
+      }
+    }
+    // Opsi terakhir: context mungkin kehabisan ID karena sequence lama belum
+    // sempat direclaim GC — rotasi context (create+dispose SEKALIGUS) sebagai
+    // fallback, sesuatu yang di jalur normal justru kita hindari.
+    log.warn("Rotasi context karena pool sequence habis permanen...");
+    await this.disposeSharedContext();
+    const fresh = await this._getSharedContext();
+    return fresh.getSequence();
+  }
+
+  /**
    * Pastikan prompt + system prompt + output muat di context.
    * Prompt dipotong per-token (kepala + ekor) bila perlu, dan maxTokens disesuaikan.
    */
@@ -998,9 +1237,17 @@ class LocalIntelligence {
     const timeoutMs =
       options.timeoutMs ||
       (isBuilderTask ? BUILDER_TIMEOUT_MS : DEFAULT_TIMEOUT_MS);
-    const context = await this._createContext();
+    const context = await this._getSharedContext();
+
+    // Sequence BARU per generasi dari pool internal context (API resmi
+    // getSequence) — memisahkan riwayat & KV partition antar task tanpa
+    // alloc/free context Vulkan (pemicu use-after-free ggml-vulkan).
+    // Dispose sequence hanya mengembalikan sequenceId ke pool + reset
+    // partition (ringan), bukan pembebasan buffer Vulkan.
+    const sequence = await this._acquireSequence(context);
 
     let responseText;
+    let session = null;
     try {
       const { prompt: fittedPrompt, maxTokens } = this._fitToContext(
         prompt,
@@ -1010,8 +1257,8 @@ class LocalIntelligence {
           (isBuilderTask ? MAX_TOKENS_BUILDER : MAX_TOKENS_DEFAULT),
       );
 
-      const session = new LlamaChatSession({
-        contextSequence: context.getSequence(),
+      session = new LlamaChatSession({
+        contextSequence: sequence,
         systemPrompt,
       });
       const promptOptions = {
@@ -1035,17 +1282,30 @@ class LocalIntelligence {
       log.info(
         `⏱️ Inference selesai dalam ${((performance.now() - startedAt) / 1000).toFixed(1)}s.`,
       );
+    } catch (err) {
+      // Context yang mungkin korosif (timeout/device-lost) dilepas (detach JS)
+      // agar generasi berikutnya memakai context segar. Disengaja TIDAK
+      // dispose native: context besar di Vulkan rawan segfault saat dispose
+      // (lihat disposeSharedContext). Rotasi hanya terjadi saat gagal.
+      await this.disposeSharedContext();
+      throw err;
     } finally {
-      // Selalu bersihkan context agar memori tidak penuh
-      await context.dispose().catch(() => {});
+      // session.dispose({disposeSequence:true}) = jalur resmi: lepas listener,
+      // dispose sequence, dan kembalikan sequenceId ke pool context.
+      // (dispose sequence saja bersifat async fire-and-forget → pool bisa habis
+      // dengan "No sequences left" jika generasi berikutnya langsung minta ID.)
+      try {
+        session?.dispose({ disposeSequence: true });
+      } catch (_) {
+        /* abaikan */
+      }
     }
 
     return this.validateOutput(responseText, taskType, {
       // expectJson boleh di-override: caller bisa memasang grammar schema untuk
       // constrained decoding TANPA mengaktifkan gerbang JSON-strict, sehingga
       // jalur repairAndParseJson downstream tetap utuh bila model meleset.
-      expectJson:
-        options.expectJson ?? Boolean(options.schema),
+      expectJson: options.expectJson ?? Boolean(options.schema),
     });
   }
 
@@ -1053,12 +1313,24 @@ class LocalIntelligence {
 
   /**
    * Validasi dan sanitasi output LLM.
-   * - Membuang blok <think>…</think> (Qwen3) dan code fence markdown.
+   * - Mengekstrak blok <think>…</think> (Qwen3+) ke this._lastThinking sebelum membuangnya.
+   * - Membuang code fence markdown.
    * - expectJson: output harus JSON valid, jika tidak → null (mis. terpotong oleh maxTokens).
    * @returns {string|null}
    */
   validateOutput(output, taskType, { expectJson = false } = {}) {
     if (typeof output !== "string") return null;
+
+    // 🧠 Tangkap isi <think> SEBELUM dibuang — model Qwen3+ mengeluarkan
+    // rantai penalaran asli di sini; kita simpan agar NexusEngine bisa
+    // merekamnya ke envelope, Think Stream, dan Thought Note.
+    const thinkBlocks = extractThinking(output);
+    this._lastThinking = thinkBlocks.length ? thinkBlocks : null;
+    if (this._lastThinking) {
+      log.info(
+        `💭 Native thinking captured (${thinkBlocks.length} block, ${thinkBlocks.reduce((a, b) => a + b.length, 0)} chars) — task "${taskType}"`,
+      );
+    }
 
     const text = stripCodeFences(stripThinking(output).trim());
     if (!text) return null;
@@ -1070,8 +1342,13 @@ class LocalIntelligence {
         log.warn(
           `Output bukan JSON valid untuk task "${taskType}" (${err.message}). Kemungkinan terpotong oleh maxTokens.`,
         );
+        // 🔧 FIX#39 — jangan buang output mentah: harness loop menyimpannya
+        // sebagai rawSnippet (dataset guard-forge butuh pasangan prompt→completion
+        // bahkan ketika completion terpotong; label outcome yang menilai).
+        this._lastInvalidJson = text;
         return null;
       }
+      this._lastInvalidJson = null;
       return text;
     }
 

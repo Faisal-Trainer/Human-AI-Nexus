@@ -13,9 +13,12 @@ const path = require('path');
 const fs = require('fs-extra');
 
 class Orchestrator {
-    constructor(rootPath) {
+    constructor(rootPath, options = {}) {
         this.rootPath = rootPath;
-        this.logger = new Logger(this.rootPath);
+        this.readOnly = Boolean(options.readOnly);
+        const logRoot =
+          this.readOnly && options.outputDir ? options.outputDir : this.rootPath;
+        this.logger = new Logger(logRoot);
         this.sandbox = new SandboxExecutor();
         this.activeTasks = new Map();
 

@@ -1,9 +1,29 @@
 const fs = require("fs-extra");
 const path = require("path");
 const { ImplementationPlan } = require("../Contract");
-const NexusClock = require("../NexusClock");
 const BasePhase = require("./BasePhase");
 const NexusError = require("../NexusError");
+
+// ── Gerbang sinyal perencanaan (default ON; escape hatch NEXUS_PLAN_SIGNAL=0) ──
+// Temuan ber-status (INFO/SUCCESS) yang TAK punya konten actionable (tanpa
+// recommendation/rationale/action) hanyalah baris status — bukan pekerjaan bagi
+// Coder. Saat flag ON, baris ini tidak dijadikan task (mematikan noise "1 task
+// ringkasan coverage"). Saat =0, perilaku lama byte-identik (hanya "Audit
+// completed" yang disaring). INFO ACTIONABLE (mis. "regen blueprint" yang punya
+// rationale+recommendation) TETAP jadi task — filter dibidik ke konten, bukan label.
+function planSignalEnabled() {
+  return process.env.NEXUS_PLAN_SIGNAL !== "0";
+}
+
+function isStatusOnlyFinding(f) {
+  if (!f) return false;
+  const sev = String(f.severity || "").toUpperCase();
+  if (sev !== "INFO" && sev !== "SUCCESS") return false;
+  const rec = f.recommendation && String(f.recommendation).trim();
+  const rat = f.rationale && String(f.rationale).trim();
+  const act = f.action && typeof f.action === "object";
+  return !(rec || rat || act);
+}
 
 class PlanningPhase extends BasePhase {
   async run(auditReport) {
@@ -25,9 +45,17 @@ class PlanningPhase extends BasePhase {
     // tetap dipertahankan di rationale agar informasi tidak hilang.
     const uniqueFindings = [];
     const findingsByKey = new Map();
+    const signalOn = planSignalEnabled();
+    let statusDropped = 0;
     for (const f of report.findings) {
       if (f.severity === "INFO" && f.message.includes("Audit completed"))
         continue;
+      // 🧹 Gerbang sinyal: baris status murni (INFO/SUCCESS tanpa isi actionable)
+      // tidak menjadi task. Digerbang flag; =0 => lewati (perilaku lama persis).
+      if (signalOn && isStatusOnlyFinding(f)) {
+        statusDropped++;
+        continue;
+      }
       const key = `${f.severity}|${f.message}`;
       const existing = findingsByKey.get(key);
       if (existing) {
@@ -41,6 +69,12 @@ class PlanningPhase extends BasePhase {
     if (report.findings.length > uniqueFindings.length) {
       this.log(
         `   🧮 Deduplicated ${report.findings.length} findings → ${uniqueFindings.length} unique tasks`,
+        "info",
+      );
+    }
+    if (statusDropped) {
+      this.log(
+        `   🧹 Menyaring ${statusDropped} temuan status-only (INFO/SUCCESS tanpa isi actionable) — tidak dijadikan task`,
         "info",
       );
     }
@@ -137,5 +171,9 @@ ${tasks
     return plan;
   }
 }
+
+// diekspos untuk TDD: predikat gerbang sinyal harus teruji terpisah dari alur run.
+PlanningPhase.planSignalEnabled = planSignalEnabled;
+PlanningPhase.isStatusOnlyFinding = isStatusOnlyFinding;
 
 module.exports = PlanningPhase;

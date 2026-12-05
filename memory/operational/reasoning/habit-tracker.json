@@ -1,0 +1,193 @@
+{
+  "hypotheses": [
+    {
+      "id": "hyp-001",
+      "statement": "Blueprint 'habit-tracker' lolos guard deterministik",
+      "evidence": [
+        "blueprint:habit-tracker",
+        "blueprint_score:89"
+      ],
+      "status": "supported"
+    }
+  ],
+  "information_gaps": [],
+  "verification_plan": [
+    "validator.validate(blueprint)",
+    "blueprint_score >= MIN_BLUEPRINT_SCORE"
+  ],
+  "task_id": "habit-tracker",
+  "problem_summary": "# habit-tracker\n\nSection 1: Fundamental CRUD & Auth - Laravel TALL Stack Sandbox.\nTags: crud, auth, basic, phase-1\n\n## Domain Context\nPrimary domain (derived from name): **habit tracker**.\nInfer the concrete business entity/entities this app manages from the name and tags above.\nThe blueprint MUST d",
+  "strategies": [
+    {
+      "id": "strategy-001",
+      "description": "generate-blueprint + schema-guard + score-gate",
+      "expected_outcome": "NEXUS_BLUEPRINT.json tervalidasi siap scaffolding",
+      "risk": "low"
+    }
+  ],
+  "selected_strategy": "strategy-001",
+  "artifact_type": "blueprint",
+  "artifact": {
+    "project_name": "habit-tracker",
+    "description": "A Laravel TALL Stack application for tracking daily habits.",
+    "models": [
+      "User",
+      "Task",
+      "HabitTracker",
+      "Expense"
+    ],
+    "schema": {
+      "User": {
+        "name": "string",
+        "email": "string:unique",
+        "password": "text",
+        "role": "string:default(user)"
+      },
+      "Task": {
+        "title": "string",
+        "description": "text:nullable",
+        "user_id": "foreignId:constrained",
+        "priority": "string",
+        "due_date": "date"
+      },
+      "HabitTracker": {
+        "title": "string",
+        "description": "text:nullable",
+        "user_id": "foreignId:constrained",
+        "is_active": "boolean:default(true)"
+      },
+      "Expense": {
+        "amount": "decimal:8,2",
+        "spent_at": "date",
+        "category_id": "foreignId",
+        "receipt_path": "string"
+      }
+    },
+    "migrations": [
+      "create_users_table",
+      "create_tasks_table",
+      "create_habit_trackers_table",
+      "create_expenses_table"
+    ],
+    "routes": [
+      "/dashboard",
+      "/tasks",
+      "/tasks/create",
+      "/tasks/{id}"
+    ],
+    "livewire_components": [
+      "task-table",
+      "task-form",
+      "task-detail"
+    ],
+    "seeders": [
+      "UserSeeder",
+      "TaskSeeder",
+      "HabitTrackerSeeder",
+      "ExpenseSeeder"
+    ],
+    "factories": [
+      "UserFactory",
+      "TaskFactory",
+      "HabitTrackerFactory",
+      "ExpenseFactory"
+    ],
+    "pivot_tables": [],
+    "middleware": [
+      "auth",
+      "verified",
+      "throttle:60,1"
+    ],
+    "relationships": [
+      {
+        "model": "User",
+        "type": "hasMany",
+        "target": "Task"
+      },
+      {
+        "model": "User",
+        "type": "hasMany",
+        "target": "HabitTracker"
+      },
+      {
+        "model": "HabitTracker",
+        "type": "belongsTo",
+        "target": "User"
+      },
+      {
+        "model": "User",
+        "type": "hasMany",
+        "target": "Expense"
+      },
+      {
+        "model": "Expense",
+        "type": "belongsTo",
+        "target": "User"
+      }
+    ],
+    "api_endpoints": [
+      {
+        "method": "GET",
+        "path": "/api/v1/tasks",
+        "controller": "TaskController@index",
+        "middleware": [
+          "auth:sanctum"
+        ]
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/tasks",
+        "controller": "TaskController@store",
+        "middleware": [
+          "auth:sanctum"
+        ]
+      }
+    ],
+    "security_policies": {
+      "roles": [
+        "admin",
+        "user"
+      ],
+      "permissions": [
+        "manage-items",
+        "view-dashboard"
+      ],
+      "rate_limiting": {
+        "api": "60,1",
+        "auth": "5,1"
+      },
+      "middleware_map": {
+        "/admin/*": [
+          "auth",
+          "role:admin"
+        ],
+        "/dashboard": [
+          "auth",
+          "verified"
+        ]
+      }
+    },
+    "async_jobs": [],
+    "ui_design_system": {
+      "color_palette": {
+        "primary": "#4f46e5",
+        "secondary": "#64748b",
+        "accent": "#f59e0b",
+        "background": "#f8fafc",
+        "surface": "#ffffff"
+      },
+      "typography": {
+        "heading_font": "Inter",
+        "body_font": "Inter",
+        "scale": "1.25"
+      },
+      "layout": "sidebar-main",
+      "theme": "light",
+      "component_style": "rounded-2xl shadow-sm border border-slate-200"
+    },
+    "_readmeHash": "a9a23bfcbd49d3226c7498adca3969a7"
+  },
+  "_attempts": 1,
+  "nalar": "Asumsi utama dalam desain aplikasi \"habit-tracker\" adalah: 1. **Simplicity**: Aplikasi harus mudah digunakan dan memerlukan keamanan yang tinggi. 2. **Flexibilitas**: Aplikasi harus dapat menambahkan, menghapus, dan mengubah data habits. 3. **User Experience**: Aplikasi harus mempunyai tampilan yang baik dan mudah digunakan. 4. **Security**: Aplikasi harus mempunyai keamanan yang tinggi dan terlalu cepat untuk diakses oleh orang lain. Keputusan desain terpenting dalam desain aplikasi \"habit-tracker\" adalah: 1. **Laravel**: Laravel adalah framework PHP yang sangat efisien dan mudah digunakan. I…",
+  "_savedAt": "2026-10-29T13:32:23.522Z"
+}

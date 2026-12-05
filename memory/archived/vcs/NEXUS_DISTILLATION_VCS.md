@@ -1,4 +1,4 @@
-> **VERSION**: v3 | **Last Updated**: 26/05/2026
+> **VERSION**: v4 | **Last Updated**: 18/10/2026
 
 
 
@@ -52,8 +52,8 @@ By default, `uipro init` tries to download the latest release from GitHub to ens
 Use `--offline` ...
 
 #### 🔗 Traceability:
-- [Source Context]([README.md](NEXUS_README.MD))
-- [Related Standards](NEXUS_CORE_PRINCIPLES.md)
+- Source Context)
+- [Related Standards](../standards/NEXUS_CORE_PRINCIPLES.md)
 
 ---
 

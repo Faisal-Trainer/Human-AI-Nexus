@@ -1,4 +1,7 @@
 # 🔴 NEXUS TDD IRON LAWS
+> **VERSION**: v1 | **Last Updated**: 18/10/2026
+
+
 
 Dokumen ini menetapkan standar pengujian berbasis **Test-Driven Development (TDD)** untuk menjamin kebenaran kode sejak baris pertama.
 
@@ -25,3 +28,10 @@ Bug ditemukan?
 
 ---
 > **METADATA (NEXUS SEMANTIC TAGS)**: [tdd, nexus_institutionalized]
+
+<!-- NEXUS_RELATED_START -->
+## 🕸️ Related Knowledge (Auto-Linked)
+- [COLLABORATION_CONTRACT](NEXUS_COLLABORATION_CONTRACT.MD) `2 tags`
+- [CORE_PRINCIPLES](NEXUS_CORE_PRINCIPLES.md) `2 tags`
+- [SUPERPOWERS_WORKFLOW](NEXUS_SUPERPOWERS_WORKFLOW.md) `2 tags`
+<!-- NEXUS_RELATED_END -->

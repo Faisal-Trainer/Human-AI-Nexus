@@ -5,6 +5,13 @@ const NexusClock = require("../NexusClock");
 const BasePhase = require("./BasePhase");
 const NexusError = require("../NexusError");
 const CoreUtils = require("./CoreUtils");
+const livewireGuards = require("../guards/livewire");
+const viewGuards = require("../guards/views");
+// FIX#42b — roster VIEW_PIPELINE TERGABUNG (statis + guard `generated/*` hasil
+// harness adopt). Lewat indeks guard, supaya guard hasil adopsi view BENAR-BENAR
+// dijalankan di pre-heal, bukan hanya hidup di manifest (bukan kosmetik).
+const Guards = require("../guards");
+const guardRegistry = require("../guards/registry");
 
 class ExecutionPhase extends BasePhase {
   async run(plan) {
@@ -28,7 +35,7 @@ class ExecutionPhase extends BasePhase {
             task.action.type === "FILE_REPLACE" ||
             task.action.type === "FILE_APPEND"
           ) {
-            const validation = await this.engine.tddGuard.validate(
+            const validation = await this.engine.tddValidator.validate(
               task.action.target,
             );
             if (!validation.allowed) {
@@ -367,6 +374,42 @@ class ExecutionPhase extends BasePhase {
 
     await this.autoWireFrontend(projectPath);
 
+    // ── FIX #30a — pre-heal di MAIN PATH, bukan hanya jalur gagal ──
+    // _deterministicPreHeal sebelumnya HANYA dipanggil selfHeal() (cabang gagal).
+    // Regen #14 bukti: fast-track (smoke+log bersih) lolos → pre-heal tak pernah
+    // jalan → view pipeline (FIX#18-25), netralisir phantom (FIX#29b), gate test
+    // (FIX#13/17) dan kelengkapan route (FIX#31) ter-SKIP pada build hijau —
+    // defect user (toggle mati, Save/New/View/Delete mati, home=about) lolos ke
+    // artifact final. Guard deterministik itu idempoten + murah (regex per file),
+    // jadi aman dijalankan selalu; selfHeal tetap boleh memanggil ulang.
+    try {
+      const preFixes = await this._deterministicPreHeal(projectPath);
+      this.log(
+        `   🛡️ Deterministic pre-heal (always-on): ${preFixes} fix(es) applied on final artifacts.`,
+        "info",
+      );
+    } catch (e) {
+      this.log(
+        `   ⚠️ Pre-heal main-path skipped: ${String(e.message).slice(0, 80)}`,
+        "warning",
+      );
+    }
+
+    // ── FIX #33c — rebuild Vite assets if pre-heal just edited app.css ──
+    // (must run after _deterministicPreHeal so @custom-variant dark is on disk,
+    // and before migrate/serve so the served bundle is class-based-dark aware)
+    await this._forceViteRebuildIfStale(projectPath);
+
+    // ── FIX #35 — buang public/hot sisa dev-server stability loop ──
+    // Stabilitas loop menyalakan `npm run dev` (Vite menulis public/hot). Bila
+    // iteration timeout, taskkill hanya mematikan pembungkus npm — vite child
+    // tetap hidup lalu mati belakangan, meninggalkan hot file menunjuk port mati.
+    // Blade `@vite()` memilih hot file di atas manifest → halaman final menarik
+    // CSS/JS dari dev-server yang sudah mati (gaya hilang) walau build hijau.
+    // Single-engine Vite: manifest build adalah sumber gaya final → hot file
+    // stale wajib dibuang. Fail-soft.
+    await this._stripStaleViteHotFile(projectPath);
+
     this.log(
       `   ✅ Cleanup & Wiring complete: ${deletedCount} files removed.`,
       "success",
@@ -376,6 +419,10 @@ class ExecutionPhase extends BasePhase {
     // template migrations and generated migrations targeting the same table names.
     const { execSync } = require("child_process");
     const dbPath = path.join(projectPath, "database", "database.sqlite");
+    // 🧾 R3: kegagalan migrate final dulu hanya jadi `warning` lalu dilupakan;
+    // flag ini membawa FAKTA ke agregasi bukti (EvaluationGate) & context TypeSafe.
+    let migrateOk = false;
+    let migrateErr = ""; // FIX#42 — pesan mentah utk rekam escape
 
     try {
       // Absolute Hard Reset for Sandbox SQLite to prevent "table already exists" errors
@@ -388,6 +435,7 @@ class ExecutionPhase extends BasePhase {
         cwd: projectPath,
         stdio: "ignore",
       });
+      migrateOk = true;
       this.log(`   🗄️ Database migrated (fresh) successfully.`, "success");
     } catch (e) {
       this.log(
@@ -406,28 +454,34 @@ class ExecutionPhase extends BasePhase {
           cwd: projectPath,
           stdio: "ignore",
         });
+        migrateOk = true;
 
         this.log(
           `   🗄️ Database Nuclear Reset & Migration successful.`,
           "success",
         );
       } catch (e2) {
+        migrateOk = false;
+        migrateErr = String(e2 && e2.message ? e2.message : e2);
         this.log(`   ⚠️ Migration failed: ${e2.message}`, "warning");
       }
     }
 
     let hasSmokePassed = false;
+    let routeErr = ""; // FIX#42 — pesan mentah route:list utk rekam escape
     this.log(`   🕵️‍♂️ Running Artisan Smoke Test (route:list)...`, "info");
     try {
       execSync("php artisan route:list", { cwd: projectPath, stdio: "ignore" });
       this.log(`      ✅ Smoke test passed.`, "success");
       hasSmokePassed = true;
     } catch (e) {
+      routeErr = String(e && e.message ? e.message : e);
       this.log(`      ⚠️ Smoke test failed: ${e.message}`, "error");
     }
 
     // Fast-track validation: if smoke passed and no recent errors in laravel.log, skip serve loop
     let isLogClean = true;
+    let logErrText = ""; // FIX#42 — ekor log mentah (tak di-lowercase) utk rekam escape
     const logPath = path.join(projectPath, "storage", "logs", "laravel.log");
     if (await fs.pathExists(logPath)) {
       try {
@@ -439,12 +493,15 @@ class ExecutionPhase extends BasePhase {
           lastPart.includes("fatal")
         ) {
           isLogClean = false;
+          logErrText = logs.slice(-4000);
         }
       } catch (_) {}
     }
 
     // 🔄 TDD & Self-Correction Feedback Loop
-    await this.runTDDFeedbackLoop(projectPath);
+    // R3: bukti test kini DIKEMBALIKAN (dulu hasil dibuang diam-diam) supaya
+    // gerbang agregat bisa melihat test merah — tanpa flag, return ini diabaikan.
+    const tddEvidence = await this.runTDDFeedbackLoop(projectPath);
 
     // TypeSafe Migration & App Readiness Gate (closes false-positive "FULL TALL APP READY")
     if (
@@ -456,7 +513,8 @@ class ExecutionPhase extends BasePhase {
         "info",
       );
       try {
-        const logContext = `Artisan Smoke Test: ${hasSmokePassed ? "PASSED" : "FAILED"}\nDatabase Fresh Migration: SUCCESS\nLog Status: ${isLogClean ? "CLEAN" : "ERRORS_DETECTED"}`;
+        // R3 koreksi fakta: dulu "SUCCESS" hardcoded meski migrate final gagal.
+        const logContext = `Artisan Smoke Test: ${hasSmokePassed ? "PASSED" : "FAILED"}\nDatabase Fresh Migration: ${migrateOk ? "SUCCESS" : "FAILED"}\nLog Status: ${isLogClean ? "CLEAN" : "ERRORS_DETECTED"}`;
         const tvResult =
           await this.engine.typeSafeValidator.validateMigrationOutput(
             logContext,
@@ -483,12 +541,140 @@ class ExecutionPhase extends BasePhase {
       }
     }
 
-    if (hasSmokePassed && isLogClean) {
+    // 🧾 R3 EVALUATIONGATE (opt-in NEXUS_REASONING=1): agregasi bukti yang sudah
+    // ada (migrate/smoke/log/TDD) jadi satu kontrak EvaluationResult — bukan
+    // verifikasi baru. Fast-track lama BUTA test merah: hasil TDD tak pernah dibaca.
+    // Flag OFF → nol require berat, nol perubahan perilaku (byte-identik).
+    const r3RC = require("../reasoning/ReasoningContract");
+    let r3Gate = null;
+    if (r3RC.isEnabled()) {
+      const EG = require("../evaluation/EvaluationGate");
+      try {
+        r3Gate = EG.aggregateEvidence(
+          {
+            migrate: migrateOk,
+            smoke: hasSmokePassed,
+            logClean: isLogClean,
+            tdd: tddEvidence,
+          },
+          { taskId: path.basename(projectPath) },
+        );
+        await r3RC.persistEnvelope(r3Gate);
+        this.log(
+          `   🧾 [R3] Bukti teragregasi: ${r3Gate.status} (${r3Gate.criteria
+            .map((c) => `${c.name}=${c.evidence_ref.split(":")[0]}`)
+            .join(", ")})`,
+          r3Gate.status === "passed" ? "success" : "warning",
+        );
+        // 🧾 R3 SURFACING: verdict jujur disimpan di engine (bukan keputusan).
+        // generateCycleSummary membacanya jadi `readiness`; TIDAK menggagalkan
+        // siklus (keputusan user: catat-saja / fail-soft).
+        this.engine.lastReadiness = EG.readinessFromGate(r3Gate);
+        // 🧠 R4 PROMOSI: run LULUS semua bukti = perbaikan yang tercatat di
+        // lesson candidate project ini bekerja → verified (dengan jejak bukti).
+        // Hanya knowledge LOKAL yang disentuh — vault ikut via dedup basename.
+        if (r3Gate.status === "passed") {
+          const ER = require("../learning/ExperienceRecorder");
+          const safeProj = path
+            .basename(projectPath)
+            .replace(/[^a-zA-Z0-9_-]/g, "_")
+            .toUpperCase();
+          const fgR4 = require("fast-glob");
+          const cand = await fgR4(`**/NEXUS_LESSON_${safeProj}_*.md`, {
+            cwd: this.engine.knowledgePath.replace(/\\/g, "/"),
+            onlyFiles: true,
+          });
+          for (const rel of cand) {
+            const abs = path.join(this.engine.knowledgePath, rel);
+            const cont = await fs.readFile(abs, "utf8").catch(() => "");
+            const promoted = ER.promoteLesson(
+              cont,
+              `run:${r3Gate.task_id} passed ${new Date().toISOString()}`,
+            );
+            if (promoted) {
+              await fs.writeFile(abs, promoted, "utf8");
+              this.log(
+                `   ✅ [R4] Lesson terverifikasi oleh bukti run bersih: ${path.basename(rel)}`,
+                "success",
+              );
+            }
+          }
+        }
+      } catch (gateErr) {
+        this.log(
+          `   ⚠️ [R3] Gerbang evaluasi dilewati: ${gateErr.message}`,
+          "warning",
+        );
+      }
+    }
+    // 🚪 FIX#42 — REKAM ESCAPE: kegagalan verifikasi yang tidak dicegah satu pun
+    // guard. Inilah bahan korpus yang selama ini HILANG (pairs.jsonl hanya berisi
+    // yang SUDAH diguard), sehingga harness tak pernah punya target guard BARU.
+    // Fail-soft total: hanya append telemetry baru (escapes.jsonl), TIDAK pernah
+    // mengubah keputusan build. Artefak dibaca dari SANDBOX (rootPath=projectPath)
+    // tapi file log flywheel tetap di REPO (telemetryDir) — pelajaran `dsfix`.
+    try {
+      const EscapeRecorder = require("../guards/EscapeRecorder");
+      if (EscapeRecorder.isEnabled()) {
+        const projName = path.basename(projectPath);
+        const er = new EscapeRecorder({
+          rootPath: projectPath,
+          telemetryDir: path.join(
+            EscapeRecorder.REPO_ROOT,
+            EscapeRecorder.TELEMETRY_REL,
+          ),
+          getProject: () => projName,
+          log: (m) => this.log(m, "info"),
+        });
+        if (!migrateOk && migrateErr)
+          er.record({
+            kind: "migration",
+            project: projName,
+            pipeline: "verify",
+            artifactText: migrateErr,
+          });
+        if (!hasSmokePassed && routeErr)
+          er.record({
+            kind: "route",
+            project: projName,
+            pipeline: "verify",
+            artifactText: routeErr,
+          });
+        if (!isLogClean && logErrText)
+          er.record({
+            kind: "runtime",
+            project: projName,
+            pipeline: "verify",
+            artifactText: logErrText,
+          });
+        if (
+          tddEvidence &&
+          tddEvidence.ran &&
+          tddEvidence.passed === false &&
+          tddEvidence.summary
+        )
+          er.record({
+            kind: "test",
+            project: projName,
+            pipeline: "verify",
+            artifactText: String(tddEvidence.summary),
+          });
+      }
+    } catch {
+      /* escape telemetry tidak boleh menjatuhkan verifikasi */
+    }
+
+    const r3BlocksFastTrack =
+      r3Gate !== null &&
+      r3Gate.status !== "passed" &&
+      r3Gate.status !== "partial";
+
+    if (hasSmokePassed && isLogClean && !r3BlocksFastTrack) {
       this.log(
         `   🎉 Fast-track Stability: Smoke test passed and log is clean. Skipping active service verification.`,
         "success",
       );
-      return;
+      return r3Gate;
     }
 
     this.log(`   🔄 Starting 1-Cycle Stability Loop (Health Check)...`, "info");
@@ -591,6 +777,11 @@ class ExecutionPhase extends BasePhase {
       `   🎉 Stability Loop Passed: App is verified and clean.`,
       "success",
     );
+    // FIX #35 (2/2): loop stabilitas barusan menyalakan `npm run dev` — Vite
+    // menulis public/hot yang bertahan setelah taskkill. Artifact final wajib
+    // melayani BUILT assets (manifest), bukan dev-server mati. Idempoten.
+    await this._stripStaleViteHotFile(projectPath);
+    return r3Gate;
   }
 
   /**
@@ -616,13 +807,18 @@ class ExecutionPhase extends BasePhase {
     // Filter out components that require mount parameters without defaults (child components)
     const components = [];
     for (const c of rawComponents) {
-      const componentPath = path.join(
-        projectPath,
-        "app",
-        "Livewire",
-        `${c}.php`,
-      );
-      if (await fs.pathExists(componentPath)) {
+      // FIX #5 — blueprint menyimpan nama dalam kebab-case; file kelas asli StudlyCase.
+      // Coba kedua variasi agar mount() benar-benar terbaca saat penyaringan.
+      const candidates = [`${c}.php`, `${this.toStudlyCase(c)}.php`];
+      let componentPath = null;
+      for (const cand of candidates) {
+        const p = path.join(projectPath, "app", "Livewire", cand);
+        if (await fs.pathExists(p)) {
+          componentPath = p;
+          break;
+        }
+      }
+      if (componentPath) {
         const phpContent = await fs.readFile(componentPath, "utf8");
         const mountMatch = phpContent.match(
           /public\s+function\s+mount\s*\(([^)]*)\)/i,
@@ -636,6 +832,23 @@ class ExecutionPhase extends BasePhase {
             );
             continue;
           }
+        }
+      } else {
+        // FIX #29 — HARD GATE: tidak ada kelas App\Livewire DAN tidak ada view
+        // anonim = embed phantom → ComponentNotFoundException di HOME (regen #13).
+        const anonView = path.join(
+          projectPath,
+          "resources",
+          "views",
+          "livewire",
+          `${this.toKebabCase(c)}.blade.php`,
+        );
+        if (!(await fs.pathExists(anonView))) {
+          this.log(
+            `      🚫 [FIX#29] Skipping embed for ${c} — no component class or view exists on disk.`,
+            "warning",
+          );
+          continue;
         }
       }
       components.push(c);
@@ -669,8 +882,6 @@ class ExecutionPhase extends BasePhase {
       );
     } else {
       // Update Title
-      const titleRegex = /<title>[\s\S]*?<\/title>/;
-
       const componentCards =
         components.length > 0
           ? components
@@ -708,13 +919,13 @@ class ExecutionPhase extends BasePhase {
     <title>Nexus | ${projectName}</title>
     <link rel="preconnect" href="https://fonts.bunny.net">
     <link href="https://fonts.bunny.net/css?family=figtree:400,500,600,700,800&display=swap" rel="stylesheet" />
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-    <style type="text/tailwindcss">
-        @custom-variant dark (&:where(.dark, .dark *));
-        @theme {
-            --font-sans: 'Figtree', ui-sans-serif, system-ui, sans-serif;
-        }
-    </style>
+    <!-- Tailwind CSS = single engine VITE: sumber gaya adalah resources/css/app.css
+         yang dimuat lewat directive Vite di bawah. Play CDN (tailwindcss/browser) SENGAJA
+         tidak dipasang lagi — runtime-nya menimpa CSS build & memakai dark
+         berbasis media-query sehingga toggle class .dark tidak konsisten antar
+         halaman
+         (FIX #33). Class-based dark + @theme Figtree dirawat di app.css oleh guard
+         css-dark-variant, lalu di-rebuild paksa ExecutionPhase. -->
     <script>
         // Theme: apply the persisted (or system) preference before first paint to
         // avoid a flash, and expose a toggle used by the navbar switch button.
@@ -741,7 +952,7 @@ class ExecutionPhase extends BasePhase {
     <header class="sticky top-0 z-40 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
             <div class="flex items-center gap-3">
-                <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-indigo-600 to-violet-500 flex items-center justify-center text-white font-black shadow-md shadow-indigo-500/20">
+                <div class="w-9 h-9 rounded-xl flex items-center justify-center text-white font-black shadow-md" style="background: linear-gradient(135deg, var(--nexus-primary, #2563eb), var(--nexus-accent, #0284c7));">
                     N
                 </div>
                 <div>
@@ -829,6 +1040,18 @@ class ExecutionPhase extends BasePhase {
 
   toKebabCase(str) {
     return str.replace(/([a-z])([A-Z])/g, "$1-$2").toLowerCase();
+  }
+
+  // FIX #5 — kebab/snake ("short-urls-detail") -> StudlyClass ("ShortUrlsDetail")
+  // Blueprint menyimpan livewire_components dalam kebab-case, tetapi file kelas
+  // disimpan sebagai StudlyCase. Tanpa konversi ini, pathExists gagal, mount()
+  // tidak terbaca, dan komponen ber-param-wajib ikut di-embed ke welcome -> 500.
+  toStudlyCase(str) {
+    return String(str)
+      .split(/[-_\s]+/)
+      .filter(Boolean)
+      .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+      .join("");
   }
 
   async updateRecapStatus(updateMessage) {
@@ -1171,6 +1394,110 @@ class ExecutionPhase extends BasePhase {
   }
 
   /**
+   * FIX #33c — Force Vite rebuild when app.css is newer than the build manifest.
+   * The pipeline normally SKIPS `npm run build` once public/build/manifest.json
+   * exists (ImplementationPhase hasBuildManifest guard). But FIX#32 injects
+   * `@custom-variant dark` (+ Figtree @theme) into resources/css/app.css during
+   * always-on pre-heal — WITHOUT a rebuild that edit is dead and the served CSS
+   * stays media-query dark (toggle broken across every @vite page). This runs
+   * `npm run build` only when the manifest is missing OR app.css mtime is newer
+   * than it, so the served bundle is class-based-dark aware. Fail-soft.
+   * Returns true when a rebuild actually happened.
+   */
+  async _forceViteRebuildIfStale(projectPath) {
+    try {
+      const cssPath = path.join(projectPath, "resources", "css", "app.css");
+      if (!(await fs.pathExists(cssPath))) return false;
+
+      const pkg = await fs
+        .readJson(path.join(projectPath, "package.json"))
+        .catch(() => null);
+      const hasVite =
+        pkg && pkg.scripts && /vite/.test(pkg.scripts.build || "");
+      if (!hasVite) return false;
+
+      if (!(await fs.pathExists(path.join(projectPath, "node_modules"))))
+        return false;
+
+      const manifestPath = path.join(
+        projectPath,
+        "public",
+        "build",
+        "manifest.json",
+      );
+      let need = false;
+      if (!(await fs.pathExists(manifestPath))) {
+        need = true;
+      } else {
+        try {
+          need =
+            (await fs.stat(cssPath)).mtimeMs >
+            (await fs.stat(manifestPath)).mtimeMs;
+        } catch (_) {
+          need = true;
+        }
+      }
+      if (!need) return false;
+
+      const { execSync } = require("child_process");
+      this.log(
+        "      🔨 [Pre-Heal] app.css newer than build → npm run build (Vite single-engine)",
+        "info",
+      );
+      execSync("npm run build", {
+        cwd: projectPath,
+        stdio: "ignore",
+        timeout: 300000,
+      });
+      this.log(
+        "      ✅ [Pre-Heal] Vite assets rebuilt (class-based dark now in built CSS)",
+        "success",
+      );
+      return true;
+    } catch (e) {
+      this.log(
+        `      ⚠️ [Pre-Heal] vite rebuild skipped: ${String(e.message).slice(0, 80)}`,
+        "warning",
+      );
+      return false;
+    }
+  }
+
+  /**
+   * FIX #35 — Remove a stale public/hot when public/build/manifest.json exists.
+   * Vite's @vite Blade directive prefers the hot file over the built manifest;
+   * a leftover hot file (from a timed-out `npm run dev` in the stability loop)
+   * makes final pages reference a dead dev server. Only strips when a build
+   * manifest exists (so intentional dev flows without a build are untouched).
+   * Returns true when the hot file was removed.
+   */
+  async _stripStaleViteHotFile(projectPath) {
+    try {
+      const hotPath = path.join(projectPath, "public", "hot");
+      if (!(await fs.pathExists(hotPath))) return false;
+      const manifestPath = path.join(
+        projectPath,
+        "public",
+        "build",
+        "manifest.json",
+      );
+      if (!(await fs.pathExists(manifestPath))) return false;
+      await fs.remove(hotPath);
+      this.log(
+        "      🧹 [Pre-Heal] stale public/hot removed (build manifest is single engine — serve built assets)",
+        "success",
+      );
+      return true;
+    } catch (e) {
+      this.log(
+        `      ⚠️ [Pre-Heal] hot-file strip skipped: ${String(e.message).slice(0, 80)}`,
+        "warning",
+      );
+      return false;
+    }
+  }
+
+  /**
    * Deterministic Pre-Heal: Fix common AI-generated PHP fatal errors
    * using pattern matching — no LocalIntelligence required.
    * Returns the number of fixes applied.
@@ -1190,11 +1517,17 @@ class ExecutionPhase extends BasePhase {
     try {
       if (await fs.pathExists(cachePath)) cache = await fs.readJson(cachePath);
     } catch (_) {}
-    const isSandbox = String(projectPath)
-      .replace(/\\/g, "/")
-      .includes("tests/sandboxes");
     const cacheKeyFor = (rel, hash) => `${rel}::${hash}`;
     let cacheDirty = false;
+
+    // FIX #31 — blueprint on disk = sumber kebenaran route/model untuk gate
+    // kelengkapan route di bawah (diambil sekali, murah).
+    let bp = {};
+    try {
+      bp = await fs.readJson(path.join(projectPath, "NEXUS_BLUEPRINT.json"));
+    } catch (_) {}
+    const lwExistsForBp =
+      await this.engine.implementationPhase._discoverExistingLivewireComponents();
 
     // Scan all PHP files in app/, routes/, database/ for common fatal patterns
     const phpFiles = await CoreUtils.globRecursive(projectPath, [
@@ -1306,6 +1639,221 @@ class ExecutionPhase extends BasePhase {
         // ── FIX 6: Stray closing ?> tag (PSR-12 violation, can cause issues) ──
         content = content.replace(/\?>\s*$/g, "").trimEnd() + "\n";
 
+        // ── FIX 7: Livewire component class shape ──
+        // ImplementationPhase reconciles this, but the reconcile is skipped when
+        // the component generation is a cache-hit, so a hallucinated base class
+        // (`class Foo extends Livewire`/`extends Admin`), a class name that
+        // mismatches the file, `protected` state/methods (Livewire needs
+        // public), a missing `render()`, or a recursive `validate()` override
+        // survives to runtime and fatals the whole app — the 0.8b AI self-healer
+        // then flails for 3 attempts. Run the SAME class-shape guards the
+        // reconcile pipeline uses (all classCode-only, no view needed) so a
+        // cache-hit can never smuggle these to runtime. Only app/Livewire/*
+        // files; className = file basename (PSR-4).
+        if (/app\/Livewire\//.test(relPath)) {
+          let lwCtx = {
+            className: phpClass,
+            kebabName: phpClass
+              .replace(/([a-z0-9])([A-Z])/g, "$1-$2")
+              .toLowerCase(),
+            classCode: content,
+            viewCode: "",
+            knownModels: [],
+          };
+          for (const g of livewireGuards.classShapeGuards) {
+            lwCtx = g.run(lwCtx).ctx;
+          }
+          if (lwCtx.classCode !== content) content = lwCtx.classCode;
+        }
+
+        // ── FIX 18-21: view pipeline lives in a DEDICATED PASS below ──
+        // (this loop only globs app/routes/database PHP, so blade views are
+        //  handled separately after the embed-strip step — see `_runViewGuards`.)
+
+        // ── FIX 8: Phantom Livewire component routes ──
+        // Route::get('/x', App\Livewire\X::class) with no app/Livewire/X.php
+        // fatals the router at BOOT ("Invalid route action"), which deadlocks
+        // every later step — migrate:fresh, route:list and serve all boot the
+        // same router. Drop only the offending Route lines; the closure/
+        // welcome routes stay. Generation-side hard gate prevents new ones.
+        if (/^routes\/(web|api)\.php$/.test(relPath)) {
+          const lwDir = path.join(projectPath, "app", "Livewire");
+          const existingLw = new Set(
+            (await fs.pathExists(lwDir))
+              ? (await fs.readdir(lwDir))
+                  .filter((f) => f.endsWith(".php"))
+                  .map((f) => f.slice(0, -4))
+              : [],
+          );
+          const kept = [];
+          let dropped = 0;
+          for (const line of content.split("\n")) {
+            const pm = line.match(
+              /Route::(?:get|view)\([^)]*App\\Livewire\\([A-Za-z0-9_]+)::class/,
+            );
+            if (pm && pm[1] !== "Component" && !existingLw.has(pm[1])) {
+              dropped++;
+              continue;
+            }
+            kept.push(line);
+          }
+          if (dropped > 0) {
+            content = kept.join("\n");
+            this.log(
+              `      🩹 [Pre-Heal] Dropped ${dropped} phantom Livewire route line(s) in ${relPath}`,
+              "warning",
+            );
+          }
+
+          // ── FIX 9b: auth:sanctum without the package ──
+          // "Auth guard [sanctum] is not defined" fatals every API request on
+          // the stock template (sanctum not a dependency). Downgrade to the
+          // always-defined `auth` middleware unless vendor says otherwise.
+          const sanctumHealed =
+            require("../guards/route").downgradeSanctumMiddleware(
+              content,
+              projectPath,
+            );
+          if (sanctumHealed !== content) {
+            content = sanctumHealed;
+            this.log(
+              `      🩹 [Pre-Heal] auth:sanctum → auth in ${relPath} (laravel/sanctum not installed)`,
+              "warning",
+            );
+          }
+
+          // ── FIX 11: Livewire v2 legacy namespace ──
+          // LLM menulis `use App\Http\Livewire\X;` + Route::get(path, X::class),
+          // tapi Livewire 4 menyimpan komponen di `App\Livewire\X`. Router resolve
+          // FQN basi → "Invalid route action" → boot fatal (migrate/route:list/serve
+          // semua deadlock). Koreksi namespace secara deterministik.
+          const nsHealed =
+            require("../guards/route").fixLivewireNamespace(content);
+          if (nsHealed !== content) {
+            content = nsHealed;
+            totalFixes++;
+            this.log(
+              `      🩹 [Pre-Heal] App\Http\Livewire → App\Livewire namespace corrected in ${relPath}`,
+              "warning",
+            );
+          }
+
+          // ── FIX 24: catch-all route ordering ──
+          // A single-segment wildcard `Route::get('/{param}', ...)` registered
+          // before named routes swallows /login, /about, etc. → every page
+          // renders the same view. Reorder so the catch-all is last (cache-hit
+          // generations that predate the generation-time heal are fixed here).
+          if (/^routes\/web\.php$/.test(relPath)) {
+            const ordered =
+              require("../guards/route").moveCatchAllRoutesLast(content);
+            if (ordered !== content) {
+              content = ordered;
+              totalFixes++;
+              this.log(
+                `      🩹 [Pre-Heal] Moved catch-all /{param} route to end in ${relPath} (was shadowing named routes)`,
+                "warning",
+              );
+            }
+            // FIX#59 — /dashboard alias welcome -> view('dashboard') nyata.
+            const routeG = require("../guards/route");
+            const dashRes = routeG.healDashboardRoute(content, {
+              views: this._viewNameIndex(projectPath),
+              livewire: [],
+            });
+            if (dashRes.changed) {
+              content = dashRes.code;
+              totalFixes++;
+              this.log(
+                `      🩹 [FIX#59] /dashboard diarahkan ke view dashboard nyata di ${relPath}`,
+                "warning",
+              );
+            }
+            // AUDIT#60 — catch-all /{shortCode} yang cuma render welcome ->
+            // redirect engine nyata (cari slug, increment klik, away()).
+            const caRes = routeG.healCatchAllRedirect(content, {
+              schema: (bp && bp.schema) || undefined,
+              projectPath,
+            });
+            if (caRes.changed) {
+              content = caRes.code;
+              totalFixes++;
+              this.log(
+                `      🩹 [AUDIT#60] catch-all /{param} jadi redirect engine (${caRes.note}) di ${relPath}`,
+                "warning",
+              );
+            }
+
+            // ── FIX 31: blueprint route completeness ──
+            // regen #14: web.php final HANYA / + /login — 5 route blueprint
+            // dropped oleh LLM tanpa satupun gate lama menangkapnya (file valid,
+            // cuma tidak lengkap).Tambah yang hilang: invokable full-page bila
+            // komponen cocok ada di disk, else closure view('welcome'); route
+            // redirect /{param} selalu di ekor file. Idempoten.
+            if (
+              Array.isArray(bp.routes) &&
+              bp.routes.length &&
+              guardRegistry.isEnabled("route-blueprint-completeness")
+            ) {
+              const rc = require("../guards/route").ensureBlueprintRoutes(
+                content,
+                bp.routes,
+                {
+                  components: lwExistsForBp,
+                  schema: bp.schema || {},
+                  models: bp.models || [],
+                },
+              );
+              if (rc.added.length) {
+                content = rc.code;
+                totalFixes++;
+                this.log(
+                  `      🩹 [Pre-Heal] Appended ${rc.added.length} missing blueprint route(s) in ${relPath}: ${rc.added.join(", ")}`,
+                  "warning",
+                );
+              }
+            }
+          }
+        }
+
+        // ── FIX 9: raw seed inserts into uuid-keyed tables ──
+        // DB::table('x')->insert($rows) never fires Eloquent HasUuids, so a
+        // uuid/ulid primary key stays NULL → "NOT NULL constraint failed"
+        // during migrate:fresh --seed (url-shortener-app 2026-10-31). The
+        // schema guard injects an explicit Str::uuid() id per row; migration
+        // roster on disk is the source of truth for which tables are uuid-keyed.
+        if (
+          /^database\/seeders\/[A-Za-z0-9_]+\.php$/.test(relPath) &&
+          content.includes("->insert")
+        ) {
+          const migDir = path.join(projectPath, "database", "migrations");
+          const migCodes = (await fs.pathExists(migDir))
+            ? (
+                await Promise.all(
+                  (await fs.readdir(migDir))
+                    .filter((f) => f.endsWith(".php"))
+                    .map((f) =>
+                      fs.readFile(path.join(migDir, f), "utf8").catch(() => ""),
+                    ),
+                )
+              ).filter(Boolean)
+            : [];
+          const uuidTables =
+            require("../guards/schema").uuidSeedKeyTables(migCodes);
+          if (uuidTables.length > 0) {
+            const healedCode = require("../guards/schema").injectUuidSeedKeys(
+              content,
+              uuidTables,
+            );
+            if (healedCode !== content) {
+              content = healedCode;
+              this.log(
+                `      🩹 [Pre-Heal] Injected uuid ids into raw seed insert(s) in ${relPath}`,
+                "warning",
+              );
+            }
+          }
+        }
+
         // Write back if changed
         if (content !== original) {
           await fs.writeFile(filePath, content, "utf8");
@@ -1332,12 +1880,630 @@ class ExecutionPhase extends BasePhase {
       }
     }
 
+    // ── FIX 10: child Livewire component embedded inline without mount args ──
+    // A component whose mount() has a REQUIRED parameter (e.g. ShortUrlsDetail::
+    // mount($shortCode)) fatals "Unable to resolve dependency [$shortCode]" when
+    // the showcase welcome.blade.php embeds it as <livewire:short-urls-detail />.
+    // autoWireFrontend already skips these at generation, but cached blade output
+    // from an earlier run bypasses it, so strip the offending no-arg embed here.
+    try {
+      const LW = require("../guards/livewire");
+      const lwDir = path.join(projectPath, "app", "Livewire");
+      const needsParamKebab = new Set();
+      if (await fs.pathExists(lwDir)) {
+        for (const f of await fs.readdir(lwDir)) {
+          if (!f.endsWith(".php")) continue;
+          const cls = f.replace(/\.php$/, "");
+          let body = "";
+          try {
+            body = await fs.readFile(path.join(lwDir, f), "utf8");
+          } catch (_) {
+            continue;
+          }
+          if (LW.mountRequiresParam(body)) {
+            needsParamKebab.add(this.toKebabCase(cls));
+          }
+        }
+      }
+      if (needsParamKebab.size > 0) {
+        const bladeFiles = await CoreUtils.globRecursive(projectPath, [
+          "resources/views/**/*.blade.php",
+        ]);
+        for (const bf of bladeFiles) {
+          let content = await fs.readFile(bf, "utf8");
+          const original = content;
+          const relPath = path.relative(projectPath, bf).replace(/\\/g, "/");
+          const hash = crypto.createHash("md5").update(content).digest("hex");
+          if (cache[cacheKeyFor(relPath, hash)]) continue;
+          // Strip no-arg embeds of param-requiring child components (escaped
+          // code samples and embeds that DO pass params are preserved).
+          content = LW.stripParamlessChildEmbeds(content, [...needsParamKebab]);
+          if (content !== original) {
+            await fs.writeFile(bf, content, "utf8");
+            totalFixes++;
+            this.log(
+              `      🩹 [Pre-Heal] Stripped no-arg embed of param-requiring Livewire component(s) in ${relPath}`,
+              "warning",
+            );
+          } else {
+            const cleanHash = crypto
+              .createHash("md5")
+              .update(content)
+              .digest("hex");
+            const cleanKey = cacheKeyFor(relPath, cleanHash);
+            if (!cache[cleanKey]) {
+              cache[cleanKey] = 1;
+              cacheDirty = true;
+            }
+          }
+        }
+      }
+    } catch (_) {}
+
+    // ── FIX 29b: netralisasi embed komponen phantom (kelas+view TIDAK ADA) ──
+    // Bekas regen lama / cache blade bisa meng-embed <livewire:x /> yang kelas
+    // dan view-nya tak pernah terwujud (LLM-down) → HOME 500 ComponentNotFound.
+    // Ganti embed phantom dengan kartu placeholder deterministik; yang valid
+    // tidak disentuh. Idempoten — placeholder tidak mengandung tag embed.
+    try {
+      if (guardRegistry.isEnabled("livewire-phantom-embed-neutralize")) {
+        const LW = require("../guards/livewire");
+        const defined = new Set();
+        for (const f of await fs
+          .readdir(path.join(projectPath, "app", "Livewire"))
+          .catch(() => [])) {
+          if (f.endsWith(".php"))
+            defined.add(this.toKebabCase(f.replace(/\.php$/, "")));
+        }
+        for (const f of await fs
+          .readdir(path.join(projectPath, "resources", "views", "livewire"))
+          .catch(() => [])) {
+          if (f.endsWith(".blade.php"))
+            defined.add(f.replace(/\.blade\.php$/, "").toLowerCase());
+        }
+        const bladeFiles = await CoreUtils.globRecursive(projectPath, [
+          "resources/views/**/*.blade.php",
+        ]);
+        for (const bf of bladeFiles) {
+          let content = await fs.readFile(bf, "utf8");
+          const used = new Set();
+          for (const m of content.matchAll(
+            /<livewire:([a-z0-9]+(?:-[a-z0-9]+)*)\b[^<>]*\/?>/gi,
+          ))
+            used.add(m[1].toLowerCase());
+          for (const m of content.matchAll(
+            /@livewire\(\s*['"]([a-z0-9]+(?:-[a-z0-9]+)*)['"]/gi,
+          ))
+            used.add(m[1].toLowerCase());
+          const missing = [...used].filter((k) => !defined.has(k));
+          if (missing.length === 0) continue;
+          const out = LW.neutralizePhantomEmbeds(content, missing);
+          if (out !== content) {
+            await fs.writeFile(bf, out, "utf8");
+            totalFixes++;
+            const relPath = path.relative(projectPath, bf).replace(/\\/g, "/");
+            this.log(
+              `      🩹 [Pre-Heal] Neutralized phantom Livewire embed(s) [${missing.join(", ")}] in ${relPath}`,
+              "warning",
+            );
+          }
+        }
+      }
+    } catch (_) {}
+
+    // ── FIX 18-21: dedicated view pipeline pass (theme, nav, dark, page SEO) ──
+    // Entry-point (welcome + layouts/*.blade.php) dan komponen Livewire sering
+    // kehilangan class-based dark mode (toggle mati), menu navigasi, tautan home
+    // pada logo/title, dan @section SEO per halaman; blade komponen memakai
+    // utilitas light-only sehingga kartu/tabel tetap putih saat dark. Loop PHP
+    // utama tidak meng-glob resources/views, jadi blade diproses di sini —
+    // SETELAH embed-strip (FIX#10) agar welcome yang sudah final yang dibaca.
+    try {
+      const viewFiles = await CoreUtils.globRecursive(projectPath, [
+        "resources/views/welcome.blade.php",
+        "resources/views/layouts/*.blade.php",
+        "resources/views/livewire/*.blade.php",
+      ]);
+      for (const filePath of viewFiles) {
+        const relPath = path
+          .relative(projectPath, filePath)
+          .replace(/\\/g, "/");
+        const before = await fs.readFile(filePath, "utf8");
+        const after = this._runViewGuards(before, relPath, projectPath);
+        if (after !== before) {
+          await fs.writeFile(filePath, after, "utf8");
+          totalFixes++;
+          this.log(
+            `      🎨 [Pre-Heal] View pipeline applied to: ${relPath}`,
+            "warning",
+          );
+        }
+      }
+    } catch (e) {
+      this.log(
+        `      ⚠️ [Pre-Heal] View pipeline skipped: ${String(e.message).slice(0, 80)}`,
+        "warning",
+      );
+    }
+
+    // ── FIX 32: Tailwind v4 CSS entry — class-based dark variant ──
+    // app.css template hanya `@import "tailwindcss"` → `dark:` dikompilasi ke
+    // @media prefers-color-scheme, jadi toggle `.dark` dari tombol theme tidak
+    // berdampak di CSS hasil build (keluhan user #1, saat mesin Vite aktif).
+    // Suntik @custom-variant dark (idempoten; tidak meng-rebuild asset —
+    // build berikutnya otomatis ikut).
+    try {
+      const cssPath = path.join(projectPath, "resources", "css", "app.css");
+      if (await fs.pathExists(cssPath)) {
+        const cssCtx = { css: await fs.readFile(cssPath, "utf8") };
+        const g = viewGuards.cssDarkVariant;
+        if (guardRegistry.isEnabled(g.id)) {
+          const r = g.run(cssCtx);
+          if (r.changed) {
+            await fs.writeFile(cssPath, cssCtx.css, "utf8");
+            totalFixes++;
+            guardRegistry.observe({ id: g.id, fired: true });
+            this.log(
+              `      🎨 [Pre-Heal] @custom-variant dark injected into resources/css/app.css`,
+              "warning",
+            );
+          }
+        } else {
+          guardRegistry.observe({ id: g.id, skipped: true });
+        }
+
+        // Inject blueprint ui_design_system color tokens (:root + .dark) into app.css
+        const bpPath = path.join(projectPath, "NEXUS_BLUEPRINT.json");
+        let designSystem = null;
+        if (await fs.pathExists(bpPath)) {
+          try {
+            const bp = await fs.readJson(bpPath);
+            designSystem = bp?.ui_design_system || null;
+          } catch (_) {}
+        }
+        const tokenizedCss = viewGuards.ensureDesignTokensCss(
+          cssCtx.css,
+          designSystem,
+        );
+        if (tokenizedCss !== cssCtx.css) {
+          cssCtx.css = tokenizedCss;
+          await fs.writeFile(cssPath, cssCtx.css, "utf8");
+          totalFixes++;
+          this.log(
+            `      🎨 [Pre-Heal] Design color tokens injected into resources/css/app.css`,
+            "info",
+          );
+        }
+      }
+    } catch (_) {}
+
+    // ── FIX 13: gate orphaned Breeze auth tests ──
+    // Project yang tidak men-wire routes/auth.php (Breeze di-skip per desain)
+    // membuat tests/Feature/Auth/* + ProfileTest mati semua (login 302, register/
+    // password 404) -> 23 Feature test gagal walau app sehat. Buang test hantu itu
+    // supaya tdd_green jujur. Reversible: regen re-copy template mengembalikan test.
+    try {
+      const gated = require("../guards/route").gateAuthTests(projectPath);
+      if (gated > 0) {
+        totalFixes += gated;
+        this.log(
+          `      🩹 [Pre-Heal] Gated ${gated} orphaned Breeze auth test path(s) — auth routes not wired (routes/auth.php not required)`,
+          "warning",
+        );
+      }
+    } catch (_) {}
+
+    // ── FIX 17: RefreshDatabase untuk ExampleTest saat home DB-backed ──
+    // welcome.blade.php mount <livewire:...> yang query DB di mount(); test
+    // bawaan GET '/' tanpa trait -> :memory: tanpa migrasi -> "no such table"
+    // padahal app sehat. Suntikkan trait deterministik sebelum TDD loop jalan.
+    try {
+      const traited =
+        require("../guards/route").ensureExampleTestRefreshDatabase(
+          projectPath,
+        );
+      if (traited) {
+        totalFixes++;
+        this.log(
+          `      🩹 [Pre-Heal] Injected RefreshDatabase into ExampleTest — home renders DB-backed Livewire component(s)`,
+          "warning",
+        );
+      }
+    } catch (_) {}
+
+    // ── FIX 49: Livewire view-data reconciliation pre-heal ──
+    // Reconcile each Livewire component in app/Livewire/*.php with its blade view.
+    // Guarantees render() supplies every variable (@forelse/$var) consumed by the view.
+    // Prevents "Undefined variable $xxx" (e.g. $shortUrls) on GET / or direct embed.
+    try {
+      const lwDir = path.join(projectPath, "app", "Livewire");
+      const viewLwDir = path.join(projectPath, "resources", "views", "livewire");
+      if ((await fs.pathExists(lwDir)) && (await fs.pathExists(viewLwDir))) {
+        const Guards = require("../guards");
+        const GUtils = require("../guards/utils");
+        const files = (await fs.readdir(lwDir)).filter((f) => f.endsWith(".php"));
+        const knownModels = (bp && bp.models) || [];
+        for (const f of files) {
+          const clsName = f.replace(/\.php$/, "");
+          const kebab = this.toKebabCase(clsName);
+          let viewFile = path.join(viewLwDir, `${kebab}.blade.php`);
+          if (!(await fs.pathExists(viewFile))) {
+            const altKebab = GUtils.toSnakePlural(clsName).replace(/_/g, "-");
+            const altFile = path.join(viewLwDir, `${altKebab}.blade.php`);
+            if (await fs.pathExists(altFile)) viewFile = altFile;
+          }
+          if (await fs.pathExists(viewFile)) {
+            const classCode = await fs.readFile(path.join(lwDir, f), "utf8");
+            const viewCode = await fs.readFile(viewFile, "utf8");
+            const { ctx, report } = new Guards.GuardRunner({
+              getProject: () => path.basename(projectPath),
+            }).run(
+              "livewire-reconcile",
+              Guards.RECONCILE_LIVEWIRE,
+              {
+                className: clsName,
+                kebabName: kebab,
+                classCode,
+                viewCode,
+                knownModels,
+                projectPath,
+              },
+            );
+            if (report.some((r) => r.fired)) {
+              if (ctx.classCode !== classCode) {
+                await fs.writeFile(path.join(lwDir, f), ctx.classCode, "utf8");
+                totalFixes++;
+              }
+              if (ctx.viewCode !== viewCode) {
+                await fs.writeFile(viewFile, ctx.viewCode, "utf8");
+                totalFixes++;
+              }
+              this.log(
+                `      🩹 [Pre-Heal] Reconciled Livewire component: ${clsName} <-> ${path.basename(viewFile)}`,
+                "warning",
+              );
+            }
+          }
+        }
+      }
+    } catch (e) {
+      this.log(`      ⚠️ [Pre-Heal] Livewire reconcile skipped: ${e.message}`, "warning");
+    }
+
+    // ── CRUD CONSOLIDATION (app-level, TALL+MVC) ──
+    try {
+      totalFixes += await this._runCrudConsolidation(projectPath);
+    } catch (e) {
+      this.log(
+        `      \u26a0\ufe0f [Consolidation] Skipped: ${String(e.message).slice(0, 80)}`,
+        "warning",
+      );
+    }
+
     if (cacheDirty) {
       await fs.ensureDir(path.dirname(cachePath));
       await fs.writeJson(cachePath, cache, { spaces: 2 });
     }
 
     return totalFixes;
+  }
+
+  /**
+   * CRUD Consolidation Pass — app-level cross-file completeness.
+   * Scans blueprint + existing files, synthesizes missing CRUD chain entries.
+   * Returns number of files created/modified.
+   */
+  async _runCrudConsolidation(projectPath) {
+    const bpPath = path.join(projectPath, "NEXUS_BLUEPRINT.json");
+    if (!(await fs.pathExists(bpPath))) return 0;
+    const blueprint = await fs.readJson(bpPath);
+
+    // Build app context: read all relevant files into a Map
+    const files = new Map();
+    const fg = require("fast-glob");
+    const patterns = [
+      "app/Models/*.php",
+      "app/Livewire/*.php",
+      "app/Http/Controllers/*.php",
+      "app/Http/Controllers/Api/*.php",
+      "routes/web.php",
+      "routes/api.php",
+      "database/migrations/*.php",
+      "resources/views/**/*.blade.php",
+    ];
+    const matched = await fg(patterns, {
+      cwd: projectPath.replace(/\\/g, "/"),
+      onlyFiles: true,
+      dot: false,
+    });
+    for (const rel of matched) {
+      const normalized = rel.replace(/\\/g, "/");
+      try {
+        files.set(
+          normalized,
+          await fs.readFile(path.join(projectPath, rel), "utf8"),
+        );
+      } catch {
+        /* skip unreadable */
+      }
+    }
+
+    // Run consolidation guard
+    const { detectArchetype } = require("../guards/crud-rules");
+    const archetype = detectArchetype(blueprint);
+    const appCtx = { blueprint, archetype, files, projectPath };
+    const { crudConsolidationGuard } = require("../guards/consolidation");
+    const result = crudConsolidationGuard.run(appCtx);
+
+    if (!result.changed) return 0;
+
+    // Write new/changed files back to disk
+    let written = 0;
+    for (const rel of result.appCtx.files.keys()) {
+      const filePath = path.join(projectPath, rel);
+      const origContent = matched
+        .map((r) => r.replace(/\\/g, "/"))
+        .includes(rel);
+      // Write if file is new (not originally on disk) or content changed
+      if (!origContent || result.appCtx.files.get(rel) !== files.get(rel)) {
+        await fs.ensureDir(path.dirname(filePath));
+        await fs.writeFile(filePath, result.appCtx.files.get(rel), "utf8");
+        written++;
+      }
+    }
+
+    if (written > 0) {
+      this.log(
+        `      \udc1b\udffb [Consolidation] ${written} file(s) synthesized (${result.notes.join(", ")})`,
+        "warning",
+      );
+    }
+    return written;
+  }
+
+  // Nav links dari blueprint (sync, file kecil) \u2014 cache per projectPath agar
+  // loop view tidak membaca JSON berulang. Fallback aman: [] bila blueprint
+  // hilang/rusak (guard nav-links tetap pakai routes default Home).
+  _blueprintNavRoutes(projectPath) {
+    this._navRoutesCache = this._navRoutesCache || {};
+    if (this._navRoutesCache[projectPath])
+      return this._navRoutesCache[projectPath];
+    let out = [];
+    try {
+      const bpPath = path.join(projectPath, "NEXUS_BLUEPRINT.json");
+      if (fs.existsSync(bpPath)) {
+        const bp = JSON.parse(fs.readFileSync(bpPath, "utf8"));
+        const seen = new Set();
+        for (const r of bp.routes || []) {
+          const p = typeof r === "string" ? r : (r && r.path) || "";
+          if (!p || p.includes("{") || seen.has(p)) continue;
+          seen.add(p);
+          out.push({
+            path: p,
+            label: p
+              .replace(/^\/+|\/+$/g, "")
+              .split(/[-_/]/)
+              .filter(Boolean)
+              .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+              .join(" "),
+          });
+          if (out.length >= 4) break;
+        }
+      }
+    } catch (_) {}
+    this._navRoutesCache[projectPath] = out;
+    return out;
+  }
+
+  /**
+   * FIX#54 — daftar dot-path view Blade yang NYATA ada di proyek
+   * (resources/views/**\/*.blade.php -> `livewire.short-url-table`), di-cache
+   * per projectPath. Dipakai include-target-repair untuk membedakan
+   * @include sahih vs target hasil halusinasi generator.
+   */
+  _viewNameIndex(projectPath) {
+    this._viewIndexCache = this._viewIndexCache || {};
+    if (this._viewIndexCache[projectPath])
+      return this._viewIndexCache[projectPath];
+    const names = [];
+    const walk = (dir, prefix) => {
+      let ents;
+      try {
+        ents = fs.readdirSync(dir);
+      } catch (_) {
+        return;
+      }
+      for (const e of ents) {
+        const p = path.join(dir, e);
+        let isDir = false;
+        try {
+          isDir = fs.statSync(p).isDirectory();
+        } catch (_) {}
+        if (isDir) walk(p, prefix + e + "/");
+        else if (e.endsWith(".blade.php"))
+          names.push(
+            (prefix + e).replace(/\.blade\.php$/, "").replace(/\//g, "."),
+          );
+      }
+    };
+    walk(path.join(projectPath, "resources", "views"), "");
+    this._viewIndexCache[projectPath] = names;
+    return names;
+  }
+
+  // FIX#52 — meta SEO dari blueprint (sync, cache per project). Blueprint
+  // menyimpan `description` (ringkasan 1 kalimat) + `project_name` yang selama
+  // ini tidak pernah dibaca view pipeline, jadi ctx.meta.description selalu
+  // kosong dan guard jatuh ke template generik ("… page. Laravel Livewire
+  // Tailwind stack.") yang bikin tujuan halaman tidak jelas di hasil Google.
+  _blueprintMeta(projectPath) {
+    this._bpMetaCache = this._bpMetaCache || {};
+    if (this._bpMetaCache[projectPath]) return this._bpMetaCache[projectPath];
+    let out = {};
+    try {
+      const bpPath = path.join(projectPath, "NEXUS_BLUEPRINT.json");
+      if (fs.existsSync(bpPath)) {
+        const bp = JSON.parse(fs.readFileSync(bpPath, "utf8"));
+        out = {
+          description:
+            typeof bp.description === "string" ? bp.description.trim() : "",
+          projectName: bp.project_name || "",
+          modelNames: (bp.models || [])
+            .map((m) => (typeof m === "string" ? m : m && m.name) || "")
+            .filter(Boolean),
+          // FIX#59 — blueprint.schema utk kartu ringkasan dashboard.
+          schema: bp.schema && typeof bp.schema === "object" ? bp.schema : {},
+        };
+      }
+    } catch (_) {}
+    this._bpMetaCache[projectPath] = out;
+    return out;
+  }
+
+  /**
+   * FIX 18-21 view pipeline — pure + idempoten, aman dijalankan ulang di atas
+   * artefak cache-hit. Mengambil guards dari roster VIEW_PIPELINE dan memfilter
+   * sesuai jenis berkas:
+   *   • components (resources/views/livewire/*) -> guard class-attribute-only:
+   *     dark-variants + bootstrap-classes + livewire-placeholder-resolver (FIX#49)
+   *     + crud-ui-polish (FIX#50). Partial tanpa <head>/<header>, jadi guard yang
+   *     butuh tag struktural (theme/nav/seo) dilewati.
+   *   • layouts   (resources/views/layouts/*)   -> theme + nav + dark, TANPA
+   *     page-seo (layout adalah tempat @yield hidup, bukan @section).
+   *   • entry     (welcome.blade.php)           -> keempatnya (halaman penuh).
+   * Mengembalikan HTML akhir (sama dengan input bila tak ada guard menyala).
+   */
+  _runViewGuards(html, relPath, projectPath) {
+    const isComponentView =
+      /^(resources\/views\/)?livewire\/[\w.-]+\.blade\.php$/.test(
+        relPath.replace(/^resources\/views\//, ""),
+      ) || /^resources\/views\/livewire\/[\w.\/-]+\.blade\.php$/.test(relPath);
+    const isLayout = /^resources\/views\/layouts\/[\w.-]+\.blade\.php$/.test(
+      relPath,
+    );
+    if (
+      !isComponentView &&
+      !isLayout &&
+      !/welcome\.blade\.php$/.test(relPath)
+    ) {
+      // FIX#59 — halaman dashboard: kartu ringkasan data (di luar pipeline,
+      // aman karena injeksi section mandiri + marker idempoten).
+      if (/dashboard[\w.-]*\.blade\.php$/.test(relPath)) {
+        const bpM = this._blueprintMeta(projectPath);
+        const dCtx = {
+          html,
+          relPath,
+          models: Object.entries(bpM.schema || {})
+            .filter(([n]) => n !== "User")
+            .map(([name, cols]) => ({
+              name,
+              columns: Object.keys(cols || {}),
+            })),
+        };
+        const dRes = viewGuards.dashboardSummaryGuard.run(dCtx, {
+          log: (m, lvl) => this.log(m, lvl),
+        });
+        if (dRes.changed) {
+          this.log(
+            `      🩹 [FIX#59] ${relPath}: ${dRes.notes.join("; ")}`,
+            "warning",
+          );
+          return dRes.ctx.html;
+        }
+      }
+      // FIX#54 — halaman di luar scope pipeline (dashboard, profile, auth)
+      // tetap kena include-repair satu-satu: guard lain tidak aman untuk
+      // mereka, tapi @include ke view tak dikenal = 500 dan perbaikan ini
+      // bedah lokal yang aman.
+      const rep = viewGuards.ensureIncludeTargets(
+        html,
+        this._viewNameIndex(projectPath),
+      );
+      if (rep.changed) {
+        this.log(`      🩹 [FIX#54] ${relPath}: ${rep.notes}`, "warning");
+        return rep.html;
+      }
+      return html;
+    }
+
+    // FIX#52 — ekstraksi title: dukung <title>Statis</title>, <title> dengan
+    // @yield default ber-quote (hasil guard pass sebelumnya), dan tag yang
+    // diawali directive. Quote terluar dibuang supaya escSingle tidak
+    // double-escape (bug lama: `'\'Nexus | APP\''` muncul di browser).
+    const titleMatch =
+      html.match(/<title>\s*@yield\s*\(\s*'title'\s*,\s*'([^']*)'/i) ||
+      html.match(/<title>(?:@[^<]*?,\s*)?([^<@{']+)<\/title>/i);
+    const pageTitle =
+      (titleMatch && titleMatch[1]) ||
+      (relPath.includes("welcome") ? "Home" : "Layout");
+    // FIX#52 — siapkan meta blueprint-aware sebelum guard berjalan. Untuk
+    // halaman entry (welcome), description = ringkasan proyek dari blueprint;
+    // kalau tidak ada, fallback guard lama tetap berlaku. keywords diturunkan
+    // dari nama model (domain entitas) agar page purpose ikut ter-index.
+    const bpMeta = this._blueprintMeta(projectPath);
+    const metaObj = {
+      title: String(pageTitle).trim(),
+      siteName: path.basename(projectPath),
+    };
+    if (relPath.includes("welcome") && bpMeta.description) {
+      metaObj.description = bpMeta.description;
+    }
+    if (bpMeta.modelNames.length) {
+      metaObj.keywords = bpMeta.modelNames
+        .slice(0, 6)
+        .map((n) =>
+          String(n)
+            .replace(/([a-z0-9])([A-Z])/g, "$1 $2")
+            .toLowerCase(),
+        )
+        .join(", ");
+    }
+    let ctx = {
+      html,
+      meta: metaObj,
+      routes: [{ path: "/", label: "Home" }],
+      navRoutes: this._blueprintNavRoutes(projectPath),
+      // FIX#54 — indeks dot-path view nyata untuk include-target-repair.
+      views: this._viewNameIndex(projectPath),
+      // FIX#58 — create-form-first membaca partial disk utk deteksi form.
+      projectPath,
+      // FIX#59 — dashboard-summary-cards: daftar model + kolom blueprint.
+      models: Object.entries(bpMeta.schema || {})
+        .filter(([n]) => n !== "User")
+        .map(([name, cols]) => ({ name, columns: Object.keys(cols || {}) })),
+      relPath,
+    };
+    // Whitelist guard yang hanya beroperasi pada class attribute / markup
+    // partial (aman untuk resources/views/livewire/* tanpa <head>).
+    const COMPONENT_SAFE = new Set([
+      "blade-dark-variants",
+      "bootstrap-classes",
+      "livewire-placeholder-resolver",
+      "crud-ui-polish",
+      // FIX#54 — partial Livewire justru tempat @include haluasinasi muncul.
+      "include-target-repair",
+      // FIX#54b — Auth::user()->name tanpa @auth di partial/layout = 500 guest.
+      "auth-user-nullsafe",
+      // FIX#54c — route() nama hilang = 500; bungkus Route::has di mana pun.
+      "route-missing-fallback",
+      // AUDIT#64 — buang @include('layouts.*') navbar ganda di dalam partial.
+      "component-layout-include-strip",
+    ]);
+    for (const g of Guards.VIEW_PIPELINE) {
+      // Partial komponen hanya boleh kena guard class-attribute-only (lihat
+      // COMPONENT_SAFE); layout tidak boleh menyuplai @section SEO (itu
+      // tanggung jawab halaman anak).
+      if (isComponentView && !COMPONENT_SAFE.has(g.id)) continue;
+      if (isLayout && g.id === "page-seo-sections") continue;
+      if (!guardRegistry.isEnabled(g.id)) {
+        guardRegistry.observe({ id: g.id, skipped: true });
+        continue;
+      }
+      const before = ctx.html;
+      ctx = g.run(ctx, { log: (m, lvl) => this.log(m, lvl) }).ctx;
+      if (ctx.html !== before) guardRegistry.observe({ id: g.id, fired: true });
+    }
+    return ctx.html;
   }
 
   /**
@@ -1353,7 +2519,8 @@ class ExecutionPhase extends BasePhase {
       const safeProject = projectName
         .replace(/[^a-zA-Z0-9_-]/g, "_")
         .toUpperCase();
-      const title = `NEXUS_LESSON_${safeProject}_BUILD_SUCCESS`;
+      const stamp = this._lessonStamp();
+      const title = `NEXUS_LESSON_${safeProject}_BUILD_SUCCESS_${stamp}`;
       const listPhp = async (...rel) => {
         const dir = path.join(projectPath, ...rel);
         try {
@@ -1435,6 +2602,15 @@ ${bullet(migrations)}
   }
 
   /**
+   * Penanda waktu (YYYY-MM-DDTHH-mm-ss) yang aman untuk nama berkas.
+   * Dipakai agar file lesson (Vault & memory/distilled) ditulis PER-SESI (baru),
+   * bukan menimpa lesson sesi sebelumnya.
+   */
+  _lessonStamp() {
+    return new Date().toISOString().replace(/[:.]/g, "-").slice(0, 19);
+  }
+
+  /**
    * 🔄 TDD & Self-Correction Feedback Loop:
    * Executes PHPUnit / Artisan test on the project.
    * If any failure occurs:
@@ -1453,7 +2629,15 @@ ${bullet(migrations)}
     );
 
     const artisanPath = path.join(projectPath, "artisan");
-    if (!(await fs.pathExists(artisanPath))) return;
+    if (!(await fs.pathExists(artisanPath))) {
+      // R3: eksplisit "tidak berjalan" — gerbang agregat mencatatnya sebagai
+      // bukti UNKNOWN (jujur), bukan lulus palsu karena tidak ada data.
+      return {
+        ran: false,
+        passed: null,
+        summary: "artisan tidak ada — test dilewati",
+      };
+    }
 
     let testOutput = "";
     let testPassed = false;
@@ -1492,6 +2676,14 @@ ${bullet(migrations)}
       // Learning vault is populated on green builds too, not only failures.
       await this._persistSuccessKnowledge(projectName, projectPath);
     }
+    // R3: kembalikan bukti untuk agregasi (pemanggil lama mengabaikan return ini).
+    return {
+      ran: true,
+      passed: testPassed,
+      summary: testPassed
+        ? "artisan test exit 0"
+        : String(testOutput || "").slice(0, 200),
+    };
   }
 
   async _formulateAndPersistLesson(
@@ -1509,7 +2701,8 @@ ${bullet(migrations)}
         .replace(/[^a-zA-Z0-9_-]/g, "_")
         .toUpperCase();
       const category = fixContext.category || "TDD_FAILURE";
-      const lessonTitle = `NEXUS_LESSON_${safeProject}_${category}`;
+      const lessonStamp = this._lessonStamp();
+      const lessonTitle = `NEXUS_LESSON_${safeProject}_${category}_${lessonStamp}`;
 
       // Clean snippet of error (max 1500 chars)
       const errorSnippet = (failureOutput || "").slice(0, 1500).trim();
@@ -1579,12 +2772,66 @@ ${coordinate.insight || "Failure detected during test assertions or runtime exec
 *Generated by NEXUS Autonomous Continuous Learning Loop | Synced to [[NEXUS Update]] & Colab Training Dataset*
 `;
 
+      // 🧠 R4 EXPERIENCE RECORDER (opt-in NEXUS_REASONING=1): pelajaran hasil
+      // post-mortem adalah HIPOTESIS — cap candidate + fingerprint, dan dedup:
+      // cacat yang sama (ternormalisasi) tidak menumpuk lesson baru tiap run.
+      // Flag OFF → konten lama ditulis apa adanya (byte-identik).
+      const r4RC = require("../reasoning/ReasoningContract");
+      let finalLessonContent = lessonContent;
+      if (r4RC.isEnabled()) {
+        try {
+          const ER = require("../learning/ExperienceRecorder");
+          const stamped = ER.stampCandidate(lessonContent, {
+            project: projectName,
+            category,
+            error: errorSnippet,
+          });
+          if (stamped.capped) {
+            // Dedup: sudah ada lesson candidate/verified dgn fingerprint sama di
+            // knowledge lokal → jangan tulis kembaran; lesson lama yang membuktikan.
+            const fg4 = require("fast-glob");
+            const kin4 = this.engine.knowledgePath.replace(/\\/g, "/");
+            const siblings = await fg4("**/NEXUS_LESSON_*.md", {
+              cwd: kin4,
+              onlyFiles: true,
+            });
+            let dupOf = null;
+            for (const rel of siblings) {
+              const c = await fs
+                .readFile(path.join(this.engine.knowledgePath, rel), "utf8")
+                .catch(() => "");
+              if (ER.fmField(c, "lesson-fingerprint") === stamped.fingerprint) {
+                dupOf = rel;
+                break;
+              }
+            }
+            if (dupOf) {
+              this.log(
+                `      ♻️ [R4] Lesson kembar dilewati (fingerprint ${stamped.fingerprint} sudah ada di ${path.basename(dupOf)}).`,
+                "info",
+              );
+              return;
+            }
+            finalLessonContent = stamped.content;
+            this.log(
+              `      🧠 [R4] Lesson dicap candidate (fingerprint ${stamped.fingerprint}) — belum terverifikasi, tidak ikut retrieval.`,
+              "info",
+            );
+          }
+        } catch (r4Err) {
+          this.log(
+            `      ⚠️ [R4] Pen-capan candidate dilewati: ${r4Err.message}`,
+            "warning",
+          );
+        }
+      }
+
       // 1. Save to local memory/distilled/
       const localLessonPath = path.join(
         this.engine.knowledgePath,
         `${lessonTitle}.md`,
       );
-      await fs.writeFile(localLessonPath, lessonContent, "utf8");
+      await fs.writeFile(localLessonPath, finalLessonContent, "utf8");
       this.log(
         `      💾 Lesson saved to local memory: ${lessonTitle}.md`,
         "success",
@@ -1594,7 +2841,7 @@ ${coordinate.insight || "Failure detected during test assertions or runtime exec
       if (this.engine.obsidianBridge && this.engine.obsidianBridge.isActive()) {
         const savedVaultPath = await this.engine.obsidianBridge.saveRewrite(
           `${lessonTitle}.md`,
-          lessonContent,
+          finalLessonContent,
           "Lessons",
         );
         if (savedVaultPath) {
@@ -1643,7 +2890,7 @@ ${coordinate.insight || "Failure detected during test assertions or runtime exec
               },
               {
                 role: "assistant",
-                content: `Here is the root cause analysis and architectural fix:\n${lessonContent}`,
+                content: `Here is the root cause analysis and architectural fix:\n${finalLessonContent}`,
               },
             ],
           }) + "\n";

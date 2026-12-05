@@ -1,10 +1,10 @@
-> **VERSION**: v1 | **Last Updated**: 28/05/2026
+> **VERSION**: v2 | **Last Updated**: 18/10/2026
 
 
 # 🎓 Specialist Audit: UX-ENGINEER
 **Focus**: User Experience & Estetika
 **Agent**: ux-engineer
-**Standard**: [Educational Audit Protocol](../../skill/internal/educational-audit.md)
+**Standard**: Educational Audit Protocol
 
 ---
 

@@ -1,19 +1,21 @@
+> **VERSION**: v1 | **Last Updated**: 18/10/2026
 
-# 🎓 Specialist Audit: SEO-PERFORMANCE-SPECIALIST
+
+# 🎓 Specialist [Audit](../../distilled/ui-ux/NEXUS_AUDIT.MD): [SEO-PERFORMANCE-SPECIALIST](../../distilled/ui-ux/NEXUS_SEO-PERFORMANCE-SPECIALIST.MD)
 **Focus**: Performa & SEO
-**Agent**: seo-performance-specialist
-**Standard**: [Educational Audit Protocol](../../skill/internal/educational-audit.md)
+**[Agent](../../distilled/database/NEXUS_AGENT.MD)**: [seo-performance-specialist](../../distilled/ui-ux/NEXUS_SEO-PERFORMANCE-SPECIALIST.MD)
+**Standard**: Educational [Audit](../../distilled/ui-ux/NEXUS_AUDIT.MD) Protocol
 
 ---
 
 ## 🔍 Findings & Developer Insights (Protokol ADIK SIMBA)
 
 
-### [INFO] Audit completed by seo-performance-specialist for Performa & SEO.
-- **📦 Apa**: Audit completed by seo-performance-specialist for Performa & SEO.
+### [INFO] [Audit](../../distilled/ui-ux/NEXUS_AUDIT.MD) completed by [seo-performance-specialist](../../distilled/ui-ux/NEXUS_SEO-PERFORMANCE-SPECIALIST.MD) for Performa & SEO.
+- **📦 Apa**: [Audit](../../distilled/ui-ux/NEXUS_AUDIT.MD) completed by [seo-performance-specialist](../../distilled/ui-ux/NEXUS_SEO-PERFORMANCE-SPECIALIST.MD) for Performa & SEO.
 - **📍 Di mana**: `project`
-- **🕒 Kapan**: Terdeteksi pada siklus audit AUDIT-1778411549826
-- **👤 Siapa**: Agent **seo-performance-specialist**
+- **🕒 Kapan**: Terdeteksi pada siklus [audit](../../distilled/ui-ux/NEXUS_AUDIT.MD) AUDIT-1778411549826
+- **👤 Siapa**: [Agent](../../distilled/database/NEXUS_AGENT.MD) **[seo-performance-specialist](../../distilled/ui-ux/NEXUS_SEO-PERFORMANCE-SPECIALIST.MD)**
 - **🧐 Mengapa**: [Penjelasan mengapa ini menjadi temuan dan dampaknya terhadap sistem]
 - **🛠️ Bagaimana**: [Instruksi sistematis untuk memperbaiki temuan ini]
 - **🛡️ Nexus Standard**: [Dokumentasi HUB Relevan]
@@ -22,7 +24,7 @@
 ---
 
 ## 🚀 Saran Strategis & Penambahan Fitur
-> Berdasarkan profil Agent **seo-performance-specialist**, berikut adalah saran peningkatan untuk proyek ini:
+> Berdasarkan profil [Agent](../../distilled/database/NEXUS_AGENT.MD) **[seo-performance-specialist](../../distilled/ui-ux/NEXUS_SEO-PERFORMANCE-SPECIALIST.MD)**, berikut adalah saran peningkatan untuk proyek ini:
 
 1. **Optimasi Performa**: [Saran otomatis berdasarkan profil seo-performance-specialist]
 2. **Penambahan Fitur**: [Saran fitur baru yang relevan dengan fokus Performa & SEO]

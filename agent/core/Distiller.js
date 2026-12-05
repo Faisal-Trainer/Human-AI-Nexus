@@ -830,8 +830,6 @@ ${oldContent.trim()}
     // Sort by keyword length descending (longer matches first = more specific)
     compiledKeywords.sort((a, b) => b.keyword.length - a.keyword.length);
 
-    let totalLinked = 0;
-
     for (const file of files) {
       const fileRel = file.replace(/\\/g, "/");
       if (isSkipLinkPath(fileRel)) continue;
@@ -897,7 +895,6 @@ ${oldContent.trim()}
       if (modified) {
         await this.updateVersionHeader(filePath, content);
         console.log(`   🔗 Linked: ${file} ➔ modules`);
-        totalLinked++;
       }
       cache[file] = Date.now();
     }

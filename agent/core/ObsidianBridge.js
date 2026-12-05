@@ -19,13 +19,36 @@ const fg = require("fast-glob");
 class ObsidianBridge {
   constructor(rootPath) {
     this.rootPath = rootPath;
-    this.configPath = path.join(rootPath, ".nexus-vault.json");
+    this.configPath = this._locateConfig();
     this.enabled = false;
     this.vaultPath = null;
     this.readSources = {};
     this.syncBack = false;
 
     this._loadConfig();
+  }
+
+  /**
+   * Cari .nexus-vault.json naik ke folder induk (maks 8 level).
+   * Engine sandbox berjalan dengan rootPath = tests/sandboxes/<proj> yang
+   * tidak punya config sendiri — tanpa pewarisan ini, write-back lesson ke
+   * Vault mati diam-diam (isActive() false → saveRewrite return null).
+   * Engine root tetap memakai config sendiri bila ada.
+   */
+  _locateConfig() {
+    let dir = path.resolve(this.rootPath);
+    for (let i = 0; i < 8; i++) {
+      const candidate = path.join(dir, ".nexus-vault.json");
+      try {
+        if (fs.pathExistsSync(candidate)) return candidate;
+      } catch (_) {
+        /* lanjut naik */
+      }
+      const parent = path.dirname(dir);
+      if (parent === dir) break;
+      dir = parent;
+    }
+    return path.join(this.rootPath, ".nexus-vault.json"); // fallback perilaku lama
   }
 
   /**

@@ -1,0 +1,28 @@
+{
+  "criteria": [
+    {
+      "name": "migration_fresh_seeded",
+      "passed": true,
+      "evidence_ref": "ok:php artisan migrate:fresh --force --seed"
+    },
+    {
+      "name": "route_smoke",
+      "passed": true,
+      "evidence_ref": "ok:php artisan route:list"
+    },
+    {
+      "name": "log_clean",
+      "passed": true,
+      "evidence_ref": "ok:storage/logs/laravel.log"
+    },
+    {
+      "name": "tdd_green",
+      "passed": true,
+      "evidence_ref": "ok:artisan test exit 0"
+    }
+  ],
+  "next_action": "done",
+  "task_id": "inventory-dashboard.final",
+  "status": "passed",
+  "_savedAt": "2026-10-30T16:46:17.330Z"
+}

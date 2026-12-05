@@ -1,0 +1,198 @@
+{
+  "hypotheses": [
+    {
+      "id": "hyp-001",
+      "statement": "Blueprint 'realtime-notification-center' lolos guard deterministik",
+      "evidence": [
+        "blueprint:realtime-notification-center",
+        "blueprint_score:92"
+      ],
+      "status": "supported"
+    }
+  ],
+  "information_gaps": [],
+  "verification_plan": [
+    "validator.validate(blueprint)",
+    "blueprint_score >= MIN_BLUEPRINT_SCORE"
+  ],
+  "task_id": "realtime-notification-center",
+  "problem_summary": "# realtime-notification-center\n\nSection 4: Realtime & Livewire Intensive - Laravel TALL Stack Sandbox.\nTags: realtime, livewire, websocket, phase-2\n\n## Domain Context\nPrimary domain (derived from name): **realtime notification center**.\nInfer the concrete business entity/entities this app manages fr",
+  "strategies": [
+    {
+      "id": "strategy-001",
+      "description": "generate-blueprint + schema-guard + score-gate",
+      "expected_outcome": "NEXUS_BLUEPRINT.json tervalidasi siap scaffolding",
+      "risk": "low"
+    }
+  ],
+  "selected_strategy": "strategy-001",
+  "artifact_type": "blueprint",
+  "artifact": {
+    "project_name": "realtime-notification-center",
+    "description": "Realtime notification center for user's notifications and alerts",
+    "models": [
+      "User",
+      "Notification",
+      "Expense",
+      "BudgetCategory"
+    ],
+    "schema": {
+      "User": {
+        "name": "string",
+        "email": "string:unique",
+        "password": "text",
+        "role": "string:default(user)"
+      },
+      "Notification": {
+        "title": "string",
+        "body": "text",
+        "read_at": "datetime",
+        "channel": "string",
+        "user_id": "foreignId:constrained"
+      },
+      "Expense": {
+        "amount": "decimal:8,2",
+        "spent_at": "date",
+        "category_id": "foreignId",
+        "receipt_path": "string"
+      },
+      "BudgetCategory": {
+        "name": "string",
+        "monthly_limit": "decimal",
+        "color": "string",
+        "created_at": "datetime"
+      }
+    },
+    "migrations": [
+      "create_users_table",
+      "create_notifications_table",
+      "create_expenses_table",
+      "create_budget_categories_table"
+    ],
+    "routes": [
+      "/dashboard",
+      "/notifications",
+      "/notifications/create",
+      "/notifications/{id}"
+    ],
+    "livewire_components": [
+      "notification-table",
+      "notification-form"
+    ],
+    "seeders": [
+      "UserSeeder",
+      "NotificationSeeder",
+      "ExpenseSeeder",
+      "BudgetCategorySeeder"
+    ],
+    "factories": [
+      "UserFactory",
+      "NotificationFactory",
+      "ExpenseFactory",
+      "BudgetCategoryFactory"
+    ],
+    "pivot_tables": [],
+    "middleware": [
+      "auth",
+      "verified",
+      "throttle:60,1"
+    ],
+    "relationships": [
+      {
+        "model": "User",
+        "type": "hasMany",
+        "target": "Notification"
+      },
+      {
+        "model": "User",
+        "type": "hasMany",
+        "target": "Expense"
+      },
+      {
+        "model": "Expense",
+        "type": "belongsTo",
+        "target": "User"
+      },
+      {
+        "model": "User",
+        "type": "hasMany",
+        "target": "BudgetCategory"
+      },
+      {
+        "model": "BudgetCategory",
+        "type": "belongsTo",
+        "target": "User"
+      }
+    ],
+    "api_endpoints": [
+      {
+        "method": "GET",
+        "path": "/api/v1/notifications",
+        "controller": "NotificationController@index",
+        "middleware": [
+          "auth:sanctum"
+        ]
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/notifications",
+        "controller": "NotificationController@store",
+        "middleware": [
+          "auth:sanctum"
+        ]
+      }
+    ],
+    "security_policies": {
+      "roles": [
+        "admin",
+        "user"
+      ],
+      "permissions": [
+        "manage-notifications",
+        "view-dashboard"
+      ],
+      "rate_limiting": {
+        "api": "60,1",
+        "auth": "5,1"
+      },
+      "middleware_map": {
+        "/admin/*": [
+          "auth",
+          "role:admin"
+        ],
+        "/dashboard": [
+          "auth",
+          "verified"
+        ]
+      }
+    },
+    "async_jobs": [
+      {
+        "name": "ProcessNotificationTask",
+        "queue": "default",
+        "retry": 3,
+        "backoff": 60
+      }
+    ],
+    "ui_design_system": {
+      "color_palette": {
+        "primary": "#4f46e5",
+        "secondary": "#64748b",
+        "accent": "#f59e0b",
+        "background": "#f8fafc",
+        "surface": "#ffffff"
+      },
+      "typography": {
+        "heading_font": "Inter",
+        "body_font": "Inter",
+        "scale": "1.25"
+      },
+      "layout": "sidebar-main",
+      "theme": "light",
+      "component_style": "rounded-2xl shadow-sm border border-slate-200"
+    },
+    "_readmeHash": "94d3a8ca19e90fa867653385493b47d4"
+  },
+  "_attempts": 1,
+  "_savedAt": "2026-10-29T07:58:15.057Z"
+}

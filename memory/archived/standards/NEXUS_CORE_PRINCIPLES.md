@@ -1,4 +1,7 @@
 # 🛡️ NEXUS CORE PRINCIPLES (Distilled from Golden Standard)
+> **VERSION**: v1 | **Last Updated**: 18/10/2026
+
+
 
 Dokumen ini adalah kristalisasi dari nilai-nilai inti yang ditemukan dalam proyek tersukses (Golden Projects) di ekosistem Human-AI Nexus.
 
@@ -34,3 +37,10 @@ Dokumentasi bukan sekadar catatan, melainkan **blueprint wajib**.
 
 ---
 > **METADATA (NEXUS SEMANTIC TAGS)**: [security, performance, ui-ux, database, tdd, nexus_institutionalized]
+
+<!-- NEXUS_RELATED_START -->
+## 🕸️ Related Knowledge (Auto-Linked)
+- [CONTRACTS](NEXUS_CONTRACTS.MD) `5 tags`
+- [DATABASE_STANDARDS](NEXUS_DATABASE_STANDARDS.md) `5 tags`
+- [LIVEWIRE_STANDARDS](NEXUS_LIVEWIRE_STANDARDS.MD) `5 tags`
+<!-- NEXUS_RELATED_END -->

@@ -1,0 +1,13 @@
+{"at":"2026-11-08T07:40:33.338Z","project":"bookmark-manager","topic":"profile.edit","kind":"undefined-route"}
+{"at":"2026-11-08T07:40:33.338Z","project":"bookmark-manager","topic":"bookmark-detail::selectedBookmark","kind":"wire-missing"}
+{"at":"2026-11-08T07:40:33.338Z","project":"bookmark-manager","topic":"profile.destroy","kind":"undefined-route"}
+{"at":"2026-11-08T07:40:33.338Z","project":"bookmark-manager","topic":"profile.update","kind":"undefined-route"}
+{"at":"2026-11-25T09:48:47.376Z","project":"toko-online-lengkap","topic":"Class \"App\\Http\\Controllers\\Api\\ProductC@log","kind":"runtime-error"}
+{"at":"2026-12-02T05:58:01.817Z","project":"expense-tracker","topic":"profile.edit","kind":"undefined-route"}
+{"at":"2026-12-02T05:58:01.817Z","project":"expense-tracker","topic":"profile.destroy","kind":"undefined-route"}
+{"at":"2026-12-02T05:58:01.817Z","project":"expense-tracker","topic":"profile.update","kind":"undefined-route"}
+{"at":"2026-12-02T07:30:32.115Z","project":"toko-online-lengkap","topic":"ViewException@storage/framework/views/2b8490e0bc8f7f8cc55706c8ef351772.php:22","kind":"runtime-error"}
+{"at":"2026-12-02T07:30:32.115Z","project":"toko-online-lengkap","topic":"profile.edit","kind":"undefined-route"}
+{"at":"2026-12-02T07:30:32.115Z","project":"toko-online-lengkap","topic":"review-detail","kind":"missing-component"}
+{"at":"2026-12-02T07:30:32.115Z","project":"toko-online-lengkap","topic":"profile.destroy","kind":"undefined-route"}
+{"at":"2026-12-02T07:30:32.115Z","project":"toko-online-lengkap","topic":"profile.update","kind":"undefined-route"}

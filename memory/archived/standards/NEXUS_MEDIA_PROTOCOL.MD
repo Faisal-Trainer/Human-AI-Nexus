@@ -1,4 +1,7 @@
 # 🖼️ MEDIA HANDLING PROTOCOL
+> **VERSION**: v1 | **Last Updated**: 18/10/2026
+
+
 
 ## 1. Image Strategy
 - **Format**: Prefer **WebP** for all web-based visual assets due to superior compression.
@@ -38,3 +41,10 @@
 
 ---
 > **METADATA (NEXUS SEMANTIC TAGS)**: [performance, database, nexus_institutionalized]
+
+<!-- NEXUS_RELATED_START -->
+## 🕸️ Related Knowledge (Auto-Linked)
+- [CORE_PRINCIPLES](NEXUS_CORE_PRINCIPLES.md) `3 tags`
+- [DATABASE_STANDARDS](NEXUS_DATABASE_STANDARDS.md) `3 tags`
+- [LIVEWIRE_STANDARDS](NEXUS_LIVEWIRE_STANDARDS.MD) `3 tags`
+<!-- NEXUS_RELATED_END -->

@@ -1,4 +1,4 @@
-> **VERSION**: v1 | **Last Updated**: 27/05/2026
+> **VERSION**: v3 | **Last Updated**: 18/10/2026
 
 
 
@@ -31,7 +31,7 @@ on Graphics, 34(4):139:1–139:11, 2015.
 Adversarial Networks.arXiv preprint arXiv: . . ., pages 1–9,
 
 #### 🔗 Traceability:
-- [Source Context](NEXUS_CHO_PALETTENET_IMAGE_RECOLORIZATION_CVPR_2017_PAPER.MD)
-- [Related Standards](NEXUS_CORE_PRINCIPLES.md)
+- [Source Context](../../distilled/performance/NEXUS_CHO_PALETTENET_IMAGE_RECOLORIZATION_CVPR_2017_PAPER.MD)
+- [Related Standards](../standards/NEXUS_CORE_PRINCIPLES.md)
 
 ---

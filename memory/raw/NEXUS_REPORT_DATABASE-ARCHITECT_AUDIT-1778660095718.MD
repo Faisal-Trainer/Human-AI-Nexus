@@ -1,8 +1,10 @@
+> **VERSION**: v1 | **Last Updated**: 18/10/2026
+
 
 # 🎓 Specialist Audit: DATABASE-ARCHITECT
 **Focus**: Arsitektur Data
 **Agent**: database-architect
-**Standard**: [Educational Audit Protocol](../../skill/internal/educational-audit.md)
+**Standard**: Educational Audit Protocol
 
 ---
 

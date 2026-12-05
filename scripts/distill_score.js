@@ -96,9 +96,8 @@ async function main(runPipeline) {
       if (!nameToRacks.has(base)) nameToRacks.set(base, new Set());
       nameToRacks.get(base).add(rack);
     }
-    let stm;
     STACK_RE.lastIndex = 0;
-    while ((stm = STACK_RE.exec(content)) !== null) stackTails++;
+    while (STACK_RE.exec(content) !== null) stackTails++;
 
     if (/METADATA \(NEXUS SEMANTIC TAGS\)/.test(content)) tagged++;
     if (content.includes("<!-- NEXUS_RELATED_START -->")) relatedBlocks++;

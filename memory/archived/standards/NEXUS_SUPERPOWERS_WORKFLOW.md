@@ -1,4 +1,7 @@
 # ⚡ NEXUS SUPERPOWERS WORKFLOW (Institutional Memory)
+> **VERSION**: v1 | **Last Updated**: 18/10/2026
+
+
 
 Dokumen ini mengadopsi prinsip **Superpowers** untuk menjamin kedisiplinan tingkat tinggi dalam pengembangan perangkat lunak.
 
@@ -26,3 +29,10 @@ Gunakan checkpoint manusia pada titik-titik kritis:
 
 ---
 > **METADATA (NEXUS SEMANTIC TAGS)**: [ui-ux, tdd, vcs, nexus_institutionalized]
+
+<!-- NEXUS_RELATED_START -->
+## 🕸️ Related Knowledge (Auto-Linked)
+- [COLLABORATION_CONTRACT](NEXUS_COLLABORATION_CONTRACT.MD) `4 tags`
+- [CORE_PRINCIPLES](NEXUS_CORE_PRINCIPLES.md) `3 tags`
+- [ZERO_FLAWS_STANDARDS](NEXUS_ZERO_FLAWS_STANDARDS.MD) `3 tags`
+<!-- NEXUS_RELATED_END -->

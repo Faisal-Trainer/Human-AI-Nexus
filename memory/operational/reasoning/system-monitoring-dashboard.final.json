@@ -1,0 +1,30 @@
+{
+  "criteria": [
+    {
+      "name": "migration_fresh_seeded",
+      "passed": false,
+      "evidence_ref": "failed:php artisan migrate:fresh --force --seed"
+    },
+    {
+      "name": "route_smoke",
+      "passed": false,
+      "evidence_ref": "failed:php artisan route:list"
+    },
+    {
+      "name": "log_clean",
+      "passed": false,
+      "evidence_ref": "failed:storage/logs/laravel.log"
+    },
+    {
+      "name": "tdd_green",
+      "passed": false,
+      "evidence_ref": "failed:\r\n  \u001b[41;1m Symfony\\Component\\ErrorHandler\\Error\\FatalError \u001b[49;22m\r\n\r\n\u001b[39;1m  Trait \"Livewire\\WithEncryption\" not fou"
+    }
+  ],
+  "failure_kind": "migration",
+  "next_action": "stop",
+  "task_id": "system-monitoring-dashboard.final",
+  "status": "failed",
+  "failure_summary": "Bukti agregat: gagal=migration_fresh_seeded,route_smoke,log_clean,tdd_green tanpa bukti=-",
+  "_savedAt": "2026-10-30T16:23:47.004Z"
+}

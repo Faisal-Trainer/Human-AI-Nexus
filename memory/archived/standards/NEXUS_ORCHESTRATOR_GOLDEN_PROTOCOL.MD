@@ -1,4 +1,7 @@
 # 🛡️ ORCHESTRATOR GOLDEN PROTOCOL
+> **VERSION**: v1 | **Last Updated**: 18/10/2026
+
+
 
 **Tujuan**: Menjadikan folder `golden/` sebagai pusat kebenaran (Source of Truth) dinamis untuk seluruh operasi Nexus.
 
@@ -19,3 +22,10 @@
 
 ---
 > **METADATA (NEXUS SEMANTIC TAGS)**: [ui-ux, nexus_institutionalized]
+
+<!-- NEXUS_RELATED_START -->
+## 🕸️ Related Knowledge (Auto-Linked)
+- [COLLABORATION_CONTRACT](NEXUS_COLLABORATION_CONTRACT.MD) `2 tags`
+- [CORE_PRINCIPLES](NEXUS_CORE_PRINCIPLES.md) `2 tags`
+- [DATABASE_STANDARDS](NEXUS_DATABASE_STANDARDS.md) `2 tags`
+<!-- NEXUS_RELATED_END -->

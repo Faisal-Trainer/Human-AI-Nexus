@@ -1,4 +1,7 @@
 # 🛠 ALGORITMA INTEGRASI: Human-AI Nexus (Automated Engine Version)
+> **VERSION**: v10 | **Last Updated**: 18/10/2026
+
+
 
 Dokumen ini adalah **Sumber Kebenaran (Source of Truth)** untuk logika orkestrasi yang dijalankan oleh `NexusEngine`. Seluruh instruksi di sini diimplementasikan ke dalam kode program untuk memastikan konsistensi antara dokumentasi dan eksekusi.
 
@@ -50,7 +53,7 @@ Engine menjalankan siklus berikut secara rekursif:
 ## ⚠️ Aturan Emas (The Golden Rules)
 
 1.  **Logic-First**: Kode program dilarang menyimpang dari algoritma yang tertulis di dokumen ini.
-2.  **Zero Flaws Enforcement**: Siklus audit tidak boleh berhenti sebelum status proyek mencapai "Zero Flaws" sesuai [STANDAR_ZERO_FLAWS.md](STANDAR_ZERO_FLAWS.md).
+2.  **Zero Flaws Enforcement**: Siklus audit tidak boleh berhenti sebelum status proyek mencapai "Zero Flaws" sesuai STANDAR_ZERO_FLAWS.md.
 3.  **Traceability**: Setiap file yang dihasilkan harus menyertakan referensi ke dokumen sumbernya (misal: Plan merujuk pada Audit ID tertentu).
 
 ---
@@ -59,3 +62,10 @@ Engine menjalankan siklus berikut secara rekursif:
 
 ---
 > **METADATA (NEXUS SEMANTIC TAGS)**: [security, ui-ux, database, vcs, marketing, psychology]
+
+<!-- NEXUS_RELATED_START -->
+## 🕸️ Related Knowledge (Auto-Linked)
+- [COLLABORATION_CONTRACT](NEXUS_COLLABORATION_CONTRACT.MD) `4 tags`
+- [HUB_INDEX](../../distilled/laravel/NEXUS_HUB_INDEX.md) `4 tags`
+- [MCP](../../distilled/security/NEXUS_MCP.MD) `4 tags`
+<!-- NEXUS_RELATED_END -->

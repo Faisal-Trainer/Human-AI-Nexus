@@ -1,0 +1,212 @@
+{
+  "hypotheses": [
+    {
+      "id": "hyp-001",
+      "statement": "Blueprint 'todo-app-realtime' lolos guard deterministik",
+      "evidence": [
+        "blueprint:todo-app-realtime",
+        "blueprint_score:85"
+      ],
+      "status": "supported"
+    }
+  ],
+  "information_gaps": [],
+  "verification_plan": [
+    "validator.validate(blueprint)",
+    "blueprint_score >= MIN_BLUEPRINT_SCORE"
+  ],
+  "task_id": "todo-app-realtime",
+  "problem_summary": "# todo-app-realtime\n\nSection 1: Fundamental CRUD & Auth - Laravel TALL Stack Sandbox.\nTags: crud, auth, realtime, phase-1\n\n## Domain Context\nPrimary domain (derived from name): **todo realtime**.\nInfer the concrete business entity/entities this app manages from the name and tags above.\nThe blueprint",
+  "strategies": [
+    {
+      "id": "strategy-001",
+      "description": "generate-blueprint + schema-guard + score-gate",
+      "expected_outcome": "NEXUS_BLUEPRINT.json tervalidasi siap scaffolding",
+      "risk": "low"
+    }
+  ],
+  "selected_strategy": "strategy-001",
+  "artifact_type": "blueprint",
+  "artifact": {
+    "project_name": "todo-app-realtime",
+    "description": "A Laravel TALL Stack application for managing Todo items with realtime updates.",
+    "models": [
+      "User",
+      "Task",
+      "TodoRealtime",
+      "Expense"
+    ],
+    "schema": {
+      "User": {
+        "name": "string",
+        "email": "string:unique",
+        "password": "text",
+        "role": "string:default(user)"
+      },
+      "TodoRealtime": {
+        "title": "string",
+        "description": "text:nullable",
+        "user_id": "foreignId:constrained",
+        "is_active": "boolean:default(true)"
+      },
+      "Expense": {
+        "amount": "decimal:8,2",
+        "spent_at": "date",
+        "category_id": "foreignId",
+        "receipt_path": "string"
+      },
+      "Task": {
+        "user_id": "foreignId:constrained"
+      }
+    },
+    "migrations": [
+      "create_users_table",
+      "create_tasks_table",
+      "create_todo_realtimes_table",
+      "create_expenses_table"
+    ],
+    "routes": [
+      "/dashboard",
+      "/tasks",
+      "/tasks/create",
+      "/tasks/{id}"
+    ],
+    "livewire_components": [
+      "task-board",
+      "task-input"
+    ],
+    "seeders": [
+      "UserSeeder",
+      "TaskSeeder",
+      "TodoRealtimeSeeder",
+      "ExpenseSeeder"
+    ],
+    "factories": [
+      "UserFactory",
+      "TaskFactory",
+      "TodoRealtimeFactory",
+      "ExpenseFactory"
+    ],
+    "pivot_tables": [],
+    "middleware": [
+      "auth",
+      "verified",
+      "throttle:60,1"
+    ],
+    "relationships": [
+      {
+        "model": "User",
+        "type": "hasMany",
+        "target": "Task"
+      },
+      {
+        "model": "User",
+        "type": "hasMany",
+        "target": "TodoRealtime"
+      },
+      {
+        "model": "TodoRealtime",
+        "type": "belongsTo",
+        "target": "User"
+      },
+      {
+        "model": "User",
+        "type": "hasMany",
+        "target": "Expense"
+      },
+      {
+        "model": "Expense",
+        "type": "belongsTo",
+        "target": "User"
+      }
+    ],
+    "api_endpoints": [
+      {
+        "method": "GET",
+        "path": "/api/v1/tasks",
+        "controller": "TaskController@index",
+        "middleware": [
+          "auth:sanctum"
+        ]
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/tasks",
+        "controller": "TaskController@store",
+        "middleware": [
+          "auth:sanctum"
+        ]
+      },
+      {
+        "method": "PUT",
+        "path": "/api/v1/tasks/{id}",
+        "controller": "TaskController@update",
+        "middleware": [
+          "auth:sanctum"
+        ]
+      }
+    ],
+    "security_policies": {
+      "roles": [
+        "admin",
+        "user"
+      ],
+      "permissions": [
+        "manage-items",
+        "view-dashboard"
+      ],
+      "rate_limiting": {
+        "api": "60,1",
+        "auth": "5,1"
+      },
+      "middleware_map": {
+        "/admin/*": [
+          "auth",
+          "role:admin"
+        ],
+        "/dashboard": [
+          "auth",
+          "verified"
+        ]
+      }
+    },
+    "async_jobs": [
+      {
+        "name": "ProcessDomainTask",
+        "queue": "default",
+        "retry": 3,
+        "backoff": 60
+      }
+    ],
+    "ui_design_system": {
+      "color_palette": {
+        "primary": "#4f46e5",
+        "secondary": "#64748b",
+        "accent": "#f59e0b",
+        "background": "#f8fafc",
+        "surface": "#ffffff"
+      },
+      "typography": {
+        "heading_font": "Inter",
+        "body_font": "Inter",
+        "scale": "1.25"
+      },
+      "layout": "sidebar-main",
+      "theme": "light",
+      "component_style": "rounded-2xl shadow-sm border border-slate-200"
+    },
+    "controllers": [],
+    "architecture": "auto",
+    "_typeSafeIssues": [
+      "schema model 'User' dimaterialisasi dari kanonik User",
+      "schema model 'Task' dimaterialisasi dari relasi"
+    ],
+    "_shapeIssues": [
+      "schema tipis (<3 kolom): Task"
+    ],
+    "_readmeHash": "e99854adc916108c5cbf105c62b9ad70"
+  },
+  "_attempts": 1,
+  "nalar": "Asumsi utama dalam proyek \"todo-app-realtime\" adalah bahwa aplikasi ini akan memungkinkan pengguna untuk membuat, mengubah, menghapus dan melihat todo. Pengguna juga akan dapat melihat todo yang lain yang sedang diolah oleh pengguna lain. Keputusan desain terpenting dalam proyek ini adalah penggunaan Laravel sebagai framework backend dan TALL Stack (Tailwind CSS, Alpine.js, and Solid.js) sebagai frontend. Laravel akan digunakan untuk mengembangkan API RESTful yang dapat diakses oleh frontend, sedangkan TALL Stack akan digunakan untuk membuat UI yang responsif dan mudah diubah. Penting untuk di…",
+  "_savedAt": "2026-11-08T06:57:32.778Z"
+}

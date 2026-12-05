@@ -807,6 +807,9 @@ class SemanticEngine {
     // 2. Simpan ke Redis Cache (TTL via NEXUS_REDIS_CACHE_TTL, default 1 jam)
     await redis.set(cacheKey, finalResults, SEARCH_CACHE_TTL);
 
+    // 🧭 telemetri retrieval utk Nexus Office (fail-silent; cache-hit sengaja tidak dicatat)
+    require("./office/ragTelemetry")(query, finalResults, topK);
+
     return finalResults;
   }
 

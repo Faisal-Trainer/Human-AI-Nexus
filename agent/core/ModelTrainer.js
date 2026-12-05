@@ -33,18 +33,43 @@ class ModelTrainer {
    */
   async train(options = {}) {
     const startTime = Date.now();
+    const scannerId = options.scannerId || null; // Tahap 3: LoRA per-scanner
+    // FIX#41 — target khusus "guard-forge": dataset komposisi guard-fixes +
+    // descriptor proposals (bahan latih model penulis guard). Aditif: tanpa
+    // flag, perilaku train/scan-train lama tidak berubah sedikit pun.
+    const target = options.target || null;
     const baseModel =
       options.baseModel || "qwen2.5-coder-3b-instruct-q4_k_m.gguf";
-    const outputName = options.outputName || "nexus-1-coder.gguf";
+    const outputName =
+      options.outputName ||
+      (scannerId
+        ? `nexus-${scannerId}.gguf`
+        : target === "guard-forge"
+          ? "nexus-guard-forge.gguf"
+          : "nexus-1-coder.gguf");
     const rank = options.rank || 16; // LoRA rank (8/16/32/64)
     const epochs = options.epochs || 3;
     const useGpu = options.gpu !== false;
+    const adapterTag = scannerId
+      ? `nexus-${scannerId}-lora`
+      : target === "guard-forge"
+        ? "nexus-guard-forge-lora"
+        : "nexus-lora";
 
     console.log("\n╔══════════════════════════════════════════════════════╗");
     console.log("║  🧠 NEXUS MODEL TRAINING PIPELINE                     ║");
     console.log("║  Dataset → LoRA → Merge → GGUF Quantization          ║");
     console.log("╚══════════════════════════════════════════════════════╝\n");
 
+    console.log(
+      `   ${
+        scannerId
+          ? `Scanner    : ${scannerId}`
+          : target === "guard-forge"
+            ? "Target     : guard-forge (guard-fixes + proposals)"
+            : "Target     : dataset SFT umum"
+      }`,
+    );
     console.log(`   Base Model : ${baseModel}`);
     console.log(`   Output     : ${outputName}`);
     console.log(`   LoRA Rank  : ${rank}`);
@@ -65,7 +90,11 @@ class ModelTrainer {
 
     // ── STEP 2: Extract dataset ──
     console.log("📊 Step 2/5: Extracting training dataset...");
-    const datasetPath = await this.extractDataset();
+    const datasetPath = scannerId
+      ? await this.extractScannerDataset(scannerId)
+      : target === "guard-forge"
+        ? await this.extractGuardForgeDataset()
+        : await this.extractDataset();
     if (!datasetPath) {
       console.error(
         "❌ Dataset extraction failed. No training data available.",
@@ -95,6 +124,7 @@ class ModelTrainer {
       rank,
       epochs,
       useGpu,
+      adapterTag,
     });
     if (!adapterPath) {
       console.error("❌ LoRA training failed.");
@@ -246,6 +276,79 @@ class ModelTrainer {
   }
 
   /**
+   * FIX#41 — dataset guard-forge: refresh guard-fixes dari telemetri lalu
+   * komposisi + descriptor proposals yang lolos validator. Anchor rootPath
+   * trainer (repo) — bukan sandbox.
+   */
+  async extractGuardForgeDataset() {
+    const GuardForgeDatasetExtractor = require("../tools/GuardForgeDatasetExtractor");
+    const gfe = new GuardForgeDatasetExtractor(this.rootPath);
+    const res = await gfe.extract({ refreshGuardFixes: true });
+    console.log(
+      `   ⚒️ guard-forge: ${res.records} record (guard-fixes=${res.fromGuardFixes}, proposals=${res.fromProposals})`,
+    );
+    if (await fs.pathExists(res.datasetPath)) return res.datasetPath;
+    return null;
+  }
+
+  /**
+   * Tahap 3: dataset LoRA khusus SATU scanner (pasangan scanner-llm + resolved-gap).
+   * null bila dataset kosong → train abort sebelum sentuh Python (aman di Vega 8).
+   */
+  async extractScannerDataset(scannerId) {
+    const ScannerDatasetExtractor = require("../tools/ScannerDatasetExtractor");
+    const extractor = new ScannerDatasetExtractor(this.rootPath);
+    const res = await extractor.extract(scannerId);
+    if (!res.records) {
+      console.warn(
+        `   ⚠️  Dataset scanner-${scannerId} kosong — jalankan audit dengan NEXUS_SCANNER_LLM=1 dulu untuk mengisi flywheel.`,
+      );
+      return null;
+    }
+    console.log(
+      `   🧬 ${res.records} sampel (provenance: ${Object.entries(res.bySource)
+        .map(([s, n]) => `${s}=${n}`)
+        .join(", ")})`,
+    );
+    return res.datasetPath;
+  }
+
+  /**
+   * Rencana train per-scanner — PURE (tanpa fs/Python): untuk --dry-run & TDD.
+   * Nama path = SATU sumber kebenaran: dipakai planner DAN pipeline train.
+   */
+  resolveScanTrainPlan({
+    scannerId,
+    rank = 16,
+    epochs = 3,
+    baseModel = "qwen2.5-coder-3b-instruct-q4_k_m.gguf",
+  } = {}) {
+    const { SCANNER_IDS } = require("../tools/ScannerDatasetExtractor");
+    if (!scannerId) {
+      throw new Error(
+        `resolveScanTrainPlan butuh scannerId — roster: ${SCANNER_IDS.join(", ")}`,
+      );
+    }
+    if (!SCANNER_IDS.includes(scannerId)) {
+      throw new Error(
+        `Scanner '${scannerId}' tidak ada di roster LoRA: ${SCANNER_IDS.join(", ")}`,
+      );
+    }
+    return {
+      scannerId,
+      baseModel,
+      rank,
+      epochs,
+      datasetPath: path.join(this.datasetsDir, `scanner-${scannerId}.jsonl`),
+      adapterPath: path.join(
+        this.adaptersDir,
+        `nexus-${scannerId}-lora-r${rank}-e${epochs}`,
+      ),
+      outputName: `nexus-${scannerId}.gguf`,
+    };
+  }
+
+  /**
    * Count records in a JSONL file
    */
   async countDatasetRecords(datasetPath) {
@@ -259,14 +362,21 @@ class ModelTrainer {
   /**
    * Run LoRA fine-tuning via Python script
    */
-  async runLoRATraining({ datasetPath, baseModel, rank, epochs, useGpu }) {
+  async runLoRATraining({
+    datasetPath,
+    baseModel,
+    rank,
+    epochs,
+    useGpu,
+    adapterTag = "nexus-lora",
+  }) {
     await fs.ensureDir(this.adaptersDir);
 
     const trainScript = path.join(this.scriptsDir, "train_lora.py");
     const modelPath = path.join(this.modelsDir, baseModel);
     const adapterOutput = path.join(
       this.adaptersDir,
-      `nexus-lora-r${rank}-e${epochs}`,
+      `${adapterTag}-r${rank}-e${epochs}`,
     );
 
     const args = [
@@ -301,7 +411,7 @@ class ModelTrainer {
       // Check for adapter subdirectory
       const adapterFiles = await fs.readdir(this.adaptersDir);
       const latest = adapterFiles
-        .filter((f) => f.startsWith("nexus-lora"))
+        .filter((f) => f.startsWith(adapterTag))
         .sort()
         .pop();
       if (latest) return path.join(this.adaptersDir, latest);
@@ -460,21 +570,30 @@ except Exception as e:
   // ── Utility Methods ──
 
   _resolveHfModel(ggufName) {
-    let nameParts = ggufName.toLowerCase().replace('.gguf', '');
-    for (const suffix of ['-q4_k_m', '-q8_0', '-q4_0', '-q5_k_m', '-q6_k', '-f16', '-q2_k', '-q3_k_m']) {
-      nameParts = nameParts.replace(suffix, '');
+    let nameParts = ggufName.toLowerCase().replace(".gguf", "");
+    for (const suffix of [
+      "-q4_k_m",
+      "-q8_0",
+      "-q4_0",
+      "-q5_k_m",
+      "-q6_k",
+      "-f16",
+      "-q2_k",
+      "-q3_k_m",
+    ]) {
+      nameParts = nameParts.replace(suffix, "");
     }
 
     const mapping = {
-      'qwen2.5-coder-3b-instruct': 'unsloth/Qwen2.5-Coder-3B-Instruct',
-      'qwen2.5-coder-1.5b-instruct': 'Qwen/Qwen2.5-Coder-1.5B-Instruct',
-      'qwen2.5-coder-7b-instruct': 'Qwen/Qwen2.5-Coder-7B-Instruct',
-      'qwen2.5-3b-instruct': 'Qwen/Qwen2.5-3B-Instruct',
-      'qwen2.5-7b-instruct': 'Qwen/Qwen2.5-7B-Instruct',
-      'llama-3.2-1b-instruct': 'meta-llama/Llama-3.2-1B-Instruct',
-      'llama-3.2-3b-instruct': 'meta-llama/Llama-3.2-3B-Instruct',
-      'tinyllama': 'TinyLlama/TinyLlama-1.1B-Chat-v1.0',
-      'mistral-7b-instruct': 'mistralai/Mistral-7B-Instruct-v0.3',
+      "qwen2.5-coder-3b-instruct": "unsloth/Qwen2.5-Coder-3B-Instruct",
+      "qwen2.5-coder-1.5b-instruct": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+      "qwen2.5-coder-7b-instruct": "Qwen/Qwen2.5-Coder-7B-Instruct",
+      "qwen2.5-3b-instruct": "Qwen/Qwen2.5-3B-Instruct",
+      "qwen2.5-7b-instruct": "Qwen/Qwen2.5-7B-Instruct",
+      "llama-3.2-1b-instruct": "meta-llama/Llama-3.2-1B-Instruct",
+      "llama-3.2-3b-instruct": "meta-llama/Llama-3.2-3B-Instruct",
+      tinyllama: "TinyLlama/TinyLlama-1.1B-Chat-v1.0",
+      "mistral-7b-instruct": "mistralai/Mistral-7B-Instruct-v0.3",
     };
     return mapping[nameParts] || ggufName;
   }

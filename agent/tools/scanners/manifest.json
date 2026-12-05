@@ -2,191 +2,115 @@
   "scanners": [
     {
       "name": "cyber-security",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "permissions": [
-        "read_files"
+        "read_files",
+        "write_memory_bucket",
+        "read_cache_scanner"
       ],
       "entrypoint": "cyber-security.js",
       "execution_timeout": 30000,
-      "output_schema": "findings[]"
+      "output_schema": "findings[]",
+      "llm": true,
+      "llm_glob": "**/*.{js,php,py}",
+      "llm_max_files": 30,
+      "llm_ledger_dir": "memory/operational/gaps/cyber"
     },
     {
       "name": "ux-engineer",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "permissions": [
-        "read_files"
+        "read_files",
+        "write_memory_bucket",
+        "read_cache_scanner"
       ],
       "entrypoint": "ux-engineer.js",
       "execution_timeout": 30000,
-      "output_schema": "findings[]"
+      "output_schema": "findings[]",
+      "llm": true,
+      "llm_glob": "**/*.{html,jsx,tsx,blade.php,vue}",
+      "llm_max_files": 25,
+      "llm_ledger_dir": "memory/operational/gaps/ux"
     },
     {
-      "name": "seo-performance-specialist",
-      "version": "1.0.0",
+      "name": "testing-e2e-scanner",
+      "version": "1.1.0",
       "permissions": [
-        "read_files"
+        "read_files",
+        "write_memory_bucket",
+        "read_cache_scanner"
       ],
-      "entrypoint": "seo-performance-specialist.js",
+      "entrypoint": "testing-e2e-scanner.js",
+      "execution_timeout": 30000,
+      "output_schema": "findings[]",
+      "llm": true,
+      "llm_glob": "tests/**/*.php"
+    },
+    {
+      "name": "docs-coverage-scanner",
+      "version": "1.1.0",
+      "permissions": [
+        "read_files",
+        "write_memory_bucket",
+        "read_cache_scanner"
+      ],
+      "entrypoint": "docs-coverage-scanner.js",
+      "execution_timeout": 30000,
+      "output_schema": "findings[]",
+      "llm": true,
+      "llm_glob": "app/**/*.php"
+    },
+    {
+      "name": "qa-page-health-scanner",
+      "version": "1.1.0",
+      "permissions": [
+        "read_files",
+        "write_memory_bucket",
+        "read_cache_scanner"
+      ],
+      "entrypoint": "qa-page-health-scanner.js",
+      "execution_timeout": 30000,
+      "output_schema": "findings[]",
+      "llm": true,
+      "llm_glob": "resources/views/**/*.blade.php"
+    },
+    {
+      "name": "seo-analyzer",
+      "version": "1.1.0",
+      "permissions": [
+        "read_files",
+        "write_memory_bucket",
+        "read_cache_scanner"
+      ],
+      "entrypoint": "seo-analyzer.js",
+      "execution_timeout": 30000,
+      "output_schema": "findings[]",
+      "llm": true,
+      "llm_glob": "**/*.{html,htm,blade.php}",
+      "llm_max_files": 25,
+      "llm_ledger_dir": "memory/operational/gaps/seo"
+    },
+    {
+      "name": "blueprint-scanner",
+      "version": "1.0.0",
+      "permissions": ["read_files", "write_memory_bucket"],
+      "entrypoint": "blueprint-scanner.js",
       "execution_timeout": 30000,
       "output_schema": "findings[]"
     },
     {
-      "name": "database-architect",
+      "name": "ecommerce-auditor",
       "version": "1.0.0",
-      "permissions": [
-        "read_files"
-      ],
-      "entrypoint": "database-architect.js",
+      "permissions": ["read_files", "write_memory_bucket", "read_cache_scanner"],
+      "entrypoint": "ecommerce-auditor.js",
       "execution_timeout": 30000,
       "output_schema": "findings[]"
     },
     {
-      "name": "vcs-architect",
+      "name": "admin-mvc-auditor",
       "version": "1.0.0",
-      "permissions": [
-        "read_files"
-      ],
-      "entrypoint": "vcs-architect.js",
-      "execution_timeout": 30000,
-      "output_schema": "findings[]"
-    },
-    {
-      "name": "documentation-architect",
-      "version": "1.0.0",
-      "permissions": [
-        "read_files"
-      ],
-      "entrypoint": "documentation-architect.js",
-      "execution_timeout": 30000,
-      "output_schema": "findings[]"
-    },
-    {
-      "name": "branding-scanner",
-      "version": "1.0.0",
-      "permissions": [
-        "read_files"
-      ],
-      "entrypoint": "branding-scanner.js",
-      "execution_timeout": 30000,
-      "output_schema": "findings[]"
-    },
-    {
-      "name": "api-wisdom-compliance-scanner",
-      "version": "1.0.0",
-      "permissions": [
-        "read_files"
-      ],
-      "entrypoint": "api-wisdom-compliance-scanner.js",
-      "execution_timeout": 30000,
-      "output_schema": "findings[]"
-    },
-    {
-      "name": "database-wisdom-scanner",
-      "version": "1.0.0",
-      "permissions": [
-        "read_files"
-      ],
-      "entrypoint": "database-wisdom-scanner.js",
-      "execution_timeout": 30000,
-      "output_schema": "findings[]"
-    },
-    {
-      "name": "performance-wisdom-scanner",
-      "version": "1.0.0",
-      "permissions": [
-        "read_files"
-      ],
-      "entrypoint": "performance-wisdom-scanner.js",
-      "execution_timeout": 30000,
-      "output_schema": "findings[]"
-    },
-    {
-      "name": "tdd-wisdom-scanner",
-      "version": "1.0.0",
-      "permissions": [
-        "read_files"
-      ],
-      "entrypoint": "tdd-wisdom-scanner.js",
-      "execution_timeout": 30000,
-      "output_schema": "findings[]"
-    },
-    {
-      "name": "ui-ux-wisdom-scanner",
-      "version": "1.0.0",
-      "permissions": [
-        "read_files"
-      ],
-      "entrypoint": "ui-ux-wisdom-scanner.js",
-      "execution_timeout": 30000,
-      "output_schema": "findings[]"
-    },
-    {
-      "name": "vcs-wisdom-scanner",
-      "version": "1.0.0",
-      "permissions": [
-        "read_files"
-      ],
-      "entrypoint": "vcs-wisdom-scanner.js",
-      "execution_timeout": 30000,
-      "output_schema": "findings[]"
-    },
-    {
-      "name": "chaos-engineering-wisdom-scanner",
-      "version": "1.0.0",
-      "permissions": [
-        "read_files"
-      ],
-      "entrypoint": "chaos-engineering-wisdom-scanner.js",
-      "execution_timeout": 30000,
-      "output_schema": "findings[]"
-    },
-    {
-      "name": "cyber-security-wisdom-scanner",
-      "version": "1.0.0",
-      "permissions": [
-        "read_files"
-      ],
-      "entrypoint": "cyber-security-wisdom-scanner.js",
-      "execution_timeout": 30000,
-      "output_schema": "findings[]"
-    },
-    {
-      "name": "security-wisdom-scanner",
-      "version": "1.0.0",
-      "permissions": [
-        "read_files"
-      ],
-      "entrypoint": "security-wisdom-scanner.js",
-      "execution_timeout": 30000,
-      "output_schema": "findings[]"
-    },
-    {
-      "name": "ethics-compliance-wisdom-scanner",
-      "version": "1.0.0",
-      "permissions": [
-        "read_files"
-      ],
-      "entrypoint": "ethics-compliance-wisdom-scanner.js",
-      "execution_timeout": 30000,
-      "output_schema": "findings[]"
-    },
-    {
-      "name": "security-architect-wisdom-scanner",
-      "version": "1.0.0",
-      "permissions": [
-        "read_files"
-      ],
-      "entrypoint": "security-architect-wisdom-scanner.js",
-      "execution_timeout": 30000,
-      "output_schema": "findings[]"
-    },
-    {
-      "name": "other-wisdom-scanner",
-      "version": "1.0.0",
-      "permissions": [
-        "read_files"
-      ],
-      "entrypoint": "other-wisdom-scanner.js",
+      "permissions": ["read_files", "write_memory_bucket", "read_cache_scanner"],
+      "entrypoint": "admin-mvc-auditor.js",
       "execution_timeout": 30000,
       "output_schema": "findings[]"
     }

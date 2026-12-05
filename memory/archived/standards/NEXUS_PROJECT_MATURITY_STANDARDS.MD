@@ -1,4 +1,7 @@
 # Project Maturity Standards
+> **VERSION**: v1 | **Last Updated**: 18/10/2026
+
+
 ## High-Performance & Security Baseline
 
 ### 🛡️ Security Best Practices (Applied)
@@ -23,3 +26,10 @@
 
 ---
 > **METADATA (NEXUS SEMANTIC TAGS)**: [performance, ui-ux, database, tdd, marketing]
+
+<!-- NEXUS_RELATED_START -->
+## 🕸️ Related Knowledge (Auto-Linked)
+- [CONTRACTS](NEXUS_CONTRACTS.MD) `4 tags`
+- [CORE_PRINCIPLES](NEXUS_CORE_PRINCIPLES.md) `4 tags`
+- [STANDARD WORKFLOW PROJECT TES](NEXUS_STANDARD WORKFLOW PROJECT TES.MD) `4 tags`
+<!-- NEXUS_RELATED_END -->

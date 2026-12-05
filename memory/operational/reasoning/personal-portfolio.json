@@ -1,0 +1,199 @@
+{
+  "hypotheses": [
+    {
+      "id": "hyp-001",
+      "statement": "Blueprint 'personal-portfolio' lolos guard deterministik",
+      "evidence": [
+        "blueprint:personal-portfolio",
+        "blueprint_score:92"
+      ],
+      "status": "supported"
+    }
+  ],
+  "information_gaps": [],
+  "verification_plan": [
+    "validator.validate(blueprint)",
+    "blueprint_score >= MIN_BLUEPRINT_SCORE"
+  ],
+  "task_id": "personal-portfolio",
+  "problem_summary": "# personal-portfolio\n\nSection 1: Fundamental CRUD & Auth - Laravel TALL Stack Sandbox.\nTags: crud, auth, basic, phase-1\n\n## Domain Context\nPrimary domain (derived from name): **personal portfolio**.\nInfer the concrete business entity/entities this app manages from the name and tags above.\nThe bluepr",
+  "strategies": [
+    {
+      "id": "strategy-001",
+      "description": "generate-blueprint + schema-guard + score-gate",
+      "expected_outcome": "NEXUS_BLUEPRINT.json tervalidasi siap scaffolding",
+      "risk": "low"
+    }
+  ],
+  "selected_strategy": "strategy-001",
+  "artifact_type": "blueprint",
+  "artifact": {
+    "project_name": "personal-portfolio",
+    "description": "A Laravel TALL Stack application for managing a personal portfolio.",
+    "models": [
+      "User",
+      "PortfolioProject",
+      "Expense",
+      "BudgetCategory"
+    ],
+    "schema": {
+      "User": {
+        "name": "string",
+        "email": "string:unique",
+        "password": "text",
+        "role": "string:default(user)"
+      },
+      "PortfolioProject": {
+        "title": "string",
+        "slug": "string:unique",
+        "body": "text",
+        "published_at": "datetime"
+      },
+      "Expense": {
+        "amount": "decimal:8,2",
+        "spent_at": "date",
+        "category_id": "foreignId",
+        "receipt_path": "string"
+      },
+      "BudgetCategory": {
+        "name": "string",
+        "monthly_limit": "decimal",
+        "color": "string",
+        "created_at": "datetime"
+      }
+    },
+    "migrations": [
+      "create_users_table",
+      "create_portfolio_projects_table",
+      "create_expenses_table",
+      "create_budget_categories_table"
+    ],
+    "routes": [
+      "/dashboard",
+      "/portfolio_projects",
+      "/portfolio_projects/create",
+      "/portfolio_projects/{id}"
+    ],
+    "livewire_components": [
+      "portfolio-project-table",
+      "portfolio-project-form",
+      "portfolio-project-detail"
+    ],
+    "seeders": [
+      "UserSeeder",
+      "PortfolioProjectSeeder",
+      "ExpenseSeeder",
+      "BudgetCategorySeeder"
+    ],
+    "factories": [
+      "UserFactory",
+      "PortfolioProjectFactory",
+      "ExpenseFactory",
+      "BudgetCategoryFactory"
+    ],
+    "pivot_tables": [],
+    "middleware": [
+      "auth",
+      "verified",
+      "throttle:60,1"
+    ],
+    "relationships": [
+      {
+        "model": "User",
+        "type": "hasMany",
+        "target": "PortfolioProject"
+      },
+      {
+        "model": "User",
+        "type": "hasMany",
+        "target": "Expense"
+      },
+      {
+        "model": "Expense",
+        "type": "belongsTo",
+        "target": "User"
+      },
+      {
+        "model": "User",
+        "type": "hasMany",
+        "target": "BudgetCategory"
+      },
+      {
+        "model": "BudgetCategory",
+        "type": "belongsTo",
+        "target": "User"
+      }
+    ],
+    "api_endpoints": [
+      {
+        "method": "GET",
+        "path": "/api/v1/portfolio_projects",
+        "controller": "PortfolioProjectController@index",
+        "middleware": [
+          "auth:sanctum"
+        ]
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/portfolio_projects",
+        "controller": "PortfolioProjectController@store",
+        "middleware": [
+          "auth:sanctum"
+        ]
+      }
+    ],
+    "security_policies": {
+      "roles": [
+        "admin",
+        "user"
+      ],
+      "permissions": [
+        "manage-items",
+        "view-dashboard"
+      ],
+      "rate_limiting": {
+        "api": "60,1",
+        "auth": "5,1"
+      },
+      "middleware_map": {
+        "/admin/*": [
+          "auth",
+          "role:admin"
+        ],
+        "/dashboard": [
+          "auth",
+          "verified"
+        ]
+      }
+    },
+    "async_jobs": [
+      {
+        "name": "ProcessDomainTask",
+        "queue": "default",
+        "retry": 3,
+        "backoff": 60
+      }
+    ],
+    "ui_design_system": {
+      "color_palette": {
+        "primary": "#4f46e5",
+        "secondary": "#64748b",
+        "accent": "#f59e0b",
+        "background": "#f8fafc",
+        "surface": "#ffffff"
+      },
+      "typography": {
+        "heading_font": "Inter",
+        "body_font": "Inter",
+        "scale": "1.25"
+      },
+      "layout": "sidebar-main",
+      "theme": "light",
+      "component_style": "rounded-2xl shadow-sm border border-slate-200"
+    },
+    "_readmeHash": "346388113f1c7b243f1555fbb4c2da74"
+  },
+  "_attempts": 2,
+  "nalar": "Asumsi utama dalam desain \"personal-portfolio\" adalah: 1. **Sistem Akses**: Menggunakan authentication dan autorisasi untuk membatasi akses ke halaman yang pribadi dan penting. 2. **Crud**: Mengimplementasikan operasi CRUD (Create, Read, Update, Delete) untuk data portfolio, seperti kontak, pengalaman kerja, dan portfolio. 3. **Simplicity**: Menggunakan teknologi Laravel TALL Stack untuk membuat aplikasi yang mudah digunakan dan mudah diperbarui. 4. **Responsive**: Menggunakan teknologi Laravel untuk membuat aplikasi yang responsif dan dapat diakses dari berbagai perangkat. Keputusan desain te…",
+  "_savedAt": "2026-10-29T13:57:13.337Z"
+}

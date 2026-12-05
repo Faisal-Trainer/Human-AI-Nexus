@@ -1,7 +1,8 @@
 // tests/TDD/SandboxProjectSetup.js
 // NEXUS SHARED SANDBOX PROJECT SETUP MODULE
-// Menggantikan duplikasi setupTALLProject() di phase1_testing.js, setup_section2.js,
-// setup_section3.js, dan setup_dynamic_section.js.
+// Menggantikan duplikasi setupTALLProject() yang dulu tersebar di
+// phase1_testing.js, setup_section2.js, setup_section3.js (ketiganya sudah
+// dihapus — semua section kini berjalan lewat setup_dynamic_section.js).
 //
 // Perubahan utama:
 // - Template: Laravel murni dari composer (bukan copy url-shortener)
@@ -12,6 +13,13 @@ const fs = require("fs-extra");
 const path = require("path");
 const { execSync } = require("child_process");
 const NexusEngine = require("../../agent/core/NexusEngine");
+// 💡 plan P2: kandidat entitas domain deterministik (satu rumus dgn prompt).
+const { buildSandboxReadme } = require("../../agent/core/blueprintHints");
+const {
+  resolveIsolatedOutputDir,
+  planWriteOperations,
+  confirmWritePlan,
+} = require("../../agent/core/sandbox/SandboxIsolation");
 
 const TEMPLATE_NAME = "laravel-fresh-template";
 
@@ -31,6 +39,62 @@ class SandboxProjectSetup {
     this.sectionLabel = options.sectionLabel || "SANDBOX";
     this.mode = options.mode || "learning";
     this.skipCleanCode = options.skipCleanCode || false;
+    // Force blueprint regen: opsi eksplisit menang; jika tak diberi, auto-detect
+    // dari argv (mis. `bun phase1_testing.js --project X --regenerate`). Ini
+    // mengalir ke runCycle → _doRunCycle → blueprintApp({forceRegen}) (bypass cache).
+    this.forceRegen =
+      options.forceRegen !== undefined
+        ? options.forceRegen
+        : process.argv.includes("--regenerate") ||
+          process.argv.includes("--regen") ||
+          process.argv.includes("--force");
+    this.readOnly =
+      options.readOnly !== undefined
+        ? Boolean(options.readOnly)
+        : process.argv.includes("--read-only");
+    this.isolated =
+      options.isolated !== undefined
+        ? Boolean(options.isolated)
+        : process.argv.includes("--isolated");
+    const outIdx = process.argv.indexOf("--output-dir");
+    this.outputDir =
+      options.outputDir !== undefined
+        ? options.outputDir
+        : outIdx >= 0 && process.argv[outIdx + 1]
+          ? process.argv[outIdx + 1]
+          : null;
+    this.autoConfirm =
+      options.autoConfirm !== undefined
+        ? Boolean(options.autoConfirm)
+        : process.argv.includes("--yes") ||
+          process.argv.includes("-y") ||
+          process.env.NEXUS_SANDBOX_AUTO_CONFIRM === "1";
+    this.confirmWrite = options.confirmWrite || null;
+  }
+
+  /**
+   * Nexus Office heartbeat: tulis project aktif + fase ke logs/office/active_project.json.
+   * Aditif & gagal-diam — tidak pernah menjatuhkan pipeline.
+   * @param {string} projectName
+   * @param {string} phase — "install" | "cycle" | "harvest" | "done"
+   */
+  async _officePhase(projectName, phase) {
+    try {
+      const dir = path.join(this.rootPath, "logs", "office");
+      await fs.ensureDir(dir);
+      await fs.writeJson(
+        path.join(dir, "active_project.json"),
+        {
+          project: projectName,
+          sectionLabel: this.sectionLabel,
+          phase,
+          at: new Date().toISOString(),
+        },
+        { spaces: 2 },
+      );
+    } catch (_) {
+      /* telemetry saja — abaikan error */
+    }
   }
 
   /**
@@ -140,15 +204,97 @@ class SandboxProjectSetup {
   async setupProject(project, piper, overrides = {}) {
     const projectName = typeof project === "string" ? project : project.name;
     const projectTags = typeof project === "string" ? [] : project.tags || [];
-    const targetPath = path.join(this.sandboxesDir, projectName);
+    const defaultTargetPath = path.join(this.sandboxesDir, projectName);
     const mode = overrides.mode || this.mode;
+    const readOnly =
+      overrides.readOnly !== undefined ? Boolean(overrides.readOnly) : this.readOnly;
+    const isolated =
+      overrides.isolated !== undefined ? Boolean(overrides.isolated) : this.isolated;
+    const outputDirOpt =
+      overrides.outputDir !== undefined ? overrides.outputDir : this.outputDir;
+
+    // ── READ-ONLY AUDIT MODE: dijamin tidak menulis ke proyek target
+    if (readOnly) {
+      const isolatedAuditDir = resolveIsolatedOutputDir({
+        targetPath: defaultTargetPath,
+        projectName,
+        outputDir: outputDirOpt,
+        readOnly: true,
+      });
+      console.log(`\n${"=".repeat(56)}`);
+      console.log(`🔒 [${this.sectionLabel}] READ-ONLY AUDIT: ${projectName}`);
+      console.log(`   📂 Target (tidak diubah): ${defaultTargetPath}`);
+      console.log(`   📄 Output terisolasi: ${isolatedAuditDir}`);
+      console.log(`${"=".repeat(56)}`);
+      const auditEngine = new NexusEngine({
+        rootPath: defaultTargetPath,
+        preloadModel: false,
+        readOnly: true,
+        outputDir: isolatedAuditDir,
+      });
+      const report = await auditEngine.audit(defaultTargetPath, {
+        mode,
+        readOnly: true,
+        outputDir: isolatedAuditDir,
+      });
+      return {
+        mode: "read-only",
+        targetPath: defaultTargetPath,
+        outputDir: isolatedAuditDir,
+        report,
+      };
+    }
+
+    // ── ISOLATED OUTPUT DIR: pisahkan output runner ke direktori eksplisit
+    let targetPath = defaultTargetPath;
+    if (outputDirOpt || isolated) {
+      const isolatedRoot = resolveIsolatedOutputDir({
+        targetPath: defaultTargetPath,
+        projectName,
+        outputDir: outputDirOpt,
+        isolated,
+        readOnly: false,
+      });
+      targetPath = outputDirOpt
+        ? path.join(isolatedRoot, projectName)
+        : isolatedRoot;
+    }
+
+    // ── WRITE-MODE PREVIEW & CONFIRMATION GATE
+    const targetExists = await fs.pathExists(targetPath);
+    const writePlan = await planWriteOperations({
+      targetPath,
+      targetExists,
+    });
+    const confirmation = await confirmWritePlan(writePlan, {
+      autoConfirm:
+        overrides.autoConfirm !== undefined
+          ? Boolean(overrides.autoConfirm)
+          : this.autoConfirm,
+      confirmWrite: overrides.confirmWrite || this.confirmWrite,
+    });
+    if (!confirmation.confirmed) {
+      console.log(
+        `   ⏹️ [${projectName}] Penulisan dibatalkan (${confirmation.reason}). Proyek target tidak diubah.`,
+      );
+      return {
+        mode: "aborted",
+        reason: confirmation.reason,
+        targetPath,
+        plan: writePlan,
+      };
+    }
 
     console.log(`\n${"=".repeat(56)}`);
     console.log(`🚀 [${this.sectionLabel}] PROJECT: ${projectName}`);
+    if (targetPath !== defaultTargetPath) {
+      console.log(`   🧪 Isolated Output: ${targetPath}`);
+    }
     if (projectTags.length > 0) {
       console.log(`🏷️  Tags: ${projectTags.join(", ")}`);
     }
     console.log(`${"=".repeat(56)}`);
+    await this._officePhase(projectName, "install");
 
     // ── STEP 1: Backup nexus knowledge (jika ada dari run sebelumnya)
     const nexusPath = path.join(targetPath, "nexus");
@@ -175,34 +321,18 @@ class SandboxProjectSetup {
       await fs.ensureDir(nexusPath);
     }
 
-    // STEP 5: Inject README project-spesifik (dengan konteks domain utk Blueprint)
+    // STEP 5: Inject README project-spesifik (dengan konteks domain utk Blueprint).
+    // Template TUNGGAL via buildSandboxReadme — byte-identik dengan seed
+    // `nexus blueprint --all`, sehingga md5(README) yang mengunci cache blueprintApp
+    // cocok lintas jalur → blueprint hasil --all langsung cache-HIT di sandbox.
     const sectionDesc = overrides.sectionDescription || this.sectionLabel;
-    const tagsStr = projectTags.length > 0 ? projectTags.join(", ") : "general";
-    const domainWords =
-      projectName
-        .replace(/[-_]/g, " ")
-        .replace(/\b(app|system|platform|ui|web)\b/gi, "")
-        .replace(/\s+/g, " ")
-        .trim() || projectName;
-    const curatedDesc =
-      project && typeof project === "object" && project.description
-        ? `\n\n### Project Brief\n${project.description}`
-        : "";
-    const readme = [
-      `# ${projectName}`,
-      ``,
-      `${sectionDesc} - Laravel TALL Stack Sandbox.`,
-      `Tags: ${tagsStr}`,
-      ``,
-      `## Domain Context`,
-      `Primary domain (derived from name): **${domainWords}**.`,
-      `Infer the concrete business entity/entities this app manages from the name and tags above.`,
-      `The blueprint MUST define domain-specific Eloquent models, Livewire components, routes, seeders, and factories named after that domain (e.g. an expense app => Expense, Budget).`,
-      `Generic placeholders such as DomainSpecificModel, FeatureController, feature-manager, feature-dashboard are STRICTLY FORBIDDEN.`,
-      curatedDesc,
-      ``,
-      `Generated by Nexus Autonomous Pipeline.`,
-    ].join("\n");
+    const readme = buildSandboxReadme({
+      projectName,
+      tags: projectTags,
+      sectionDesc,
+      description:
+        project && typeof project === "object" ? project.description || "" : "",
+    });
     await fs.writeFile(path.join(targetPath, "README.md"), readme);
     // ── STEP 6: Hapus blueprint lama (Opsi A — selalu regenerate)
     const blueprintPath = path.join(targetPath, "NEXUS_BLUEPRINT.json");
@@ -220,8 +350,26 @@ class SandboxProjectSetup {
 
     // ── STEP 9: Nexus Autonomous Cycle
     console.log(`   🤖 Starting Nexus Autonomous Cycle (mode: ${mode})...`);
-    const engine = new NexusEngine({ rootPath: targetPath });
-    await engine.runCycle({ mode, allowSensitive: true });
+    await this._officePhase(projectName, "cycle");
+    // preloadModel:false → engine tidak warm-up LLM di constructor; model
+    // tetap lazy-load saat inferensi pertama. Mencegah dua salinan model
+    // berebut VRAM 2GB saat office server hidup bersamaan (segfault Vulkan).
+    const engine = new NexusEngine({
+      rootPath: targetPath,
+      preloadModel: false,
+    });
+    await engine.runCycle({
+      mode,
+      allowSensitive: true,
+      forceRegen: this.forceRegen,
+    });
+
+    // 🔁 Vulkan workaround: context lokal di-reuse (singleton
+    // LocalIntelligence) antar generasi DAN antar project dalam satu proses —
+    // sengaja tidak dipanggil disposeSharedContext() di sini: native dispose
+    // context besar di Vulkan memicu segfault ggml-vulkan (use-after-free),
+    // sedangkan reuse menjaga VRAM tetap datar (1 context), dan OS reclaim
+    // saat proses section berganti.
 
     // FIX #3 — cleanCodeAndVerify() SUDAH dipanggil di dalam runCycle() (NexusEngine._doRunCycle).
     // Menghapus panggilan duplikat di sini untuk menghemat ~30-60 detik per project.
@@ -229,8 +377,10 @@ class SandboxProjectSetup {
 
     // ── STEP 10: Harvest wisdom ke Golden HUB
     console.log(`   🌾 Harvesting knowledge to Golden HUB...`);
+    await this._officePhase(projectName, "harvest");
     await engine.harvest(targetPath);
 
+    await this._officePhase(projectName, "done");
     console.log(`\n🚀 FULL LARAVEL APP READY - ${projectName}`);
     console.log(`📁 Path: ${targetPath}`);
     console.log(`🌐 Akses: http://localhost:8000 (php artisan serve)`);
@@ -328,11 +478,12 @@ class SandboxProjectSetup {
     }
 
     if (!nativeCopySuccess) {
-      // Copy project structure tanpa node_modules dan vendor (cepat)
+      // Copy project structure tanpa node_modules, vendor, dan symlink public/storage (EPERM di Windows)
       await fs.copy(this.templatePath, targetPath, {
         filter: (src) => {
           if (src.includes(path.join(TEMPLATE_NAME, "nexus"))) return false;
           if (/(\\|\/)(node_modules|vendor)(\\|\/|$)/.test(src)) return false;
+          if (/(\\|\/)public(\\|\/)storage(\\|\/|$)/.test(src)) return false;
           return true;
         },
       });
@@ -381,6 +532,23 @@ class SandboxProjectSetup {
       for (const file of files) {
         if (file.endsWith(".php")) {
           await fs.remove(path.join(cacheDir, file)).catch(() => {});
+        }
+      }
+    }
+    // FIX #6 — bersihkan juga compiled manifest TEMPLATE. Sandbox me-junction
+    // vendor ke template, sehingga jalur cache (bootstrap/cache/services.php)
+    // dapat ter-resolve ke manifest template lewat realpath vendor. Jika manifest
+    // template basi (mis. eager-register provider spatie yang foldernya sudah tidak
+    // ada di vendor), SETIAP boot artisan/phpunit fatal "Class ...ServiceProvider
+    // not found" dan optimize:clear pun tak bisa dijalankan (deadlock boot).
+    // Runtime cache = regenerable, aman dihapus; akan dibangun ulang dari
+    // installed.json aktual (tanpa paket phantom) pada boot berikutnya.
+    const templateCacheDir = path.join(this.templatePath, "bootstrap", "cache");
+    if (await fs.pathExists(templateCacheDir)) {
+      const tFiles = await fs.readdir(templateCacheDir);
+      for (const file of tFiles) {
+        if (file.endsWith(".php")) {
+          await fs.remove(path.join(templateCacheDir, file)).catch(() => {});
         }
       }
     }

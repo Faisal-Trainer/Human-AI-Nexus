@@ -1,0 +1,623 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nexus Office</title>
+    <link rel="icon" href="/assets/icons/favicon.ico" sizes="any" />
+    <link
+      rel="icon"
+      type="image/png"
+      href="/assets/icons/nexus_icon_darkbg_1024.png"
+    />
+    <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png" />
+    <meta name="theme-color" content="#0b0e1a" />
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="office-canvas"></canvas>
+
+      <!-- HUD atas (satu baris; badge dipadatkan, status agen → popover "Sistem") -->
+      <header id="hud">
+        <div class="hud-left">
+          <span class="brand"
+            ><img
+              class="brand-logo"
+              src="/assets/icons/nexus_icon_darkbg_1024.png"
+              alt="NEXUS"
+            />
+            <span class="brand-txt">Nexus Office</span></span
+          >
+          <div
+            class="hud-group hud-core"
+            role="group"
+            aria-label="Ringkasan proyek"
+            aria-live="polite"
+          >
+            <span
+              class="chip working-chip"
+              id="chip-working"
+              title="Project sedang dikerjakan (state: working)"
+              >0 bekerja</span
+            >
+            <span
+              class="chip ok"
+              id="chip-done"
+              title="Project selesai (cycle summary)"
+            >
+              0 selesai</span
+            >
+            <span
+              class="chip built"
+              id="chip-built"
+              title="Project sudah terbangun di sandbox"
+              >0 terbangun</span
+            >
+            <span class="chip bad" id="chip-failed" title="Project gagal">
+              0 gagal</span
+            >
+            <span
+              class="chip idle"
+              id="chip-idle"
+              title="Project idle / total project"
+              >101 idle</span
+            >
+          </div>
+          <div class="hud-sys">
+            <button
+              id="btn-sys"
+              class="hud-sys-toggle"
+              aria-expanded="false"
+              aria-controls="sys-pop"
+              title="Status sistem: runner, distiller, machinist, RAG, guard, DLQ"
+            >
+              <span class="sys-dot" id="sys-dot" aria-hidden="true"></span>
+              <span class="sys-lbl">Sistem</span>
+            </button>
+            <div
+              id="sys-pop"
+              class="hud-sys-pop"
+              role="group"
+              aria-label="Status sistem agen"
+              hidden
+            >
+              <span
+                class="chip runner"
+                id="chip-runner"
+                title="Proses runner orchestration"
+                >runner: berhenti</span
+              >
+              <span
+                class="chip"
+                id="chip-distill"
+                title="Distiller — menyaring knowledge ke HUB"
+                >📚 distiller: standby</span
+              >
+              <span
+                class="chip"
+                id="chip-forge"
+                title="Machinist — menempa / re-forge scanner"
+                >⚒️ machinist: standby</span
+              >
+              <span
+                class="chip"
+                id="chip-rag"
+                title="Retrieval RAG (knowledge live)"
+                >🧭 RAG: idle</span
+              >
+              <span
+                class="chip"
+                id="chip-guard"
+                title="Guard — telemetry perbaikan otomatis"
+                >🛡️ guard: 0</span
+              >
+              <span
+                class="chip"
+                id="chip-dlq"
+                title="Dead Letter Queue — task gagal permanen"
+                >📥 DLQ: 0</span
+              >
+            </div>
+          </div>
+        </div>
+        <div class="hud-right">
+          <button
+            id="btn-theme"
+            aria-label="Ganti tema hari/malam"
+            title="Tema (🌙/☀)"
+          >
+            🌙
+          </button>
+          <button id="btn-rpg" title="Karakter RPG (C)">
+            🎭 <span class="btn-lbl">Karakter</span>
+          </button>
+          <button id="btn-panel" title="Panel (P)">
+            📋 <span class="btn-lbl">Panel</span>
+          </button>
+          <div class="hud-actions" id="hud-actions">
+            <button id="btn-reset" title="Reset tampilan (R)">
+              ⟳ <span class="btn-lbl">Reset</span>
+            </button>
+            <button id="btn-refresh" title="Refresh data">
+              ↻ <span class="btn-lbl">Refresh</span>
+            </button>
+            <button
+              id="btn-help"
+              aria-label="Bantuan & pintasan"
+              title="Bantuan (? / H)"
+            >
+              ?
+            </button>
+          </div>
+          <button
+            id="btn-more"
+            class="hud-more"
+            aria-label="Menu lainnya"
+            aria-expanded="false"
+            title="Lainnya"
+          >
+            ⋮
+          </button>
+        </div>
+      </header>
+      <div id="stale-banner" class="hidden">
+        ⚠️ Heartbeat runner berumur &gt; 5 menit — data mungkin basi.
+      </div>
+
+      <!-- Pemilih lantai (floor-switcher): satu lantai tampil dalam satu waktu -->
+      <div id="floor-switcher" role="group" aria-label="Pilih lantai">
+        <button class="floor-btn" data-floor="1" title="Lantai 1 — Lobi (1)">
+          <b>L1</b><span>Lobi</span>
+        </button>
+        <button
+          class="floor-btn active"
+          data-floor="2"
+          title="Lantai 2 — Kerja agen (2)"
+        >
+          <b>L2</b><span>Kerja</span>
+        </button>
+        <button
+          class="floor-btn"
+          data-floor="3"
+          title="Lantai 3 — Perpustakaan & Tempa (3)"
+        >
+          <b>L3</b><span>Pustaka</span>
+        </button>
+      </div>
+
+      <!-- Layar unlock token -->
+      <div id="unlock" class="overlay hidden">
+        <div class="card">
+          <div class="unlock-brand" aria-hidden="true">
+            <img src="/assets/brand/nexus_carousel_01.png" alt="" />
+            <img src="/assets/brand/nexus_carousel_02.png" alt="" />
+            <img src="/assets/brand/nexus_carousel_03.png" alt="" />
+            <img src="/assets/brand/nexus_carousel_04.png" alt="" />
+            <img src="/assets/brand/nexus_carousel_05.png" alt="" />
+            <img src="/assets/brand/nexus_carousel_06.png" alt="" />
+          </div>
+          <h2>🔐 Nexus Office terkunci</h2>
+          <p>
+            Masukkan token dari konsol (<code>bun cli.js office</code> atau
+            <code>logs/office/token.json</code>):
+          </p>
+          <input
+            id="token-input"
+            type="password"
+            placeholder="token…"
+            autocomplete="off"
+          />
+          <button id="token-ok">Buka</button>
+          <p class="hint" id="unlock-hint"></p>
+        </div>
+      </div>
+
+      <!-- Panel samping -->
+      <aside id="panel" aria-label="Panel informasi">
+        <div class="panel-header">
+          <nav id="panel-tabs" role="tablist" aria-label="Tab panel">
+            <button
+              class="tab active"
+              role="tab"
+              aria-selected="true"
+              data-tab="crew"
+            >
+              <span class="tab-ic">🧑‍🔧</span><span class="tab-lb">Agen</span>
+            </button>
+            <button
+              class="tab"
+              role="tab"
+              aria-selected="false"
+              data-tab="project"
+            >
+              <span class="tab-ic">📁</span><span class="tab-lb">Project</span>
+            </button>
+            <button
+              class="tab"
+              role="tab"
+              aria-selected="false"
+              data-tab="stats"
+            >
+              <span class="tab-ic">📊</span
+              ><span class="tab-lb">Statistik</span>
+            </button>
+            <button
+              class="tab"
+              role="tab"
+              aria-selected="false"
+              data-tab="activity"
+            >
+              <span class="tab-ic">🕒</span
+              ><span class="tab-lb">Aktivitas</span>
+            </button>
+            <button
+              class="tab"
+              role="tab"
+              aria-selected="false"
+              data-tab="guard"
+            >
+              <span class="tab-ic">🛡️</span><span class="tab-lb">Guard</span>
+            </button>
+            <button class="tab" role="tab" aria-selected="false" data-tab="dlq">
+              <span class="tab-ic">📥</span><span class="tab-lb">DLQ</span>
+            </button>
+            <button
+              class="tab"
+              role="tab"
+              aria-selected="false"
+              data-tab="control"
+            >
+              <span class="tab-ic">▶</span><span class="tab-lb">Kontrol</span>
+            </button>
+            <button class="tab" role="tab" aria-selected="false" data-tab="cli">
+              <span class="tab-ic">⌨</span><span class="tab-lb">CLI</span>
+            </button>
+          </nav>
+          <button id="panel-close" title="Tutup (Esc)" aria-label="Tutup panel">
+            ✕
+          </button>
+        </div>
+        <div id="tab-crew" class="tab-body">
+          <input id="crew-search" placeholder="cari agen…" />
+          <div id="crew-list"><p class="hint">Memuat data…</p></div>
+        </div>
+        <div id="tab-project" class="tab-body hidden">
+          <input id="project-search" placeholder="cari project…" />
+          <div id="project-list"><p class="hint">Memuat data…</p></div>
+        </div>
+        <div id="tab-stats" class="tab-body hidden">
+          <input id="stats-search" placeholder="cari benchmark project…" />
+          <div id="stats-summary"></div>
+          <div id="stats-bars"></div>
+        </div>
+        <div id="tab-activity" class="tab-body hidden">
+          <div id="activity-list"><p class="hint">Memuat data…</p></div>
+        </div>
+        <div id="tab-guard" class="tab-body hidden">
+          <div id="guard-summary"></div>
+          <div id="guard-bars"></div>
+          <p class="hint">
+            Frekuensi guard menyembuhkan kode hari ini (GuardRunner). Sumber:
+            <code>logs/guard-telemetry/</code>.
+          </p>
+        </div>
+        <div id="tab-dlq" class="tab-body hidden">
+          <div id="dlq-summary"></div>
+          <div id="dlq-list"></div>
+          <p class="hint">
+            Keranjang task gagal permanen lintas project — tambal ini sebelum
+            lanjut section.
+          </p>
+        </div>
+        <div id="tab-control" class="tab-body hidden">
+          <div class="control-deck-header">
+            <span class="control-deck-title">⚡ Master Runner Core</span>
+          </div>
+          <div id="control-status" class="control-status-panel"></div>
+          <div class="control-form tactical-box">
+            <label>
+              <span>Target Section Sandbox</span>
+              <select id="ctl-section"></select>
+            </label>
+            <label>
+              <span>Max Durasi <small>(menit, opsional)</small></span>
+              <input
+                id="ctl-minutes"
+                type="number"
+                min="1"
+                max="600"
+                placeholder="60"
+              />
+            </label>
+            <div class="control-btns">
+              <button id="ctl-start" class="primary tactical-btn start">
+                ▶ Start Runner
+              </button>
+              <button id="ctl-stop" class="danger tactical-btn stop">
+                ■ Stop Runner
+              </button>
+            </div>
+            <p class="hint">
+              Menjalankan <code>sandbox-master-runner</code> di latar belakang;
+              telemetri dicatat di <code>logs/office/runner_output.log</code>.
+            </p>
+          </div>
+        </div>
+        <div id="tab-cli" class="tab-body hidden">
+          <!-- Quick Mission Presets -->
+          <div class="cmd-section-title">
+            <span>⚡ Misi Operasi Cepat (1-Click Preset)</span>
+          </div>
+          <div class="cli-preset-grid">
+            <button
+              class="cli-preset-card"
+              data-cmd="audit"
+              data-args="--section 1"
+              type="button"
+            >
+              <div class="preset-ico">🛡️</div>
+              <div class="preset-info">
+                <div class="preset-name">Audit Section 1</div>
+                <div class="preset-desc">Full 10 sandbox quality gate</div>
+              </div>
+              <span class="preset-tag">audit</span>
+            </button>
+            <button
+              class="cli-preset-card"
+              data-cmd="harvest"
+              data-args=""
+              type="button"
+            >
+              <div class="preset-ico">🧠</div>
+              <div class="preset-info">
+                <div class="preset-name">Harvest Knowledge</div>
+                <div class="preset-desc">Panen wisdom & lesson sandbox</div>
+              </div>
+              <span class="preset-tag">harvest</span>
+            </button>
+            <button
+              class="cli-preset-card"
+              data-cmd="forge"
+              data-args="--apply"
+              type="button"
+            >
+              <div class="preset-ico">⚔️</div>
+              <div class="preset-info">
+                <div class="preset-name">Forge Scanners</div>
+                <div class="preset-desc">Re-forge scanner per-rak tema</div>
+              </div>
+              <span class="preset-tag">forge</span>
+            </button>
+            <button
+              class="cli-preset-card"
+              data-cmd="vault"
+              data-args=""
+              type="button"
+            >
+              <div class="preset-ico">📚</div>
+              <div class="preset-info">
+                <div class="preset-name">Sync Vault</div>
+                <div class="preset-desc">Sinkronisasi Obsidian vault</div>
+              </div>
+              <span class="preset-tag">vault</span>
+            </button>
+            <button
+              class="cli-preset-card"
+              data-cmd="dlq"
+              data-args=""
+              type="button"
+            >
+              <div class="preset-ico">🏥</div>
+              <div class="preset-info">
+                <div class="preset-name">Periksa DLQ</div>
+                <div class="preset-desc">Cek antrean error yang gagal</div>
+              </div>
+              <span class="preset-tag">dlq</span>
+            </button>
+          </div>
+
+          <div class="control-form tactical-box">
+            <div class="cmd-section-title" style="margin-top: 0">
+              <span>⌨️ Manual Command Deck</span>
+            </div>
+            <label>
+              <span>Pilih Perintah (Allowlist)</span>
+              <select id="cmd-name"></select>
+            </label>
+            <label>
+              <span>Argumen Eksekusi <small>(pisahkan dgn spasi)</small></span>
+              <input
+                id="cmd-args"
+                type="text"
+                placeholder="mis. --section 1 --project url-shortener-app"
+                autocomplete="off"
+              />
+            </label>
+            <div class="cli-quick-args-label">Pintasan Argumen:</div>
+            <div
+              id="cli-quick-args"
+              class="cli-quick-args"
+              aria-label="Argumen cepat"
+            >
+              <span class="cli-arg-pill" data-arg="--all">+ --all</span>
+              <span class="cli-arg-pill" data-arg="--section 1"
+                >+ --section 1</span
+              >
+              <span class="cli-arg-pill" data-arg="--dry-run">+ --dry-run</span>
+              <span class="cli-arg-pill" data-arg="--regenerate"
+                >+ --regenerate</span
+              >
+            </div>
+            <div class="control-btns">
+              <button
+                id="cmd-run"
+                class="primary tactical-btn run"
+                type="button"
+              >
+                ▶ EKSEKUSI PERINTAH
+              </button>
+            </div>
+            <p class="hint">
+              20 perintah non-interaktif terverifikasi. Tiap pekerjaan berjalan
+              sebagai background process di OS host.
+            </p>
+          </div>
+
+          <div class="cmd-section-title">
+            <span>Daftar Pekerjaan (Jobs)</span>
+          </div>
+          <div id="cmd-jobs" class="cmd-jobs"></div>
+
+          <div class="cmd-terminal-wrap">
+            <div class="cmd-terminal-header">
+              <div class="term-left">
+                <span class="term-dots" aria-hidden="true"
+                  ><i></i><i></i><i></i
+                ></span>
+                <span class="term-title">Terminal Console</span>
+                <span id="cmd-active-badge" class="term-badge idle">IDLE</span>
+              </div>
+              <div class="term-actions">
+                <button
+                  id="cmd-copy-log"
+                  class="term-btn"
+                  title="Salin Log"
+                  type="button"
+                >
+                  📋 Salin
+                </button>
+                <button
+                  id="cmd-download-log"
+                  class="term-btn"
+                  title="Unduh Log (.log)"
+                  type="button"
+                >
+                  💾 Unduh
+                </button>
+                <button
+                  id="cmd-clear-log"
+                  class="term-btn"
+                  title="Bersihkan Tampilan"
+                  type="button"
+                >
+                  ✕ Bersihkan
+                </button>
+              </div>
+            </div>
+            <pre id="cmd-out" class="cmd-out"></pre>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Dialog detail project -->
+      <div id="dialog" class="overlay hidden">
+        <div class="card wide">
+          <button id="dialog-close" class="close">✕</button>
+          <h2 id="dlg-title"></h2>
+          <div id="dlg-body"></div>
+        </div>
+      </div>
+
+      <div id="cam-hint">
+        🖱️ drag: putar · scroll: zoom · klik-kanan / panah ⬆⬇⬅➡: geser · R:
+        reset · 1/2/3: lantai
+      </div>
+
+      <!-- Overlay daftar pintasan keyboard -->
+      <div
+        id="help-modal"
+        class="overlay hidden"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Pintasan keyboard"
+      >
+        <div class="card wide">
+          <button id="help-close" class="close" aria-label="Tutup bantuan">
+            ✕
+          </button>
+          <h2>⌨️ Pintasan &amp; Kontrol</h2>
+          <div class="help-grid">
+            <div class="help-col">
+              <h3>Umum</h3>
+              <dl>
+                <dt>1 / 2 / 3</dt>
+                <dd>Pindah lantai Lobi / Kerja / Pustaka</dd>
+                <dt>R</dt>
+                <dd>Reset kamera (transisi halus)</dd>
+                <dt>C</dt>
+                <dd>Buka/tutup panel Karakter RPG</dd>
+                <dt>P</dt>
+                <dd>Buka/tutup Panel samping</dd>
+                <dt>F5 / ↻</dt>
+                <dd>Refresh data</dd>
+                <dt>Esc</dt>
+                <dd>Tutup dialog / panel / popover</dd>
+                <dt>? atau H</dt>
+                <dd>Tampilkan daftar ini</dd>
+              </dl>
+            </div>
+            <div class="help-col">
+              <h3>Kamera 3D</h3>
+              <dl>
+                <dt>Drag kiri</dt>
+                <dd>Putar (orbit)</dd>
+                <dt>Scroll</dt>
+                <dd>Zoom masuk/keluar</dd>
+                <dt>Klik-kanan / panah</dt>
+                <dd>Geser (pan)</dd>
+              </dl>
+              <h3>Objek</h3>
+              <dl>
+                <dt>Klik buku/rak</dt>
+                <dd>Detail project</dd>
+                <dt>Klik agen</dt>
+                <dd>Kartu karakter</dd>
+                <dt>Klik kosong</dt>
+                <dd>Batalkan seleksi</dd>
+              </dl>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Kartu sambutan sekali (bisa ditutup, tak muncul lagi) -->
+      <div
+        id="intro"
+        class="overlay hidden"
+        role="dialog"
+        aria-modal="false"
+        aria-label="Selamat datang"
+      >
+        <div class="card">
+          <button id="intro-close" class="close" aria-label="Tutup">✕</button>
+          <h2>👋 Selamat datang di Nexus Office</h2>
+          <p>
+            Diorama 3D real-time (read-only) untuk memantau runner, distiller,
+            machinist, RAG, guard, DLQ, dan 100 project sandbox.
+          </p>
+          <ul class="intro-tips">
+            <li>
+              Tombol <b>1 / 2 / 3</b> berpindah lantai; <b>R</b> reset kamera.
+            </li>
+            <li>
+              <b>Panel</b> (P) untuk daftar Agen/Project; <b>Karakter</b> (C)
+              untuk kartu agen.
+            </li>
+            <li>
+              Klik buku di rak atau agen untuk detail. Tekan <b>?</b> untuk
+              semua pintasan.
+            </li>
+          </ul>
+          <button id="intro-ok" class="primary">Mengerti</button>
+        </div>
+      </div>
+
+      <!-- Layar redup singkat saat pindah lantai -->
+      <div id="fx-fade" aria-hidden="true"></div>
+
+      <div id="toast"></div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

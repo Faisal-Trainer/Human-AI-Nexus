@@ -1,4 +1,7 @@
 # ✅ ZERO FLAWS STANDARDS
+> **VERSION**: v1 | **Last Updated**: 18/10/2026
+
+
 
 ## 1. Code Quality
 - **Predictability**: Code must be deterministic and easy to trace.
@@ -56,3 +59,10 @@
 
 ---
 > **METADATA (NEXUS SEMANTIC TAGS)**: [performance, ui-ux, tdd, nexus_institutionalized]
+
+<!-- NEXUS_RELATED_START -->
+## 🕸️ Related Knowledge (Auto-Linked)
+- [CORE_PRINCIPLES](NEXUS_CORE_PRINCIPLES.md) `4 tags`
+- [COLLABORATION_CONTRACT](NEXUS_COLLABORATION_CONTRACT.MD) `3 tags`
+- [CONTRACTS](NEXUS_CONTRACTS.MD) `3 tags`
+<!-- NEXUS_RELATED_END -->

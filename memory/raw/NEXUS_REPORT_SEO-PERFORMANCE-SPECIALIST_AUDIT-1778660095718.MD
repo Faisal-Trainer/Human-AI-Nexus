@@ -1,8 +1,10 @@
+> **VERSION**: v1 | **Last Updated**: 18/10/2026
+
 
 # 🎓 Specialist Audit: SEO-PERFORMANCE-SPECIALIST
 **Focus**: Performa & SEO
 **Agent**: seo-performance-specialist
-**Standard**: [Educational Audit Protocol](../../skill/internal/educational-audit.md)
+**Standard**: Educational Audit Protocol
 
 ---
 

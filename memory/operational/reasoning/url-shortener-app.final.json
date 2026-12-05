@@ -1,0 +1,30 @@
+{
+  "criteria": [
+    {
+      "name": "migration_fresh_seeded",
+      "passed": true,
+      "evidence_ref": "ok:php artisan migrate:fresh --force --seed"
+    },
+    {
+      "name": "route_smoke",
+      "passed": true,
+      "evidence_ref": "ok:php artisan route:list"
+    },
+    {
+      "name": "log_clean",
+      "passed": true,
+      "evidence_ref": "ok:storage/logs/laravel.log"
+    },
+    {
+      "name": "tdd_green",
+      "passed": false,
+      "evidence_ref": "failed:\n  \u001b[30;42;1m PASS \u001b[39;49;22m\u001b[39m Tests\\Unit\\ExampleTest\u001b[39m\r\n  \u001b[32;1m✓\u001b[39;22m\u001b[90m \u001b[39m\u001b[90mthat true is true\u001b[39"
+    }
+  ],
+  "failure_kind": "test",
+  "next_action": "stop",
+  "task_id": "url-shortener-app.final",
+  "status": "failed",
+  "failure_summary": "Bukti agregat: gagal=tdd_green tanpa bukti=-",
+  "_savedAt": "2026-11-08T06:53:42.325Z"
+}

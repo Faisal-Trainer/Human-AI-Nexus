@@ -1,530 +1,3367 @@
 # 🧠 NEXUS KNOWLEDGE HUB: Master Index
-> **Generated At**: 2026-07-15 16:07:17 (UTC+8) | **Total Knowledge Nodes**: 525
+> **Generated At**: 2026-10-18 17:47:43 (UTC+8) | **Total Knowledge Nodes**: 3362
 
 | Rack | Knowledge Node | Size (KB) | Last Updated |
 | :--- | :--- | :--- | :--- |
-| `raw` | [NEXUS_AUDIT_SUMMARY_AUDIT-1778479692344.MD](raw/NEXUS_AUDIT_SUMMARY_AUDIT-1778479692344.MD) | 2.1 | 5/28/2026 |
-| `raw` | [NEXUS_AUDIT_SUMMARY_AUDIT-1778660095718.MD](raw/NEXUS_AUDIT_SUMMARY_AUDIT-1778660095718.MD) | 3.8 | 5/28/2026 |
-| `raw` | [NEXUS_AUDIT_SUMMARY_AUDIT-1778912740298.MD](raw/NEXUS_AUDIT_SUMMARY_AUDIT-1778912740298.MD) | 0.2 | 5/16/2026 |
-| `raw` | [NEXUS_AUDIT_SUMMARY_AUDIT-1778912740611.MD](raw/NEXUS_AUDIT_SUMMARY_AUDIT-1778912740611.MD) | 0.2 | 5/16/2026 |
-| `raw` | [NEXUS_AUDIT_SUMMARY_AUDIT-1778912740711.MD](raw/NEXUS_AUDIT_SUMMARY_AUDIT-1778912740711.MD) | 0.2 | 5/16/2026 |
-| `raw` | [NEXUS_AUDIT_SUMMARY_AUDIT-1779702317598.MD](raw/NEXUS_AUDIT_SUMMARY_AUDIT-1779702317598.MD) | 4.8 | 5/28/2026 |
-| `raw` | [NEXUS_REPORT_CYBER-SECURITY_AUDIT-1778660095718.MD](raw/NEXUS_REPORT_CYBER-SECURITY_AUDIT-1778660095718.MD) | 1.4 | 5/28/2026 |
-| `raw` | [NEXUS_REPORT_CYBER-SECURITY_AUDIT-1779702317598.MD](raw/NEXUS_REPORT_CYBER-SECURITY_AUDIT-1779702317598.MD) | 0.6 | 5/25/2026 |
-| `raw` | [NEXUS_REPORT_DATABASE-ARCHITECT_AUDIT-1778660095718.MD](raw/NEXUS_REPORT_DATABASE-ARCHITECT_AUDIT-1778660095718.MD) | 1.2 | 5/13/2026 |
-| `raw` | [NEXUS_REPORT_DATABASE-ARCHITECT_AUDIT-1779702317598.MD](raw/NEXUS_REPORT_DATABASE-ARCHITECT_AUDIT-1779702317598.MD) | 0.6 | 5/25/2026 |
-| `raw` | [NEXUS_REPORT_DOCUMENTATION-ARCHITECT_AUDIT-1778660095718.MD](raw/NEXUS_REPORT_DOCUMENTATION-ARCHITECT_AUDIT-1778660095718.MD) | 6.8 | 5/28/2026 |
-| `raw` | [NEXUS_REPORT_DOCUMENTATION-ARCHITECT_AUDIT-1779702317598.MD](raw/NEXUS_REPORT_DOCUMENTATION-ARCHITECT_AUDIT-1779702317598.MD) | 4.3 | 5/28/2026 |
-| `raw` | [NEXUS_REPORT_SEO-PERFORMANCE-SPECIALIST_AUDIT-1778660095718.MD](raw/NEXUS_REPORT_SEO-PERFORMANCE-SPECIALIST_AUDIT-1778660095718.MD) | 1.2 | 5/13/2026 |
-| `raw` | [NEXUS_REPORT_SEO-PERFORMANCE-SPECIALIST_AUDIT-1779702317598.MD](raw/NEXUS_REPORT_SEO-PERFORMANCE-SPECIALIST_AUDIT-1779702317598.MD) | 0.5 | 5/25/2026 |
-| `raw` | [NEXUS_REPORT_UX-ENGINEER_AUDIT-1778660095718.MD](raw/NEXUS_REPORT_UX-ENGINEER_AUDIT-1778660095718.MD) | 1.3 | 5/28/2026 |
-| `raw` | [NEXUS_REPORT_UX-ENGINEER_AUDIT-1779702317598.MD](raw/NEXUS_REPORT_UX-ENGINEER_AUDIT-1779702317598.MD) | 0.4 | 5/25/2026 |
-| `raw` | [NEXUS_REPORT_VCS-ARCHITECT_AUDIT-1778660095718.MD](raw/NEXUS_REPORT_VCS-ARCHITECT_AUDIT-1778660095718.MD) | 1.2 | 5/13/2026 |
-| `raw` | [NEXUS_REPORT_VCS-ARCHITECT_AUDIT-1779702317598.MD](raw/NEXUS_REPORT_VCS-ARCHITECT_AUDIT-1779702317598.MD) | 7.2 | 5/25/2026 |
-| `archived/other` | [NEXUS_ADAPT-SCROLLBAR-TO-CONTRAST-PREFERENCES.MD](archived/other/NEXUS_ADAPT-SCROLLBAR-TO-CONTRAST-PREFERENCES.MD) | 3.6 | 5/21/2026 |
-| `archived/other` | [NEXUS_ALUR AGENT.MD](archived/other/NEXUS_ALUR AGENT.MD) | 0.2 | 5/7/2026 |
-| `archived/other` | [NEXUS_ALUR AGI.MD](archived/other/NEXUS_ALUR AGI.MD) | 0.2 | 5/7/2026 |
-| `archived/other` | [NEXUS_ALUR CPP.MD](archived/other/NEXUS_ALUR CPP.MD) | 0.3 | 5/7/2026 |
-| `archived/other` | [NEXUS_ALUR NEXUS.MD](archived/other/NEXUS_ALUR NEXUS.MD) | 0.5 | 5/7/2026 |
-| `archived/other` | [NEXUS_ALUR PLANNING.MD](archived/other/NEXUS_ALUR PLANNING.MD) | 0.2 | 5/11/2026 |
-| `archived/other` | [NEXUS_ANCHOR-POSITIONING-TAB-UNDERLINE.MD](archived/other/NEXUS_ANCHOR-POSITIONING-TAB-UNDERLINE.MD) | 2.9 | 5/21/2026 |
-| `archived/other` | [NEXUS_ANIMATE-ELEMENT-ENTRY-EXIT.MD](archived/other/NEXUS_ANIMATE-ELEMENT-ENTRY-EXIT.MD) | 5.2 | 5/21/2026 |
-| `archived/other` | [NEXUS_AUDIT-NEXUS-HARDENING-SYNC.MD](archived/other/NEXUS_AUDIT-NEXUS-HARDENING-SYNC.MD) | 2.3 | 5/28/2026 |
-| `archived/other` | [NEXUS_AUTOMOUS.MD](archived/other/NEXUS_AUTOMOUS.MD) | 0.2 | 5/7/2026 |
-| `archived/other` | [NEXUS_BASH_COMMANDS.MD](archived/other/NEXUS_BASH_COMMANDS.MD) | 1.9 | 5/5/2026 |
-| `archived/other` | [NEXUS_BUNDLE.MD](archived/other/NEXUS_BUNDLE.MD) | 1.0 | 5/27/2026 |
-| `archived/other` | [NEXUS_CALCULATE-TOTAL-FOREGROUND-TIME.MD](archived/other/NEXUS_CALCULATE-TOTAL-FOREGROUND-TIME.MD) | 2.9 | 5/21/2026 |
-| `archived/other` | [NEXUS_CONDITIONAL-ASYNC-DEPENDENCIES.MD](archived/other/NEXUS_CONDITIONAL-ASYNC-DEPENDENCIES.MD) | 3.6 | 5/21/2026 |
-| `archived/other` | [NEXUS_CONTEXT-MENUS.MD](archived/other/NEXUS_CONTEXT-MENUS.MD) | 1.6 | 5/21/2026 |
-| `archived/other` | [NEXUS_COORDINATE-GLOBAL-EVENTS.MD](archived/other/NEXUS_COORDINATE-GLOBAL-EVENTS.MD) | 3.6 | 5/21/2026 |
-| `archived/other` | [NEXUS_CROSS-DOCUMENT-TRANSITIONS.MD](archived/other/NEXUS_CROSS-DOCUMENT-TRANSITIONS.MD) | 4.5 | 5/21/2026 |
-| `archived/other` | [NEXUS_CUSTOMIZE-SCROLLBAR-COLOR-AND-THICKNESS.MD](archived/other/NEXUS_CUSTOMIZE-SCROLLBAR-COLOR-AND-THICKNESS.MD) | 2.5 | 5/21/2026 |
-| `archived/other` | [NEXUS_DETECT-INITIAL-VISIBILITY-STATE.MD](archived/other/NEXUS_DETECT-INITIAL-VISIBILITY-STATE.MD) | 4.6 | 5/21/2026 |
-| `archived/other` | [NEXUS_DEV_COMMANDS.MD](archived/other/NEXUS_DEV_COMMANDS.MD) | 2.3 | 5/5/2026 |
-| `archived/other` | [NEXUS_DISTILLATION_API.md](archived/other/NEXUS_DISTILLATION_API.md) | 1.7 | 5/26/2026 |
-| `archived/other` | [NEXUS_DISTILLATION_DATABASE.md](archived/other/NEXUS_DISTILLATION_DATABASE.md) | 1.5 | 5/27/2026 |
-| `archived/other` | [NEXUS_DISTILLATION_OTHER.md](archived/other/NEXUS_DISTILLATION_OTHER.md) | 2.1 | 5/28/2026 |
-| `archived/other` | [NEXUS_GETTING-STARTED.MD](archived/other/NEXUS_GETTING-STARTED.MD) | 1.4 | 5/5/2026 |
-| `archived/other` | [NEXUS_ICONS.MD](archived/other/NEXUS_ICONS.MD) | 2.8 | 5/21/2026 |
-| `archived/other` | [NEXUS_LICENSE.MD](archived/other/NEXUS_LICENSE.MD) | 1.0 | 5/22/2026 |
-| `archived/other` | [NEXUS_NEXT_SESSION_EVOLUTION_PLAN.MD](archived/other/NEXUS_NEXT_SESSION_EVOLUTION_PLAN.MD) | 0.8 | 5/10/2026 |
-| `archived/other` | [NEXUS_OPTIMIZE-PRELOAD-PRIORITY.MD](archived/other/NEXUS_OPTIMIZE-PRELOAD-PRIORITY.MD) | 3.3 | 5/21/2026 |
-| `archived/other` | [NEXUS_OPTIMIZE-SCRIPT-PRIORITY.MD](archived/other/NEXUS_OPTIMIZE-SCRIPT-PRIORITY.MD) | 2.6 | 5/21/2026 |
-| `archived/other` | [NEXUS_PERSISTENT-APP-TOURS.MD](archived/other/NEXUS_PERSISTENT-APP-TOURS.MD) | 4.0 | 5/21/2026 |
-| `archived/other` | [NEXUS_PERSISTENT-TOAST-NOTIFICATIONS.MD](archived/other/NEXUS_PERSISTENT-TOAST-NOTIFICATIONS.MD) | 1.9 | 5/21/2026 |
-| `archived/other` | [NEXUS_PLAN_PLAN-1778912740316.MD](archived/other/NEXUS_PLAN_PLAN-1778912740316.MD) | 0.4 | 5/28/2026 |
-| `archived/other` | [NEXUS_PLAN_PLAN-1778912740619.MD](archived/other/NEXUS_PLAN_PLAN-1778912740619.MD) | 0.4 | 5/28/2026 |
-| `archived/other` | [NEXUS_PLAN_PLAN-1778912740718.MD](archived/other/NEXUS_PLAN_PLAN-1778912740718.MD) | 0.4 | 5/28/2026 |
-| `archived/other` | [NEXUS_PS_PROFILE_SETUP.MD](archived/other/NEXUS_PS_PROFILE_SETUP.MD) | 0.6 | 5/15/2026 |
-| `archived/other` | [NEXUS_RECORD-NEXUS-HARDENING-JS-PS-SYNC.MD](archived/other/NEXUS_RECORD-NEXUS-HARDENING-JS-PS-SYNC.MD) | 2.5 | 5/28/2026 |
-| `archived/other` | [NEXUS_RECURSIVE_EVOLUTION_ARCHITECT.MD](archived/other/NEXUS_RECURSIVE_EVOLUTION_ARCHITECT.MD) | 1.6 | 5/10/2026 |
-| `archived/other` | [NEXUS_RESOLUTION-OPTIMIZED-PSEUDO-ELEMENTS.MD](archived/other/NEXUS_RESOLUTION-OPTIMIZED-PSEUDO-ELEMENTS.MD) | 2.3 | 5/21/2026 |
-| `archived/other` | [NEXUS_SCROLL-POSITION-AWARE-ELEMENTS.MD](archived/other/NEXUS_SCROLL-POSITION-AWARE-ELEMENTS.MD) | 3.7 | 5/21/2026 |
-| `archived/other` | [NEXUS_SCROLLABILITY-AFFORDANCE-HINTS.MD](archived/other/NEXUS_SCROLLABILITY-AFFORDANCE-HINTS.MD) | 3.8 | 5/21/2026 |
-| `archived/other` | [NEXUS_SEQUENCE-DISTRIBUTED-EVENTS.MD](archived/other/NEXUS_SEQUENCE-DISTRIBUTED-EVENTS.MD) | 3.5 | 5/21/2026 |
-| `archived/other` | [NEXUS_SERVICE-WORKER.MD](archived/other/NEXUS_SERVICE-WORKER.MD) | 4.6 | 5/21/2026 |
-| `archived/other` | [NEXUS_SOFT-EDGE-CONTENT-FADE.MD](archived/other/NEXUS_SOFT-EDGE-CONTENT-FADE.MD) | 2.6 | 5/21/2026 |
-| `archived/other` | [NEXUS_TERMINAL_COMMANDS.MD](archived/other/NEXUS_TERMINAL_COMMANDS.MD) | 1.1 | 5/15/2026 |
-| `archived/other` | [NEXUS_VISUALLY-STABLE-FONT-FALLBACKS.MD](archived/other/NEXUS_VISUALLY-STABLE-FONT-FALLBACKS.MD) | 2.9 | 5/21/2026 |
-| `archived/other` | [NEXUS_VISUALLY-STABLE-MIXED-FONTS.MD](archived/other/NEXUS_VISUALLY-STABLE-MIXED-FONTS.MD) | 2.9 | 5/21/2026 |
-| `archived/other` | [NEXUS_VISUALLY-TEXTURE-CONTENT.MD](archived/other/NEXUS_VISUALLY-TEXTURE-CONTENT.MD) | 3.8 | 5/21/2026 |
-| `archived/other` | [NEXUS_三个 DATA-SCRIPTS-TEMPLATES 的区别.MD](archived/other/NEXUS_三个 DATA-SCRIPTS-TEMPLATES 的区别.MD) | 1.8 | 5/28/2026 |
-| `archived/saas` | [NEXUS_DISTILLATION_SAAS.md](archived/saas/NEXUS_DISTILLATION_SAAS.md) | 1.8 | 5/26/2026 |
-| `archived/saas` | [NEXUS_MANAGE-RECURRING-INTERVALS.MD](archived/saas/NEXUS_MANAGE-RECURRING-INTERVALS.MD) | 3.5 | 5/26/2026 |
-| `archived/saas` | [NEXUS_NEURAL_MAP.md](archived/saas/NEXUS_NEURAL_MAP.md) | 4.8 | 5/28/2026 |
-| `archived/standards` | [NEXUS_COLLABORATION_CONTRACT.MD](archived/standards/NEXUS_COLLABORATION_CONTRACT.MD) | 2.2 | 5/5/2026 |
-| `archived/standards` | [NEXUS_CONTRACTS.MD](archived/standards/NEXUS_CONTRACTS.MD) | 14.9 | 5/27/2026 |
-| `archived/standards` | [NEXUS_CORE_PRINCIPLES.md](archived/standards/NEXUS_CORE_PRINCIPLES.md) | 2.0 | 5/5/2026 |
-| `archived/standards` | [NEXUS_DATABASE_STANDARDS.md](archived/standards/NEXUS_DATABASE_STANDARDS.md) | 1.2 | 5/5/2026 |
-| `archived/standards` | [NEXUS_DESIGN_STANDARDS.MD](archived/standards/NEXUS_DESIGN_STANDARDS.MD) | 1.4 | 5/26/2026 |
-| `archived/standards` | [NEXUS_INSTALLATION_WORKFLOW.MD](archived/standards/NEXUS_INSTALLATION_WORKFLOW.MD) | 3.0 | 5/28/2026 |
-| `archived/standards` | [NEXUS_INTEGRATION_ALGORITHM.MD](archived/standards/NEXUS_INTEGRATION_ALGORITHM.MD) | 3.1 | 5/5/2026 |
-| `archived/standards` | [NEXUS_INTERNAL_WORKFLOW.MD](archived/standards/NEXUS_INTERNAL_WORKFLOW.MD) | 2.7 | 5/5/2026 |
-| `archived/standards` | [NEXUS_LIVEWIRE_STANDARDS.MD](archived/standards/NEXUS_LIVEWIRE_STANDARDS.MD) | 4.8 | 5/5/2026 |
-| `archived/standards` | [NEXUS_MEDIA_PROTOCOL.MD](archived/standards/NEXUS_MEDIA_PROTOCOL.MD) | 1.7 | 5/5/2026 |
-| `archived/standards` | [NEXUS_ORCHESTRATOR_GOLDEN_PROTOCOL.MD](archived/standards/NEXUS_ORCHESTRATOR_GOLDEN_PROTOCOL.MD) | 1.4 | 5/5/2026 |
-| `archived/standards` | [NEXUS_PROJECT_MATURITY_STANDARDS.MD](archived/standards/NEXUS_PROJECT_MATURITY_STANDARDS.MD) | 1.3 | 5/5/2026 |
-| `archived/standards` | [NEXUS_STANDARD WORKFLOW PROJECT TES.MD](archived/standards/NEXUS_STANDARD WORKFLOW PROJECT TES.MD) | 7.9 | 5/28/2026 |
-| `archived/standards` | [NEXUS_SUPERPOWERS_WORKFLOW.md](archived/standards/NEXUS_SUPERPOWERS_WORKFLOW.md) | 1.3 | 5/5/2026 |
-| `archived/standards` | [NEXUS_TDD_IRON_LAWS.md](archived/standards/NEXUS_TDD_IRON_LAWS.md) | 1.2 | 5/5/2026 |
-| `archived/standards` | [NEXUS_WORKFLOW.MD](archived/standards/NEXUS_WORKFLOW.MD) | 1.4 | 5/5/2026 |
-| `archived/standards` | [NEXUS_ZERO_FLAWS_STANDARDS.MD](archived/standards/NEXUS_ZERO_FLAWS_STANDARDS.MD) | 2.8 | 5/5/2026 |
-| `archived/vcs` | [NEXUS_DISTILLATION_VCS.md](archived/vcs/NEXUS_DISTILLATION_VCS.md) | 1.7 | 5/26/2026 |
-| `archived/vcs` | [NEXUS_PRIVACY-POLICY.MD](archived/vcs/NEXUS_PRIVACY-POLICY.MD) | 4.4 | 5/26/2026 |
-| `archived/vcs` | [NEXUS_README.MD](archived/vcs/NEXUS_README.MD) | 0.6 | 5/27/2026 |
-| `archived/vcs` | [NEXUS_RECORD-NEXUS-INSTALL-UNINSTALL-ANALYSIS.MD](archived/vcs/NEXUS_RECORD-NEXUS-INSTALL-UNINSTALL-ANALYSIS.MD) | 3.0 | 5/26/2026 |
-| `distilled/academics` | [NEXUS_DISTILLATION_API.md](distilled/academics/NEXUS_DISTILLATION_API.md) | 8.8 | 6/3/2026 |
-| `distilled/academics` | [NEXUS_DISTILLATION_DATABASE.md](distilled/academics/NEXUS_DISTILLATION_DATABASE.md) | 14.8 | 7/15/2026 |
-| `distilled/academics` | [NEXUS_DISTILLATION_OTHER.md](distilled/academics/NEXUS_DISTILLATION_OTHER.md) | 11.2 | 7/15/2026 |
-| `distilled/academics` | [NEXUS_DISTILLATION_PERFORMANCE.md](distilled/academics/NEXUS_DISTILLATION_PERFORMANCE.md) | 20.5 | 7/15/2026 |
-| `distilled/academics` | [NEXUS_DISTILLATION_TDD.md](distilled/academics/NEXUS_DISTILLATION_TDD.md) | 16.7 | 6/3/2026 |
-| `distilled/academics` | [NEXUS_DISTILLATION_UI-UX.md](distilled/academics/NEXUS_DISTILLATION_UI-UX.md) | 129.8 | 7/15/2026 |
-| `distilled/academics` | [NEXUS_DISTILLATION_VCS.md](distilled/academics/NEXUS_DISTILLATION_VCS.md) | 8.3 | 6/3/2026 |
-| `distilled/api` | [NEXUS_2026-01-22-DOCUMENT-REVIEW-SYSTEM-DESIGN.MD](distilled/api/NEXUS_2026-01-22-DOCUMENT-REVIEW-SYSTEM-DESIGN.MD) | 5.0 | 6/1/2026 |
-| `distilled/api` | [NEXUS_API-CALLING.MD](distilled/api/NEXUS_API-CALLING.MD) | 2.3 | 5/26/2026 |
-| `distilled/api` | [NEXUS_CONCURRENCY.MD](distilled/api/NEXUS_CONCURRENCY.MD) | 4.3 | 5/27/2026 |
-| `distilled/api` | [NEXUS_CONTENT-SCRIPTS.MD](distilled/api/NEXUS_CONTENT-SCRIPTS.MD) | 3.6 | 5/26/2026 |
-| `distilled/api` | [NEXUS_CSP-SANDBOX.MD](distilled/api/NEXUS_CSP-SANDBOX.MD) | 5.0 | 5/26/2026 |
-| `distilled/api` | [NEXUS_DECLARATIVE-NET-REQUEST.MD](distilled/api/NEXUS_DECLARATIVE-NET-REQUEST.MD) | 2.9 | 5/26/2026 |
-| `distilled/api` | [NEXUS_DEPRIORITIZE-BACKGROUND-FETCHES.MD](distilled/api/NEXUS_DEPRIORITIZE-BACKGROUND-FETCHES.MD) | 2.0 | 5/26/2026 |
-| `distilled/api` | [NEXUS_DEVTOOLS.MD](distilled/api/NEXUS_DEVTOOLS.MD) | 3.0 | 5/26/2026 |
-| `distilled/api` | [NEXUS_MEDIA-CAPTURE.MD](distilled/api/NEXUS_MEDIA-CAPTURE.MD) | 5.0 | 5/26/2026 |
-| `distilled/api` | [NEXUS_MESSAGE-PASSING.MD](distilled/api/NEXUS_MESSAGE-PASSING.MD) | 4.3 | 5/26/2026 |
-| `distilled/api` | [NEXUS_MIX.MD](distilled/api/NEXUS_MIX.MD) | 1.6 | 5/27/2026 |
-| `distilled/api` | [NEXUS_NEXUS EKSTERNAL BOUNDARY.MD](distilled/api/NEXUS_NEXUS EKSTERNAL BOUNDARY.MD) | 5.4 | 5/26/2026 |
-| `distilled/api` | [NEXUS_NODE_MCP_SERVER.MD](distilled/api/NEXUS_NODE_MCP_SERVER.MD) | 29.5 | 5/30/2026 |
-| `distilled/api` | [NEXUS_PERSISTENT-TOP-LAYER-UI.MD](distilled/api/NEXUS_PERSISTENT-TOP-LAYER-UI.MD) | 2.4 | 5/26/2026 |
-| `distilled/api` | [NEXUS_POPUP-UI.MD](distilled/api/NEXUS_POPUP-UI.MD) | 2.5 | 5/26/2026 |
-| `distilled/api` | [NEXUS_PYTHON_MCP_SERVER.MD](distilled/api/NEXUS_PYTHON_MCP_SERVER.MD) | 25.4 | 5/30/2026 |
-| `distilled/api` | [NEXUS_README.MD](distilled/api/NEXUS_README.MD) | 4.9 | 6/1/2026 |
-| `distilled/api` | [NEXUS_SIDE-PANEL.MD](distilled/api/NEXUS_SIDE-PANEL.MD) | 4.6 | 5/26/2026 |
-| `distilled/api` | [NEXUS_SKILL.MD](distilled/api/NEXUS_SKILL.MD) | 6.4 | 6/1/2026 |
-| `distilled/api` | [NEXUS_TES-2 13 MEI.MD](distilled/api/NEXUS_TES-2 13 MEI.MD) | 1.0 | 5/26/2026 |
-| `distilled/api` | [NEXUS_TEST-PRESSURE-1.MD](distilled/api/NEXUS_TEST-PRESSURE-1.MD) | 2.0 | 6/1/2026 |
-| `distilled/api` | [NEXUS_TESTING-ANTI-PATTERNS.MD](distilled/api/NEXUS_TESTING-ANTI-PATTERNS.MD) | 8.2 | 6/1/2026 |
-| `distilled/audit` | [NEXUS_AUDIT_SUMMARY_10_LOOP_SCAN.MD](distilled/audit/NEXUS_AUDIT_SUMMARY_10_LOOP_SCAN.MD) | 3.1 | 5/10/2026 |
-| `distilled/audit` | [NEXUS_AUDIT_V320_AUTONOMOUS_READINESS.MD](distilled/audit/NEXUS_AUDIT_V320_AUTONOMOUS_READINESS.MD) | 2.4 | 5/10/2026 |
-| `distilled/audit` | [NEXUS_DISTILLATION_LOGS_2026-05-10.md](distilled/audit/NEXUS_DISTILLATION_LOGS_2026-05-10.md) | 1.2 | 7/15/2026 |
-| `distilled/audit` | [NEXUS_DISTILLATION_LOGS_2026-05-13.md](distilled/audit/NEXUS_DISTILLATION_LOGS_2026-05-13.md) | 0.7 | 7/15/2026 |
-| `distilled/audit` | [NEXUS_SANDBOX_PIPELINE_EXTREME_AUDIT.MD](distilled/audit/NEXUS_SANDBOX_PIPELINE_EXTREME_AUDIT.MD) | 18.1 | 5/19/2026 |
-| `distilled/audit` | [NEXUS_SESSION_HISTORY_ARCHIVE.MD](distilled/audit/NEXUS_SESSION_HISTORY_ARCHIVE.MD) | 2.5 | 7/15/2026 |
-| `distilled/database` | [NEXUS_12-31-4-2023-DOS-MATUMOTO,+GONÇALVES-SEGUNDO-A+SOCIAL-SEMIOTIC.MD](distilled/database/NEXUS_12-31-4-2023-DOS-MATUMOTO,+GONÇALVES-SEGUNDO-A+SOCIAL-SEMIOTIC.MD) | 86.1 | 5/26/2026 |
-| `distilled/database` | [NEXUS_1436+MANUSCRIPT.MD](distilled/database/NEXUS_1436+MANUSCRIPT.MD) | 24.1 | 5/26/2026 |
-| `distilled/database` | [NEXUS_1471-2288-10-12.MD](distilled/database/NEXUS_1471-2288-10-12.MD) | 56.9 | 5/26/2026 |
-| `distilled/database` | [NEXUS_19JPICOLOUR.MD](distilled/database/NEXUS_19JPICOLOUR.MD) | 68.0 | 5/26/2026 |
-| `distilled/database` | [NEXUS_2026-02-19-VISUAL-BRAINSTORMING-REFACTOR-DESIGN.MD](distilled/database/NEXUS_2026-02-19-VISUAL-BRAINSTORMING-REFACTOR-DESIGN.MD) | 9.5 | 6/1/2026 |
-| `distilled/database` | [NEXUS_596-ARTICLE TEXT-4777-5556-10-20250717.MD](distilled/database/NEXUS_596-ARTICLE TEXT-4777-5556-10-20250717.MD) | 39.5 | 5/26/2026 |
-| `distilled/database` | [NEXUS_AGENTIC-JAVASCRIPT-TOOLS.MD](distilled/database/NEXUS_AGENTIC-JAVASCRIPT-TOOLS.MD) | 4.4 | 5/26/2026 |
-| `distilled/database` | [NEXUS_AI INDEXING PORTOFOLIO.MD](distilled/database/NEXUS_AI INDEXING PORTOFOLIO.MD) | 7.9 | 5/26/2026 |
-| `distilled/database` | [NEXUS_AI-SDK.MD](distilled/database/NEXUS_AI-SDK.MD) | 63.3 | 5/27/2026 |
-| `distilled/database` | [NEXUS_AI.MD](distilled/database/NEXUS_AI.MD) | 7.4 | 5/27/2026 |
-| `distilled/database` | [NEXUS_ARTISAN.MD](distilled/database/NEXUS_ARTISAN.MD) | 31.8 | 5/27/2026 |
-| `distilled/database` | [NEXUS_BOOST.MD](distilled/database/NEXUS_BOOST.MD) | 18.6 | 5/27/2026 |
-| `distilled/database` | [NEXUS_CALCULATE-WITH-INTRINSIC-SIZES.MD](distilled/database/NEXUS_CALCULATE-WITH-INTRINSIC-SIZES.MD) | 9.9 | 5/26/2026 |
-| `distilled/database` | [NEXUS_CHO_PALETTENET_IMAGE_RECOLORIZATION_CVPR_2017_PAPER.MD](distilled/database/NEXUS_CHO_PALETTENET_IMAGE_RECOLORIZATION_CVPR_2017_PAPER.MD) | 32.4 | 5/26/2026 |
-| `distilled/database` | [NEXUS_CLAUDE.MD](distilled/database/NEXUS_CLAUDE.MD) | 4.2 | 5/28/2026 |
-| `distilled/database` | [NEXUS_COLLECTIONS.MD](distilled/database/NEXUS_COLLECTIONS.MD) | 111.0 | 5/27/2026 |
-| `distilled/database` | [NEXUS_COLOR_THEORY_AND_DESIGN.MD](distilled/database/NEXUS_COLOR_THEORY_AND_DESIGN.MD) | 46.1 | 5/26/2026 |
-| `distilled/database` | [NEXUS_COPILOT-TOOLS.MD](distilled/database/NEXUS_COPILOT-TOOLS.MD) | 1.9 | 6/1/2026 |
-| `distilled/database` | [NEXUS_CSS-LAYOUT.MD](distilled/database/NEXUS_CSS-LAYOUT.MD) | 20.0 | 5/26/2026 |
-| `distilled/database` | [NEXUS_DATABASE-TESTING.MD](distilled/database/NEXUS_DATABASE-TESTING.MD) | 8.3 | 5/27/2026 |
-| `distilled/database` | [NEXUS_DATABASE.MD](distilled/database/NEXUS_DATABASE.MD) | 21.2 | 5/27/2026 |
-| `distilled/database` | [NEXUS_DESIGN.MD](distilled/database/NEXUS_DESIGN.MD) | 2.5 | 6/1/2026 |
-| `distilled/database` | [NEXUS_DISTILLATION_DATABASE.md](distilled/database/NEXUS_DISTILLATION_DATABASE.md) | 2.5 | 5/26/2026 |
-| `distilled/database` | [NEXUS_DISTILLATION_SECURITY.md](distilled/database/NEXUS_DISTILLATION_SECURITY.md) | 2.2 | 5/27/2026 |
-| `distilled/database` | [NEXUS_DISTILLATION_TDD.md](distilled/database/NEXUS_DISTILLATION_TDD.md) | 7.9 | 6/3/2026 |
-| `distilled/database` | [NEXUS_DISTILLATION_UI-UX.md](distilled/database/NEXUS_DISTILLATION_UI-UX.md) | 71.7 | 6/3/2026 |
-| `distilled/database` | [NEXUS_DYNAMIC-SIBLING-STYLING.MD](distilled/database/NEXUS_DYNAMIC-SIBLING-STYLING.MD) | 3.8 | 5/26/2026 |
-| `distilled/database` | [NEXUS_ELOQUENT-RELATIONSHIPS.MD](distilled/database/NEXUS_ELOQUENT-RELATIONSHIPS.MD) | 95.1 | 5/27/2026 |
-| `distilled/database` | [NEXUS_ELOQUENT-RESOURCES.MD](distilled/database/NEXUS_ELOQUENT-RESOURCES.MD) | 42.0 | 5/27/2026 |
-| `distilled/database` | [NEXUS_EXPOSE-CANVAS-CONTENT-TO-BROWSER-FEATURES.MD](distilled/database/NEXUS_EXPOSE-CANVAS-CONTENT-TO-BROWSER-FEATURES.MD) | 14.6 | 5/26/2026 |
-| `distilled/database` | [NEXUS_EXTREME_PERFORMANCE_ROADMAP.MD](distilled/database/NEXUS_EXTREME_PERFORMANCE_ROADMAP.MD) | 11.7 | 5/28/2026 |
-| `distilled/database` | [NEXUS_HIGHLIGHT-TEXT-RANGES.MD](distilled/database/NEXUS_HIGHLIGHT-TEXT-RANGES.MD) | 5.7 | 5/26/2026 |
-| `distilled/database` | [NEXUS_LOCALIZATION.MD](distilled/database/NEXUS_LOCALIZATION.MD) | 12.4 | 5/27/2026 |
-| `distilled/database` | [NEXUS_MOCKING.MD](distilled/database/NEXUS_MOCKING.MD) | 9.2 | 5/27/2026 |
-| `distilled/database` | [NEXUS_MONGODB.MD](distilled/database/NEXUS_MONGODB.MD) | 5.9 | 5/27/2026 |
-| `distilled/database` | [NEXUS_NAVIGATION-DRAWER.MD](distilled/database/NEXUS_NAVIGATION-DRAWER.MD) | 16.2 | 5/26/2026 |
-| `distilled/database` | [NEXUS_NEXUS ARCHITECTURE MULTI AGENT.MD](distilled/database/NEXUS_NEXUS ARCHITECTURE MULTI AGENT.MD) | 6.2 | 5/26/2026 |
-| `distilled/database` | [NEXUS_NEXUS INTERNAL CORE — HARD BOUNDARY & SYSTEM CONSTRAINT.MD](distilled/database/NEXUS_NEXUS INTERNAL CORE — HARD BOUNDARY & SYSTEM CONSTRAINT.MD) | 4.7 | 5/26/2026 |
-| `distilled/database` | [NEXUS_NEXUS TESTING TDD.MD](distilled/database/NEXUS_NEXUS TESTING TDD.MD) | 4.7 | 5/26/2026 |
-| `distilled/database` | [NEXUS_OPENL-2605051413.MD](distilled/database/NEXUS_OPENL-2605051413.MD) | 28.3 | 5/26/2026 |
-| `distilled/database` | [NEXUS_OPTICA-10-11-1559.MD](distilled/database/NEXUS_OPTICA-10-11-1559.MD) | 40.2 | 5/26/2026 |
-| `distilled/database` | [NEXUS_PACKAGES.MD](distilled/database/NEXUS_PACKAGES.MD) | 18.2 | 5/27/2026 |
-| `distilled/database` | [NEXUS_PAGINATION.MD](distilled/database/NEXUS_PAGINATION.MD) | 22.0 | 5/27/2026 |
-| `distilled/database` | [NEXUS_PARALLAX-SCROLL-EFFECTS.MD](distilled/database/NEXUS_PARALLAX-SCROLL-EFFECTS.MD) | 9.2 | 5/26/2026 |
-| `distilled/database` | [NEXUS_PASSKEY-MANAGEMENT.MD](distilled/database/NEXUS_PASSKEY-MANAGEMENT.MD) | 9.7 | 5/26/2026 |
-| `distilled/database` | [NEXUS_PIPELINE_REMEDIATION_REPORT.MD](distilled/database/NEXUS_PIPELINE_REMEDIATION_REPORT.MD) | 3.7 | 5/26/2026 |
-| `distilled/database` | [NEXUS_PLAN_INTERNAL_RECURSIVE_EVOLUTION.MD](distilled/database/NEXUS_PLAN_INTERNAL_RECURSIVE_EVOLUTION.MD) | 2.8 | 5/10/2026 |
-| `distilled/database` | [NEXUS_PORTOFOLIO SCHEMA.MD](distilled/database/NEXUS_PORTOFOLIO SCHEMA.MD) | 7.0 | 5/26/2026 |
-| `distilled/database` | [NEXUS_PROMPT-API.MD](distilled/database/NEXUS_PROMPT-API.MD) | 4.0 | 5/26/2026 |
-| `distilled/database` | [NEXUS_PROMPTS.MD](distilled/database/NEXUS_PROMPTS.MD) | 45.6 | 5/27/2026 |
-| `distilled/database` | [NEXUS_QUERIES.MD](distilled/database/NEXUS_QUERIES.MD) | 56.8 | 5/27/2026 |
-| `distilled/database` | [NEXUS_RATE-LIMITING.MD](distilled/database/NEXUS_RATE-LIMITING.MD) | 4.8 | 5/27/2026 |
-| `distilled/database` | [NEXUS_RECORD-NEXUS-AUTONOMOUS-SANDBOX-PIPELINE.MD](distilled/database/NEXUS_RECORD-NEXUS-AUTONOMOUS-SANDBOX-PIPELINE.MD) | 3.7 | 5/26/2026 |
-| `distilled/database` | [NEXUS_RECORD-NEXUS-SEMANTIC-MASS-UPDATE-HUB-SKILL.MD](distilled/database/NEXUS_RECORD-NEXUS-SEMANTIC-MASS-UPDATE-HUB-SKILL.MD) | 2.6 | 5/26/2026 |
-| `distilled/database` | [NEXUS_RESILIENT-CONTEXT-MENUS-AND-NESTED-DROPDOWNS.MD](distilled/database/NEXUS_RESILIENT-CONTEXT-MENUS-AND-NESTED-DROPDOWNS.MD) | 5.1 | 5/26/2026 |
-| `distilled/database` | [NEXUS_SAME-DOCUMENT-TRANSITIONS.MD](distilled/database/NEXUS_SAME-DOCUMENT-TRANSITIONS.MD) | 8.6 | 5/26/2026 |
-| `distilled/database` | [NEXUS_SANDBOX_PIPELINE.MD](distilled/database/NEXUS_SANDBOX_PIPELINE.MD) | 2.5 | 5/26/2026 |
-| `distilled/database` | [NEXUS_SCHEDULING.MD](distilled/database/NEXUS_SCHEDULING.MD) | 28.6 | 5/27/2026 |
-| `distilled/database` | [NEXUS_SCOUT.MD](distilled/database/NEXUS_SCOUT.MD) | 39.8 | 5/27/2026 |
-| `distilled/database` | [NEXUS_SCROLL-SNAP-REALTIME-FEEDBACK.MD](distilled/database/NEXUS_SCROLL-SNAP-REALTIME-FEEDBACK.MD) | 6.9 | 5/26/2026 |
-| `distilled/database` | [NEXUS_SCROLL-SNAP-STATE-SYNC.MD](distilled/database/NEXUS_SCROLL-SNAP-STATE-SYNC.MD) | 4.1 | 5/26/2026 |
-| `distilled/database` | [NEXUS_SCROLLYTELLING.MD](distilled/database/NEXUS_SCROLLYTELLING.MD) | 8.6 | 5/26/2026 |
-| `distilled/database` | [NEXUS_SEARCH-HIDDEN-CONTENT.MD](distilled/database/NEXUS_SEARCH-HIDDEN-CONTENT.MD) | 6.9 | 5/26/2026 |
-| `distilled/database` | [NEXUS_SEARCH.MD](distilled/database/NEXUS_SEARCH.MD) | 17.4 | 5/27/2026 |
-| `distilled/database` | [NEXUS_SEEDING.MD](distilled/database/NEXUS_SEEDING.MD) | 5.5 | 5/27/2026 |
-| `distilled/database` | [NEXUS_SKILL.MD](distilled/database/NEXUS_SKILL.MD) | 4.1 | 6/24/2026 |
-| `distilled/database` | [NEXUS_SM3503.MD](distilled/database/NEXUS_SM3503.MD) | 26.1 | 5/26/2026 |
-| `distilled/database` | [NEXUS_STACK-DRILL-DOWN.MD](distilled/database/NEXUS_STACK-DRILL-DOWN.MD) | 33.7 | 5/26/2026 |
-| `distilled/database` | [NEXUS_SUMMARIZER.MD](distilled/database/NEXUS_SUMMARIZER.MD) | 6.2 | 5/26/2026 |
-| `distilled/database` | [NEXUS_SWIPE-TO-REMOVE.MD](distilled/database/NEXUS_SWIPE-TO-REMOVE.MD) | 26.9 | 5/26/2026 |
-| `distilled/database` | [NEXUS_TAB-MANAGEMENT.MD](distilled/database/NEXUS_TAB-MANAGEMENT.MD) | 3.9 | 5/26/2026 |
-| `distilled/database` | [NEXUS_TDD_INSIGHTS.MD](distilled/database/NEXUS_TDD_INSIGHTS.MD) | 0.7 | 5/7/2026 |
-| `distilled/database` | [NEXUS_TDD_PROJECT_1_LOG.MD](distilled/database/NEXUS_TDD_PROJECT_1_LOG.MD) | 2.3 | 5/7/2026 |
-| `distilled/database` | [NEXUS_WEBMCP.MD](distilled/database/NEXUS_WEBMCP.MD) | 3.8 | 5/26/2026 |
-| `distilled/frontend` | [NEXUS_ACCESSIBLE-ERROR-ANNOUNCEMENT.MD](distilled/frontend/NEXUS_ACCESSIBLE-ERROR-ANNOUNCEMENT.MD) | 7.2 | 5/26/2026 |
-| `distilled/frontend` | [NEXUS_ANIMATE-TO-FROM-TOP-LAYER.MD](distilled/frontend/NEXUS_ANIMATE-TO-FROM-TOP-LAYER.MD) | 5.7 | 5/26/2026 |
-| `distilled/frontend` | [NEXUS_ANIMATE-TO-INTRINSIC-SIZES.MD](distilled/frontend/NEXUS_ANIMATE-TO-INTRINSIC-SIZES.MD) | 5.5 | 5/26/2026 |
-| `distilled/frontend` | [NEXUS_ANIMATED-SELECT-PICKER.MD](distilled/frontend/NEXUS_ANIMATED-SELECT-PICKER.MD) | 8.1 | 5/26/2026 |
-| `distilled/frontend` | [NEXUS_APPLY-WEBGL-SHADERS.MD](distilled/frontend/NEXUS_APPLY-WEBGL-SHADERS.MD) | 10.3 | 5/26/2026 |
-| `distilled/frontend` | [NEXUS_ARCHITECTURE.MD](distilled/frontend/NEXUS_ARCHITECTURE.MD) | 2.1 | 5/26/2026 |
-| `distilled/frontend` | [NEXUS_AUTOFILL-ADDRESS-FORM.MD](distilled/frontend/NEXUS_AUTOFILL-ADDRESS-FORM.MD) | 4.3 | 5/26/2026 |
-| `distilled/frontend` | [NEXUS_AUTOFILL-HIGHLIGHT-INPUTS.MD](distilled/frontend/NEXUS_AUTOFILL-HIGHLIGHT-INPUTS.MD) | 2.4 | 5/26/2026 |
-| `distilled/frontend` | [NEXUS_AUTOFILL-PAYMENT-FORM.MD](distilled/frontend/NEXUS_AUTOFILL-PAYMENT-FORM.MD) | 8.7 | 5/26/2026 |
-| `distilled/frontend` | [NEXUS_AUTOFILL-SIGN-IN-FORM.MD](distilled/frontend/NEXUS_AUTOFILL-SIGN-IN-FORM.MD) | 10.1 | 5/26/2026 |
-| `distilled/frontend` | [NEXUS_AUTOFILL-SIGN-UP-FORM.MD](distilled/frontend/NEXUS_AUTOFILL-SIGN-UP-FORM.MD) | 11.3 | 5/26/2026 |
-| `distilled/frontend` | [NEXUS_BRAND-CONSISTENT-FORMS.MD](distilled/frontend/NEXUS_BRAND-CONSISTENT-FORMS.MD) | 8.6 | 5/26/2026 |
-| `distilled/frontend` | [NEXUS_BRANDED-SELECT-STYLING.MD](distilled/frontend/NEXUS_BRANDED-SELECT-STYLING.MD) | 5.7 | 5/26/2026 |
-| `distilled/frontend` | [NEXUS_BREAK-UP-LONG-TASKS.MD](distilled/frontend/NEXUS_BREAK-UP-LONG-TASKS.MD) | 2.3 | 5/26/2026 |
-| `distilled/frontend` | [NEXUS_CAROUSEL-SNAP-HIGHLIGHTS.MD](distilled/frontend/NEXUS_CAROUSEL-SNAP-HIGHLIGHTS.MD) | 5.9 | 5/26/2026 |
-| `distilled/frontend` | [NEXUS_CHILD-STATE-BASED-STYLING.MD](distilled/frontend/NEXUS_CHILD-STATE-BASED-STYLING.MD) | 5.0 | 5/26/2026 |
-| `distilled/frontend` | [NEXUS_COMPLEX-SHAPES.MD](distilled/frontend/NEXUS_COMPLEX-SHAPES.MD) | 3.7 | 5/26/2026 |
-| `distilled/frontend` | [NEXUS_COMPONENT-SPECIFIC-LIGHT-DARK-THEME.MD](distilled/frontend/NEXUS_COMPONENT-SPECIFIC-LIGHT-DARK-THEME.MD) | 9.6 | 5/26/2026 |
-| `distilled/frontend` | [NEXUS_CONSISTENT-CROSS-DOCUMENT-TRANSITIONS.MD](distilled/frontend/NEXUS_CONSISTENT-CROSS-DOCUMENT-TRANSITIONS.MD) | 12.2 | 5/26/2026 |
-| `distilled/frontend` | [NEXUS_CONTENT-BASED-STYLING.MD](distilled/frontend/NEXUS_CONTENT-BASED-STYLING.MD) | 5.4 | 5/26/2026 |
-| `distilled/frontend` | [NEXUS_CUSTOM-SELECT-PICKER-LAYOUTS.MD](distilled/frontend/NEXUS_CUSTOM-SELECT-PICKER-LAYOUTS.MD) | 5.2 | 5/26/2026 |
-| `distilled/frontend` | [NEXUS_DECLARATIVE-DIALOG-POPOVER-CONTROL.MD](distilled/frontend/NEXUS_DECLARATIVE-DIALOG-POPOVER-CONTROL.MD) | 9.5 | 5/26/2026 |
-| `distilled/frontend` | [NEXUS_DEFER-RENDERING-HEAVY-CONTENT.MD](distilled/frontend/NEXUS_DEFER-RENDERING-HEAVY-CONTENT.MD) | 6.5 | 5/26/2026 |
-| `distilled/frontend` | [NEXUS_DEFER-WORK-UNTIL-SCROLL-ENDS.MD](distilled/frontend/NEXUS_DEFER-WORK-UNTIL-SCROLL-ENDS.MD) | 3.5 | 5/26/2026 |
-| `distilled/frontend` | [NEXUS_DIRECTIONAL-NAVIGATION-TRANSITIONS.MD](distilled/frontend/NEXUS_DIRECTIONAL-NAVIGATION-TRANSITIONS.MD) | 5.1 | 5/26/2026 |
-| `distilled/frontend` | [NEXUS_DISTILLATION_OTHER.md](distilled/frontend/NEXUS_DISTILLATION_OTHER.md) | 20.1 | 6/3/2026 |
-| `distilled/frontend` | [NEXUS_DISTILLATION_UI-UX.md](distilled/frontend/NEXUS_DISTILLATION_UI-UX.md) | 1.6 | 5/25/2026 |
-| `distilled/frontend` | [NEXUS_DOCKER_TALL_EVOLUTION.md](distilled/frontend/NEXUS_DOCKER_TALL_EVOLUTION.md) | 2.6 | 5/26/2026 |
-| `distilled/frontend` | [NEXUS_EFFICIENT-BACKGROUND-PROCESSING.MD](distilled/frontend/NEXUS_EFFICIENT-BACKGROUND-PROCESSING.MD) | 5.2 | 5/26/2026 |
-| `distilled/frontend` | [NEXUS_ENVOY.MD](distilled/frontend/NEXUS_ENVOY.MD) | 11.8 | 5/27/2026 |
-| `distilled/frontend` | [NEXUS_EXPORT-HTML-MEDIA-FROM-CANVAS.MD](distilled/frontend/NEXUS_EXPORT-HTML-MEDIA-FROM-CANVAS.MD) | 11.5 | 5/26/2026 |
-| `distilled/frontend` | [NEXUS_FASTER-SPA-VIEW-TRANSITIONS.MD](distilled/frontend/NEXUS_FASTER-SPA-VIEW-TRANSITIONS.MD) | 3.6 | 5/26/2026 |
-| `distilled/frontend` | [NEXUS_FLUID-SCALING.MD](distilled/frontend/NEXUS_FLUID-SCALING.MD) | 3.2 | 5/26/2026 |
-| `distilled/frontend` | [NEXUS_FORM-FIELDS-AUTOMATICALLY-FIT-CONTENTS.MD](distilled/frontend/NEXUS_FORM-FIELDS-AUTOMATICALLY-FIT-CONTENTS.MD) | 6.0 | 5/26/2026 |
-| `distilled/frontend` | [NEXUS_GROUP-ELEMENT-TRANSITIONS.MD](distilled/frontend/NEXUS_GROUP-ELEMENT-TRANSITIONS.MD) | 5.2 | 5/26/2026 |
-| `distilled/frontend` | [NEXUS_HARDENING_PLAN.md](distilled/frontend/NEXUS_HARDENING_PLAN.md) | 10.0 | 5/26/2026 |
-| `distilled/frontend` | [NEXUS_IDENTIFY-HEAVY-SCRIPTS.MD](distilled/frontend/NEXUS_IDENTIFY-HEAVY-SCRIPTS.MD) | 4.4 | 5/26/2026 |
-| `distilled/frontend` | [NEXUS_IDENTIFY-INP-CAUSES.MD](distilled/frontend/NEXUS_IDENTIFY-INP-CAUSES.MD) | 5.6 | 5/26/2026 |
-| `distilled/frontend` | [NEXUS_IMPROVE-NEXT-PAGE-LOAD-PERFORMANCE.MD](distilled/frontend/NEXUS_IMPROVE-NEXT-PAGE-LOAD-PERFORMANCE.MD) | 7.4 | 5/26/2026 |
-| `distilled/frontend` | [NEXUS_IMPROVE-TEXT-LAYOUT-AND-LEGIBILITY.MD](distilled/frontend/NEXUS_IMPROVE-TEXT-LAYOUT-AND-LEGIBILITY.MD) | 5.3 | 5/26/2026 |
-| `distilled/frontend` | [NEXUS_INDIVIDUAL-TRANSFORM-PROPERTIES.MD](distilled/frontend/NEXUS_INDIVIDUAL-TRANSFORM-PROPERTIES.MD) | 3.8 | 5/26/2026 |
-| `distilled/frontend` | [NEXUS_INTERACTIONS-IN-COMPLEX-LAYOUTS.MD](distilled/frontend/NEXUS_INTERACTIONS-IN-COMPLEX-LAYOUTS.MD) | 3.5 | 5/26/2026 |
-| `distilled/frontend` | [NEXUS_INTERACTIVE-CONTENT-IN-3D-SCENES.MD](distilled/frontend/NEXUS_INTERACTIVE-CONTENT-IN-3D-SCENES.MD) | 13.8 | 5/26/2026 |
-| `distilled/frontend` | [NEXUS_INTERACTIVE-CONTENT-REVEAL.MD](distilled/frontend/NEXUS_INTERACTIVE-CONTENT-REVEAL.MD) | 5.3 | 5/26/2026 |
-| `distilled/frontend` | [NEXUS_INTEREST-TRIGGERED-TOOLTIPS.MD](distilled/frontend/NEXUS_INTEREST-TRIGGERED-TOOLTIPS.MD) | 7.0 | 5/26/2026 |
-| `distilled/frontend` | [NEXUS_LANGUAGE-DETECTION.MD](distilled/frontend/NEXUS_LANGUAGE-DETECTION.MD) | 3.7 | 5/26/2026 |
-| `distilled/frontend` | [NEXUS_LIGHT-DISMISS-A-DIALOG.MD](distilled/frontend/NEXUS_LIGHT-DISMISS-A-DIALOG.MD) | 3.7 | 5/26/2026 |
-| `distilled/frontend` | [NEXUS_MODEL-PARTIAL-TIME-CONCEPTS.MD](distilled/frontend/NEXUS_MODEL-PARTIAL-TIME-CONCEPTS.MD) | 4.4 | 5/26/2026 |
-| `distilled/frontend` | [NEXUS_MOVE-DOM-ELEMENT-WITHOUT-LOSING-STATE.MD](distilled/frontend/NEXUS_MOVE-DOM-ELEMENT-WITHOUT-LOSING-STATE.MD) | 2.7 | 5/26/2026 |
-| `distilled/frontend` | [NEXUS_NEXUS MULTI AGENT  TEST.MD](distilled/frontend/NEXUS_NEXUS MULTI AGENT  TEST.MD) | 5.4 | 5/26/2026 |
-| `distilled/frontend` | [NEXUS_NEXUS POST STABILIZATION HARDERING.MD](distilled/frontend/NEXUS_NEXUS POST STABILIZATION HARDERING.MD) | 4.7 | 5/26/2026 |
-| `distilled/frontend` | [NEXUS_NEXUS STABILIZATION.MD](distilled/frontend/NEXUS_NEXUS STABILIZATION.MD) | 8.8 | 5/26/2026 |
-| `distilled/frontend` | [NEXUS_OMNIBOX.MD](distilled/frontend/NEXUS_OMNIBOX.MD) | 2.0 | 5/26/2026 |
-| `distilled/frontend` | [NEXUS_OVERFLOW-CLIPPING-CONTROL.MD](distilled/frontend/NEXUS_OVERFLOW-CLIPPING-CONTROL.MD) | 8.3 | 5/26/2026 |
-| `distilled/frontend` | [NEXUS_PERFORMANCE.MD](distilled/frontend/NEXUS_PERFORMANCE.MD) | 18.4 | 5/26/2026 |
-| `distilled/frontend` | [NEXUS_PHILOSOPHY.MD](distilled/frontend/NEXUS_PHILOSOPHY.MD) | 3.6 | 5/27/2026 |
-| `distilled/frontend` | [NEXUS_PHYSICS-BASED-EASING.MD](distilled/frontend/NEXUS_PHYSICS-BASED-EASING.MD) | 6.0 | 5/26/2026 |
-| `distilled/frontend` | [NEXUS_PLAN_PLAN-1778479790742.MD](distilled/frontend/NEXUS_PLAN_PLAN-1778479790742.MD) | 2.4 | 5/28/2026 |
-| `distilled/frontend` | [NEXUS_PLATFORM-CONTROLS-DISMISS-DIALOG.MD](distilled/frontend/NEXUS_PLATFORM-CONTROLS-DISMISS-DIALOG.MD) | 2.7 | 5/26/2026 |
-| `distilled/frontend` | [NEXUS_PRECISE-TEXT-ALIGNMENT.MD](distilled/frontend/NEXUS_PRECISE-TEXT-ALIGNMENT.MD) | 4.9 | 5/26/2026 |
-| `distilled/frontend` | [NEXUS_PREVENT-TEXT-WRAPPING.MD](distilled/frontend/NEXUS_PREVENT-TEXT-WRAPPING.MD) | 2.5 | 5/26/2026 |
-| `distilled/frontend` | [NEXUS_PROCESSES.MD](distilled/frontend/NEXUS_PROCESSES.MD) | 23.3 | 5/27/2026 |
-| `distilled/frontend` | [NEXUS_PULL-TO-REVEAL.MD](distilled/frontend/NEXUS_PULL-TO-REVEAL.MD) | 4.9 | 5/26/2026 |
-| `distilled/frontend` | [NEXUS_REDUCE-STYLE-REPETITION.MD](distilled/frontend/NEXUS_REDUCE-STYLE-REPETITION.MD) | 4.1 | 5/26/2026 |
-| `distilled/frontend` | [NEXUS_REQUIRED-FIELD-FEEDBACK.MD](distilled/frontend/NEXUS_REQUIRED-FIELD-FEEDBACK.MD) | 7.1 | 5/26/2026 |
-| `distilled/frontend` | [NEXUS_REVERB.MD](distilled/frontend/NEXUS_REVERB.MD) | 15.6 | 5/27/2026 |
-| `distilled/frontend` | [NEXUS_RICH-MEDIA-PICKER.MD](distilled/frontend/NEXUS_RICH-MEDIA-PICKER.MD) | 6.8 | 5/26/2026 |
-| `distilled/frontend` | [NEXUS_SANDBOX_UI_FINDINGS.md](distilled/frontend/NEXUS_SANDBOX_UI_FINDINGS.md) | 2.3 | 5/25/2026 |
-| `distilled/frontend` | [NEXUS_SCHEDULE-TASKS-BY-PRIORITY.MD](distilled/frontend/NEXUS_SCHEDULE-TASKS-BY-PRIORITY.MD) | 2.4 | 5/26/2026 |
-| `distilled/frontend` | [NEXUS_SCROLL-TARGET-ON-LOAD.MD](distilled/frontend/NEXUS_SCROLL-TARGET-ON-LOAD.MD) | 3.5 | 5/26/2026 |
-| `distilled/frontend` | [NEXUS_SELECT-MENU-INTERACTION.MD](distilled/frontend/NEXUS_SELECT-MENU-INTERACTION.MD) | 5.9 | 5/26/2026 |
-| `distilled/frontend` | [NEXUS_SHAPED-CUTOUTS.MD](distilled/frontend/NEXUS_SHAPED-CUTOUTS.MD) | 7.2 | 5/26/2026 |
-| `distilled/frontend` | [NEXUS_SIZE-AWARE-STYLING.MD](distilled/frontend/NEXUS_SIZE-AWARE-STYLING.MD) | 3.1 | 5/26/2026 |
-| `distilled/frontend` | [NEXUS_SKILL.MD](distilled/frontend/NEXUS_SKILL.MD) | 6.3 | 5/27/2026 |
-| `distilled/frontend` | [NEXUS_STABILIZATION_PLAN.MD](distilled/frontend/NEXUS_STABILIZATION_PLAN.MD) | 2.5 | 5/26/2026 |
-| `distilled/frontend` | [NEXUS_STABILIZE-REACTIVE-STATE.MD](distilled/frontend/NEXUS_STABILIZE-REACTIVE-STATE.MD) | 3.6 | 5/26/2026 |
-| `distilled/frontend` | [NEXUS_STYLE-PARENT-WITH-HAS.MD](distilled/frontend/NEXUS_STYLE-PARENT-WITH-HAS.MD) | 6.3 | 5/26/2026 |
-| `distilled/frontend` | [NEXUS_TES.MD](distilled/frontend/NEXUS_TES.MD) | 1.2 | 5/26/2026 |
-| `distilled/frontend` | [NEXUS_VALIDATE-INPUT-AFTER-INTERACTION.MD](distilled/frontend/NEXUS_VALIDATE-INPUT-AFTER-INTERACTION.MD) | 9.0 | 5/26/2026 |
-| `distilled/frontend` | [NEXUS_VIEWS.MD](distilled/frontend/NEXUS_VIEWS.MD) | 11.1 | 5/27/2026 |
-| `distilled/frontend` | [NEXUS_VITE.MD](distilled/frontend/NEXUS_VITE.MD) | 37.1 | 5/27/2026 |
-| `distilled/laravel` | [NEXUS_BILLING.MD](distilled/laravel/NEXUS_BILLING.MD) | 110.7 | 5/27/2026 |
-| `distilled/laravel` | [NEXUS_CONTEXT.MD](distilled/laravel/NEXUS_CONTEXT.MD) | 14.5 | 5/27/2026 |
-| `distilled/laravel` | [NEXUS_DISTILLATION_UI.md](distilled/laravel/NEXUS_DISTILLATION_UI.md) | 1.7 | 5/13/2026 |
-| `distilled/laravel` | [NEXUS_FACTORY_IMPORT_ISSUE.MD](distilled/laravel/NEXUS_FACTORY_IMPORT_ISSUE.MD) | 2.5 | 6/11/2026 |
-| `distilled/laravel` | [NEXUS_HUB_INDEX.md](distilled/laravel/NEXUS_HUB_INDEX.md) | 44.2 | 5/28/2026 |
-| `distilled/laravel` | [NEXUS_LIVEWIRE_ROUTING.MD](distilled/laravel/NEXUS_LIVEWIRE_ROUTING.MD) | 1.7 | 6/13/2026 |
-| `distilled/laravel` | [NEXUS_MAIL.MD](distilled/laravel/NEXUS_MAIL.MD) | 57.3 | 5/27/2026 |
-| `distilled/laravel` | [NEXUS_NOTIFICATIONS.MD](distilled/laravel/NEXUS_NOTIFICATIONS.MD) | 73.6 | 5/27/2026 |
-| `distilled/laravel` | [NEXUS_SANDBOX_DEBUG_LOG.MD](distilled/laravel/NEXUS_SANDBOX_DEBUG_LOG.MD) | 3.2 | 6/13/2026 |
-| `distilled/laravel` | [NEXUS_TALL_EVOLUTION_WISDOM.md](distilled/laravel/NEXUS_TALL_EVOLUTION_WISDOM.md) | 1.6 | 5/13/2026 |
-| `distilled/other` | [NEXUS_2025-11-22-OPENCODE-SUPPORT-DESIGN.MD](distilled/other/NEXUS_2025-11-22-OPENCODE-SUPPORT-DESIGN.MD) | 8.8 | 6/1/2026 |
-| `distilled/other` | [NEXUS_2025-11-22-OPENCODE-SUPPORT-IMPLEMENTATION.MD](distilled/other/NEXUS_2025-11-22-OPENCODE-SUPPORT-IMPLEMENTATION.MD) | 27.4 | 6/1/2026 |
-| `distilled/other` | [NEXUS_2026-02-19-VISUAL-BRAINSTORMING-REFACTOR.MD](distilled/other/NEXUS_2026-02-19-VISUAL-BRAINSTORMING-REFACTOR.MD) | 18.8 | 6/1/2026 |
-| `distilled/other` | [NEXUS_2026-03-11-ZERO-DEP-BRAINSTORM-SERVER-DESIGN.MD](distilled/other/NEXUS_2026-03-11-ZERO-DEP-BRAINSTORM-SERVER-DESIGN.MD) | 6.0 | 6/1/2026 |
-| `distilled/other` | [NEXUS_2026-03-11-ZERO-DEP-BRAINSTORM-SERVER.MD](distilled/other/NEXUS_2026-03-11-ZERO-DEP-BRAINSTORM-SERVER.MD) | 15.4 | 6/1/2026 |
-| `distilled/other` | [NEXUS_2026-03-23-CODEX-APP-COMPATIBILITY-DESIGN.MD](distilled/other/NEXUS_2026-03-23-CODEX-APP-COMPATIBILITY-DESIGN.MD) | 13.6 | 6/1/2026 |
-| `distilled/other` | [NEXUS_2026-03-23-CODEX-APP-COMPATIBILITY.MD](distilled/other/NEXUS_2026-03-23-CODEX-APP-COMPATIBILITY.MD) | 19.5 | 6/1/2026 |
-| `distilled/other` | [NEXUS_2026-04-06-WORKTREE-ROTOTILL-DESIGN.MD](distilled/other/NEXUS_2026-04-06-WORKTREE-ROTOTILL-DESIGN.MD) | 20.2 | 6/1/2026 |
-| `distilled/other` | [NEXUS_2026-04-06-WORKTREE-ROTOTILL.MD](distilled/other/NEXUS_2026-04-06-WORKTREE-ROTOTILL.MD) | 30.0 | 6/1/2026 |
-| `distilled/other` | [NEXUS_AGENTS.MD](distilled/other/NEXUS_AGENTS.MD) | 0.1 | 6/1/2026 |
-| `distilled/other` | [NEXUS_ANTHROPIC-BEST-PRACTICES.MD](distilled/other/NEXUS_ANTHROPIC-BEST-PRACTICES.MD) | 45.7 | 6/1/2026 |
-| `distilled/other` | [NEXUS_CLAUDE.MD](distilled/other/NEXUS_CLAUDE.MD) | 8.4 | 6/1/2026 |
-| `distilled/other` | [NEXUS_CODEX-TOOLS.MD](distilled/other/NEXUS_CODEX-TOOLS.MD) | 2.5 | 6/1/2026 |
-| `distilled/other` | [NEXUS_CODE_OF_CONDUCT.MD](distilled/other/NEXUS_CODE_OF_CONDUCT.MD) | 5.2 | 6/1/2026 |
-| `distilled/other` | [NEXUS_CREATION-LOG.MD](distilled/other/NEXUS_CREATION-LOG.MD) | 4.3 | 6/1/2026 |
-| `distilled/other` | [NEXUS_DESIGN.MD](distilled/other/NEXUS_DESIGN.MD) | 1.9 | 5/30/2026 |
-| `distilled/other` | [NEXUS_PERSUASION-PRINCIPLES.MD](distilled/other/NEXUS_PERSUASION-PRINCIPLES.MD) | 5.9 | 6/1/2026 |
-| `distilled/other` | [NEXUS_PLAN-DOCUMENT-REVIEWER-PROMPT.MD](distilled/other/NEXUS_PLAN-DOCUMENT-REVIEWER-PROMPT.MD) | 1.7 | 5/30/2026 |
-| `distilled/other` | [NEXUS_PLAN.MD](distilled/other/NEXUS_PLAN.MD) | 4.9 | 6/1/2026 |
-| `distilled/other` | [NEXUS_README.MD](distilled/other/NEXUS_README.MD) | 8.3 | 6/1/2026 |
-| `distilled/other` | [NEXUS_README.OPENCODE.MD](distilled/other/NEXUS_README.OPENCODE.MD) | 4.2 | 6/1/2026 |
-| `distilled/other` | [NEXUS_RELEASE-NOTES.MD](distilled/other/NEXUS_RELEASE-NOTES.MD) | 66.7 | 6/1/2026 |
-| `distilled/other` | [NEXUS_ROOT-CAUSE-TRACING.MD](distilled/other/NEXUS_ROOT-CAUSE-TRACING.MD) | 5.3 | 6/1/2026 |
-| `distilled/other` | [NEXUS_SKILL.MD](distilled/other/NEXUS_SKILL.MD) | 16.3 | 6/13/2026 |
-| `distilled/other` | [NEXUS_SPEC-DOCUMENT-REVIEWER-PROMPT.MD](distilled/other/NEXUS_SPEC-DOCUMENT-REVIEWER-PROMPT.MD) | 1.7 | 5/30/2026 |
-| `distilled/other` | [NEXUS_TEST-PRESSURE-2.MD](distilled/other/NEXUS_TEST-PRESSURE-2.MD) | 2.3 | 6/1/2026 |
-| `distilled/other` | [NEXUS_VISUAL-COMPANION.MD](distilled/other/NEXUS_VISUAL-COMPANION.MD) | 11.9 | 6/1/2026 |
-| `distilled/performance` | [NEXUS_2026-01-17-VISUAL-BRAINSTORMING.MD](distilled/performance/NEXUS_2026-01-17-VISUAL-BRAINSTORMING.MD) | 15.1 | 6/1/2026 |
-| `distilled/performance` | [NEXUS_BATCH-ANALYTICS-EVENTS.MD](distilled/performance/NEXUS_BATCH-ANALYTICS-EVENTS.MD) | 6.6 | 5/26/2026 |
-| `distilled/performance` | [NEXUS_CAROUSEL-SLIDE-EFFECTS.MD](distilled/performance/NEXUS_CAROUSEL-SLIDE-EFFECTS.MD) | 8.4 | 5/26/2026 |
-| `distilled/performance` | [NEXUS_CORE_MODULARIZATION.md](distilled/performance/NEXUS_CORE_MODULARIZATION.md) | 3.6 | 5/26/2026 |
-| `distilled/performance` | [NEXUS_DECLARATIVE-BUTTON-ACTIONS.MD](distilled/performance/NEXUS_DECLARATIVE-BUTTON-ACTIONS.MD) | 5.7 | 5/26/2026 |
-| `distilled/performance` | [NEXUS_DELIVER-OPTIMIZED-DECORATIVE-IMAGES.MD](distilled/performance/NEXUS_DELIVER-OPTIMIZED-DECORATIVE-IMAGES.MD) | 3.0 | 5/26/2026 |
-| `distilled/performance` | [NEXUS_DISTILLATION_PERFORMANCE.md](distilled/performance/NEXUS_DISTILLATION_PERFORMANCE.md) | 12.0 | 5/28/2026 |
-| `distilled/performance` | [NEXUS_FLICKER-FREE-CLIENT-SIDE-AB-TESTING.MD](distilled/performance/NEXUS_FLICKER-FREE-CLIENT-SIDE-AB-TESTING.MD) | 8.7 | 5/26/2026 |
-| `distilled/performance` | [NEXUS_FULL-SESSION-ANALYTICS.MD](distilled/performance/NEXUS_FULL-SESSION-ANALYTICS.MD) | 5.9 | 5/26/2026 |
-| `distilled/performance` | [NEXUS_MULTIAGENT_STABILITY_GUIDE.md](distilled/performance/NEXUS_MULTIAGENT_STABILITY_GUIDE.md) | 21.6 | 5/13/2026 |
-| `distilled/performance` | [NEXUS_OPTIMIZE-IMAGE-PRIORITY.MD](distilled/performance/NEXUS_OPTIMIZE-IMAGE-PRIORITY.MD) | 4.1 | 5/26/2026 |
-| `distilled/performance` | [NEXUS_PINT.MD](distilled/performance/NEXUS_PINT.MD) | 8.1 | 5/27/2026 |
-| `distilled/performance` | [NEXUS_PROVIDERS.MD](distilled/performance/NEXUS_PROVIDERS.MD) | 8.4 | 5/27/2026 |
-| `distilled/performance` | [NEXUS_SCROLL-ENTRY-EXIT-EFFECTS.MD](distilled/performance/NEXUS_SCROLL-ENTRY-EXIT-EFFECTS.MD) | 8.1 | 5/26/2026 |
-| `distilled/performance` | [NEXUS_SCROLL-PROGRESS-INDICATOR.MD](distilled/performance/NEXUS_SCROLL-PROGRESS-INDICATOR.MD) | 7.0 | 5/26/2026 |
-| `distilled/performance` | [NEXUS_SHRINKING-HEADER-ON-SCROLL.MD](distilled/performance/NEXUS_SHRINKING-HEADER-ON-SCROLL.MD) | 6.6 | 5/26/2026 |
-| `distilled/performance` | [NEXUS_SPEC-REVIEWER-PROMPT.MD](distilled/performance/NEXUS_SPEC-REVIEWER-PROMPT.MD) | 2.0 | 5/30/2026 |
-| `distilled/performance` | [NEXUS_SUPPORT-GLOBAL-CALENDAR-SYSTEMS.MD](distilled/performance/NEXUS_SUPPORT-GLOBAL-CALENDAR-SYSTEMS.MD) | 5.9 | 5/26/2026 |
-| `distilled/performance` | [NEXUS_TRANSLATOR.MD](distilled/performance/NEXUS_TRANSLATOR.MD) | 5.6 | 5/26/2026 |
-| `distilled/planning` | [NEXUS_PLAN_NEXT_STEPS.MD](distilled/planning/NEXUS_PLAN_NEXT_STEPS.MD) | 1.9 | 5/26/2026 |
-| `distilled/planning` | [NEXUS_PLAN_V320_AUTONOMOUS_EVOLUTION.MD](distilled/planning/NEXUS_PLAN_V320_AUTONOMOUS_EVOLUTION.MD) | 2.2 | 5/26/2026 |
-| `distilled/security` | [NEXUS_100 PROJECT TEST TALL STACK.MD](distilled/security/NEXUS_100 PROJECT TEST TALL STACK.MD) | 5.4 | 5/26/2026 |
-| `distilled/security` | [NEXUS_2343483.2343484.MD](distilled/security/NEXUS_2343483.2343484.MD) | 32.5 | 5/26/2026 |
-| `distilled/security` | [NEXUS_3027063.3076594.MD](distilled/security/NEXUS_3027063.3076594.MD) | 8.9 | 5/26/2026 |
-| `distilled/security` | [NEXUS_3243.MD](distilled/security/NEXUS_3243.MD) | 37.3 | 5/26/2026 |
-| `distilled/security` | [NEXUS_ACCESSIBILITY.MD](distilled/security/NEXUS_ACCESSIBILITY.MD) | 24.6 | 5/26/2026 |
-| `distilled/security` | [NEXUS_AGENTIC-FORMS.MD](distilled/security/NEXUS_AGENTIC-FORMS.MD) | 5.3 | 5/26/2026 |
-| `distilled/security` | [NEXUS_AI_Architecture_Analysis.md](distilled/security/NEXUS_AI_Architecture_Analysis.md) | 24.9 | 6/3/2026 |
-| `distilled/security` | [NEXUS_AI_ARCHITECTURE_AUDIT.md](distilled/security/NEXUS_AI_ARCHITECTURE_AUDIT.md) | 30.2 | 6/3/2026 |
-| `distilled/security` | [NEXUS_AI_Code_Review.md](distilled/security/NEXUS_AI_Code_Review.md) | 22.1 | 5/26/2026 |
-| `distilled/security` | [NEXUS_AI_v2_Code_Review.md](distilled/security/NEXUS_AI_v2_Code_Review.md) | 23.9 | 6/3/2026 |
-| `distilled/security` | [NEXUS_ANALYSIS_SUMMARY.MD](distilled/security/NEXUS_ANALYSIS_SUMMARY.MD) | 7.7 | 5/27/2026 |
-| `distilled/security` | [NEXUS_AUTH-IDENTITY.MD](distilled/security/NEXUS_AUTH-IDENTITY.MD) | 4.2 | 5/26/2026 |
-| `distilled/security` | [NEXUS_AUTHENTICATION.MD](distilled/security/NEXUS_AUTHENTICATION.MD) | 45.6 | 5/27/2026 |
-| `distilled/security` | [NEXUS_AUTHORIZATION.MD](distilled/security/NEXUS_AUTHORIZATION.MD) | 32.0 | 5/27/2026 |
-| `distilled/security` | [NEXUS_BLADE.MD](distilled/security/NEXUS_BLADE.MD) | 68.6 | 5/27/2026 |
-| `distilled/security` | [NEXUS_BROADCASTING.MD](distilled/security/NEXUS_BROADCASTING.MD) | 70.8 | 5/27/2026 |
-| `distilled/security` | [NEXUS_CACHE.MD](distilled/security/NEXUS_CACHE.MD) | 31.7 | 5/27/2026 |
-| `distilled/security` | [NEXUS_CASHIER-PADDLE.MD](distilled/security/NEXUS_CASHIER-PADDLE.MD) | 64.0 | 5/27/2026 |
-| `distilled/security` | [NEXUS_CHROMEWEBSTORE-TEMPLATE.MD](distilled/security/NEXUS_CHROMEWEBSTORE-TEMPLATE.MD) | 5.5 | 5/26/2026 |
-| `distilled/security` | [NEXUS_CLAUDE_MD_TESTING.MD](distilled/security/NEXUS_CLAUDE_MD_TESTING.MD) | 5.5 | 6/1/2026 |
-| `distilled/security` | [NEXUS_COLOR RESEARCH   APPLICATION - 2024 - GAO - COLOR PALETTE GENERATION FROM DIGITAL IMAGES  A REVIEW.MD](distilled/security/NEXUS_COLOR RESEARCH   APPLICATION - 2024 - GAO - COLOR PALETTE GENERATION FROM DIGITAL IMAGES  A REVIEW.MD) | 80.4 | 5/26/2026 |
-| `distilled/security` | [NEXUS_CONDITION-BASED-WAITING.MD](distilled/security/NEXUS_CONDITION-BASED-WAITING.MD) | 3.4 | 5/30/2026 |
-| `distilled/security` | [NEXUS_CONFIGURATION.MD](distilled/security/NEXUS_CONFIGURATION.MD) | 19.6 | 5/27/2026 |
-| `distilled/security` | [NEXUS_CONTAINER.MD](distilled/security/NEXUS_CONTAINER.MD) | 27.5 | 5/27/2026 |
-| `distilled/security` | [NEXUS_CONTRIBUTIONS.MD](distilled/security/NEXUS_CONTRIBUTIONS.MD) | 9.5 | 5/27/2026 |
-| `distilled/security` | [NEXUS_CONTROLLERS.MD](distilled/security/NEXUS_CONTROLLERS.MD) | 28.5 | 5/27/2026 |
-| `distilled/security` | [NEXUS_CSRF.MD](distilled/security/NEXUS_CSRF.MD) | 8.0 | 5/27/2026 |
-| `distilled/security` | [NEXUS_CSS.MD](distilled/security/NEXUS_CSS.MD) | 27.7 | 5/26/2026 |
-| `distilled/security` | [NEXUS_DARK-MODE.MD](distilled/security/NEXUS_DARK-MODE.MD) | 15.7 | 5/26/2026 |
-| `distilled/security` | [NEXUS_DEPLOYMENT.MD](distilled/security/NEXUS_DEPLOYMENT.MD) | 10.5 | 5/27/2026 |
-| `distilled/security` | [NEXUS_DESIGN-TOKEN-REACTIVITY.MD](distilled/security/NEXUS_DESIGN-TOKEN-REACTIVITY.MD) | 6.0 | 5/26/2026 |
-| `distilled/security` | [NEXUS_DISTILLATION_SECURITY.md](distilled/security/NEXUS_DISTILLATION_SECURITY.md) | 3.2 | 5/26/2026 |
-| `distilled/security` | [NEXUS_DISTILLATION_UI-UX.md](distilled/security/NEXUS_DISTILLATION_UI-UX.md) | 80.7 | 6/3/2026 |
-| `distilled/security` | [NEXUS_DOCUMENTATION.MD](distilled/security/NEXUS_DOCUMENTATION.MD) | 5.1 | 5/27/2026 |
-| `distilled/security` | [NEXUS_DUSK.MD](distilled/security/NEXUS_DUSK.MD) | 76.9 | 5/27/2026 |
-| `distilled/security` | [NEXUS_ELOQUENT-COLLECTIONS.MD](distilled/security/NEXUS_ELOQUENT-COLLECTIONS.MD) | 12.7 | 5/27/2026 |
-| `distilled/security` | [NEXUS_ELOQUENT-FACTORIES.MD](distilled/security/NEXUS_ELOQUENT-FACTORIES.MD) | 22.4 | 5/27/2026 |
-| `distilled/security` | [NEXUS_ELOQUENT-MUTATORS.MD](distilled/security/NEXUS_ELOQUENT-MUTATORS.MD) | 35.2 | 5/27/2026 |
-| `distilled/security` | [NEXUS_ELOQUENT-SERIALIZATION.MD](distilled/security/NEXUS_ELOQUENT-SERIALIZATION.MD) | 8.4 | 5/27/2026 |
-| `distilled/security` | [NEXUS_ELOQUENT.MD](distilled/security/NEXUS_ELOQUENT.MD) | 67.2 | 5/27/2026 |
-| `distilled/security` | [NEXUS_ENCRYPTION.MD](distilled/security/NEXUS_ENCRYPTION.MD) | 4.0 | 5/27/2026 |
-| `distilled/security` | [NEXUS_ERRORS.MD](distilled/security/NEXUS_ERRORS.MD) | 19.3 | 5/27/2026 |
-| `distilled/security` | [NEXUS_EVENTS.MD](distilled/security/NEXUS_EVENTS.MD) | 40.2 | 5/27/2026 |
-| `distilled/security` | [NEXUS_EXTERNAL_PIPELINE_RECAP.md](distilled/security/NEXUS_EXTERNAL_PIPELINE_RECAP.md) | 4.8 | 5/26/2026 |
-| `distilled/security` | [NEXUS_FACADES.MD](distilled/security/NEXUS_FACADES.MD) | 19.3 | 5/27/2026 |
-| `distilled/security` | [NEXUS_FILESYSTEM.MD](distilled/security/NEXUS_FILESYSTEM.MD) | 32.9 | 5/27/2026 |
-| `distilled/security` | [NEXUS_FOLIO.MD](distilled/security/NEXUS_FOLIO.MD) | 10.7 | 5/27/2026 |
-| `distilled/security` | [NEXUS_FORMS.MD](distilled/security/NEXUS_FORMS.MD) | 14.3 | 5/26/2026 |
-| `distilled/security` | [NEXUS_FORTIFY.MD](distilled/security/NEXUS_FORTIFY.MD) | 42.7 | 5/27/2026 |
-| `distilled/security` | [NEXUS_FRONTEND.MD](distilled/security/NEXUS_FRONTEND.MD) | 11.0 | 5/27/2026 |
-| `distilled/security` | [NEXUS_GEMINI-TOOLS.MD](distilled/security/NEXUS_GEMINI-TOOLS.MD) | 3.1 | 6/1/2026 |
-| `distilled/security` | [NEXUS_HASHING.MD](distilled/security/NEXUS_HASHING.MD) | 5.1 | 5/27/2026 |
-| `distilled/security` | [NEXUS_HELPERS.MD](distilled/security/NEXUS_HELPERS.MD) | 98.3 | 5/27/2026 |
-| `distilled/security` | [NEXUS_HOMESTEAD.MD](distilled/security/NEXUS_HOMESTEAD.MD) | 33.7 | 5/27/2026 |
-| `distilled/security` | [NEXUS_HORIZON.MD](distilled/security/NEXUS_HORIZON.MD) | 29.3 | 5/27/2026 |
-| `distilled/security` | [NEXUS_HTML.MD](distilled/security/NEXUS_HTML.MD) | 18.0 | 5/26/2026 |
-| `distilled/security` | [NEXUS_HTTP-CLIENT.MD](distilled/security/NEXUS_HTTP-CLIENT.MD) | 34.9 | 5/27/2026 |
-| `distilled/security` | [NEXUS_HTTP-TESTS.MD](distilled/security/NEXUS_HTTP-TESTS.MD) | 60.0 | 5/27/2026 |
-| `distilled/security` | [NEXUS_HYOJIN_BAHNG_COLORING_WITH_WORDS_ECCV_2018_PAPER.MD](distilled/security/NEXUS_HYOJIN_BAHNG_COLORING_WITH_WORDS_ECCV_2018_PAPER.MD) | 40.5 | 5/26/2026 |
-| `distilled/security` | [NEXUS_INCREASINGON-TASKBEHAVIORINEVERYSTUDENTINASECONDGRADE (1).MD](distilled/security/NEXUS_INCREASINGON-TASKBEHAVIORINEVERYSTUDENTINASECONDGRADE (1).MD) | 53.7 | 5/26/2026 |
-| `distilled/security` | [NEXUS_INSTALLATION.MD](distilled/security/NEXUS_INSTALLATION.MD) | 20.6 | 5/27/2026 |
-| `distilled/security` | [NEXUS_INTERNAL_PIPELINE_RECAP.md](distilled/security/NEXUS_INTERNAL_PIPELINE_RECAP.md) | 6.4 | 5/26/2026 |
-| `distilled/security` | [NEXUS_LANGUAGE-MODEL.MD](distilled/security/NEXUS_LANGUAGE-MODEL.MD) | 7.4 | 5/26/2026 |
-| `distilled/security` | [NEXUS_LARAVEL-CONTROLLERS.MD](distilled/security/NEXUS_LARAVEL-CONTROLLERS.MD) | 10.8 | 5/27/2026 |
-| `distilled/security` | [NEXUS_LARAVEL-ROUTES.MD](distilled/security/NEXUS_LARAVEL-ROUTES.MD) | 8.6 | 5/27/2026 |
-| `distilled/security` | [NEXUS_LARAVEL_DATABASE_RULES.MD](distilled/security/NEXUS_LARAVEL_DATABASE_RULES.MD) | 11.8 | 5/26/2026 |
-| `distilled/security` | [NEXUS_LARAVEL_DEPENDENCIES_GUIDE.MD](distilled/security/NEXUS_LARAVEL_DEPENDENCIES_GUIDE.MD) | 25.9 | 5/26/2026 |
-| `distilled/security` | [NEXUS_LIFECYCLE.MD](distilled/security/NEXUS_LIFECYCLE.MD) | 7.4 | 5/27/2026 |
-| `distilled/security` | [NEXUS_LOGGING.MD](distilled/security/NEXUS_LOGGING.MD) | 23.3 | 5/27/2026 |
-| `distilled/security` | [NEXUS_MCP.MD](distilled/security/NEXUS_MCP.MD) | 90.0 | 5/27/2026 |
-| `distilled/security` | [NEXUS_MCPBESTPRACTICE.MD](distilled/security/NEXUS_MCPBESTPRACTICE.MD) | 7.8 | 5/30/2026 |
-| `distilled/security` | [NEXUS_MIDDLEWARE.MD](distilled/security/NEXUS_MIDDLEWARE.MD) | 19.4 | 5/27/2026 |
-| `distilled/security` | [NEXUS_MIGRATIONS.MD](distilled/security/NEXUS_MIGRATIONS.MD) | 57.7 | 5/27/2026 |
-| `distilled/security` | [NEXUS_MULTI_AGENT_STABILIZATION_PLAN.md](distilled/security/NEXUS_MULTI_AGENT_STABILIZATION_PLAN.md) | 10.2 | 6/3/2026 |
-| `distilled/security` | [NEXUS_NEXUS REVIEW GUARD RAILS.MD](distilled/security/NEXUS_NEXUS REVIEW GUARD RAILS.MD) | 16.8 | 5/26/2026 |
-| `distilled/security` | [NEXUS_NEXUS_PIPELINE_MAP.MD](distilled/security/NEXUS_NEXUS_PIPELINE_MAP.MD) | 15.1 | 5/26/2026 |
-| `distilled/security` | [NEXUS_OCTANE.MD](distilled/security/NEXUS_OCTANE.MD) | 28.9 | 5/27/2026 |
-| `distilled/security` | [NEXUS_PASSKEY-AUTHENTICATION.MD](distilled/security/NEXUS_PASSKEY-AUTHENTICATION.MD) | 10.0 | 5/26/2026 |
-| `distilled/security` | [NEXUS_PASSKEY-CONDITIONAL-CREATE.MD](distilled/security/NEXUS_PASSKEY-CONDITIONAL-CREATE.MD) | 6.8 | 5/26/2026 |
-| `distilled/security` | [NEXUS_PASSKEY-REAUTHENTICATION.MD](distilled/security/NEXUS_PASSKEY-REAUTHENTICATION.MD) | 5.2 | 5/26/2026 |
-| `distilled/security` | [NEXUS_PASSKEY-REGISTRATION.MD](distilled/security/NEXUS_PASSKEY-REGISTRATION.MD) | 9.6 | 5/26/2026 |
-| `distilled/security` | [NEXUS_PASSKEYS.MD](distilled/security/NEXUS_PASSKEYS.MD) | 4.4 | 5/26/2026 |
-| `distilled/security` | [NEXUS_PASSPORT.MD](distilled/security/NEXUS_PASSPORT.MD) | 59.0 | 5/27/2026 |
-| `distilled/security` | [NEXUS_PASSWORDS.MD](distilled/security/NEXUS_PASSWORDS.MD) | 14.7 | 5/27/2026 |
-| `distilled/security` | [NEXUS_PENNANT.MD](distilled/security/NEXUS_PENNANT.MD) | 39.9 | 5/27/2026 |
-| `distilled/security` | [NEXUS_PIPELINE_VISUAL.MD](distilled/security/NEXUS_PIPELINE_VISUAL.MD) | 5.1 | 5/26/2026 |
-| `distilled/security` | [NEXUS_PLAN_PLAN-1779702319557.MD](distilled/security/NEXUS_PLAN_PLAN-1779702319557.MD) | 10.8 | 5/28/2026 |
-| `distilled/security` | [NEXUS_POLYGLOT-HOOKS.MD](distilled/security/NEXUS_POLYGLOT-HOOKS.MD) | 6.1 | 5/30/2026 |
-| `distilled/security` | [NEXUS_PRECOGNITION.MD](distilled/security/NEXUS_PRECOGNITION.MD) | 23.8 | 5/27/2026 |
-| `distilled/security` | [NEXUS_PRIVACY.MD](distilled/security/NEXUS_PRIVACY.MD) | 11.3 | 5/26/2026 |
-| `distilled/security` | [NEXUS_PULSE.MD](distilled/security/NEXUS_PULSE.MD) | 32.8 | 5/27/2026 |
-| `distilled/security` | [NEXUS_QUEUES.MD](distilled/security/NEXUS_QUEUES.MD) | 130.2 | 5/27/2026 |
-| `distilled/security` | [NEXUS_QUICK-REFERENCE.MD](distilled/security/NEXUS_QUICK-REFERENCE.MD) | 24.1 | 5/26/2026 |
-| `distilled/security` | [NEXUS_README.MD](distilled/security/NEXUS_README.MD) | 8.3 | 5/27/2026 |
-| `distilled/security` | [NEXUS_REDIS.MD](distilled/security/NEXUS_REDIS.MD) | 17.6 | 5/27/2026 |
-| `distilled/security` | [NEXUS_RELEASES.MD](distilled/security/NEXUS_RELEASES.MD) | 8.5 | 5/27/2026 |
-| `distilled/security` | [NEXUS_REQUESTS.MD](distilled/security/NEXUS_REQUESTS.MD) | 32.5 | 5/27/2026 |
-| `distilled/security` | [NEXUS_RESPONSES.MD](distilled/security/NEXUS_RESPONSES.MD) | 32.5 | 5/27/2026 |
-| `distilled/security` | [NEXUS_REVIEW-CHECKLIST.MD](distilled/security/NEXUS_REVIEW-CHECKLIST.MD) | 7.2 | 5/28/2026 |
-| `distilled/security` | [NEXUS_ROUTING.MD](distilled/security/NEXUS_ROUTING.MD) | 39.6 | 5/27/2026 |
-| `distilled/security` | [NEXUS_SAIL.MD](distilled/security/NEXUS_SAIL.MD) | 24.5 | 5/27/2026 |
-| `distilled/security` | [NEXUS_SANCTUM.MD](distilled/security/NEXUS_SANCTUM.MD) | 25.5 | 5/27/2026 |
-| `distilled/security` | [NEXUS_SECURITY.MD](distilled/security/NEXUS_SECURITY.MD) | 25.7 | 5/26/2026 |
-| `distilled/security` | [NEXUS_SESSION.MD](distilled/security/NEXUS_SESSION.MD) | 17.8 | 5/27/2026 |
-| `distilled/security` | [NEXUS_SKILL-CONTENT.MD](distilled/security/NEXUS_SKILL-CONTENT.MD) | 18.7 | 5/26/2026 |
-| `distilled/security` | [NEXUS_SKILL.MD](distilled/security/NEXUS_SKILL.MD) | 2.9 | 5/27/2026 |
-| `distilled/security` | [NEXUS_SOCIALITE.MD](distilled/security/NEXUS_SOCIALITE.MD) | 11.2 | 5/27/2026 |
-| `distilled/security` | [NEXUS_STARTER-KITS.MD](distilled/security/NEXUS_STARTER-KITS.MD) | 28.2 | 5/27/2026 |
-| `distilled/security` | [NEXUS_STORAGE.MD](distilled/security/NEXUS_STORAGE.MD) | 2.1 | 5/26/2026 |
-| `distilled/security` | [NEXUS_STORE-LISTING.MD](distilled/security/NEXUS_STORE-LISTING.MD) | 6.9 | 5/26/2026 |
-| `distilled/security` | [NEXUS_STRINGS.MD](distilled/security/NEXUS_STRINGS.MD) | 99.4 | 5/27/2026 |
-| `distilled/security` | [NEXUS_STRUCTURE.MD](distilled/security/NEXUS_STRUCTURE.MD) | 13.2 | 5/27/2026 |
-| `distilled/security` | [NEXUS_TALL STACKPIPELINE.MD](distilled/security/NEXUS_TALL STACKPIPELINE.MD) | 3.6 | 5/26/2026 |
-| `distilled/security` | [NEXUS_TDD_LIST.MD](distilled/security/NEXUS_TDD_LIST.MD) | 1.4 | 5/28/2026 |
-| `distilled/security` | [NEXUS_TDD_PROJECT_1_LOG.MD](distilled/security/NEXUS_TDD_PROJECT_1_LOG.MD) | 2.3 | 5/26/2026 |
-| `distilled/security` | [NEXUS_TECHNICAL-WRITING-SKILL.MD](distilled/security/NEXUS_TECHNICAL-WRITING-SKILL.MD) | 13.9 | 6/24/2026 |
-| `distilled/security` | [NEXUS_TELESCOPE.MD](distilled/security/NEXUS_TELESCOPE.MD) | 17.0 | 5/27/2026 |
-| `distilled/security` | [NEXUS_TEST-PRESSURE-3.MD](distilled/security/NEXUS_TEST-PRESSURE-3.MD) | 2.7 | 6/1/2026 |
-| `distilled/security` | [NEXUS_TESTING.MD](distilled/security/NEXUS_TESTING.MD) | 11.1 | 5/27/2026 |
-| `distilled/security` | [NEXUS_TRESNER-BACKUS-1963-SYSTEM-OF-COLOR-WHEELS-FOR-STREPTOMYCETE-TAXONOMY.MD](distilled/security/NEXUS_TRESNER-BACKUS-1963-SYSTEM-OF-COLOR-WHEELS-FOR-STREPTOMYCETE-TAXONOMY.MD) | 17.0 | 5/26/2026 |
-| `distilled/security` | [NEXUS_UPGRADE.MD](distilled/security/NEXUS_UPGRADE.MD) | 17.8 | 5/27/2026 |
-| `distilled/security` | [NEXUS_UPGRADE_NEXUS_ENGINE_BUILDER.MD](distilled/security/NEXUS_UPGRADE_NEXUS_ENGINE_BUILDER.MD) | 4.0 | 5/28/2026 |
-| `distilled/security` | [NEXUS_URLS.MD](distilled/security/NEXUS_URLS.MD) | 12.9 | 5/27/2026 |
-| `distilled/security` | [NEXUS_VALET.MD](distilled/security/NEXUS_VALET.MD) | 24.6 | 5/27/2026 |
-| `distilled/security` | [NEXUS_VALIDATION.MD](distilled/security/NEXUS_VALIDATION.MD) | 110.4 | 5/27/2026 |
-| `distilled/security` | [NEXUS_VERIFICATION.MD](distilled/security/NEXUS_VERIFICATION.MD) | 9.5 | 5/27/2026 |
-| `distilled/security` | [NEXUS_VISION_1000_PROJECT.md](distilled/security/NEXUS_VISION_1000_PROJECT.md) | 9.7 | 5/26/2026 |
-| `distilled/security` | [NEXUS_VISUALIZATION_METHODS_FOR_MEDIA_STUDIES.MD](distilled/security/NEXUS_VISUALIZATION_METHODS_FOR_MEDIA_STUDIES.MD) | 69.3 | 5/26/2026 |
-| `distilled/tdd` | [NEXUS_2025-11-28-SKILLS-IMPROVEMENTS-FROM-USER-FEEDBACK.MD](distilled/tdd/NEXUS_2025-11-28-SKILLS-IMPROVEMENTS-FROM-USER-FEEDBACK.MD) | 20.8 | 6/1/2026 |
-| `distilled/tdd` | [NEXUS_2026-01-22-DOCUMENT-REVIEW-SYSTEM.MD](distilled/tdd/NEXUS_2026-01-22-DOCUMENT-REVIEW-SYSTEM.MD) | 9.6 | 6/1/2026 |
-| `distilled/tdd` | [NEXUS_ADAPTIVE_STRATEGY_AGENT_SESSION_HISTORY_ARCHIVE.MD](distilled/tdd/NEXUS_ADAPTIVE_STRATEGY_AGENT_SESSION_HISTORY_ARCHIVE.MD) | 7.0 | 5/7/2026 |
-| `distilled/tdd` | [NEXUS_AGENT_COLLABORATION_STRESS_TEST_SESSION_HISTORY_ARCHIVE.MD](distilled/tdd/NEXUS_AGENT_COLLABORATION_STRESS_TEST_SESSION_HISTORY_ARCHIVE.MD) | 7.3 | 5/7/2026 |
-| `distilled/tdd` | [NEXUS_ALPINE_BEHAVIOR_SIMULATOR_SESSION_HISTORY_ARCHIVE.MD](distilled/tdd/NEXUS_ALPINE_BEHAVIOR_SIMULATOR_SESSION_HISTORY_ARCHIVE.MD) | 7.1 | 5/7/2026 |
-| `distilled/tdd` | [NEXUS_ANTI-PROMPT-REPLAY_VALIDATION_SESSION_HISTORY_ARCHIVE.MD](distilled/tdd/NEXUS_ANTI-PROMPT-REPLAY_VALIDATION_SESSION_HISTORY_ARCHIVE.MD) | 7.2 | 5/7/2026 |
-| `distilled/tdd` | [NEXUS_AUTONOMOUS_SANDBOX_PIPELINE.MD](distilled/tdd/NEXUS_AUTONOMOUS_SANDBOX_PIPELINE.MD) | 2.0 | 5/26/2026 |
-| `distilled/tdd` | [NEXUS_AUTONOMOUS_TRIGGER_SYSTEM_SESSION_HISTORY_ARCHIVE.MD](distilled/tdd/NEXUS_AUTONOMOUS_TRIGGER_SYSTEM_SESSION_HISTORY_ARCHIVE.MD) | 7.1 | 5/7/2026 |
-| `distilled/tdd` | [NEXUS_CALCULATE-EVENT-DIFFERENTIALS.MD](distilled/tdd/NEXUS_CALCULATE-EVENT-DIFFERENTIALS.MD) | 4.6 | 5/26/2026 |
-| `distilled/tdd` | [NEXUS_CAPTURE-LOCATION-AGNOSTIC-DATA.MD](distilled/tdd/NEXUS_CAPTURE-LOCATION-AGNOSTIC-DATA.MD) | 3.7 | 5/26/2026 |
-| `distilled/tdd` | [NEXUS_CODE-QUALITY-REVIEWER-PROMPT.MD](distilled/tdd/NEXUS_CODE-QUALITY-REVIEWER-PROMPT.MD) | 1.2 | 6/1/2026 |
-| `distilled/tdd` | [NEXUS_CODE-REVIEWER.MD](distilled/tdd/NEXUS_CODE-REVIEWER.MD) | 4.8 | 6/1/2026 |
-| `distilled/tdd` | [NEXUS_CODE_GENERATION_SAFETY_TEST_(FORGE)_SESSION_HISTORY_ARCHIVE.MD](distilled/tdd/NEXUS_CODE_GENERATION_SAFETY_TEST_(FORGE)_SESSION_HISTORY_ARCHIVE.MD) | 7.5 | 5/7/2026 |
-| `distilled/tdd` | [NEXUS_CONSOLE-TESTS.MD](distilled/tdd/NEXUS_CONSOLE-TESTS.MD) | 6.7 | 5/27/2026 |
-| `distilled/tdd` | [NEXUS_DEFENSE-IN-DEPTH.MD](distilled/tdd/NEXUS_DEFENSE-IN-DEPTH.MD) | 3.7 | 6/1/2026 |
-| `distilled/tdd` | [NEXUS_DYNAMIC-SIBLING-ANIMATIONS.MD](distilled/tdd/NEXUS_DYNAMIC-SIBLING-ANIMATIONS.MD) | 2.7 | 5/26/2026 |
-| `distilled/tdd` | [NEXUS_END-TO-END_INTELLIGENT_AUDIT_SYSTEM_SESSION_HISTORY_ARCHIVE.MD](distilled/tdd/NEXUS_END-TO-END_INTELLIGENT_AUDIT_SYSTEM_SESSION_HISTORY_ARCHIVE.MD) | 7.5 | 5/7/2026 |
-| `distilled/tdd` | [NEXUS_FAILURE_RECOVERY_ENGINE_SESSION_HISTORY_ARCHIVE.MD](distilled/tdd/NEXUS_FAILURE_RECOVERY_ENGINE_SESSION_HISTORY_ARCHIVE.MD) | 7.0 | 5/7/2026 |
-| `distilled/tdd` | [NEXUS_FORMAT-HUMAN-READABLE-DURATIONS.MD](distilled/tdd/NEXUS_FORMAT-HUMAN-READABLE-DURATIONS.MD) | 4.4 | 5/26/2026 |
-| `distilled/tdd` | [NEXUS_FULL_STACK_INTERACTION_TEST_(TALL_FLOW)_SESSION_HISTORY_ARCHIVE.MD](distilled/tdd/NEXUS_FULL_STACK_INTERACTION_TEST_(TALL_FLOW)_SESSION_HISTORY_ARCHIVE.MD) | 7.7 | 5/7/2026 |
-| `distilled/tdd` | [NEXUS_GEMINI.MD](distilled/tdd/NEXUS_GEMINI.MD) | 0.2 | 6/1/2026 |
-| `distilled/tdd` | [NEXUS_GOVERNANCE_ENFORCEMENT_TEST_SESSION_HISTORY_ARCHIVE.MD](distilled/tdd/NEXUS_GOVERNANCE_ENFORCEMENT_TEST_SESSION_HISTORY_ARCHIVE.MD) | 7.2 | 5/7/2026 |
-| `distilled/tdd` | [NEXUS_HYBRID_CORE_ROADMAP.md](distilled/tdd/NEXUS_HYBRID_CORE_ROADMAP.md) | 2.8 | 5/26/2026 |
-| `distilled/tdd` | [NEXUS_IMPLEMENTER-PROMPT.MD](distilled/tdd/NEXUS_IMPLEMENTER-PROMPT.MD) | 4.3 | 6/1/2026 |
-| `distilled/tdd` | [NEXUS_INSTRUCTIONS.MD](distilled/tdd/NEXUS_INSTRUCTIONS.MD) | 3.4 | 5/27/2026 |
-| `distilled/tdd` | [NEXUS_INTELLIGENT_CRUD_AUDITOR_SESSION_HISTORY_ARCHIVE.MD](distilled/tdd/NEXUS_INTELLIGENT_CRUD_AUDITOR_SESSION_HISTORY_ARCHIVE.MD) | 11.5 | 5/7/2026 |
-| `distilled/tdd` | [NEXUS_INTEREST-TRIGGERED-ACTION-PREVIEWS.MD](distilled/tdd/NEXUS_INTEREST-TRIGGERED-ACTION-PREVIEWS.MD) | 4.3 | 5/26/2026 |
-| `distilled/tdd` | [NEXUS_LIVEWIRE_REACTIVE_VALIDATOR_SESSION_HISTORY_ARCHIVE.MD](distilled/tdd/NEXUS_LIVEWIRE_REACTIVE_VALIDATOR_SESSION_HISTORY_ARCHIVE.MD) | 7.2 | 5/7/2026 |
-| `distilled/tdd` | [NEXUS_MCPBUILDER.MD](distilled/tdd/NEXUS_MCPBUILDER.MD) | 9.6 | 5/30/2026 |
-| `distilled/tdd` | [NEXUS_MEMORY_CONSISTENCY_TEST_SESSION_HISTORY_ARCHIVE.MD](distilled/tdd/NEXUS_MEMORY_CONSISTENCY_TEST_SESSION_HISTORY_ARCHIVE.MD) | 7.0 | 5/7/2026 |
-| `distilled/tdd` | [NEXUS_MULTI-AGENT_DEBUGGING_SYSTEM_SESSION_HISTORY_ARCHIVE.MD](distilled/tdd/NEXUS_MULTI-AGENT_DEBUGGING_SYSTEM_SESSION_HISTORY_ARCHIVE.MD) | 7.2 | 5/7/2026 |
-| `distilled/tdd` | [NEXUS_POSITION-AWARE-TOOLTIPS.MD](distilled/tdd/NEXUS_POSITION-AWARE-TOOLTIPS.MD) | 6.2 | 5/26/2026 |
-| `distilled/tdd` | [NEXUS_SANDBOX_Review.md](distilled/tdd/NEXUS_SANDBOX_Review.md) | 12.7 | 5/26/2026 |
-| `distilled/tdd` | [NEXUS_SKILL.MD](distilled/tdd/NEXUS_SKILL.MD) | 22.4 | 6/1/2026 |
-| `distilled/tdd` | [NEXUS_STABILIZATION_RECORD.MD](distilled/tdd/NEXUS_STABILIZATION_RECORD.MD) | 1.6 | 5/26/2026 |
-| `distilled/tdd` | [NEXUS_SUPERPOWERS-EXPERT.MD](distilled/tdd/NEXUS_SUPERPOWERS-EXPERT.MD) | 4.3 | 5/27/2026 |
-| `distilled/tdd` | [NEXUS_TAILWIND_LAYOUT_INTEGRITY_CHECKER_SESSION_HISTORY_ARCHIVE.MD](distilled/tdd/NEXUS_TAILWIND_LAYOUT_INTEGRITY_CHECKER_SESSION_HISTORY_ARCHIVE.MD) | 7.4 | 5/7/2026 |
-| `distilled/tdd` | [NEXUS_TEST-ACADEMIC.MD](distilled/tdd/NEXUS_TEST-ACADEMIC.MD) | 0.6 | 5/30/2026 |
-| `distilled/tdd` | [NEXUS_TESTING-SKILLS-WITH-SUBAGENTS.MD](distilled/tdd/NEXUS_TESTING-SKILLS-WITH-SUBAGENTS.MD) | 12.5 | 6/1/2026 |
-| `distilled/tdd` | [NEXUS_TESTING.MD](distilled/tdd/NEXUS_TESTING.MD) | 9.8 | 6/1/2026 |
-| `operational/records` | [NEXUS_AUDIT_SUMMARY_AUDIT-1778411549826.MD](operational/records/NEXUS_AUDIT_SUMMARY_AUDIT-1778411549826.MD) | 4.0 | 5/28/2026 |
-| `operational/records` | [NEXUS_MISSION_REPORT.MD](operational/records/NEXUS_MISSION_REPORT.MD) | 1.8 | 5/28/2026 |
-| `operational/records` | [NEXUS_PLAN_PLAN-1778411552736.MD](operational/records/NEXUS_PLAN_PLAN-1778411552736.MD) | 6.5 | 5/28/2026 |
-| `operational/records` | [NEXUS_PLAN_PLAN-1778569271059.MD](operational/records/NEXUS_PLAN_PLAN-1778569271059.MD) | 1.7 | 5/28/2026 |
-| `operational/records` | [NEXUS_PLAN_PLAN-1778569352768.MD](operational/records/NEXUS_PLAN_PLAN-1778569352768.MD) | 1.7 | 5/28/2026 |
-| `operational/records` | [NEXUS_PLAN_PLAN-1778569450647.MD](operational/records/NEXUS_PLAN_PLAN-1778569450647.MD) | 1.7 | 5/28/2026 |
-| `operational/records` | [NEXUS_PLAN_PLAN-1778569523700.MD](operational/records/NEXUS_PLAN_PLAN-1778569523700.MD) | 1.7 | 5/28/2026 |
-| `operational/records` | [NEXUS_PLAN_PLAN-1778569625129.MD](operational/records/NEXUS_PLAN_PLAN-1778569625129.MD) | 1.7 | 5/28/2026 |
-| `operational/records` | [NEXUS_PLAN_PLAN-1778569736555.MD](operational/records/NEXUS_PLAN_PLAN-1778569736555.MD) | 1.7 | 5/28/2026 |
-| `operational/records` | [NEXUS_PLAN_PLAN-1778569834570.MD](operational/records/NEXUS_PLAN_PLAN-1778569834570.MD) | 1.7 | 5/28/2026 |
-| `operational/records` | [NEXUS_PLAN_PLAN-1778569915951.MD](operational/records/NEXUS_PLAN_PLAN-1778569915951.MD) | 1.7 | 5/28/2026 |
-| `operational/records` | [NEXUS_PLAN_PLAN-1778569999148.MD](operational/records/NEXUS_PLAN_PLAN-1778569999148.MD) | 1.7 | 5/28/2026 |
-| `operational/records` | [NEXUS_PLAN_PLAN-1778570086819.MD](operational/records/NEXUS_PLAN_PLAN-1778570086819.MD) | 1.7 | 5/28/2026 |
-| `operational/records` | [NEXUS_REPORT_CYBER-SECURITY_AUDIT-1778411549826.MD](operational/records/NEXUS_REPORT_CYBER-SECURITY_AUDIT-1778411549826.MD) | 1.4 | 5/28/2026 |
-| `operational/records` | [NEXUS_REPORT_DATABASE-ARCHITECT_AUDIT-1778411549826.MD](operational/records/NEXUS_REPORT_DATABASE-ARCHITECT_AUDIT-1778411549826.MD) | 1.2 | 5/13/2026 |
-| `operational/records` | [NEXUS_REPORT_DOCUMENTATION-ARCHITECT_AUDIT-1778411549826.MD](operational/records/NEXUS_REPORT_DOCUMENTATION-ARCHITECT_AUDIT-1778411549826.MD) | 7.3 | 5/28/2026 |
-| `operational/records` | [NEXUS_REPORT_SEO-PERFORMANCE-SPECIALIST_AUDIT-1778411549826.MD](operational/records/NEXUS_REPORT_SEO-PERFORMANCE-SPECIALIST_AUDIT-1778411549826.MD) | 1.2 | 5/13/2026 |
-| `operational/records` | [NEXUS_REPORT_UX-ENGINEER_AUDIT-1778411549826.MD](operational/records/NEXUS_REPORT_UX-ENGINEER_AUDIT-1778411549826.MD) | 4.9 | 5/28/2026 |
-| `operational/records` | [NEXUS_REPORT_VCS-ARCHITECT_AUDIT-1778411549826.MD](operational/records/NEXUS_REPORT_VCS-ARCHITECT_AUDIT-1778411549826.MD) | 1.7 | 5/13/2026 |
+| `raw` | [NEXUS_AUDIT_SUMMARY_AUDIT-1778479692344.MD](raw/NEXUS_AUDIT_SUMMARY_AUDIT-1778479692344.MD) | 2.4 | 18/10/2026 |
+| `raw` | [NEXUS_AUDIT_SUMMARY_AUDIT-1778660095718.MD](raw/NEXUS_AUDIT_SUMMARY_AUDIT-1778660095718.MD) | 4.1 | 18/10/2026 |
+| `raw` | [NEXUS_AUDIT_SUMMARY_AUDIT-1778912740298.MD](raw/NEXUS_AUDIT_SUMMARY_AUDIT-1778912740298.MD) | 0.2 | 16/05/2026 |
+| `raw` | [NEXUS_AUDIT_SUMMARY_AUDIT-1778912740611.MD](raw/NEXUS_AUDIT_SUMMARY_AUDIT-1778912740611.MD) | 0.2 | 16/05/2026 |
+| `raw` | [NEXUS_AUDIT_SUMMARY_AUDIT-1778912740711.MD](raw/NEXUS_AUDIT_SUMMARY_AUDIT-1778912740711.MD) | 0.2 | 16/05/2026 |
+| `raw` | [NEXUS_AUDIT_SUMMARY_AUDIT-1779702317598.MD](raw/NEXUS_AUDIT_SUMMARY_AUDIT-1779702317598.MD) | 5.1 | 18/10/2026 |
+| `raw` | [NEXUS_AUDIT_SUMMARY_AUDIT-1790413326284.MD](raw/NEXUS_AUDIT_SUMMARY_AUDIT-1790413326284.MD) | 28.3 | 18/10/2026 |
+| `raw` | [NEXUS_REPORT_BRANDING-SCANNER_AUDIT-1790413326284.MD](raw/NEXUS_REPORT_BRANDING-SCANNER_AUDIT-1790413326284.MD) | 0.4 | 26/09/2026 |
+| `raw` | [NEXUS_REPORT_CYBER-SECURITY_AUDIT-1778660095718.MD](raw/NEXUS_REPORT_CYBER-SECURITY_AUDIT-1778660095718.MD) | 1.4 | 18/10/2026 |
+| `raw` | [NEXUS_REPORT_CYBER-SECURITY_AUDIT-1779702317598.MD](raw/NEXUS_REPORT_CYBER-SECURITY_AUDIT-1779702317598.MD) | 0.6 | 25/05/2026 |
+| `raw` | [NEXUS_REPORT_CYBER-SECURITY_AUDIT-1790413326284.MD](raw/NEXUS_REPORT_CYBER-SECURITY_AUDIT-1790413326284.MD) | 1.8 | 18/10/2026 |
+| `raw` | [NEXUS_REPORT_DATABASE-ARCHITECT_AUDIT-1778660095718.MD](raw/NEXUS_REPORT_DATABASE-ARCHITECT_AUDIT-1778660095718.MD) | 1.2 | 18/10/2026 |
+| `raw` | [NEXUS_REPORT_DATABASE-ARCHITECT_AUDIT-1779702317598.MD](raw/NEXUS_REPORT_DATABASE-ARCHITECT_AUDIT-1779702317598.MD) | 0.6 | 25/05/2026 |
+| `raw` | [NEXUS_REPORT_DATABASE-ARCHITECT_AUDIT-1790413326284.MD](raw/NEXUS_REPORT_DATABASE-ARCHITECT_AUDIT-1790413326284.MD) | 1.1 | 26/09/2026 |
+| `raw` | [NEXUS_REPORT_DOCUMENTATION-ARCHITECT_AUDIT-1778660095718.MD](raw/NEXUS_REPORT_DOCUMENTATION-ARCHITECT_AUDIT-1778660095718.MD) | 7.1 | 18/10/2026 |
+| `raw` | [NEXUS_REPORT_DOCUMENTATION-ARCHITECT_AUDIT-1779702317598.MD](raw/NEXUS_REPORT_DOCUMENTATION-ARCHITECT_AUDIT-1779702317598.MD) | 4.3 | 28/05/2026 |
+| `raw` | [NEXUS_REPORT_DOCUMENTATION-ARCHITECT_AUDIT-1790413326284.MD](raw/NEXUS_REPORT_DOCUMENTATION-ARCHITECT_AUDIT-1790413326284.MD) | 38.3 | 18/10/2026 |
+| `raw` | [NEXUS_REPORT_SEO-PERFORMANCE-SPECIALIST_AUDIT-1778660095718.MD](raw/NEXUS_REPORT_SEO-PERFORMANCE-SPECIALIST_AUDIT-1778660095718.MD) | 1.3 | 18/10/2026 |
+| `raw` | [NEXUS_REPORT_SEO-PERFORMANCE-SPECIALIST_AUDIT-1779702317598.MD](raw/NEXUS_REPORT_SEO-PERFORMANCE-SPECIALIST_AUDIT-1779702317598.MD) | 0.5 | 25/05/2026 |
+| `raw` | [NEXUS_REPORT_SEO-PERFORMANCE-SPECIALIST_AUDIT-1790413326284.MD](raw/NEXUS_REPORT_SEO-PERFORMANCE-SPECIALIST_AUDIT-1790413326284.MD) | 2.6 | 18/10/2026 |
+| `raw` | [NEXUS_REPORT_UX-ENGINEER_AUDIT-1778660095718.MD](raw/NEXUS_REPORT_UX-ENGINEER_AUDIT-1778660095718.MD) | 1.2 | 18/10/2026 |
+| `raw` | [NEXUS_REPORT_UX-ENGINEER_AUDIT-1779702317598.MD](raw/NEXUS_REPORT_UX-ENGINEER_AUDIT-1779702317598.MD) | 0.4 | 25/05/2026 |
+| `raw` | [NEXUS_REPORT_UX-ENGINEER_AUDIT-1790413326284.MD](raw/NEXUS_REPORT_UX-ENGINEER_AUDIT-1790413326284.MD) | 4.0 | 18/10/2026 |
+| `raw` | [NEXUS_REPORT_VCS-ARCHITECT_AUDIT-1778660095718.MD](raw/NEXUS_REPORT_VCS-ARCHITECT_AUDIT-1778660095718.MD) | 1.2 | 18/10/2026 |
+| `raw` | [NEXUS_REPORT_VCS-ARCHITECT_AUDIT-1779702317598.MD](raw/NEXUS_REPORT_VCS-ARCHITECT_AUDIT-1779702317598.MD) | 7.2 | 25/05/2026 |
+| `raw` | [NEXUS_REPORT_VCS-ARCHITECT_AUDIT-1790413326284.MD](raw/NEXUS_REPORT_VCS-ARCHITECT_AUDIT-1790413326284.MD) | 0.4 | 26/09/2026 |
+| `archived/other` | [NEXUS_ADAPT-SCROLLBAR-TO-CONTRAST-PREFERENCES.MD](archived/other/NEXUS_ADAPT-SCROLLBAR-TO-CONTRAST-PREFERENCES.MD) | 3.6 | 21/05/2026 |
+| `archived/other` | [NEXUS_ALUR AGENT.MD](archived/other/NEXUS_ALUR AGENT.MD) | 0.2 | 07/05/2026 |
+| `archived/other` | [NEXUS_ALUR AGI.MD](archived/other/NEXUS_ALUR AGI.MD) | 0.2 | 07/05/2026 |
+| `archived/other` | [NEXUS_ALUR CPP.MD](archived/other/NEXUS_ALUR CPP.MD) | 0.3 | 07/05/2026 |
+| `archived/other` | [NEXUS_ALUR NEXUS.MD](archived/other/NEXUS_ALUR NEXUS.MD) | 0.5 | 07/05/2026 |
+| `archived/other` | [NEXUS_ALUR PLANNING.MD](archived/other/NEXUS_ALUR PLANNING.MD) | 0.2 | 11/05/2026 |
+| `archived/other` | [NEXUS_ANCHOR-POSITIONING-TAB-UNDERLINE.MD](archived/other/NEXUS_ANCHOR-POSITIONING-TAB-UNDERLINE.MD) | 2.9 | 21/05/2026 |
+| `archived/other` | [NEXUS_ANIMATE-ELEMENT-ENTRY-EXIT.MD](archived/other/NEXUS_ANIMATE-ELEMENT-ENTRY-EXIT.MD) | 5.2 | 21/05/2026 |
+| `archived/other` | [NEXUS_AUDIT-NEXUS-HARDENING-SYNC.MD](archived/other/NEXUS_AUDIT-NEXUS-HARDENING-SYNC.MD) | 2.3 | 28/05/2026 |
+| `archived/other` | [NEXUS_AUTOMOUS.MD](archived/other/NEXUS_AUTOMOUS.MD) | 0.2 | 07/05/2026 |
+| `archived/other` | [NEXUS_BASH_COMMANDS.MD](archived/other/NEXUS_BASH_COMMANDS.MD) | 1.9 | 05/05/2026 |
+| `archived/other` | [NEXUS_BUNDLE.MD](archived/other/NEXUS_BUNDLE.MD) | 1.0 | 18/10/2026 |
+| `archived/other` | [NEXUS_CALCULATE-TOTAL-FOREGROUND-TIME.MD](archived/other/NEXUS_CALCULATE-TOTAL-FOREGROUND-TIME.MD) | 2.9 | 21/05/2026 |
+| `archived/other` | [NEXUS_CONDITIONAL-ASYNC-DEPENDENCIES.MD](archived/other/NEXUS_CONDITIONAL-ASYNC-DEPENDENCIES.MD) | 3.6 | 21/05/2026 |
+| `archived/other` | [NEXUS_CONTEXT-MENUS.MD](archived/other/NEXUS_CONTEXT-MENUS.MD) | 1.6 | 21/05/2026 |
+| `archived/other` | [NEXUS_COORDINATE-GLOBAL-EVENTS.MD](archived/other/NEXUS_COORDINATE-GLOBAL-EVENTS.MD) | 3.6 | 21/05/2026 |
+| `archived/other` | [NEXUS_CROSS-DOCUMENT-TRANSITIONS.MD](archived/other/NEXUS_CROSS-DOCUMENT-TRANSITIONS.MD) | 4.5 | 21/05/2026 |
+| `archived/other` | [NEXUS_CUSTOMIZE-SCROLLBAR-COLOR-AND-THICKNESS.MD](archived/other/NEXUS_CUSTOMIZE-SCROLLBAR-COLOR-AND-THICKNESS.MD) | 2.5 | 21/05/2026 |
+| `archived/other` | [NEXUS_DETECT-INITIAL-VISIBILITY-STATE.MD](archived/other/NEXUS_DETECT-INITIAL-VISIBILITY-STATE.MD) | 4.6 | 21/05/2026 |
+| `archived/other` | [NEXUS_DEV_COMMANDS.MD](archived/other/NEXUS_DEV_COMMANDS.MD) | 2.3 | 05/05/2026 |
+| `archived/other` | [NEXUS_DISTILLATION_API.md](archived/other/NEXUS_DISTILLATION_API.md) | 1.7 | 18/10/2026 |
+| `archived/other` | [NEXUS_DISTILLATION_DATABASE.md](archived/other/NEXUS_DISTILLATION_DATABASE.md) | 1.5 | 18/10/2026 |
+| `archived/other` | [NEXUS_DISTILLATION_OTHER.md](archived/other/NEXUS_DISTILLATION_OTHER.md) | 2.1 | 18/10/2026 |
+| `archived/other` | [NEXUS_GETTING-STARTED.MD](archived/other/NEXUS_GETTING-STARTED.MD) | 1.4 | 05/05/2026 |
+| `archived/other` | [NEXUS_ICONS.MD](archived/other/NEXUS_ICONS.MD) | 2.8 | 21/05/2026 |
+| `archived/other` | [NEXUS_LICENSE.MD](archived/other/NEXUS_LICENSE.MD) | 1.0 | 22/05/2026 |
+| `archived/other` | [NEXUS_NEXT_SESSION_EVOLUTION_PLAN.MD](archived/other/NEXUS_NEXT_SESSION_EVOLUTION_PLAN.MD) | 0.8 | 10/05/2026 |
+| `archived/other` | [NEXUS_OPTIMIZE-PRELOAD-PRIORITY.MD](archived/other/NEXUS_OPTIMIZE-PRELOAD-PRIORITY.MD) | 3.3 | 21/05/2026 |
+| `archived/other` | [NEXUS_OPTIMIZE-SCRIPT-PRIORITY.MD](archived/other/NEXUS_OPTIMIZE-SCRIPT-PRIORITY.MD) | 2.6 | 21/05/2026 |
+| `archived/other` | [NEXUS_PERSISTENT-APP-TOURS.MD](archived/other/NEXUS_PERSISTENT-APP-TOURS.MD) | 4.0 | 21/05/2026 |
+| `archived/other` | [NEXUS_PERSISTENT-TOAST-NOTIFICATIONS.MD](archived/other/NEXUS_PERSISTENT-TOAST-NOTIFICATIONS.MD) | 1.9 | 21/05/2026 |
+| `archived/other` | [NEXUS_PLAN_PLAN-1778912740316.MD](archived/other/NEXUS_PLAN_PLAN-1778912740316.MD) | 0.3 | 18/10/2026 |
+| `archived/other` | [NEXUS_PLAN_PLAN-1778912740619.MD](archived/other/NEXUS_PLAN_PLAN-1778912740619.MD) | 0.3 | 18/10/2026 |
+| `archived/other` | [NEXUS_PLAN_PLAN-1778912740718.MD](archived/other/NEXUS_PLAN_PLAN-1778912740718.MD) | 0.3 | 18/10/2026 |
+| `archived/other` | [NEXUS_PS_PROFILE_SETUP.MD](archived/other/NEXUS_PS_PROFILE_SETUP.MD) | 0.6 | 15/05/2026 |
+| `archived/other` | [NEXUS_RECORD-NEXUS-HARDENING-JS-PS-SYNC.MD](archived/other/NEXUS_RECORD-NEXUS-HARDENING-JS-PS-SYNC.MD) | 2.5 | 28/05/2026 |
+| `archived/other` | [NEXUS_RECURSIVE_EVOLUTION_ARCHITECT.MD](archived/other/NEXUS_RECURSIVE_EVOLUTION_ARCHITECT.MD) | 1.6 | 10/05/2026 |
+| `archived/other` | [NEXUS_RESOLUTION-OPTIMIZED-PSEUDO-ELEMENTS.MD](archived/other/NEXUS_RESOLUTION-OPTIMIZED-PSEUDO-ELEMENTS.MD) | 2.3 | 21/05/2026 |
+| `archived/other` | [NEXUS_SCROLL-POSITION-AWARE-ELEMENTS.MD](archived/other/NEXUS_SCROLL-POSITION-AWARE-ELEMENTS.MD) | 3.7 | 21/05/2026 |
+| `archived/other` | [NEXUS_SCROLLABILITY-AFFORDANCE-HINTS.MD](archived/other/NEXUS_SCROLLABILITY-AFFORDANCE-HINTS.MD) | 3.8 | 21/05/2026 |
+| `archived/other` | [NEXUS_SEQUENCE-DISTRIBUTED-EVENTS.MD](archived/other/NEXUS_SEQUENCE-DISTRIBUTED-EVENTS.MD) | 3.5 | 21/05/2026 |
+| `archived/other` | [NEXUS_SERVICE-WORKER.MD](archived/other/NEXUS_SERVICE-WORKER.MD) | 4.6 | 21/05/2026 |
+| `archived/other` | [NEXUS_SOFT-EDGE-CONTENT-FADE.MD](archived/other/NEXUS_SOFT-EDGE-CONTENT-FADE.MD) | 2.6 | 21/05/2026 |
+| `archived/other` | [NEXUS_TERMINAL_COMMANDS.MD](archived/other/NEXUS_TERMINAL_COMMANDS.MD) | 1.1 | 15/05/2026 |
+| `archived/other` | [NEXUS_VISUALLY-STABLE-FONT-FALLBACKS.MD](archived/other/NEXUS_VISUALLY-STABLE-FONT-FALLBACKS.MD) | 2.9 | 21/05/2026 |
+| `archived/other` | [NEXUS_VISUALLY-STABLE-MIXED-FONTS.MD](archived/other/NEXUS_VISUALLY-STABLE-MIXED-FONTS.MD) | 2.9 | 21/05/2026 |
+| `archived/other` | [NEXUS_VISUALLY-TEXTURE-CONTENT.MD](archived/other/NEXUS_VISUALLY-TEXTURE-CONTENT.MD) | 3.8 | 21/05/2026 |
+| `archived/other` | [NEXUS_三个 DATA-SCRIPTS-TEMPLATES 的区别.MD](archived/other/NEXUS_三个 DATA-SCRIPTS-TEMPLATES 的区别.MD) | 1.8 | 18/10/2026 |
+| `archived/saas` | [NEXUS_DISTILLATION_SAAS.md](archived/saas/NEXUS_DISTILLATION_SAAS.md) | 1.7 | 18/10/2026 |
+| `archived/saas` | [NEXUS_MANAGE-RECURRING-INTERVALS.MD](archived/saas/NEXUS_MANAGE-RECURRING-INTERVALS.MD) | 3.5 | 26/05/2026 |
+| `archived/saas` | [NEXUS_NEURAL_MAP.md](archived/saas/NEXUS_NEURAL_MAP.md) | 5.5 | 18/10/2026 |
+| `archived/standards` | [NEXUS_COLLABORATION_CONTRACT.MD](archived/standards/NEXUS_COLLABORATION_CONTRACT.MD) | 2.5 | 18/10/2026 |
+| `archived/standards` | [NEXUS_CONTRACTS.MD](archived/standards/NEXUS_CONTRACTS.MD) | 15.2 | 18/10/2026 |
+| `archived/standards` | [NEXUS_CORE_PRINCIPLES.md](archived/standards/NEXUS_CORE_PRINCIPLES.md) | 2.3 | 18/10/2026 |
+| `archived/standards` | [NEXUS_DATABASE_STANDARDS.md](archived/standards/NEXUS_DATABASE_STANDARDS.md) | 1.5 | 18/10/2026 |
+| `archived/standards` | [NEXUS_DESIGN_STANDARDS.MD](archived/standards/NEXUS_DESIGN_STANDARDS.MD) | 1.4 | 26/05/2026 |
+| `archived/standards` | [NEXUS_INSTALLATION_WORKFLOW.MD](archived/standards/NEXUS_INSTALLATION_WORKFLOW.MD) | 3.0 | 28/05/2026 |
+| `archived/standards` | [NEXUS_INTEGRATION_ALGORITHM.MD](archived/standards/NEXUS_INTEGRATION_ALGORITHM.MD) | 3.4 | 18/10/2026 |
+| `archived/standards` | [NEXUS_INTERNAL_WORKFLOW.MD](archived/standards/NEXUS_INTERNAL_WORKFLOW.MD) | 2.7 | 05/05/2026 |
+| `archived/standards` | [NEXUS_LIVEWIRE_STANDARDS.MD](archived/standards/NEXUS_LIVEWIRE_STANDARDS.MD) | 5.1 | 18/10/2026 |
+| `archived/standards` | [NEXUS_MEDIA_PROTOCOL.MD](archived/standards/NEXUS_MEDIA_PROTOCOL.MD) | 2.1 | 18/10/2026 |
+| `archived/standards` | [NEXUS_ORCHESTRATOR_GOLDEN_PROTOCOL.MD](archived/standards/NEXUS_ORCHESTRATOR_GOLDEN_PROTOCOL.MD) | 1.7 | 18/10/2026 |
+| `archived/standards` | [NEXUS_PROJECT_MATURITY_STANDARDS.MD](archived/standards/NEXUS_PROJECT_MATURITY_STANDARDS.MD) | 1.6 | 18/10/2026 |
+| `archived/standards` | [NEXUS_STANDARD WORKFLOW PROJECT TES.MD](archived/standards/NEXUS_STANDARD WORKFLOW PROJECT TES.MD) | 8.4 | 18/10/2026 |
+| `archived/standards` | [NEXUS_SUPERPOWERS_WORKFLOW.md](archived/standards/NEXUS_SUPERPOWERS_WORKFLOW.md) | 1.7 | 18/10/2026 |
+| `archived/standards` | [NEXUS_TDD_IRON_LAWS.md](archived/standards/NEXUS_TDD_IRON_LAWS.md) | 1.5 | 18/10/2026 |
+| `archived/standards` | [NEXUS_WORKFLOW.MD](archived/standards/NEXUS_WORKFLOW.MD) | 1.4 | 05/05/2026 |
+| `archived/standards` | [NEXUS_ZERO_FLAWS_STANDARDS.MD](archived/standards/NEXUS_ZERO_FLAWS_STANDARDS.MD) | 3.1 | 18/10/2026 |
+| `archived/vcs` | [NEXUS_DISTILLATION_VCS.md](archived/vcs/NEXUS_DISTILLATION_VCS.md) | 1.7 | 18/10/2026 |
+| `archived/vcs` | [NEXUS_PRIVACY-POLICY.MD](archived/vcs/NEXUS_PRIVACY-POLICY.MD) | 4.7 | 18/10/2026 |
+| `archived/vcs` | [NEXUS_README.MD](archived/vcs/NEXUS_README.MD) | 0.6 | 27/05/2026 |
+| `archived/vcs` | [NEXUS_RECORD-NEXUS-INSTALL-UNINSTALL-ANALYSIS.MD](archived/vcs/NEXUS_RECORD-NEXUS-INSTALL-UNINSTALL-ANALYSIS.MD) | 3.0 | 26/05/2026 |
+| `distilled/academics` | [NEXUS_DISTILLATION_API.md](distilled/academics/NEXUS_DISTILLATION_API.md) | 11.6 | 18/10/2026 |
+| `distilled/academics` | [NEXUS_DISTILLATION_DATABASE.md](distilled/academics/NEXUS_DISTILLATION_DATABASE.md) | 19.6 | 18/10/2026 |
+| `distilled/academics` | [NEXUS_DISTILLATION_LARAVEL.md](distilled/academics/NEXUS_DISTILLATION_LARAVEL.md) | 4.0 | 18/10/2026 |
+| `distilled/academics` | [NEXUS_DISTILLATION_OTHER.md](distilled/academics/NEXUS_DISTILLATION_OTHER.md) | 0.6 | 18/10/2026 |
+| `distilled/academics` | [NEXUS_DISTILLATION_PERFORMANCE.md](distilled/academics/NEXUS_DISTILLATION_PERFORMANCE.md) | 2.6 | 18/10/2026 |
+| `distilled/academics` | [NEXUS_DISTILLATION_SECURITY.md](distilled/academics/NEXUS_DISTILLATION_SECURITY.md) | 5.7 | 18/10/2026 |
+| `distilled/academics` | [NEXUS_DISTILLATION_TDD.md](distilled/academics/NEXUS_DISTILLATION_TDD.md) | 21.2 | 18/10/2026 |
+| `distilled/academics` | [NEXUS_DISTILLATION_UI-UX.md](distilled/academics/NEXUS_DISTILLATION_UI-UX.md) | 2.3 | 18/10/2026 |
+| `distilled/academics` | [NEXUS_DISTILLATION_VCS.md](distilled/academics/NEXUS_DISTILLATION_VCS.md) | 12.9 | 18/10/2026 |
+| `distilled/api` | [NEXUS_011 - FASTCGI PROCESS MANAGER (FPM).MD](distilled/api/NEXUS_011 - FASTCGI PROCESS MANAGER (FPM).MD) | 25.4 | 18/10/2026 |
+| `distilled/api` | [NEXUS_053 - USING PHP FROM THE COMMAND LINE.MD](distilled/api/NEXUS_053 - USING PHP FROM THE COMMAND LINE.MD) | 46.7 | 18/10/2026 |
+| `distilled/api` | [NEXUS_2026-01-22-DOCUMENT-REVIEW-SYSTEM-DESIGN.MD](distilled/api/NEXUS_2026-01-22-DOCUMENT-REVIEW-SYSTEM-DESIGN.MD) | 6.6 | 18/10/2026 |
+| `distilled/api` | [NEXUS_2026-04-27_07_UI_REFINEMENT_REJECTED.MD](distilled/api/NEXUS_2026-04-27_07_UI_REFINEMENT_REJECTED.MD) | 1.7 | 18/10/2026 |
+| `distilled/api` | [NEXUS_342 - INSTALLING-CONFIGURING.MD](distilled/api/NEXUS_342 - INSTALLING-CONFIGURING.MD) | 13.8 | 18/10/2026 |
+| `distilled/api` | [NEXUS_358 - URLS.MD](distilled/api/NEXUS_358 - URLS.MD) | 33.0 | 18/10/2026 |
+| `distilled/api` | [NEXUS_393 - EXAMPLES.MD](distilled/api/NEXUS_393 - EXAMPLES.MD) | 75.2 | 18/10/2026 |
+| `distilled/api` | [NEXUS_422 - INSTALLING-CONFIGURING.MD](distilled/api/NEXUS_422 - INSTALLING-CONFIGURING.MD) | 22.6 | 18/10/2026 |
+| `distilled/api` | [NEXUS_424 - SOCKET ERRORS.MD](distilled/api/NEXUS_424 - SOCKET ERRORS.MD) | 100.3 | 18/10/2026 |
+| `distilled/api` | [NEXUS_444 - INSTALLING-CONFIGURING.MD](distilled/api/NEXUS_444 - INSTALLING-CONFIGURING.MD) | 62.0 | 18/10/2026 |
+| `distilled/api` | [NEXUS_456 - OBSERVABILITY.MD](distilled/api/NEXUS_456 - OBSERVABILITY.MD) | 11.8 | 18/10/2026 |
+| `distilled/api` | [NEXUS_457 - SESSION HANDLING.MD](distilled/api/NEXUS_457 - SESSION HANDLING.MD) | 5.1 | 18/10/2026 |
+| `distilled/api` | [NEXUS_490 - INSTALLING-CONFIGURING.MD](distilled/api/NEXUS_490 - INSTALLING-CONFIGURING.MD) | 89.2 | 18/10/2026 |
+| `distilled/api` | [NEXUS_493 - EXAMPLES.MD](distilled/api/NEXUS_493 - EXAMPLES.MD) | 63.5 | 18/10/2026 |
+| `distilled/api` | [NEXUS_498 - INSTALLING-CONFIGURING.MD](distilled/api/NEXUS_498 - INSTALLING-CONFIGURING.MD) | 12.5 | 18/10/2026 |
+| `distilled/api` | [NEXUS_499 - EXAMPLES.MD](distilled/api/NEXUS_499 - EXAMPLES.MD) | 65.9 | 18/10/2026 |
+| `distilled/api` | [NEXUS_501 - INSTALLING-CONFIGURING.MD](distilled/api/NEXUS_501 - INSTALLING-CONFIGURING.MD) | 22.7 | 18/10/2026 |
+| `distilled/api` | [NEXUS_506 - EXAMPLES.MD](distilled/api/NEXUS_506 - EXAMPLES.MD) | 88.0 | 18/10/2026 |
+| `distilled/api` | [NEXUS_539 - MAILING LISTS.MD](distilled/api/NEXUS_539 - MAILING LISTS.MD) | 8.9 | 18/10/2026 |
+| `distilled/api` | [NEXUS_542 - INSTALLATION.MD](distilled/api/NEXUS_542 - INSTALLATION.MD) | 19.6 | 18/10/2026 |
+| `distilled/api` | [NEXUS_ADR-FORMAT.MD](distilled/api/NEXUS_ADR-FORMAT.MD) | 4.2 | 18/10/2026 |
+| `distilled/api` | [NEXUS_ADVANCED-GRACEFUL-DEGRADATION.MD](distilled/api/NEXUS_ADVANCED-GRACEFUL-DEGRADATION.MD) | 15.1 | 18/10/2026 |
+| `distilled/api` | [NEXUS_ADVANCED-MESSAGE-DEDUPLICATION.MD](distilled/api/NEXUS_ADVANCED-MESSAGE-DEDUPLICATION.MD) | 13.3 | 18/10/2026 |
+| `distilled/api` | [NEXUS_AJAX.MD](distilled/api/NEXUS_AJAX.MD) | 1.5 | 18/10/2026 |
+| `distilled/api` | [NEXUS_ALPINE CUSTOM PLUGIN.MD](distilled/api/NEXUS_ALPINE CUSTOM PLUGIN.MD) | 10.2 | 18/10/2026 |
+| `distilled/api` | [NEXUS_AMAZON-EKS.MD](distilled/api/NEXUS_AMAZON-EKS.MD) | 3.6 | 18/10/2026 |
+| `distilled/api` | [NEXUS_ANDROID-SPECIALIST.MD](distilled/api/NEXUS_ANDROID-SPECIALIST.MD) | 2.9 | 18/10/2026 |
+| `distilled/api` | [NEXUS_APACHE.MD](distilled/api/NEXUS_APACHE.MD) | 2.9 | 18/10/2026 |
+| `distilled/api` | [NEXUS_API & REST API.MD](distilled/api/NEXUS_API & REST API.MD) | 5.0 | 18/10/2026 |
+| `distilled/api` | [NEXUS_API-AND-INTEGRATION-DESIGNER.MD](distilled/api/NEXUS_API-AND-INTEGRATION-DESIGNER.MD) | 17.1 | 18/10/2026 |
+| `distilled/api` | [NEXUS_API-AND-INTERFACE-DESIGN.MD](distilled/api/NEXUS_API-AND-INTERFACE-DESIGN.MD) | 21.2 | 18/10/2026 |
+| `distilled/api` | [NEXUS_API-CALLING.MD](distilled/api/NEXUS_API-CALLING.MD) | 3.0 | 18/10/2026 |
+| `distilled/api` | [NEXUS_API-REFERENCE.MD](distilled/api/NEXUS_API-REFERENCE.MD) | 3.3 | 18/10/2026 |
+| `distilled/api` | [NEXUS_APP-CUSTOM-TOOLS.MD](distilled/api/NEXUS_APP-CUSTOM-TOOLS.MD) | 8.7 | 18/10/2026 |
+| `distilled/api` | [NEXUS_APP-EXECUTE-TOOLS.MD](distilled/api/NEXUS_APP-EXECUTE-TOOLS.MD) | 9.2 | 18/10/2026 |
+| `distilled/api` | [NEXUS_APP-USER-CONTEXT.MD](distilled/api/NEXUS_APP-USER-CONTEXT.MD) | 9.4 | 18/10/2026 |
+| `distilled/api` | [NEXUS_ARCHITECTURE.MD](distilled/api/NEXUS_ARCHITECTURE.MD) | 3.3 | 18/10/2026 |
+| `distilled/api` | [NEXUS_ASYNC AWAIT.MD](distilled/api/NEXUS_ASYNC AWAIT.MD) | 1.8 | 18/10/2026 |
+| `distilled/api` | [NEXUS_BATCH-ANALYTICS-EVENTS.MD](distilled/api/NEXUS_BATCH-ANALYTICS-EVENTS.MD) | 8.6 | 18/10/2026 |
+| `distilled/api` | [NEXUS_BATCHES.MD](distilled/api/NEXUS_BATCHES.MD) | 3.3 | 18/10/2026 |
+| `distilled/api` | [NEXUS_BROADCASTING-V12.MD](distilled/api/NEXUS_BROADCASTING-V12.MD) | 108.3 | 18/10/2026 |
+| `distilled/api` | [NEXUS_BROWSER.MD](distilled/api/NEXUS_BROWSER.MD) | 9.2 | 18/10/2026 |
+| `distilled/api` | [NEXUS_CAPTIONS.MD](distilled/api/NEXUS_CAPTIONS.MD) | 5.6 | 18/10/2026 |
+| `distilled/api` | [NEXUS_CARA KERJA WEBSITE.MD](distilled/api/NEXUS_CARA KERJA WEBSITE.MD) | 2.3 | 18/10/2026 |
+| `distilled/api` | [NEXUS_CONCURRENCY-V12.MD](distilled/api/NEXUS_CONCURRENCY-V12.MD) | 5.5 | 18/10/2026 |
+| `distilled/api` | [NEXUS_CONCURRENCY-V13.MD](distilled/api/NEXUS_CONCURRENCY-V13.MD) | 7.5 | 18/10/2026 |
+| `distilled/api` | [NEXUS_CONCURRENCY.MD](distilled/api/NEXUS_CONCURRENCY.MD) | 5.9 | 18/10/2026 |
+| `distilled/api` | [NEXUS_CONFIGURATION.MD](distilled/api/NEXUS_CONFIGURATION.MD) | 26.5 | 18/10/2026 |
+| `distilled/api` | [NEXUS_CONTENT-SCRIPTS.MD](distilled/api/NEXUS_CONTENT-SCRIPTS.MD) | 4.3 | 18/10/2026 |
+| `distilled/api` | [NEXUS_CONTROLLER PHP NATIVE.MD](distilled/api/NEXUS_CONTROLLER PHP NATIVE.MD) | 9.5 | 18/10/2026 |
+| `distilled/api` | [NEXUS_CSP-SANDBOX.MD](distilled/api/NEXUS_CSP-SANDBOX.MD) | 7.0 | 18/10/2026 |
+| `distilled/api` | [NEXUS_CURL-EXAMPLES.MD](distilled/api/NEXUS_CURL-EXAMPLES.MD) | 2.5 | 18/10/2026 |
+| `distilled/api` | [NEXUS_CYBER-ANALYZING-ANDROID-MALWARE-WITH-APKTOOL.MD](distilled/api/NEXUS_CYBER-ANALYZING-ANDROID-MALWARE-WITH-APKTOOL.MD) | 3.1 | 18/10/2026 |
+| `distilled/api` | [NEXUS_CYBER-ANALYZING-COBALT-STRIKE-BEACON-CONFIGURATION.MD](distilled/api/NEXUS_CYBER-ANALYZING-COBALT-STRIKE-BEACON-CONFIGURATION.MD) | 16.4 | 18/10/2026 |
+| `distilled/api` | [NEXUS_DECLARATIVE-NET-REQUEST.MD](distilled/api/NEXUS_DECLARATIVE-NET-REQUEST.MD) | 3.4 | 18/10/2026 |
+| `distilled/api` | [NEXUS_DEPLOY-MONITORING-ALERTING.MD](distilled/api/NEXUS_DEPLOY-MONITORING-ALERTING.MD) | 17.2 | 18/10/2026 |
+| `distilled/api` | [NEXUS_DEPRIORITIZE-BACKGROUND-FETCHES.MD](distilled/api/NEXUS_DEPRIORITIZE-BACKGROUND-FETCHES.MD) | 2.5 | 18/10/2026 |
+| `distilled/api` | [NEXUS_DESTRUCTOR.MD](distilled/api/NEXUS_DESTRUCTOR.MD) | 2.0 | 18/10/2026 |
+| `distilled/api` | [NEXUS_DEVTOOLS.MD](distilled/api/NEXUS_DEVTOOLS.MD) | 4.0 | 18/10/2026 |
+| `distilled/api` | [NEXUS_DOCKER-CONTAINER.MD](distilled/api/NEXUS_DOCKER-CONTAINER.MD) | 4.3 | 18/10/2026 |
+| `distilled/api` | [NEXUS_DOCKER-ENGINE.MD](distilled/api/NEXUS_DOCKER-ENGINE.MD) | 2.7 | 18/10/2026 |
+| `distilled/api` | [NEXUS_DOCKER-INSTALLATION.MD](distilled/api/NEXUS_DOCKER-INSTALLATION.MD) | 3.9 | 18/10/2026 |
+| `distilled/api` | [NEXUS_DOCKER-PERFORMANCE.MD](distilled/api/NEXUS_DOCKER-PERFORMANCE.MD) | 4.2 | 18/10/2026 |
+| `distilled/api` | [NEXUS_DOCKER-RESTART.MD](distilled/api/NEXUS_DOCKER-RESTART.MD) | 2.7 | 18/10/2026 |
+| `distilled/api` | [NEXUS_DOCKER-SECURITY.MD](distilled/api/NEXUS_DOCKER-SECURITY.MD) | 4.1 | 18/10/2026 |
+| `distilled/api` | [NEXUS_ERROR-CODES.MD](distilled/api/NEXUS_ERROR-CODES.MD) | 10.8 | 18/10/2026 |
+| `distilled/api` | [NEXUS_ERRORS-V12.MD](distilled/api/NEXUS_ERRORS-V12.MD) | 31.5 | 18/10/2026 |
+| `distilled/api` | [NEXUS_ERRORS-V13.MD](distilled/api/NEXUS_ERRORS-V13.MD) | 31.8 | 18/10/2026 |
+| `distilled/api` | [NEXUS_ERRORS.MD](distilled/api/NEXUS_ERRORS.MD) | 30.6 | 18/10/2026 |
+| `distilled/api` | [NEXUS_EVALUATION.MD](distilled/api/NEXUS_EVALUATION.MD) | 27.7 | 18/10/2026 |
+| `distilled/api` | [NEXUS_EXPRESS-INTRODUCTION.MD](distilled/api/NEXUS_EXPRESS-INTRODUCTION.MD) | 2.8 | 18/10/2026 |
+| `distilled/api` | [NEXUS_FAQ-ANSWERS.MD](distilled/api/NEXUS_FAQ-ANSWERS.MD) | 2.8 | 18/10/2026 |
+| `distilled/api` | [NEXUS_FETCH API.MD](distilled/api/NEXUS_FETCH API.MD) | 2.5 | 18/10/2026 |
+| `distilled/api` | [NEXUS_FILES-API.MD](distilled/api/NEXUS_FILES-API.MD) | 3.2 | 18/10/2026 |
+| `distilled/api` | [NEXUS_FOLIO.MD](distilled/api/NEXUS_FOLIO.MD) | 19.0 | 18/10/2026 |
+| `distilled/api` | [NEXUS_FOREST-CANOPY.MD](distilled/api/NEXUS_FOREST-CANOPY.MD) | 0.7 | 18/10/2026 |
+| `distilled/api` | [NEXUS_FULL-OUTPUT-ENFORCEMENT.MD](distilled/api/NEXUS_FULL-OUTPUT-ENFORCEMENT.MD) | 4.0 | 18/10/2026 |
+| `distilled/api` | [NEXUS_FULL-SESSION-ANALYTICS.MD](distilled/api/NEXUS_FULL-SESSION-ANALYTICS.MD) | 7.9 | 18/10/2026 |
+| `distilled/api` | [NEXUS_HTTP REQUEST.MD](distilled/api/NEXUS_HTTP REQUEST.MD) | 2.7 | 18/10/2026 |
+| `distilled/api` | [NEXUS_HTTP RESPONSE.MD](distilled/api/NEXUS_HTTP RESPONSE.MD) | 2.6 | 18/10/2026 |
+| `distilled/api` | [NEXUS_HTTP.MD](distilled/api/NEXUS_HTTP.MD) | 2.0 | 18/10/2026 |
+| `distilled/api` | [NEXUS_INCREASINGON-TASKBEHAVIORINEVERYSTUDENTINASECONDGRADE (1).MD](distilled/api/NEXUS_INCREASINGON-TASKBEHAVIORINEVERYSTUDENTINASECONDGRADE (1).MD) | 61.7 | 18/10/2026 |
+| `distilled/api` | [NEXUS_JSON.MD](distilled/api/NEXUS_JSON.MD) | 2.2 | 18/10/2026 |
+| `distilled/api` | [NEXUS_K3S.MD](distilled/api/NEXUS_K3S.MD) | 2.2 | 18/10/2026 |
+| `distilled/api` | [NEXUS_KUBERNETES-BACKUP.MD](distilled/api/NEXUS_KUBERNETES-BACKUP.MD) | 5.7 | 18/10/2026 |
+| `distilled/api` | [NEXUS_KUBERNETES-BEST-PRACTICE.MD](distilled/api/NEXUS_KUBERNETES-BEST-PRACTICE.MD) | 4.2 | 18/10/2026 |
+| `distilled/api` | [NEXUS_KUBERNETES-CLUSTER.MD](distilled/api/NEXUS_KUBERNETES-CLUSTER.MD) | 3.3 | 18/10/2026 |
+| `distilled/api` | [NEXUS_KUBERNETES-CLUSTERIP.MD](distilled/api/NEXUS_KUBERNETES-CLUSTERIP.MD) | 2.5 | 18/10/2026 |
+| `distilled/api` | [NEXUS_KUBERNETES-CONFIGMAP.MD](distilled/api/NEXUS_KUBERNETES-CONFIGMAP.MD) | 2.9 | 18/10/2026 |
+| `distilled/api` | [NEXUS_KUBERNETES-CONTROL-PLANE.MD](distilled/api/NEXUS_KUBERNETES-CONTROL-PLANE.MD) | 3.0 | 18/10/2026 |
+| `distilled/api` | [NEXUS_KUBERNETES-DASHBOARD.MD](distilled/api/NEXUS_KUBERNETES-DASHBOARD.MD) | 3.7 | 18/10/2026 |
+| `distilled/api` | [NEXUS_KUBERNETES-LOADBALANCER.MD](distilled/api/NEXUS_KUBERNETES-LOADBALANCER.MD) | 2.7 | 18/10/2026 |
+| `distilled/api` | [NEXUS_KUBERNETES-NETWORK-SECURITY.MD](distilled/api/NEXUS_KUBERNETES-NETWORK-SECURITY.MD) | 3.8 | 18/10/2026 |
+| `distilled/api` | [NEXUS_KUBERNETES-PERSISTENT-VOLUME-CLAIM.MD](distilled/api/NEXUS_KUBERNETES-PERSISTENT-VOLUME-CLAIM.MD) | 2.9 | 18/10/2026 |
+| `distilled/api` | [NEXUS_KUBERNETES-POD.MD](distilled/api/NEXUS_KUBERNETES-POD.MD) | 3.0 | 18/10/2026 |
+| `distilled/api` | [NEXUS_KUBERNETES-SCHEDULER.MD](distilled/api/NEXUS_KUBERNETES-SCHEDULER.MD) | 3.0 | 18/10/2026 |
+| `distilled/api` | [NEXUS_KUBERNETES-SECURITY-CONTEXT.MD](distilled/api/NEXUS_KUBERNETES-SECURITY-CONTEXT.MD) | 4.2 | 18/10/2026 |
+| `distilled/api` | [NEXUS_KUBERNETES-SERVICE.MD](distilled/api/NEXUS_KUBERNETES-SERVICE.MD) | 2.9 | 18/10/2026 |
+| `distilled/api` | [NEXUS_KUBERNETES-STATEFULSET.MD](distilled/api/NEXUS_KUBERNETES-STATEFULSET.MD) | 3.8 | 18/10/2026 |
+| `distilled/api` | [NEXUS_KUBERNETES-TAINTS-AND-TOLERATIONS.MD](distilled/api/NEXUS_KUBERNETES-TAINTS-AND-TOLERATIONS.MD) | 3.1 | 18/10/2026 |
+| `distilled/api` | [NEXUS_KUBERNETES-TROUBLESHOOTING.MD](distilled/api/NEXUS_KUBERNETES-TROUBLESHOOTING.MD) | 5.7 | 18/10/2026 |
+| `distilled/api` | [NEXUS_KUBERNETES-VOLUME.MD](distilled/api/NEXUS_KUBERNETES-VOLUME.MD) | 3.7 | 18/10/2026 |
+| `distilled/api` | [NEXUS_KUBERNETES-WORKER-NODE.MD](distilled/api/NEXUS_KUBERNETES-WORKER-NODE.MD) | 3.2 | 18/10/2026 |
+| `distilled/api` | [NEXUS_LANGUAGE-MODEL.MD](distilled/api/NEXUS_LANGUAGE-MODEL.MD) | 11.0 | 18/10/2026 |
+| `distilled/api` | [NEXUS_LARAVEL WEBHOOK INTEGRATION.MD](distilled/api/NEXUS_LARAVEL WEBHOOK INTEGRATION.MD) | 9.1 | 18/10/2026 |
+| `distilled/api` | [NEXUS_LARAVEL-ROUTES.MD](distilled/api/NEXUS_LARAVEL-ROUTES.MD) | 13.9 | 18/10/2026 |
+| `distilled/api` | [NEXUS_LIVE-SOURCES.MD](distilled/api/NEXUS_LIVE-SOURCES.MD) | 28.8 | 18/10/2026 |
+| `distilled/api` | [NEXUS_LIVEWIRE-WIRE-POLL-VS-WEBSOCKET.MD](distilled/api/NEXUS_LIVEWIRE-WIRE-POLL-VS-WEBSOCKET.MD) | 13.7 | 18/10/2026 |
+| `distilled/api` | [NEXUS_LLMS_INSIGHT.MD](distilled/api/NEXUS_LLMS_INSIGHT.MD) | 3.9 | 18/10/2026 |
+| `distilled/api` | [NEXUS_LOGGING.MD](distilled/api/NEXUS_LOGGING.MD) | 3.9 | 18/10/2026 |
+| `distilled/api` | [NEXUS_MANAGED-AGENTS-API-REFERENCE.MD](distilled/api/NEXUS_MANAGED-AGENTS-API-REFERENCE.MD) | 36.0 | 18/10/2026 |
+| `distilled/api` | [NEXUS_MANAGED-AGENTS-CLIENT-PATTERNS.MD](distilled/api/NEXUS_MANAGED-AGENTS-CLIENT-PATTERNS.MD) | 14.0 | 18/10/2026 |
+| `distilled/api` | [NEXUS_MANAGED-AGENTS-CORE.MD](distilled/api/NEXUS_MANAGED-AGENTS-CORE.MD) | 23.0 | 18/10/2026 |
+| `distilled/api` | [NEXUS_MANAGED-AGENTS-EVENTS.MD](distilled/api/NEXUS_MANAGED-AGENTS-EVENTS.MD) | 15.2 | 18/10/2026 |
+| `distilled/api` | [NEXUS_MANAGED-AGENTS-MULTIAGENT.MD](distilled/api/NEXUS_MANAGED-AGENTS-MULTIAGENT.MD) | 9.4 | 18/10/2026 |
+| `distilled/api` | [NEXUS_MANAGED-AGENTS-ONBOARDING.MD](distilled/api/NEXUS_MANAGED-AGENTS-ONBOARDING.MD) | 14.0 | 18/10/2026 |
+| `distilled/api` | [NEXUS_MANAGED-AGENTS-OVERVIEW.MD](distilled/api/NEXUS_MANAGED-AGENTS-OVERVIEW.MD) | 17.8 | 18/10/2026 |
+| `distilled/api` | [NEXUS_MANAGED-AGENTS-SELF-HOSTED-SANDBOXES.MD](distilled/api/NEXUS_MANAGED-AGENTS-SELF-HOSTED-SANDBOXES.MD) | 12.5 | 18/10/2026 |
+| `distilled/api` | [NEXUS_MANAGED-AGENTS-TOOLS.MD](distilled/api/NEXUS_MANAGED-AGENTS-TOOLS.MD) | 21.0 | 18/10/2026 |
+| `distilled/api` | [NEXUS_MANAGED-AGENTS-WEBHOOKS.MD](distilled/api/NEXUS_MANAGED-AGENTS-WEBHOOKS.MD) | 7.0 | 18/10/2026 |
+| `distilled/api` | [NEXUS_MANAGED-AGENTS.MD](distilled/api/NEXUS_MANAGED-AGENTS.MD) | 12.4 | 18/10/2026 |
+| `distilled/api` | [NEXUS_MEDIA-CAPTURE.MD](distilled/api/NEXUS_MEDIA-CAPTURE.MD) | 6.1 | 18/10/2026 |
+| `distilled/api` | [NEXUS_MESSAGE-PASSING.MD](distilled/api/NEXUS_MESSAGE-PASSING.MD) | 5.0 | 18/10/2026 |
+| `distilled/api` | [NEXUS_MIX.MD](distilled/api/NEXUS_MIX.MD) | 1.5 | 18/10/2026 |
+| `distilled/api` | [NEXUS_NEXUS EKSTERNAL BOUNDARY.MD](distilled/api/NEXUS_NEXUS EKSTERNAL BOUNDARY.MD) | 6.7 | 18/10/2026 |
+| `distilled/api` | [NEXUS_NEXUS STABILIZATION.MD](distilled/api/NEXUS_NEXUS STABILIZATION.MD) | 11.7 | 18/10/2026 |
+| `distilled/api` | [NEXUS_NODE_MCP_SERVER.MD](distilled/api/NEXUS_NODE_MCP_SERVER.MD) | 41.1 | 18/10/2026 |
+| `distilled/api` | [NEXUS_OBSERVABILITY-AND-INSTRUMENTATION.MD](distilled/api/NEXUS_OBSERVABILITY-AND-INSTRUMENTATION.MD) | 15.0 | 18/10/2026 |
+| `distilled/api` | [NEXUS_OMNIBOX.MD](distilled/api/NEXUS_OMNIBOX.MD) | 3.0 | 18/10/2026 |
+| `distilled/api` | [NEXUS_OPCACHE.MD](distilled/api/NEXUS_OPCACHE.MD) | 7.0 | 18/10/2026 |
+| `distilled/api` | [NEXUS_PERSISTENT-TOP-LAYER-UI.MD](distilled/api/NEXUS_PERSISTENT-TOP-LAYER-UI.MD) | 2.8 | 18/10/2026 |
+| `distilled/api` | [NEXUS_PLAN_2026_05_03_PROFILE_PHOTO_FIX.MD](distilled/api/NEXUS_PLAN_2026_05_03_PROFILE_PHOTO_FIX.MD) | 1.7 | 18/10/2026 |
+| `distilled/api` | [NEXUS_POPUP-UI.MD](distilled/api/NEXUS_POPUP-UI.MD) | 3.2 | 18/10/2026 |
+| `distilled/api` | [NEXUS_PRIVACY.MD](distilled/api/NEXUS_PRIVACY.MD) | 16.2 | 18/10/2026 |
+| `distilled/api` | [NEXUS_PROMPT-CACHING.MD](distilled/api/NEXUS_PROMPT-CACHING.MD) | 13.7 | 18/10/2026 |
+| `distilled/api` | [NEXUS_PSR STANDARD.MD](distilled/api/NEXUS_PSR STANDARD.MD) | 8.1 | 18/10/2026 |
+| `distilled/api` | [NEXUS_PS_PROFILE_SETUP.MD](distilled/api/NEXUS_PS_PROFILE_SETUP.MD) | 0.9 | 18/10/2026 |
+| `distilled/api` | [NEXUS_PUBLISH.MD](distilled/api/NEXUS_PUBLISH.MD) | 4.6 | 18/10/2026 |
+| `distilled/api` | [NEXUS_PYTHON_MCP_SERVER.MD](distilled/api/NEXUS_PYTHON_MCP_SERVER.MD) | 35.2 | 18/10/2026 |
+| `distilled/api` | [NEXUS_RATE LIMITING.MD](distilled/api/NEXUS_RATE LIMITING.MD) | 7.4 | 18/10/2026 |
+| `distilled/api` | [NEXUS_RATE-LIMITING-V13.MD](distilled/api/NEXUS_RATE-LIMITING-V13.MD) | 8.2 | 18/10/2026 |
+| `distilled/api` | [NEXUS_README.MD](distilled/api/NEXUS_README.MD) | 15.8 | 18/10/2026 |
+| `distilled/api` | [NEXUS_RECORD_20260504_HTACCESS_EXTRACTION.MD](distilled/api/NEXUS_RECORD_20260504_HTACCESS_EXTRACTION.MD) | 1.8 | 18/10/2026 |
+| `distilled/api` | [NEXUS_REDIS DOCKER & DOCKER-COMPOSE PRODUCTION SETUP.MD](distilled/api/NEXUS_REDIS DOCKER & DOCKER-COMPOSE PRODUCTION SETUP.MD) | 19.2 | 18/10/2026 |
+| `distilled/api` | [NEXUS_REDIS RATE LIMITER ADVANCED — LUA SLIDING WINDOW TOKEN BUCKET.MD](distilled/api/NEXUS_REDIS RATE LIMITER ADVANCED — LUA SLIDING WINDOW TOKEN BUCKET.MD) | 9.6 | 18/10/2026 |
+| `distilled/api` | [NEXUS_REDIS-DOCKER.MD](distilled/api/NEXUS_REDIS-DOCKER.MD) | 19.1 | 18/10/2026 |
+| `distilled/api` | [NEXUS_REDIS-RATE-LIMITER.MD](distilled/api/NEXUS_REDIS-RATE-LIMITER.MD) | 9.6 | 18/10/2026 |
+| `distilled/api` | [NEXUS_RESEMBLE-DETECT-SKILL.MD](distilled/api/NEXUS_RESEMBLE-DETECT-SKILL.MD) | 24.4 | 18/10/2026 |
+| `distilled/api` | [NEXUS_REVERB-HEARTBEAT-PING-PONG.MD](distilled/api/NEXUS_REVERB-HEARTBEAT-PING-PONG.MD) | 10.9 | 18/10/2026 |
+| `distilled/api` | [NEXUS_REVERB.MD](distilled/api/NEXUS_REVERB.MD) | 23.1 | 18/10/2026 |
+| `distilled/api` | [NEXUS_SCORING-RUBRIC.MD](distilled/api/NEXUS_SCORING-RUBRIC.MD) | 4.8 | 18/10/2026 |
+| `distilled/api` | [NEXUS_SCROLL-TARGET-ON-LOAD.MD](distilled/api/NEXUS_SCROLL-TARGET-ON-LOAD.MD) | 4.8 | 18/10/2026 |
+| `distilled/api` | [NEXUS_SEC-DOS-PROTECTION.MD](distilled/api/NEXUS_SEC-DOS-PROTECTION.MD) | 11.8 | 18/10/2026 |
+| `distilled/api` | [NEXUS_SIDE-PANEL.MD](distilled/api/NEXUS_SIDE-PANEL.MD) | 5.5 | 18/10/2026 |
+| `distilled/api` | [NEXUS_SITEMAP OTOMATIS DENGAN SPATIE + OBSERVER PING.MD](distilled/api/NEXUS_SITEMAP OTOMATIS DENGAN SPATIE + OBSERVER PING.MD) | 7.2 | 18/10/2026 |
+| `distilled/api` | [NEXUS_SKILL 6.MD](distilled/api/NEXUS_SKILL 6.MD) | 3.7 | 18/10/2026 |
+| `distilled/api` | [NEXUS_SM3503.MD](distilled/api/NEXUS_SM3503.MD) | 36.9 | 18/10/2026 |
+| `distilled/api` | [NEXUS_SOURCE-DRIVEN-DEVELOPMENT.MD](distilled/api/NEXUS_SOURCE-DRIVEN-DEVELOPMENT.MD) | 14.6 | 18/10/2026 |
+| `distilled/api` | [NEXUS_SUBTITLES.MD](distilled/api/NEXUS_SUBTITLES.MD) | 6.1 | 18/10/2026 |
+| `distilled/api` | [NEXUS_TES-2 13 MEI.MD](distilled/api/NEXUS_TES-2 13 MEI.MD) | 1.3 | 18/10/2026 |
+| `distilled/api` | [NEXUS_TEST-PRESSURE-1.MD](distilled/api/NEXUS_TEST-PRESSURE-1.MD) | 2.3 | 18/10/2026 |
+| `distilled/api` | [NEXUS_TESTING-ANTI-PATTERNS.MD](distilled/api/NEXUS_TESTING-ANTI-PATTERNS.MD) | 11.8 | 18/10/2026 |
+| `distilled/api` | [NEXUS_TIPE DATA.MD](distilled/api/NEXUS_TIPE DATA.MD) | 3.3 | 18/10/2026 |
+| `distilled/api` | [NEXUS_TMPFS.MD](distilled/api/NEXUS_TMPFS.MD) | 2.6 | 18/10/2026 |
+| `distilled/api` | [NEXUS_TOOL-USE.MD](distilled/api/NEXUS_TOOL-USE.MD) | 21.4 | 18/10/2026 |
+| `distilled/api` | [NEXUS_TR-FRAMEWORK-AI-SDK.MD](distilled/api/NEXUS_TR-FRAMEWORK-AI-SDK.MD) | 10.7 | 18/10/2026 |
+| `distilled/api` | [NEXUS_TR-FRAMEWORK-MASTRA.MD](distilled/api/NEXUS_TR-FRAMEWORK-MASTRA.MD) | 10.2 | 18/10/2026 |
+| `distilled/api` | [NEXUS_TR-USERID-BEST-PRACTICES.MD](distilled/api/NEXUS_TR-USERID-BEST-PRACTICES.MD) | 23.2 | 18/10/2026 |
+| `distilled/api` | [NEXUS_TRANSCRIPT.MD](distilled/api/NEXUS_TRANSCRIPT.MD) | 6.1 | 18/10/2026 |
+| `distilled/api` | [NEXUS_TRANSLATOR.MD](distilled/api/NEXUS_TRANSLATOR.MD) | 7.7 | 18/10/2026 |
+| `distilled/api` | [NEXUS_TRIGGERS-SUBSCRIBE.MD](distilled/api/NEXUS_TRIGGERS-SUBSCRIBE.MD) | 6.0 | 18/10/2026 |
+| `distilled/api` | [NEXUS_TRIGGERS-WEBHOOK.MD](distilled/api/NEXUS_TRIGGERS-WEBHOOK.MD) | 8.2 | 18/10/2026 |
+| `distilled/api` | [NEXUS_TYPE SYSTEM.MD](distilled/api/NEXUS_TYPE SYSTEM.MD) | 7.3 | 18/10/2026 |
+| `distilled/api` | [NEXUS_URI.MD](distilled/api/NEXUS_URI.MD) | 1.2 | 18/10/2026 |
+| `distilled/api` | [NEXUS_VARIABEL.MD](distilled/api/NEXUS_VARIABEL.MD) | 4.1 | 18/10/2026 |
+| `distilled/api` | [NEXUS_VIDEO-TRANSCRIPT.MD](distilled/api/NEXUS_VIDEO-TRANSCRIPT.MD) | 6.4 | 18/10/2026 |
+| `distilled/api` | [NEXUS_WEB SERVER.MD](distilled/api/NEXUS_WEB SERVER.MD) | 2.0 | 18/10/2026 |
+| `distilled/api` | [NEXUS_WEB-URL.MD](distilled/api/NEXUS_WEB-URL.MD) | 5.6 | 18/10/2026 |
+| `distilled/api` | [NEXUS_WORD WIDE WEB.MD](distilled/api/NEXUS_WORD WIDE WEB.MD) | 10.2 | 18/10/2026 |
+| `distilled/api` | [NEXUS_YOUTUBE-API.MD](distilled/api/NEXUS_YOUTUBE-API.MD) | 8.5 | 18/10/2026 |
+| `distilled/api` | [NEXUS_YOUTUBE-CHANNELS.MD](distilled/api/NEXUS_YOUTUBE-CHANNELS.MD) | 10.7 | 18/10/2026 |
+| `distilled/api` | [NEXUS_YOUTUBE-DATA.MD](distilled/api/NEXUS_YOUTUBE-DATA.MD) | 9.0 | 18/10/2026 |
+| `distilled/api` | [NEXUS_YOUTUBE-FULL.MD](distilled/api/NEXUS_YOUTUBE-FULL.MD) | 12.2 | 18/10/2026 |
+| `distilled/audit` | [NEXUS_2026-05-10-V320-AUTONOMOUS-READINESS.MD](distilled/audit/NEXUS_2026-05-10-V320-AUTONOMOUS-READINESS.MD) | 5.6 | 18/10/2026 |
+| `distilled/audit` | [NEXUS_2026-05-19-SANDBOX-PIPELINE-EXTREME.MD](distilled/audit/NEXUS_2026-05-19-SANDBOX-PIPELINE-EXTREME.MD) | 29.5 | 18/10/2026 |
+| `distilled/audit` | [NEXUS_AUDIT_V320_AUTONOMOUS_READINESS.MD](distilled/audit/NEXUS_AUDIT_V320_AUTONOMOUS_READINESS.MD) | 3.5 | 18/10/2026 |
+| `distilled/audit` | [NEXUS_DISTILLATION_LOGS_2026-05-10.md](distilled/audit/NEXUS_DISTILLATION_LOGS_2026-05-10.md) | 2.2 | 18/10/2026 |
+| `distilled/audit` | [NEXUS_DISTILLATION_LOGS_2026-05-13.md](distilled/audit/NEXUS_DISTILLATION_LOGS_2026-05-13.md) | 1.3 | 18/10/2026 |
+| `distilled/audit` | [NEXUS_SANDBOX_PIPELINE_EXTREME_AUDIT.MD](distilled/audit/NEXUS_SANDBOX_PIPELINE_EXTREME_AUDIT.MD) | 26.5 | 18/10/2026 |
+| `distilled/database` | [NEXUS_013 - INSTALLATION OF COMPOSER AND THIRD-PARTY PACKAGES.MD](distilled/database/NEXUS_013 - INSTALLATION OF COMPOSER AND THIRD-PARTY PACKAGES.MD) | 4.1 | 18/10/2026 |
+| `distilled/database` | [NEXUS_019 - VARIABLES.MD](distilled/database/NEXUS_019 - VARIABLES.MD) | 31.7 | 18/10/2026 |
+| `distilled/database` | [NEXUS_027 - ENUMERATIONS.MD](distilled/database/NEXUS_027 - ENUMERATIONS.MD) | 29.6 | 18/10/2026 |
+| `distilled/database` | [NEXUS_036 - INSTALLED AS CGI BINARY.MD](distilled/database/NEXUS_036 - INSTALLED AS CGI BINARY.MD) | 10.8 | 18/10/2026 |
+| `distilled/database` | [NEXUS_040 - DATABASE SECURITY.MD](distilled/database/NEXUS_040 - DATABASE SECURITY.MD) | 19.6 | 18/10/2026 |
+| `distilled/database` | [NEXUS_044 - KEEPING CURRENT.MD](distilled/database/NEXUS_044 - KEEPING CURRENT.MD) | 3.2 | 18/10/2026 |
+| `distilled/database` | [NEXUS_052 - PERSISTENT DATABASE CONNECTIONS.MD](distilled/database/NEXUS_052 - PERSISTENT DATABASE CONNECTIONS.MD) | 11.4 | 18/10/2026 |
+| `distilled/database` | [NEXUS_062 - FOREIGN FUNCTION INTERFACE.MD](distilled/database/NEXUS_062 - FOREIGN FUNCTION INTERFACE.MD) | 3.2 | 18/10/2026 |
+| `distilled/database` | [NEXUS_077 - INSTALLING-CONFIGURING.MD](distilled/database/NEXUS_077 - INSTALLING-CONFIGURING.MD) | 125.3 | 18/10/2026 |
+| `distilled/database` | [NEXUS_12-31-4-2023-DOS-MATUMOTO,+GONÇALVES-SEGUNDO-A+SOCIAL-SEMIOTIC.MD](distilled/database/NEXUS_12-31-4-2023-DOS-MATUMOTO,+GONÇALVES-SEGUNDO-A+SOCIAL-SEMIOTIC.MD) | 107.6 | 18/10/2026 |
+| `distilled/database` | [NEXUS_138 - ODBC (UNIFIED).MD](distilled/database/NEXUS_138 - ODBC (UNIFIED).MD) | 2.5 | 18/10/2026 |
+| `distilled/database` | [NEXUS_139 - INSTALLING-CONFIGURING.MD](distilled/database/NEXUS_139 - INSTALLING-CONFIGURING.MD) | 94.8 | 18/10/2026 |
+| `distilled/database` | [NEXUS_140 - PHP DATA OBJECTS.MD](distilled/database/NEXUS_140 - PHP DATA OBJECTS.MD) | 2.7 | 18/10/2026 |
+| `distilled/database` | [NEXUS_141 - INSTALLING-CONFIGURING.MD](distilled/database/NEXUS_141 - INSTALLING-CONFIGURING.MD) | 44.0 | 18/10/2026 |
+| `distilled/database` | [NEXUS_142 - CONNECTIONS AND CONNECTION MANAGEMENT.MD](distilled/database/NEXUS_142 - CONNECTIONS AND CONNECTION MANAGEMENT.MD) | 7.1 | 18/10/2026 |
+| `distilled/database` | [NEXUS_143 - TRANSACTIONS AND AUTO-COMMIT.MD](distilled/database/NEXUS_143 - TRANSACTIONS AND AUTO-COMMIT.MD) | 8.0 | 18/10/2026 |
+| `distilled/database` | [NEXUS_1436+MANUSCRIPT.MD](distilled/database/NEXUS_1436+MANUSCRIPT.MD) | 25.1 | 18/10/2026 |
+| `distilled/database` | [NEXUS_144 - PREPARED STATEMENTS AND STORED PROCEDURES.MD](distilled/database/NEXUS_144 - PREPARED STATEMENTS AND STORED PROCEDURES.MD) | 6.9 | 18/10/2026 |
+| `distilled/database` | [NEXUS_145 - ERRORS AND ERROR HANDLING.MD](distilled/database/NEXUS_145 - ERRORS AND ERROR HANDLING.MD) | 6.8 | 18/10/2026 |
+| `distilled/database` | [NEXUS_148 - INSTALLING-CONFIGURING.MD](distilled/database/NEXUS_148 - INSTALLING-CONFIGURING.MD) | 12.2 | 18/10/2026 |
+| `distilled/database` | [NEXUS_149 - EXAMPLES.MD](distilled/database/NEXUS_149 - EXAMPLES.MD) | 250.2 | 18/10/2026 |
+| `distilled/database` | [NEXUS_150 - DBASE.MD](distilled/database/NEXUS_150 - DBASE.MD) | 4.3 | 18/10/2026 |
+| `distilled/database` | [NEXUS_152 - FIREBIRD-INTERBASE.MD](distilled/database/NEXUS_152 - FIREBIRD-INTERBASE.MD) | 3.5 | 18/10/2026 |
+| `distilled/database` | [NEXUS_156 - MONGODB EXTENSION.MD](distilled/database/NEXUS_156 - MONGODB EXTENSION.MD) | 2.6 | 18/10/2026 |
+| `distilled/database` | [NEXUS_158 - TUTORIALS.MD](distilled/database/NEXUS_158 - TUTORIALS.MD) | 14.0 | 18/10/2026 |
+| `distilled/database` | [NEXUS_159 - EXPLAINS THE DRIVER ARCHITECTURE, AND SPECIAL FEATURES.MD](distilled/database/NEXUS_159 - EXPLAINS THE DRIVER ARCHITECTURE, AND SPECIAL FEATURES.MD) | 29.7 | 18/10/2026 |
+| `distilled/database` | [NEXUS_160 - SECURITY.MD](distilled/database/NEXUS_160 - SECURITY.MD) | 1014.0 | 18/10/2026 |
+| `distilled/database` | [NEXUS_161 - OVERVIEW OF THE MYSQL PHP DRIVERS.MD](distilled/database/NEXUS_161 - OVERVIEW OF THE MYSQL PHP DRIVERS.MD) | 2.3 | 18/10/2026 |
+| `distilled/database` | [NEXUS_162 - TERMINOLOGY OVERVIEW.MD](distilled/database/NEXUS_162 - TERMINOLOGY OVERVIEW.MD) | 6.3 | 18/10/2026 |
+| `distilled/database` | [NEXUS_163 - CHOOSING AN API.MD](distilled/database/NEXUS_163 - CHOOSING AN API.MD) | 5.2 | 18/10/2026 |
+| `distilled/database` | [NEXUS_165 - CONCEPTS.MD](distilled/database/NEXUS_165 - CONCEPTS.MD) | 8.2 | 18/10/2026 |
+| `distilled/database` | [NEXUS_166 - MYSQL IMPROVED EXTENSION.MD](distilled/database/NEXUS_166 - MYSQL IMPROVED EXTENSION.MD) | 2.8 | 18/10/2026 |
+| `distilled/database` | [NEXUS_167 - OVERVIEW.MD](distilled/database/NEXUS_167 - OVERVIEW.MD) | 13.3 | 18/10/2026 |
+| `distilled/database` | [NEXUS_168 - QUICK START GUIDE.MD](distilled/database/NEXUS_168 - QUICK START GUIDE.MD) | 55.7 | 18/10/2026 |
+| `distilled/database` | [NEXUS_171 - MYSQL_XDEVAPI.MD](distilled/database/NEXUS_171 - MYSQL_XDEVAPI.MD) | 2.5 | 18/10/2026 |
+| `distilled/database` | [NEXUS_172 - INSTALLING-CONFIGURING.MD](distilled/database/NEXUS_172 - INSTALLING-CONFIGURING.MD) | 9.3 | 18/10/2026 |
+| `distilled/database` | [NEXUS_173 - EXAMPLES.MD](distilled/database/NEXUS_173 - EXAMPLES.MD) | 345.4 | 18/10/2026 |
+| `distilled/database` | [NEXUS_174 - ORIGINAL MYSQL API.MD](distilled/database/NEXUS_174 - ORIGINAL MYSQL API.MD) | 2.5 | 18/10/2026 |
+| `distilled/database` | [NEXUS_175 - INSTALLING-CONFIGURING.MD](distilled/database/NEXUS_175 - INSTALLING-CONFIGURING.MD) | 13.3 | 18/10/2026 |
+| `distilled/database` | [NEXUS_176 - EXAMPLES.MD](distilled/database/NEXUS_176 - EXAMPLES.MD) | 140.3 | 18/10/2026 |
+| `distilled/database` | [NEXUS_177 - MYSQL NATIVE DRIVER.MD](distilled/database/NEXUS_177 - MYSQL NATIVE DRIVER.MD) | 2.8 | 18/10/2026 |
+| `distilled/database` | [NEXUS_179 - INSTALLATION.MD](distilled/database/NEXUS_179 - INSTALLATION.MD) | 4.4 | 18/10/2026 |
+| `distilled/database` | [NEXUS_180 - RUNTIME CONFIGURATION.MD](distilled/database/NEXUS_180 - RUNTIME CONFIGURATION.MD) | 12.0 | 18/10/2026 |
+| `distilled/database` | [NEXUS_181 - INCOMPATIBILITIES.MD](distilled/database/NEXUS_181 - INCOMPATIBILITIES.MD) | 2.4 | 18/10/2026 |
+| `distilled/database` | [NEXUS_182 - PERSISTENT CONNECTIONS.MD](distilled/database/NEXUS_182 - PERSISTENT CONNECTIONS.MD) | 3.2 | 18/10/2026 |
+| `distilled/database` | [NEXUS_183 - STATISTICS.MD](distilled/database/NEXUS_183 - STATISTICS.MD) | 31.4 | 18/10/2026 |
+| `distilled/database` | [NEXUS_184 - NOTES.MD](distilled/database/NEXUS_184 - NOTES.MD) | 2.1 | 18/10/2026 |
+| `distilled/database` | [NEXUS_185 - MEMORY MANAGEMENT.MD](distilled/database/NEXUS_185 - MEMORY MANAGEMENT.MD) | 9.2 | 18/10/2026 |
+| `distilled/database` | [NEXUS_187 - ORACLE OCI8.MD](distilled/database/NEXUS_187 - ORACLE OCI8.MD) | 2.2 | 18/10/2026 |
+| `distilled/database` | [NEXUS_189 - EXAMPLES.MD](distilled/database/NEXUS_189 - EXAMPLES.MD) | 10.2 | 18/10/2026 |
+| `distilled/database` | [NEXUS_190 - OCI8 CONNECTION HANDLING AND CONNECTION POOLING.MD](distilled/database/NEXUS_190 - OCI8 CONNECTION HANDLING AND CONNECTION POOLING.MD) | 10.3 | 18/10/2026 |
+| `distilled/database` | [NEXUS_191 - OCI8 FAST APPLICATION NOTIFICATION (FAN) SUPPORT.MD](distilled/database/NEXUS_191 - OCI8 FAST APPLICATION NOTIFICATION (FAN) SUPPORT.MD) | 4.9 | 18/10/2026 |
+| `distilled/database` | [NEXUS_192 - OCI8 TRANSPARENT APPLICATION FAILOVER (TAF) SUPPORT.MD](distilled/database/NEXUS_192 - OCI8 TRANSPARENT APPLICATION FAILOVER (TAF) SUPPORT.MD) | 12.0 | 18/10/2026 |
+| `distilled/database` | [NEXUS_193 - OCI8 AND DTRACE DYNAMIC TRACING.MD](distilled/database/NEXUS_193 - OCI8 AND DTRACE DYNAMIC TRACING.MD) | 10.6 | 18/10/2026 |
+| `distilled/database` | [NEXUS_195 - POSTGRESQL.MD](distilled/database/NEXUS_195 - POSTGRESQL.MD) | 2.3 | 18/10/2026 |
+| `distilled/database` | [NEXUS_196 - INSTALLING-CONFIGURING.MD](distilled/database/NEXUS_196 - INSTALLING-CONFIGURING.MD) | 17.6 | 18/10/2026 |
+| `distilled/database` | [NEXUS_198 - SQLITE3.MD](distilled/database/NEXUS_198 - SQLITE3.MD) | 1.7 | 18/10/2026 |
+| `distilled/database` | [NEXUS_199 - INSTALLING-CONFIGURING.MD](distilled/database/NEXUS_199 - INSTALLING-CONFIGURING.MD) | 95.6 | 18/10/2026 |
+| `distilled/database` | [NEXUS_200 - MICROSOFT SQL SERVER DRIVER FOR PHP.MD](distilled/database/NEXUS_200 - MICROSOFT SQL SERVER DRIVER FOR PHP.MD) | 2.6 | 18/10/2026 |
+| `distilled/database` | [NEXUS_201 - INSTALLING-CONFIGURING.MD](distilled/database/NEXUS_201 - INSTALLING-CONFIGURING.MD) | 92.7 | 18/10/2026 |
+| `distilled/database` | [NEXUS_2026-02-19-VISUAL-BRAINSTORMING-REFACTOR-DESIGN.MD](distilled/database/NEXUS_2026-02-19-VISUAL-BRAINSTORMING-REFACTOR-DESIGN.MD) | 15.4 | 18/10/2026 |
+| `distilled/database` | [NEXUS_2026-04-25_01_MVP_PLAN.MD](distilled/database/NEXUS_2026-04-25_01_MVP_PLAN.MD) | 18.2 | 18/10/2026 |
+| `distilled/database` | [NEXUS_2026-04-25_02_WEB2_VS_WEB3.MD](distilled/database/NEXUS_2026-04-25_02_WEB2_VS_WEB3.MD) | 17.9 | 18/10/2026 |
+| `distilled/database` | [NEXUS_2026-04-25_03_WEB25_CREATOR_ECONOMY.MD](distilled/database/NEXUS_2026-04-25_03_WEB25_CREATOR_ECONOMY.MD) | 14.8 | 18/10/2026 |
+| `distilled/database` | [NEXUS_2026-04-25_04_PHASE_1_COMPLETED.MD](distilled/database/NEXUS_2026-04-25_04_PHASE_1_COMPLETED.MD) | 10.4 | 18/10/2026 |
+| `distilled/database` | [NEXUS_2026-04-25_PHASE_1_DATABASE_ROLES.MD](distilled/database/NEXUS_2026-04-25_PHASE_1_DATABASE_ROLES.MD) | 15.4 | 18/10/2026 |
+| `distilled/database` | [NEXUS_2026-04-25_PHASE_2_AUTHOR_DASHBOARD.MD](distilled/database/NEXUS_2026-04-25_PHASE_2_AUTHOR_DASHBOARD.MD) | 14.1 | 18/10/2026 |
+| `distilled/database` | [NEXUS_2026-04-26_PHASE_4_ADVANCED_INTERACTIONS.MD](distilled/database/NEXUS_2026-04-26_PHASE_4_ADVANCED_INTERACTIONS.MD) | 13.8 | 18/10/2026 |
+| `distilled/database` | [NEXUS_2026-04-27_01_DATABASE_ARCHITECTURE_REVIEW_COMPLETED.MD](distilled/database/NEXUS_2026-04-27_01_DATABASE_ARCHITECTURE_REVIEW_COMPLETED.MD) | 2.5 | 18/10/2026 |
+| `distilled/database` | [NEXUS_2026-04-27_01_SESSION_SUMMARY.MD](distilled/database/NEXUS_2026-04-27_01_SESSION_SUMMARY.MD) | 4.7 | 18/10/2026 |
+| `distilled/database` | [NEXUS_2026-04-27_05_EDITORIAL_POLISH_PLAN.MD](distilled/database/NEXUS_2026-04-27_05_EDITORIAL_POLISH_PLAN.MD) | 3.2 | 18/10/2026 |
+| `distilled/database` | [NEXUS_2026-04-27_DATABASE_ARCHITECTURE_AUDIT.MD](distilled/database/NEXUS_2026-04-27_DATABASE_ARCHITECTURE_AUDIT.MD) | 3.2 | 18/10/2026 |
+| `distilled/database` | [NEXUS_2026-04-28_01_ORCHESTRATION_PLAN.MD](distilled/database/NEXUS_2026-04-28_01_ORCHESTRATION_PLAN.MD) | 6.4 | 18/10/2026 |
+| `distilled/database` | [NEXUS_2026-04-28_03_MVP_COMPLETION_PLAN.MD](distilled/database/NEXUS_2026-04-28_03_MVP_COMPLETION_PLAN.MD) | 12.2 | 18/10/2026 |
+| `distilled/database` | [NEXUS_2026-04-28_04_PHASE_5_SOCIAL_DISCOVERY_PLAN.MD](distilled/database/NEXUS_2026-04-28_04_PHASE_5_SOCIAL_DISCOVERY_PLAN.MD) | 12.3 | 18/10/2026 |
+| `distilled/database` | [NEXUS_2026-04-28_08_ORCHESTRATION_COMPLETED.MD](distilled/database/NEXUS_2026-04-28_08_ORCHESTRATION_COMPLETED.MD) | 6.4 | 18/10/2026 |
+| `distilled/database` | [NEXUS_2026-05-11-PIPELINE-ARCHITECTURE-MAP.MD](distilled/database/NEXUS_2026-05-11-PIPELINE-ARCHITECTURE-MAP.MD) | 22.5 | 18/10/2026 |
+| `distilled/database` | [NEXUS_2026-05-19-PIPELINE-REMEDIATION.MD](distilled/database/NEXUS_2026-05-19-PIPELINE-REMEDIATION.MD) | 6.3 | 18/10/2026 |
+| `distilled/database` | [NEXUS_2026-10-11-CACHE-NEXUS-V1-V4-COMPARISON.MD](distilled/database/NEXUS_2026-10-11-CACHE-NEXUS-V1-V4-COMPARISON.MD) | 6.8 | 18/10/2026 |
+| `distilled/database` | [NEXUS_2026-10-17 HUB GAP ANALYSIS.MD](distilled/database/NEXUS_2026-10-17 HUB GAP ANALYSIS.MD) | 7.3 | 18/10/2026 |
+| `distilled/database` | [NEXUS_205 - INSTALLING-CONFIGURING.MD](distilled/database/NEXUS_205 - INSTALLING-CONFIGURING.MD) | 6.6 | 18/10/2026 |
+| `distilled/database` | [NEXUS_206 - EXAMPLES.MD](distilled/database/NEXUS_206 - EXAMPLES.MD) | 284.3 | 18/10/2026 |
+| `distilled/database` | [NEXUS_240 - HTTP INPUT AND OUTPUT.MD](distilled/database/NEXUS_240 - HTTP INPUT AND OUTPUT.MD) | 4.6 | 18/10/2026 |
+| `distilled/database` | [NEXUS_247 - INSTALLING-CONFIGURING.MD](distilled/database/NEXUS_247 - INSTALLING-CONFIGURING.MD) | 10.7 | 18/10/2026 |
+| `distilled/database` | [NEXUS_262 - INSTALLING-CONFIGURING.MD](distilled/database/NEXUS_262 - INSTALLING-CONFIGURING.MD) | 19.6 | 18/10/2026 |
+| `distilled/database` | [NEXUS_286 - INSTALLING-CONFIGURING.MD](distilled/database/NEXUS_286 - INSTALLING-CONFIGURING.MD) | 25.7 | 18/10/2026 |
+| `distilled/database` | [NEXUS_295 - WATCHERS.MD](distilled/database/NEXUS_295 - WATCHERS.MD) | 2.7 | 18/10/2026 |
+| `distilled/database` | [NEXUS_310 - PHILOSOPHY.MD](distilled/database/NEXUS_310 - PHILOSOPHY.MD) | 48.1 | 18/10/2026 |
+| `distilled/database` | [NEXUS_372 - TAINT.MD](distilled/database/NEXUS_372 - TAINT.MD) | 3.6 | 18/10/2026 |
+| `distilled/database` | [NEXUS_374 - PROPAGATION AND CHECKED SINKS.MD](distilled/database/NEXUS_374 - PROPAGATION AND CHECKED SINKS.MD) | 11.7 | 18/10/2026 |
+| `distilled/database` | [NEXUS_388 - EVENT CALLBACKS.MD](distilled/database/NEXUS_388 - EVENT CALLBACKS.MD) | 3.0 | 18/10/2026 |
+| `distilled/database` | [NEXUS_400 - LDAP CONTROLS.MD](distilled/database/NEXUS_400 - LDAP CONTROLS.MD) | 5.9 | 18/10/2026 |
+| `distilled/database` | [NEXUS_416 - EXAMPLES.MD](distilled/database/NEXUS_416 - EXAMPLES.MD) | 27.7 | 18/10/2026 |
+| `distilled/database` | [NEXUS_418 - INSTALLING-CONFIGURING.MD](distilled/database/NEXUS_418 - INSTALLING-CONFIGURING.MD) | 5.8 | 18/10/2026 |
+| `distilled/database` | [NEXUS_461 - COMMONMARK.MD](distilled/database/NEXUS_461 - COMMONMARK.MD) | 3.1 | 18/10/2026 |
+| `distilled/database` | [NEXUS_462 - INSTALLING-CONFIGURING.MD](distilled/database/NEXUS_462 - INSTALLING-CONFIGURING.MD) | 70.9 | 18/10/2026 |
+| `distilled/database` | [NEXUS_475 - SORTING ARRAYS.MD](distilled/database/NEXUS_475 - SORTING ARRAYS.MD) | 268.1 | 18/10/2026 |
+| `distilled/database` | [NEXUS_476 - CLASS-OBJECT INFORMATION.MD](distilled/database/NEXUS_476 - CLASS-OBJECT INFORMATION.MD) | 53.1 | 18/10/2026 |
+| `distilled/database` | [NEXUS_479 - DATA FILTERING.MD](distilled/database/NEXUS_479 - DATA FILTERING.MD) | 3.4 | 18/10/2026 |
+| `distilled/database` | [NEXUS_480 - INSTALLING-CONFIGURING.MD](distilled/database/NEXUS_480 - INSTALLING-CONFIGURING.MD) | 22.1 | 18/10/2026 |
+| `distilled/database` | [NEXUS_485 - EXAMPLES.MD](distilled/database/NEXUS_485 - EXAMPLES.MD) | 97.3 | 18/10/2026 |
+| `distilled/database` | [NEXUS_487 - EXAMPLES.MD](distilled/database/NEXUS_487 - EXAMPLES.MD) | 5.9 | 18/10/2026 |
+| `distilled/database` | [NEXUS_502 - COM AND .NET (WINDOWS).MD](distilled/database/NEXUS_502 - COM AND .NET (WINDOWS).MD) | 4.0 | 18/10/2026 |
+| `distilled/database` | [NEXUS_509 - EXAMPLES.MD](distilled/database/NEXUS_509 - EXAMPLES.MD) | 59.7 | 18/10/2026 |
+| `distilled/database` | [NEXUS_510 - DOCUMENT OBJECT MODEL.MD](distilled/database/NEXUS_510 - DOCUMENT OBJECT MODEL.MD) | 2.1 | 18/10/2026 |
+| `distilled/database` | [NEXUS_513 - EXAMPLES.MD](distilled/database/NEXUS_513 - EXAMPLES.MD) | 462.6 | 18/10/2026 |
+| `distilled/database` | [NEXUS_515 - INSTALLING-CONFIGURING.MD](distilled/database/NEXUS_515 - INSTALLING-CONFIGURING.MD) | 23.6 | 18/10/2026 |
+| `distilled/database` | [NEXUS_518 - EXAMPLES.MD](distilled/database/NEXUS_518 - EXAMPLES.MD) | 72.0 | 18/10/2026 |
+| `distilled/database` | [NEXUS_528 - INSTALLING-CONFIGURING.MD](distilled/database/NEXUS_528 - INSTALLING-CONFIGURING.MD) | 40.0 | 18/10/2026 |
+| `distilled/database` | [NEXUS_534 - EXAMPLES.MD](distilled/database/NEXUS_534 - EXAMPLES.MD) | 43.2 | 18/10/2026 |
+| `distilled/database` | [NEXUS_540 - OBTAINING PHP.MD](distilled/database/NEXUS_540 - OBTAINING PHP.MD) | 5.9 | 18/10/2026 |
+| `distilled/database` | [NEXUS_541 - DATABASE ISSUES.MD](distilled/database/NEXUS_541 - DATABASE ISSUES.MD) | 7.2 | 18/10/2026 |
+| `distilled/database` | [NEXUS_543 - BUILD PROBLEMS.MD](distilled/database/NEXUS_543 - BUILD PROBLEMS.MD) | 16.9 | 18/10/2026 |
+| `distilled/database` | [NEXUS_544 - USING PHP.MD](distilled/database/NEXUS_544 - USING PHP.MD) | 13.2 | 18/10/2026 |
+| `distilled/database` | [NEXUS_546 - PHP AND HTML.MD](distilled/database/NEXUS_546 - PHP AND HTML.MD) | 12.5 | 18/10/2026 |
+| `distilled/database` | [NEXUS_A COMPARATIVE STUDY OF MVC ARCHITECTURE MODEL OF OPEN SOURCE SERVER SIDE SCRIPTING LANGUAGE JSP AND PHP.MD](distilled/database/NEXUS_A COMPARATIVE STUDY OF MVC ARCHITECTURE MODEL OF OPEN SOURCE SERVER SIDE SCRIPTING LANGUAGE JSP AND PHP.MD) | 37.9 | 18/10/2026 |
+| `distilled/database` | [NEXUS_ACID.MD](distilled/database/NEXUS_ACID.MD) | 4.0 | 18/10/2026 |
+| `distilled/database` | [NEXUS_ADVANCED-EVENT-VERSIONING.MD](distilled/database/NEXUS_ADVANCED-EVENT-VERSIONING.MD) | 10.6 | 18/10/2026 |
+| `distilled/database` | [NEXUS_ADVANCED-OFFLINE-SYNC.MD](distilled/database/NEXUS_ADVANCED-OFFLINE-SYNC.MD) | 16.1 | 18/10/2026 |
+| `distilled/database` | [NEXUS_AGENT-DESIGN.MD](distilled/database/NEXUS_AGENT-DESIGN.MD) | 13.1 | 18/10/2026 |
+| `distilled/database` | [NEXUS_AGENT-REACH.MD](distilled/database/NEXUS_AGENT-REACH.MD) | 8.4 | 18/10/2026 |
+| `distilled/database` | [NEXUS_AGENT.MD](distilled/database/NEXUS_AGENT.MD) | 3.3 | 18/10/2026 |
+| `distilled/database` | [NEXUS_AGENTIC-FORMS.MD](distilled/database/NEXUS_AGENTIC-FORMS.MD) | 8.4 | 18/10/2026 |
+| `distilled/database` | [NEXUS_AGENTIC-JAVASCRIPT-TOOLS.MD](distilled/database/NEXUS_AGENTIC-JAVASCRIPT-TOOLS.MD) | 6.3 | 18/10/2026 |
+| `distilled/database` | [NEXUS_AI-SDK-V12.MD](distilled/database/NEXUS_AI-SDK-V12.MD) | 92.6 | 18/10/2026 |
+| `distilled/database` | [NEXUS_AI-SDK-V13.MD](distilled/database/NEXUS_AI-SDK-V13.MD) | 185.1 | 18/10/2026 |
+| `distilled/database` | [NEXUS_AI-SDK.MD](distilled/database/NEXUS_AI-SDK.MD) | 99.7 | 18/10/2026 |
+| `distilled/database` | [NEXUS_AI.MD](distilled/database/NEXUS_AI.MD) | 7.8 | 18/10/2026 |
+| `distilled/database` | [NEXUS_AI_Next_Gen_Bugs.md](distilled/database/NEXUS_AI_Next_Gen_Bugs.md) | 22.5 | 18/10/2026 |
+| `distilled/database` | [NEXUS_ALUR MEMOMRY.MD](distilled/database/NEXUS_ALUR MEMOMRY.MD) | 3.1 | 18/10/2026 |
+| `distilled/database` | [NEXUS_AN EMPIRICAL STUDY OF THE EVOLUTION OF PHP MVC FRAMEWORK.MD](distilled/database/NEXUS_AN EMPIRICAL STUDY OF THE EVOLUTION OF PHP MVC FRAMEWORK.MD) | 36.5 | 18/10/2026 |
+| `distilled/database` | [NEXUS_ANCHOR-POSITIONING-TAB-UNDERLINE.MD](distilled/database/NEXUS_ANCHOR-POSITIONING-TAB-UNDERLINE.MD) | 4.4 | 18/10/2026 |
+| `distilled/database` | [NEXUS_ANDROID-DEV.MD](distilled/database/NEXUS_ANDROID-DEV.MD) | 1.0 | 18/10/2026 |
+| `distilled/database` | [NEXUS_ANIMATE-ELEMENT-ENTRY-EXIT.MD](distilled/database/NEXUS_ANIMATE-ELEMENT-ENTRY-EXIT.MD) | 8.0 | 18/10/2026 |
+| `distilled/database` | [NEXUS_APA ITU DATABASE.MD](distilled/database/NEXUS_APA ITU DATABASE.MD) | 5.0 | 18/10/2026 |
+| `distilled/database` | [NEXUS_APA ITU HTML.MD](distilled/database/NEXUS_APA ITU HTML.MD) | 3.9 | 18/10/2026 |
+| `distilled/database` | [NEXUS_API RESOURCE.MD](distilled/database/NEXUS_API RESOURCE.MD) | 5.2 | 18/10/2026 |
+| `distilled/database` | [NEXUS_APP-TOOL-VERSIONS.MD](distilled/database/NEXUS_APP-TOOL-VERSIONS.MD) | 14.6 | 18/10/2026 |
+| `distilled/database` | [NEXUS_AUDIT_INSIGHTS_2026_04_29.MD](distilled/database/NEXUS_AUDIT_INSIGHTS_2026_04_29.MD) | 39.2 | 18/10/2026 |
+| `distilled/database` | [NEXUS_AUDIT_ORCHESTRA_001.MD](distilled/database/NEXUS_AUDIT_ORCHESTRA_001.MD) | 2.1 | 18/10/2026 |
+| `distilled/database` | [NEXUS_AUDIT_SUMMARY_AUDIT-1778411549826.MD](distilled/database/NEXUS_AUDIT_SUMMARY_AUDIT-1778411549826.MD) | 6.7 | 18/10/2026 |
+| `distilled/database` | [NEXUS_AUD_2026_05_03_TAILWIND_V4_NATIVE_MIGRATION.MD](distilled/database/NEXUS_AUD_2026_05_03_TAILWIND_V4_NATIVE_MIGRATION.MD) | 0.9 | 18/10/2026 |
+| `distilled/database` | [NEXUS_BACKUP & RECOVERY DATABASE.MD](distilled/database/NEXUS_BACKUP & RECOVERY DATABASE.MD) | 5.9 | 18/10/2026 |
+| `distilled/database` | [NEXUS_BLUEPRINT_GRAMMAR_LESSON.md](distilled/database/NEXUS_BLUEPRINT_GRAMMAR_LESSON.md) | 3.3 | 18/10/2026 |
+| `distilled/database` | [NEXUS_BOTTOM-SHEET-VANILLA-CSS.MD](distilled/database/NEXUS_BOTTOM-SHEET-VANILLA-CSS.MD) | 14.9 | 18/10/2026 |
+| `distilled/database` | [NEXUS_BROADCAST-EVENT-VAULT-FILE-CHANGED.MD](distilled/database/NEXUS_BROADCAST-EVENT-VAULT-FILE-CHANGED.MD) | 13.6 | 18/10/2026 |
+| `distilled/database` | [NEXUS_BROADCAST-PRIVATE-VS-PRESENCE-VS-PUBLIC.MD](distilled/database/NEXUS_BROADCAST-PRIVATE-VS-PRESENCE-VS-PUBLIC.MD) | 12.8 | 18/10/2026 |
+| `distilled/database` | [NEXUS_BROWSER-HARNESS.MD](distilled/database/NEXUS_BROWSER-HARNESS.MD) | 1.0 | 18/10/2026 |
+| `distilled/database` | [NEXUS_BROWSER_HARNESS.MD](distilled/database/NEXUS_BROWSER_HARNESS.MD) | 0.9 | 18/10/2026 |
+| `distilled/database` | [NEXUS_BUILDING A RESPONSIVE WEB APPLICATION WITH THE PHP MVC FRAMEWORK.MD](distilled/database/NEXUS_BUILDING A RESPONSIVE WEB APPLICATION WITH THE PHP MVC FRAMEWORK.MD) | 105.2 | 18/10/2026 |
+| `distilled/database` | [NEXUS_CACHE.MD](distilled/database/NEXUS_CACHE.MD) | 7.9 | 18/10/2026 |
+| `distilled/database` | [NEXUS_CALCULATE-WITH-INTRINSIC-SIZES.MD](distilled/database/NEXUS_CALCULATE-WITH-INTRINSIC-SIZES.MD) | 12.2 | 18/10/2026 |
+| `distilled/database` | [NEXUS_CAP THEOREM.MD](distilled/database/NEXUS_CAP THEOREM.MD) | 3.9 | 18/10/2026 |
+| `distilled/database` | [NEXUS_CAPTION.MD](distilled/database/NEXUS_CAPTION.MD) | 2.9 | 18/10/2026 |
+| `distilled/database` | [NEXUS_CHAOS-ENGINEERING.MD](distilled/database/NEXUS_CHAOS-ENGINEERING.MD) | 176.3 | 18/10/2026 |
+| `distilled/database` | [NEXUS_CHAT-1-ON-1-PRIVATE.MD](distilled/database/NEXUS_CHAT-1-ON-1-PRIVATE.MD) | 13.6 | 18/10/2026 |
+| `distilled/database` | [NEXUS_CHAT-FILE-UPLOAD.MD](distilled/database/NEXUS_CHAT-FILE-UPLOAD.MD) | 17.8 | 18/10/2026 |
+| `distilled/database` | [NEXUS_CHAT-GROUP-MULTI-USER.MD](distilled/database/NEXUS_CHAT-GROUP-MULTI-USER.MD) | 13.0 | 18/10/2026 |
+| `distilled/database` | [NEXUS_CHAT-HISTORY-PAGINATION.MD](distilled/database/NEXUS_CHAT-HISTORY-PAGINATION.MD) | 14.7 | 18/10/2026 |
+| `distilled/database` | [NEXUS_CHAT-MESSAGE-REACTIONS.MD](distilled/database/NEXUS_CHAT-MESSAGE-REACTIONS.MD) | 14.8 | 18/10/2026 |
+| `distilled/database` | [NEXUS_CHAT-READ-RECEIPT.MD](distilled/database/NEXUS_CHAT-READ-RECEIPT.MD) | 12.9 | 18/10/2026 |
+| `distilled/database` | [NEXUS_CLAUDE-API.MD](distilled/database/NEXUS_CLAUDE-API.MD) | 4.2 | 18/10/2026 |
+| `distilled/database` | [NEXUS_CODE-REVIEW-AND-QUALITY.MD](distilled/database/NEXUS_CODE-REVIEW-AND-QUALITY.MD) | 26.7 | 18/10/2026 |
+| `distilled/database` | [NEXUS_COLGROUP.MD](distilled/database/NEXUS_COLGROUP.MD) | 3.0 | 18/10/2026 |
+| `distilled/database` | [NEXUS_COLLAB-CRDT-OT-CONCEPT.MD](distilled/database/NEXUS_COLLAB-CRDT-OT-CONCEPT.MD) | 12.5 | 18/10/2026 |
+| `distilled/database` | [NEXUS_COLLAB-OPTIMISTIC-LOCK.MD](distilled/database/NEXUS_COLLAB-OPTIMISTIC-LOCK.MD) | 13.9 | 18/10/2026 |
+| `distilled/database` | [NEXUS_COLLAB-REALTIME-COMMENTS.MD](distilled/database/NEXUS_COLLAB-REALTIME-COMMENTS.MD) | 13.3 | 18/10/2026 |
+| `distilled/database` | [NEXUS_COLLECTIONS-V12.MD](distilled/database/NEXUS_COLLECTIONS-V12.MD) | 143.9 | 18/10/2026 |
+| `distilled/database` | [NEXUS_COLLECTIONS-V13.MD](distilled/database/NEXUS_COLLECTIONS-V13.MD) | 145.8 | 18/10/2026 |
+| `distilled/database` | [NEXUS_COLLECTIONS.MD](distilled/database/NEXUS_COLLECTIONS.MD) | 142.1 | 18/10/2026 |
+| `distilled/database` | [NEXUS_COLOR_THEORY_AND_DESIGN.MD](distilled/database/NEXUS_COLOR_THEORY_AND_DESIGN.MD) | 58.9 | 18/10/2026 |
+| `distilled/database` | [NEXUS_COMPARATIVE STUDY OF MVC ARCHITECTURE WITH RESPECT TO STRUTS FRAMEWORK AND PHP.MD](distilled/database/NEXUS_COMPARATIVE STUDY OF MVC ARCHITECTURE WITH RESPECT TO STRUTS FRAMEWORK AND PHP.MD) | 37.3 | 18/10/2026 |
+| `distilled/database` | [NEXUS_COMPARATOR.MD](distilled/database/NEXUS_COMPARATOR.MD) | 8.9 | 18/10/2026 |
+| `distilled/database` | [NEXUS_COMPOSE-VOLUME.MD](distilled/database/NEXUS_COMPOSE-VOLUME.MD) | 2.6 | 18/10/2026 |
+| `distilled/database` | [NEXUS_COMPOSIO.MD](distilled/database/NEXUS_COMPOSIO.MD) | 4.1 | 18/10/2026 |
+| `distilled/database` | [NEXUS_CONFIGURATION & ENVIRONMENT.MD](distilled/database/NEXUS_CONFIGURATION & ENVIRONMENT.MD) | 4.4 | 18/10/2026 |
+| `distilled/database` | [NEXUS_CONSTRAINT.MD](distilled/database/NEXUS_CONSTRAINT.MD) | 5.2 | 18/10/2026 |
+| `distilled/database` | [NEXUS_CONTEXT-ENGINEERING.MD](distilled/database/NEXUS_CONTEXT-ENGINEERING.MD) | 17.1 | 18/10/2026 |
+| `distilled/database` | [NEXUS_CONTEXT-FORMAT.MD](distilled/database/NEXUS_CONTEXT-FORMAT.MD) | 3.9 | 18/10/2026 |
+| `distilled/database` | [NEXUS_CONTROLLERS.MD](distilled/database/NEXUS_CONTROLLERS.MD) | 43.7 | 18/10/2026 |
+| `distilled/database` | [NEXUS_COPILOT-TOOLS.MD](distilled/database/NEXUS_COPILOT-TOOLS.MD) | 3.2 | 18/10/2026 |
+| `distilled/database` | [NEXUS_CRUD SQL (SELECT, INSERT, UPDATE, DELETE).MD](distilled/database/NEXUS_CRUD SQL (SELECT, INSERT, UPDATE, DELETE).MD) | 5.1 | 18/10/2026 |
+| `distilled/database` | [NEXUS_CSS VARIABLES.MD](distilled/database/NEXUS_CSS VARIABLES.MD) | 1.8 | 18/10/2026 |
+| `distilled/database` | [NEXUS_CYBER-ACQUIRING-DISK-IMAGE-WITH-DD-AND-DCFLDD.MD](distilled/database/NEXUS_CYBER-ACQUIRING-DISK-IMAGE-WITH-DD-AND-DCFLDD.MD) | 11.0 | 18/10/2026 |
+| `distilled/database` | [NEXUS_CYBER-ANALYZING-ACTIVE-DIRECTORY-ACL-ABUSE.MD](distilled/database/NEXUS_CYBER-ANALYZING-ACTIVE-DIRECTORY-ACL-ABUSE.MD) | 6.3 | 18/10/2026 |
+| `distilled/database` | [NEXUS_CYBER-ANALYZING-API-GATEWAY-ACCESS-LOGS.MD](distilled/database/NEXUS_CYBER-ANALYZING-API-GATEWAY-ACCESS-LOGS.MD) | 3.4 | 18/10/2026 |
+| `distilled/database` | [NEXUS_CYBER-ANALYZING-APT-GROUP-WITH-MITRE-NAVIGATOR.MD](distilled/database/NEXUS_CYBER-ANALYZING-APT-GROUP-WITH-MITRE-NAVIGATOR.MD) | 13.4 | 18/10/2026 |
+| `distilled/database` | [NEXUS_CYBER-ANALYZING-AZURE-ACTIVITY-LOGS-FOR-THREATS.MD](distilled/database/NEXUS_CYBER-ANALYZING-AZURE-ACTIVITY-LOGS-FOR-THREATS.MD) | 3.6 | 18/10/2026 |
+| `distilled/database` | [NEXUS_CYBER-ANALYZING-BOOTKIT-AND-ROOTKIT-SAMPLES.MD](distilled/database/NEXUS_CYBER-ANALYZING-BOOTKIT-AND-ROOTKIT-SAMPLES.MD) | 16.1 | 18/10/2026 |
+| `distilled/database` | [NEXUS_CYBER-ANALYZING-CAMPAIGN-ATTRIBUTION-EVIDENCE.MD](distilled/database/NEXUS_CYBER-ANALYZING-CAMPAIGN-ATTRIBUTION-EVIDENCE.MD) | 10.5 | 18/10/2026 |
+| `distilled/database` | [NEXUS_CYBER-ANALYZING-CERTIFICATE-TRANSPARENCY-FOR-PHISHING.MD](distilled/database/NEXUS_CYBER-ANALYZING-CERTIFICATE-TRANSPARENCY-FOR-PHISHING.MD) | 17.0 | 18/10/2026 |
+| `distilled/database` | [NEXUS_CYBER-ANALYZING-CLOUD-STORAGE-ACCESS-PATTERNS.MD](distilled/database/NEXUS_CYBER-ANALYZING-CLOUD-STORAGE-ACCESS-PATTERNS.MD) | 3.6 | 18/10/2026 |
+| `distilled/database` | [NEXUS_CYBER-ANALYZING-COBALTSTRIKE-MALLEABLE-C2-PROFILES.MD](distilled/database/NEXUS_CYBER-ANALYZING-COBALTSTRIKE-MALLEABLE-C2-PROFILES.MD) | 4.5 | 18/10/2026 |
+| `distilled/database` | [NEXUS_CYBER-ANALYZING-CYBER-KILL-CHAIN.MD](distilled/database/NEXUS_CYBER-ANALYZING-CYBER-KILL-CHAIN.MD) | 8.2 | 18/10/2026 |
+| `distilled/database` | [NEXUS_CYBER-ANALYZING-DNS-LOGS-FOR-EXFILTRATION.MD](distilled/database/NEXUS_CYBER-ANALYZING-DNS-LOGS-FOR-EXFILTRATION.MD) | 14.3 | 18/10/2026 |
+| `distilled/database` | [NEXUS_CYBER-ANALYZING-EMAIL-HEADERS-FOR-PHISHING-INVESTIGATION.MD](distilled/database/NEXUS_CYBER-ANALYZING-EMAIL-HEADERS-FOR-PHISHING-INVESTIGATION.MD) | 16.3 | 18/10/2026 |
+| `distilled/database` | [NEXUS_CYBER-ANALYZING-INDICATORS-OF-COMPROMISE.MD](distilled/database/NEXUS_CYBER-ANALYZING-INDICATORS-OF-COMPROMISE.MD) | 8.9 | 18/10/2026 |
+| `distilled/database` | [NEXUS_CYBER-ANALYZING-LINUX-AUDIT-LOGS-FOR-INTRUSION.MD](distilled/database/NEXUS_CYBER-ANALYZING-LINUX-AUDIT-LOGS-FOR-INTRUSION.MD) | 13.5 | 18/10/2026 |
+| `distilled/database` | [NEXUS_CYBER-SECURITY.MD](distilled/database/NEXUS_CYBER-SECURITY.MD) | 176.3 | 18/10/2026 |
+| `distilled/database` | [NEXUS_DASHBOARD-ACTIVITY-FEED.MD](distilled/database/NEXUS_DASHBOARD-ACTIVITY-FEED.MD) | 17.0 | 18/10/2026 |
+| `distilled/database` | [NEXUS_DASHBOARD-CATEGORY-HEATMAP.MD](distilled/database/NEXUS_DASHBOARD-CATEGORY-HEATMAP.MD) | 12.2 | 18/10/2026 |
+| `distilled/database` | [NEXUS_DASHBOARD-TOP-CONTRIBUTORS.MD](distilled/database/NEXUS_DASHBOARD-TOP-CONTRIBUTORS.MD) | 13.8 | 18/10/2026 |
+| `distilled/database` | [NEXUS_DATABASE DESIGN PATTERN.MD](distilled/database/NEXUS_DATABASE DESIGN PATTERN.MD) | 6.5 | 18/10/2026 |
+| `distilled/database` | [NEXUS_DATABASE NAMING CONVENTION.MD](distilled/database/NEXUS_DATABASE NAMING CONVENTION.MD) | 4.7 | 18/10/2026 |
+| `distilled/database` | [NEXUS_DATABASE PERFORMANCE & MONITORING.MD](distilled/database/NEXUS_DATABASE PERFORMANCE & MONITORING.MD) | 5.8 | 18/10/2026 |
+| `distilled/database` | [NEXUS_DATABASE-ARCHITECT.MD](distilled/database/NEXUS_DATABASE-ARCHITECT.MD) | 10.4 | 18/10/2026 |
+| `distilled/database` | [NEXUS_DATABASE-DESIGN.MD](distilled/database/NEXUS_DATABASE-DESIGN.MD) | 7.0 | 18/10/2026 |
+| `distilled/database` | [NEXUS_DATABASE-SCHEMA-OPTIMIZER.MD](distilled/database/NEXUS_DATABASE-SCHEMA-OPTIMIZER.MD) | 11.2 | 18/10/2026 |
+| `distilled/database` | [NEXUS_DATABASE-TESTING-V12.MD](distilled/database/NEXUS_DATABASE-TESTING-V12.MD) | 14.2 | 18/10/2026 |
+| `distilled/database` | [NEXUS_DATABASE-TESTING-V13.MD](distilled/database/NEXUS_DATABASE-TESTING-V13.MD) | 14.5 | 18/10/2026 |
+| `distilled/database` | [NEXUS_DATABASE-TESTING.MD](distilled/database/NEXUS_DATABASE-TESTING.MD) | 13.6 | 18/10/2026 |
+| `distilled/database` | [NEXUS_DATABASE.MD](distilled/database/NEXUS_DATABASE.MD) | 1.9 | 18/10/2026 |
+| `distilled/database` | [NEXUS_DBMS POPULER (MYSQL, POSTGRESQL, SQLITE, MARIADB).MD](distilled/database/NEXUS_DBMS POPULER (MYSQL, POSTGRESQL, SQLITE, MARIADB).MD) | 5.7 | 18/10/2026 |
+| `distilled/database` | [NEXUS_DBMS.MD](distilled/database/NEXUS_DBMS.MD) | 4.5 | 18/10/2026 |
+| `distilled/database` | [NEXUS_DEBUGGING-AND-ERROR-RECOVERY.MD](distilled/database/NEXUS_DEBUGGING-AND-ERROR-RECOVERY.MD) | 14.3 | 18/10/2026 |
+| `distilled/database` | [NEXUS_DEPRECATION PHP 8.4.MD](distilled/database/NEXUS_DEPRECATION PHP 8.4.MD) | 5.3 | 18/10/2026 |
+| `distilled/database` | [NEXUS_DEPRECATION PHP 8.5.MD](distilled/database/NEXUS_DEPRECATION PHP 8.5.MD) | 5.5 | 18/10/2026 |
+| `distilled/database` | [NEXUS_DEPRECATION-AND-MIGRATION.MD](distilled/database/NEXUS_DEPRECATION-AND-MIGRATION.MD) | 17.3 | 18/10/2026 |
+| `distilled/database` | [NEXUS_DETERMINISTIC CODE GENERATION DARI BLUEPRINT.MD](distilled/database/NEXUS_DETERMINISTIC CODE GENERATION DARI BLUEPRINT.MD) | 5.9 | 18/10/2026 |
+| `distilled/database` | [NEXUS_DIGITALOCEAN-KUBERNETES.MD](distilled/database/NEXUS_DIGITALOCEAN-KUBERNETES.MD) | 3.7 | 18/10/2026 |
+| `distilled/database` | [NEXUS_DOCKER-HISTORY.MD](distilled/database/NEXUS_DOCKER-HISTORY.MD) | 3.2 | 18/10/2026 |
+| `distilled/database` | [NEXUS_DOCKER-VOLUME.MD](distilled/database/NEXUS_DOCKER-VOLUME.MD) | 3.4 | 18/10/2026 |
+| `distilled/database` | [NEXUS_DOCKER.MD](distilled/database/NEXUS_DOCKER.MD) | 5.0 | 18/10/2026 |
+| `distilled/database` | [NEXUS_DOCKERFILE-INSTRUCTION.MD](distilled/database/NEXUS_DOCKERFILE-INSTRUCTION.MD) | 4.6 | 18/10/2026 |
+| `distilled/database` | [NEXUS_DOCUMENTATION-AND-ADRS.MD](distilled/database/NEXUS_DOCUMENTATION-AND-ADRS.MD) | 15.2 | 18/10/2026 |
+| `distilled/database` | [NEXUS_DOM MANIPULATION.MD](distilled/database/NEXUS_DOM MANIPULATION.MD) | 2.1 | 18/10/2026 |
+| `distilled/database` | [NEXUS_DOM SELECTION.MD](distilled/database/NEXUS_DOM SELECTION.MD) | 1.7 | 18/10/2026 |
+| `distilled/database` | [NEXUS_DOM.MD](distilled/database/NEXUS_DOM.MD) | 1.3 | 18/10/2026 |
+| `distilled/database` | [NEXUS_DOMAIN-DRIVEN-DESIGN-THINKER.MD](distilled/database/NEXUS_DOMAIN-DRIVEN-DESIGN-THINKER.MD) | 15.4 | 18/10/2026 |
+| `distilled/database` | [NEXUS_DOMAIN-MODELING.MD](distilled/database/NEXUS_DOMAIN-MODELING.MD) | 5.5 | 18/10/2026 |
+| `distilled/database` | [NEXUS_DOMAIN.MD](distilled/database/NEXUS_DOMAIN.MD) | 3.3 | 18/10/2026 |
+| `distilled/database` | [NEXUS_DOUBT-DRIVEN-DEVELOPMENT.MD](distilled/database/NEXUS_DOUBT-DRIVEN-DEVELOPMENT.MD) | 21.5 | 18/10/2026 |
+| `distilled/database` | [NEXUS_DYNAMIC-SIBLING-STYLING.MD](distilled/database/NEXUS_DYNAMIC-SIBLING-STYLING.MD) | 5.1 | 18/10/2026 |
+| `distilled/database` | [NEXUS_EDUCATIONAL-AUDIT.MD](distilled/database/NEXUS_EDUCATIONAL-AUDIT.MD) | 5.2 | 18/10/2026 |
+| `distilled/database` | [NEXUS_ELOQUENT ORM.MD](distilled/database/NEXUS_ELOQUENT ORM.MD) | 5.4 | 18/10/2026 |
+| `distilled/database` | [NEXUS_ELOQUENT PREV NEXT NAVIGATION QUERY.MD](distilled/database/NEXUS_ELOQUENT PREV NEXT NAVIGATION QUERY.MD) | 5.6 | 18/10/2026 |
+| `distilled/database` | [NEXUS_ELOQUENT-COLLECTIONS-V12.MD](distilled/database/NEXUS_ELOQUENT-COLLECTIONS-V12.MD) | 20.7 | 18/10/2026 |
+| `distilled/database` | [NEXUS_ELOQUENT-COLLECTIONS-V13.MD](distilled/database/NEXUS_ELOQUENT-COLLECTIONS-V13.MD) | 20.7 | 18/10/2026 |
+| `distilled/database` | [NEXUS_ELOQUENT-COLLECTIONS.MD](distilled/database/NEXUS_ELOQUENT-COLLECTIONS.MD) | 19.7 | 18/10/2026 |
+| `distilled/database` | [NEXUS_ELOQUENT-FACTORIES-V12.MD](distilled/database/NEXUS_ELOQUENT-FACTORIES-V12.MD) | 37.6 | 18/10/2026 |
+| `distilled/database` | [NEXUS_ELOQUENT-FACTORIES-V13.MD](distilled/database/NEXUS_ELOQUENT-FACTORIES-V13.MD) | 38.5 | 18/10/2026 |
+| `distilled/database` | [NEXUS_ELOQUENT-FACTORIES.MD](distilled/database/NEXUS_ELOQUENT-FACTORIES.MD) | 37.5 | 18/10/2026 |
+| `distilled/database` | [NEXUS_ELOQUENT-MUTATORS-V12.MD](distilled/database/NEXUS_ELOQUENT-MUTATORS-V12.MD) | 53.0 | 18/10/2026 |
+| `distilled/database` | [NEXUS_ELOQUENT-MUTATORS-V13.MD](distilled/database/NEXUS_ELOQUENT-MUTATORS-V13.MD) | 55.2 | 18/10/2026 |
+| `distilled/database` | [NEXUS_ELOQUENT-MUTATORS.MD](distilled/database/NEXUS_ELOQUENT-MUTATORS.MD) | 52.2 | 18/10/2026 |
+| `distilled/database` | [NEXUS_ELOQUENT-RELATIONSHIPS-V12.MD](distilled/database/NEXUS_ELOQUENT-RELATIONSHIPS-V12.MD) | 142.0 | 18/10/2026 |
+| `distilled/database` | [NEXUS_ELOQUENT-RELATIONSHIPS-V13.MD](distilled/database/NEXUS_ELOQUENT-RELATIONSHIPS-V13.MD) | 144.9 | 18/10/2026 |
+| `distilled/database` | [NEXUS_ELOQUENT-RELATIONSHIPS.MD](distilled/database/NEXUS_ELOQUENT-RELATIONSHIPS.MD) | 141.9 | 18/10/2026 |
+| `distilled/database` | [NEXUS_ELOQUENT-RESOURCES-V12.MD](distilled/database/NEXUS_ELOQUENT-RESOURCES-V12.MD) | 50.0 | 18/10/2026 |
+| `distilled/database` | [NEXUS_ELOQUENT-RESOURCES-V13.MD](distilled/database/NEXUS_ELOQUENT-RESOURCES-V13.MD) | 64.3 | 18/10/2026 |
+| `distilled/database` | [NEXUS_ELOQUENT-RESOURCES.MD](distilled/database/NEXUS_ELOQUENT-RESOURCES.MD) | 63.4 | 18/10/2026 |
+| `distilled/database` | [NEXUS_ELOQUENT-SERIALIZATION-V12.MD](distilled/database/NEXUS_ELOQUENT-SERIALIZATION-V12.MD) | 14.9 | 18/10/2026 |
+| `distilled/database` | [NEXUS_ELOQUENT-SERIALIZATION-V13.MD](distilled/database/NEXUS_ELOQUENT-SERIALIZATION-V13.MD) | 14.7 | 18/10/2026 |
+| `distilled/database` | [NEXUS_ELOQUENT-SERIALIZATION.MD](distilled/database/NEXUS_ELOQUENT-SERIALIZATION.MD) | 13.8 | 18/10/2026 |
+| `distilled/database` | [NEXUS_ELOQUENT-V12.MD](distilled/database/NEXUS_ELOQUENT-V12.MD) | 104.8 | 18/10/2026 |
+| `distilled/database` | [NEXUS_ELOQUENT-V13.MD](distilled/database/NEXUS_ELOQUENT-V13.MD) | 109.3 | 18/10/2026 |
+| `distilled/database` | [NEXUS_ELOQUENT.MD](distilled/database/NEXUS_ELOQUENT.MD) | 103.3 | 18/10/2026 |
+| `distilled/database` | [NEXUS_ENTITY RELATIONSHIP DIAGRAM.MD](distilled/database/NEXUS_ENTITY RELATIONSHIP DIAGRAM.MD) | 3.8 | 18/10/2026 |
+| `distilled/database` | [NEXUS_ENUM.MD](distilled/database/NEXUS_ENUM.MD) | 6.6 | 18/10/2026 |
+| `distilled/database` | [NEXUS_ERROR_LOG_2026_05_04.MD](distilled/database/NEXUS_ERROR_LOG_2026_05_04.MD) | 4.2 | 18/10/2026 |
+| `distilled/database` | [NEXUS_ETHICS-COMPLIANCE.MD](distilled/database/NEXUS_ETHICS-COMPLIANCE.MD) | 176.3 | 18/10/2026 |
+| `distilled/database` | [NEXUS_EXCEPTION.MD](distilled/database/NEXUS_EXCEPTION.MD) | 2.5 | 18/10/2026 |
+| `distilled/database` | [NEXUS_EXPRESS-INSTALLATION.MD](distilled/database/NEXUS_EXPRESS-INSTALLATION.MD) | 3.6 | 18/10/2026 |
+| `distilled/database` | [NEXUS_EXPRESS-ROUTING.MD](distilled/database/NEXUS_EXPRESS-ROUTING.MD) | 4.1 | 18/10/2026 |
+| `distilled/database` | [NEXUS_FACTORY.MD](distilled/database/NEXUS_FACTORY.MD) | 5.1 | 18/10/2026 |
+| `distilled/database` | [NEXUS_FILAMENT 4 RESOURCE ARCHITECTURE SCHEMAS TABLES.MD](distilled/database/NEXUS_FILAMENT 4 RESOURCE ARCHITECTURE SCHEMAS TABLES.MD) | 8.5 | 18/10/2026 |
+| `distilled/database` | [NEXUS_FILAMENT ADVANCED TABLE — SUMMARIES, GROUPING, TREE.MD](distilled/database/NEXUS_FILAMENT ADVANCED TABLE — SUMMARIES, GROUPING, TREE.MD) | 4.6 | 18/10/2026 |
+| `distilled/database` | [NEXUS_FILAMENT AUDIT TRAIL UI DENGAN ROLLBACK.MD](distilled/database/NEXUS_FILAMENT AUDIT TRAIL UI DENGAN ROLLBACK.MD) | 13.8 | 18/10/2026 |
+| `distilled/database` | [NEXUS_FILAMENT CALENDAR & SCHEDULER TASK.MD](distilled/database/NEXUS_FILAMENT CALENDAR & SCHEDULER TASK.MD) | 11.6 | 18/10/2026 |
+| `distilled/database` | [NEXUS_FILAMENT CHART WIDGET.MD](distilled/database/NEXUS_FILAMENT CHART WIDGET.MD) | 14.0 | 18/10/2026 |
+| `distilled/database` | [NEXUS_FILAMENT COMMENTS & REACTIONS DI TASK.MD](distilled/database/NEXUS_FILAMENT COMMENTS & REACTIONS DI TASK.MD) | 7.5 | 18/10/2026 |
+| `distilled/database` | [NEXUS_FILAMENT COST & USAGE ANALYTICS DASHBOARD.MD](distilled/database/NEXUS_FILAMENT COST & USAGE ANALYTICS DASHBOARD.MD) | 16.4 | 18/10/2026 |
+| `distilled/database` | [NEXUS_FILAMENT CURATOR MEDIA MANAGER LANJUT.MD](distilled/database/NEXUS_FILAMENT CURATOR MEDIA MANAGER LANJUT.MD) | 13.7 | 18/10/2026 |
+| `distilled/database` | [NEXUS_FILAMENT DYNAMIC SETTINGS (SPATIE-SETTINGS).MD](distilled/database/NEXUS_FILAMENT DYNAMIC SETTINGS (SPATIE-SETTINGS).MD) | 20.3 | 18/10/2026 |
+| `distilled/database` | [NEXUS_FILAMENT EVENT SOURCING & AUDIT LANJUT.MD](distilled/database/NEXUS_FILAMENT EVENT SOURCING & AUDIT LANJUT.MD) | 24.4 | 18/10/2026 |
+| `distilled/database` | [NEXUS_FILAMENT GLOBAL SEARCH.MD](distilled/database/NEXUS_FILAMENT GLOBAL SEARCH.MD) | 10.1 | 18/10/2026 |
+| `distilled/database` | [NEXUS_FILAMENT KANBAN BOARD VIEW UNTUK TASK.MD](distilled/database/NEXUS_FILAMENT KANBAN BOARD VIEW UNTUK TASK.MD) | 11.7 | 18/10/2026 |
+| `distilled/database` | [NEXUS_FILAMENT MONACO CODE EDITOR.MD](distilled/database/NEXUS_FILAMENT MONACO CODE EDITOR.MD) | 9.2 | 18/10/2026 |
+| `distilled/database` | [NEXUS_FILAMENT MONITORING & LOGGING.MD](distilled/database/NEXUS_FILAMENT MONITORING & LOGGING.MD) | 3.3 | 18/10/2026 |
+| `distilled/database` | [NEXUS_FILAMENT MULTI-TENANT TENANCY.MD](distilled/database/NEXUS_FILAMENT MULTI-TENANT TENANCY.MD) | 16.2 | 18/10/2026 |
+| `distilled/database` | [NEXUS_FILAMENT NOTIFICATIONS.MD](distilled/database/NEXUS_FILAMENT NOTIFICATIONS.MD) | 17.1 | 18/10/2026 |
+| `distilled/database` | [NEXUS_FILAMENT OPENAI & ANTHROPIC INTEGRATION PANEL.MD](distilled/database/NEXUS_FILAMENT OPENAI & ANTHROPIC INTEGRATION PANEL.MD) | 14.2 | 18/10/2026 |
+| `distilled/database` | [NEXUS_FILAMENT PERFORMANCE & EAGER LOADING.MD](distilled/database/NEXUS_FILAMENT PERFORMANCE & EAGER LOADING.MD) | 4.0 | 18/10/2026 |
+| `distilled/database` | [NEXUS_FILAMENT PROMPT TEMPLATE MANAGER UI.MD](distilled/database/NEXUS_FILAMENT PROMPT TEMPLATE MANAGER UI.MD) | 15.1 | 18/10/2026 |
+| `distilled/database` | [NEXUS_FILAMENT RELATION MANAGER.MD](distilled/database/NEXUS_FILAMENT RELATION MANAGER.MD) | 15.9 | 18/10/2026 |
+| `distilled/database` | [NEXUS_FILAMENT RESOURCE.MD](distilled/database/NEXUS_FILAMENT RESOURCE.MD) | 16.6 | 18/10/2026 |
+| `distilled/database` | [NEXUS_FILAMENT REUSABLE COMPONENTS — MAKRO & TRAIT.MD](distilled/database/NEXUS_FILAMENT REUSABLE COMPONENTS — MAKRO & TRAIT.MD) | 12.0 | 18/10/2026 |
+| `distilled/database` | [NEXUS_FILAMENT SHIELD — PRAKTIK LANJUTAN.MD](distilled/database/NEXUS_FILAMENT SHIELD — PRAKTIK LANJUTAN.MD) | 15.9 | 18/10/2026 |
+| `distilled/database` | [NEXUS_FILAMENT SIGNATURE PAD — TTD ELEKTRONIK.MD](distilled/database/NEXUS_FILAMENT SIGNATURE PAD — TTD ELEKTRONIK.MD) | 8.9 | 18/10/2026 |
+| `distilled/database` | [NEXUS_FILAMENT STATS OVERVIEW WIDGET.MD](distilled/database/NEXUS_FILAMENT STATS OVERVIEW WIDGET.MD) | 12.8 | 18/10/2026 |
+| `distilled/database` | [NEXUS_FILAMENT TABLE BUILDER.MD](distilled/database/NEXUS_FILAMENT TABLE BUILDER.MD) | 13.0 | 18/10/2026 |
+| `distilled/database` | [NEXUS_FILAMENT TABLE COLUMNS.MD](distilled/database/NEXUS_FILAMENT TABLE COLUMNS.MD) | 12.7 | 18/10/2026 |
+| `distilled/database` | [NEXUS_FILAMENT TABLE FILTERS & ACTIONS.MD](distilled/database/NEXUS_FILAMENT TABLE FILTERS & ACTIONS.MD) | 13.3 | 18/10/2026 |
+| `distilled/database` | [NEXUS_FILAMENT TABLE WIDGET.MD](distilled/database/NEXUS_FILAMENT TABLE WIDGET.MD) | 14.0 | 18/10/2026 |
+| `distilled/database` | [NEXUS_FILAMENT TAGS SYSTEM — SPATIE-TAGS.MD](distilled/database/NEXUS_FILAMENT TAGS SYSTEM — SPATIE-TAGS.MD) | 9.4 | 18/10/2026 |
+| `distilled/database` | [NEXUS_FILAMENT TEST RESOURCE CRUD.MD](distilled/database/NEXUS_FILAMENT TEST RESOURCE CRUD.MD) | 14.1 | 18/10/2026 |
+| `distilled/database` | [NEXUS_FILAMENT TRANSLATABLE MULTI-BAHASA UI.MD](distilled/database/NEXUS_FILAMENT TRANSLATABLE MULTI-BAHASA UI.MD) | 16.5 | 18/10/2026 |
+| `distilled/database` | [NEXUS_FILAMENT-V5-NOTIFICATIONS-REALTIME.MD](distilled/database/NEXUS_FILAMENT-V5-NOTIFICATIONS-REALTIME.MD) | 14.5 | 18/10/2026 |
+| `distilled/database` | [NEXUS_FILAMENT-V5-TABLE-AUTO-REFRESH.MD](distilled/database/NEXUS_FILAMENT-V5-TABLE-AUTO-REFRESH.MD) | 14.0 | 18/10/2026 |
+| `distilled/database` | [NEXUS_FILAMENT-V5-VAULT-ACTIVITY-WIDGET.MD](distilled/database/NEXUS_FILAMENT-V5-VAULT-ACTIVITY-WIDGET.MD) | 17.5 | 18/10/2026 |
+| `distilled/database` | [NEXUS_FILAMENT-V5-VAULT-RESOURCE.MD](distilled/database/NEXUS_FILAMENT-V5-VAULT-RESOURCE.MD) | 25.4 | 18/10/2026 |
+| `distilled/database` | [NEXUS_FIREWALL.MD](distilled/database/NEXUS_FIREWALL.MD) | 2.3 | 18/10/2026 |
+| `distilled/database` | [NEXUS_FOREIGN KEY.MD](distilled/database/NEXUS_FOREIGN KEY.MD) | 4.2 | 18/10/2026 |
+| `distilled/database` | [NEXUS_GOOGLE CLOUD PLATFORM.MD](distilled/database/NEXUS_GOOGLE CLOUD PLATFORM.MD) | 3.1 | 18/10/2026 |
+| `distilled/database` | [NEXUS_GRILL-ME.MD](distilled/database/NEXUS_GRILL-ME.MD) | 0.9 | 18/10/2026 |
+| `distilled/database` | [NEXUS_GRILL-WITH-DOCS.MD](distilled/database/NEXUS_GRILL-WITH-DOCS.MD) | 0.9 | 18/10/2026 |
+| `distilled/database` | [NEXUS_GROUP BY & HAVING.MD](distilled/database/NEXUS_GROUP BY & HAVING.MD) | 3.8 | 18/10/2026 |
+| `distilled/database` | [NEXUS_HIGHLIGHT-TEXT-RANGES.MD](distilled/database/NEXUS_HIGHLIGHT-TEXT-RANGES.MD) | 7.2 | 18/10/2026 |
+| `distilled/database` | [NEXUS_HYBRID_LOGIC.MD](distilled/database/NEXUS_HYBRID_LOGIC.MD) | 3.0 | 18/10/2026 |
+| `distilled/database` | [NEXUS_HYBRID_ORCHESTRATION.md](distilled/database/NEXUS_HYBRID_ORCHESTRATION.md) | 2.0 | 18/10/2026 |
+| `distilled/database` | [NEXUS_HYOJIN_BAHNG_COLORING_WITH_WORDS_ECCV_2018_PAPER.MD](distilled/database/NEXUS_HYOJIN_BAHNG_COLORING_WITH_WORDS_ECCV_2018_PAPER.MD) | 51.2 | 18/10/2026 |
+| `distilled/database` | [NEXUS_INCREMENTAL-IMPLEMENTATION.MD](distilled/database/NEXUS_INCREMENTAL-IMPLEMENTATION.MD) | 13.0 | 18/10/2026 |
+| `distilled/database` | [NEXUS_INDEX.MD](distilled/database/NEXUS_INDEX.MD) | 4.4 | 18/10/2026 |
+| `distilled/database` | [NEXUS_INSTALASI PHP 8.4.MD](distilled/database/NEXUS_INSTALASI PHP 8.4.MD) | 7.6 | 18/10/2026 |
+| `distilled/database` | [NEXUS_INSTALASI PHP 8.5.MD](distilled/database/NEXUS_INSTALASI PHP 8.5.MD) | 7.5 | 18/10/2026 |
+| `distilled/database` | [NEXUS_INSTALLATION.MD](distilled/database/NEXUS_INSTALLATION.MD) | 34.0 | 18/10/2026 |
+| `distilled/database` | [NEXUS_INTRODUCING SYSTEM ONE MODELS & JEV.MD](distilled/database/NEXUS_INTRODUCING SYSTEM ONE MODELS & JEV.MD) | 24.3 | 18/10/2026 |
+| `distilled/database` | [NEXUS_JAVASCRIPT.MD](distilled/database/NEXUS_JAVASCRIPT.MD) | 4.3 | 18/10/2026 |
+| `distilled/database` | [NEXUS_JEV SYSTEM ONE MODELS (TYPESAFE).MD](distilled/database/NEXUS_JEV SYSTEM ONE MODELS (TYPESAFE).MD) | 25.9 | 18/10/2026 |
+| `distilled/database` | [NEXUS_JIT.MD](distilled/database/NEXUS_JIT.MD) | 5.5 | 18/10/2026 |
+| `distilled/database` | [NEXUS_JOIN.MD](distilled/database/NEXUS_JOIN.MD) | 4.2 | 18/10/2026 |
+| `distilled/database` | [NEXUS_KEAMANAN DATABASE (AUTHENTICATION & ENCRYPTION).MD](distilled/database/NEXUS_KEAMANAN DATABASE (AUTHENTICATION & ENCRYPTION).MD) | 5.3 | 18/10/2026 |
+| `distilled/database` | [NEXUS_KNOWLEDGE-LIAISON.MD](distilled/database/NEXUS_KNOWLEDGE-LIAISON.MD) | 2.5 | 18/10/2026 |
+| `distilled/database` | [NEXUS_KONFIGURASI PHP.MD](distilled/database/NEXUS_KONFIGURASI PHP.MD) | 5.9 | 18/10/2026 |
+| `distilled/database` | [NEXUS_KUBERNETES-HISTORY.MD](distilled/database/NEXUS_KUBERNETES-HISTORY.MD) | 2.8 | 18/10/2026 |
+| `distilled/database` | [NEXUS_LARAVEL LLM TOOL CALLING & FUNCTION CALLING.MD](distilled/database/NEXUS_LARAVEL LLM TOOL CALLING & FUNCTION CALLING.MD) | 9.1 | 18/10/2026 |
+| `distilled/database` | [NEXUS_LARAVEL SCOUT + MEILISEARCH DEEP DIVE.MD](distilled/database/NEXUS_LARAVEL SCOUT + MEILISEARCH DEEP DIVE.MD) | 9.1 | 18/10/2026 |
+| `distilled/database` | [NEXUS_LARAVEL-ELOQUENT.MD](distilled/database/NEXUS_LARAVEL-ELOQUENT.MD) | 11.7 | 18/10/2026 |
+| `distilled/database` | [NEXUS_LARAVEL-MARIADB.MD](distilled/database/NEXUS_LARAVEL-MARIADB.MD) | 8.9 | 18/10/2026 |
+| `distilled/database` | [NEXUS_LARAVEL-MIGRATION.MD](distilled/database/NEXUS_LARAVEL-MIGRATION.MD) | 16.0 | 18/10/2026 |
+| `distilled/database` | [NEXUS_LARAVEL-SEEDER.MD](distilled/database/NEXUS_LARAVEL-SEEDER.MD) | 13.6 | 18/10/2026 |
+| `distilled/database` | [NEXUS_LARAVEL-SQLITE.MD](distilled/database/NEXUS_LARAVEL-SQLITE.MD) | 7.9 | 18/10/2026 |
+| `distilled/database` | [NEXUS_LARAVEL-TESTING.MD](distilled/database/NEXUS_LARAVEL-TESTING.MD) | 7.0 | 18/10/2026 |
+| `distilled/database` | [NEXUS_LARAVEL_DATABASE_RULES.MD](distilled/database/NEXUS_LARAVEL_DATABASE_RULES.MD) | 19.9 | 18/10/2026 |
+| `distilled/database` | [NEXUS_LIVE-ARCHITECTURE.MD](distilled/database/NEXUS_LIVE-ARCHITECTURE.MD) | 10.7 | 18/10/2026 |
+| `distilled/database` | [NEXUS_LLM CONSTRAINED DECODING DENGAN GRAMMAR GBNF.MD](distilled/database/NEXUS_LLM CONSTRAINED DECODING DENGAN GRAMMAR GBNF.MD) | 6.1 | 18/10/2026 |
+| `distilled/database` | [NEXUS_LOOP-LIBRARY.MD](distilled/database/NEXUS_LOOP-LIBRARY.MD) | 20.2 | 18/10/2026 |
+| `distilled/database` | [NEXUS_LOOPY.MD](distilled/database/NEXUS_LOOPY.MD) | 19.8 | 18/10/2026 |
+| `distilled/database` | [NEXUS_MANAGED-AGENTS-OUTCOMES.MD](distilled/database/NEXUS_MANAGED-AGENTS-OUTCOMES.MD) | 9.2 | 18/10/2026 |
+| `distilled/database` | [NEXUS_MARIADB-BACKUP.MD](distilled/database/NEXUS_MARIADB-BACKUP.MD) | 8.9 | 18/10/2026 |
+| `distilled/database` | [NEXUS_MARIADB-CLIENT.MD](distilled/database/NEXUS_MARIADB-CLIENT.MD) | 4.2 | 18/10/2026 |
+| `distilled/database` | [NEXUS_MARIADB-DATABASE.MD](distilled/database/NEXUS_MARIADB-DATABASE.MD) | 3.4 | 18/10/2026 |
+| `distilled/database` | [NEXUS_MARIADB-DATATYPE.MD](distilled/database/NEXUS_MARIADB-DATATYPE.MD) | 4.4 | 18/10/2026 |
+| `distilled/database` | [NEXUS_MARIADB-FOREIGN-KEY.MD](distilled/database/NEXUS_MARIADB-FOREIGN-KEY.MD) | 4.2 | 18/10/2026 |
+| `distilled/database` | [NEXUS_MARIADB-FUNCTION.MD](distilled/database/NEXUS_MARIADB-FUNCTION.MD) | 6.4 | 18/10/2026 |
+| `distilled/database` | [NEXUS_MARIADB-INDEX.MD](distilled/database/NEXUS_MARIADB-INDEX.MD) | 6.0 | 18/10/2026 |
+| `distilled/database` | [NEXUS_MARIADB-INSTALLATION.MD](distilled/database/NEXUS_MARIADB-INSTALLATION.MD) | 5.3 | 18/10/2026 |
+| `distilled/database` | [NEXUS_MARIADB-INTRODUCTION.MD](distilled/database/NEXUS_MARIADB-INTRODUCTION.MD) | 7.5 | 18/10/2026 |
+| `distilled/database` | [NEXUS_MARIADB-PERMISSION.MD](distilled/database/NEXUS_MARIADB-PERMISSION.MD) | 8.0 | 18/10/2026 |
+| `distilled/database` | [NEXUS_MARIADB-PRIMARY-KEY.MD](distilled/database/NEXUS_MARIADB-PRIMARY-KEY.MD) | 3.4 | 18/10/2026 |
+| `distilled/database` | [NEXUS_MARIADB-REPLICATION.MD](distilled/database/NEXUS_MARIADB-REPLICATION.MD) | 8.3 | 18/10/2026 |
+| `distilled/database` | [NEXUS_MARIADB-RESTORE.MD](distilled/database/NEXUS_MARIADB-RESTORE.MD) | 7.8 | 18/10/2026 |
+| `distilled/database` | [NEXUS_MARIADB-TABLE.MD](distilled/database/NEXUS_MARIADB-TABLE.MD) | 3.7 | 18/10/2026 |
+| `distilled/database` | [NEXUS_MARIADB-TRANSACTION.MD](distilled/database/NEXUS_MARIADB-TRANSACTION.MD) | 8.2 | 18/10/2026 |
+| `distilled/database` | [NEXUS_MARIADB-TRIGGER.MD](distilled/database/NEXUS_MARIADB-TRIGGER.MD) | 7.3 | 18/10/2026 |
+| `distilled/database` | [NEXUS_MARIADB-VIEW.MD](distilled/database/NEXUS_MARIADB-VIEW.MD) | 6.7 | 18/10/2026 |
+| `distilled/database` | [NEXUS_MARIADB.MD](distilled/database/NEXUS_MARIADB.MD) | 4.1 | 18/10/2026 |
+| `distilled/database` | [NEXUS_MEDIA_HANDLING.md](distilled/database/NEXUS_MEDIA_HANDLING.md) | 2.0 | 18/10/2026 |
+| `distilled/database` | [NEXUS_METHOD.MD](distilled/database/NEXUS_METHOD.MD) | 2.8 | 18/10/2026 |
+| `distilled/database` | [NEXUS_MIGRATE-TO-SHOEHORN.MD](distilled/database/NEXUS_MIGRATE-TO-SHOEHORN.MD) | 4.6 | 18/10/2026 |
+| `distilled/database` | [NEXUS_MIGRATION.MD](distilled/database/NEXUS_MIGRATION.MD) | 7.1 | 18/10/2026 |
+| `distilled/database` | [NEXUS_MIGRATIONS-V12.MD](distilled/database/NEXUS_MIGRATIONS-V12.MD) | 88.4 | 18/10/2026 |
+| `distilled/database` | [NEXUS_MIGRATIONS-V13.MD](distilled/database/NEXUS_MIGRATIONS-V13.MD) | 91.9 | 18/10/2026 |
+| `distilled/database` | [NEXUS_MIGRATIONS.MD](distilled/database/NEXUS_MIGRATIONS.MD) | 86.6 | 18/10/2026 |
+| `distilled/database` | [NEXUS_MODEL PHP NATIVE.MD](distilled/database/NEXUS_MODEL PHP NATIVE.MD) | 9.0 | 18/10/2026 |
+| `distilled/database` | [NEXUS_MODEL-MIGRATION.MD](distilled/database/NEXUS_MODEL-MIGRATION.MD) | 101.8 | 18/10/2026 |
+| `distilled/database` | [NEXUS_MODEL.MD](distilled/database/NEXUS_MODEL.MD) | 5.8 | 18/10/2026 |
+| `distilled/database` | [NEXUS_MODELS.MD](distilled/database/NEXUS_MODELS.MD) | 11.8 | 18/10/2026 |
+| `distilled/database` | [NEXUS_MONETIZATION-SPECIALIST.MD](distilled/database/NEXUS_MONETIZATION-SPECIALIST.MD) | 1.9 | 18/10/2026 |
+| `distilled/database` | [NEXUS_MONGODB-INSTALLATION.MD](distilled/database/NEXUS_MONGODB-INSTALLATION.MD) | 3.0 | 18/10/2026 |
+| `distilled/database` | [NEXUS_MONGODB-INTRODUCTION.MD](distilled/database/NEXUS_MONGODB-INTRODUCTION.MD) | 3.7 | 18/10/2026 |
+| `distilled/database` | [NEXUS_MONGODB-LARAVEL.MD](distilled/database/NEXUS_MONGODB-LARAVEL.MD) | 6.0 | 18/10/2026 |
+| `distilled/database` | [NEXUS_MONGODB-V12.MD](distilled/database/NEXUS_MONGODB-V12.MD) | 11.5 | 18/10/2026 |
+| `distilled/database` | [NEXUS_MONGODB-V13.MD](distilled/database/NEXUS_MONGODB-V13.MD) | 12.5 | 18/10/2026 |
+| `distilled/database` | [NEXUS_MONGODB.MD](distilled/database/NEXUS_MONGODB.MD) | 4.8 | 18/10/2026 |
+| `distilled/database` | [NEXUS_MULTI-AGENT-STABILIZATION-PLAN.MD](distilled/database/NEXUS_MULTI-AGENT-STABILIZATION-PLAN.MD) | 16.2 | 18/10/2026 |
+| `distilled/database` | [NEXUS_MULTI_AGENT_STABILIZATION_PLAN.md](distilled/database/NEXUS_MULTI_AGENT_STABILIZATION_PLAN.md) | 14.3 | 18/10/2026 |
+| `distilled/database` | [NEXUS_MULTI_TENANCY.md](distilled/database/NEXUS_MULTI_TENANCY.md) | 4.1 | 18/10/2026 |
+| `distilled/database` | [NEXUS_MYSQL-ARCHITECTURE.MD](distilled/database/NEXUS_MYSQL-ARCHITECTURE.MD) | 7.7 | 18/10/2026 |
+| `distilled/database` | [NEXUS_MYSQL-BACKUP.MD](distilled/database/NEXUS_MYSQL-BACKUP.MD) | 8.8 | 18/10/2026 |
+| `distilled/database` | [NEXUS_MYSQL-COLUMN.MD](distilled/database/NEXUS_MYSQL-COLUMN.MD) | 7.0 | 18/10/2026 |
+| `distilled/database` | [NEXUS_MYSQL-CONSTRAINT.MD](distilled/database/NEXUS_MYSQL-CONSTRAINT.MD) | 9.7 | 18/10/2026 |
+| `distilled/database` | [NEXUS_MYSQL-CTE.MD](distilled/database/NEXUS_MYSQL-CTE.MD) | 8.9 | 18/10/2026 |
+| `distilled/database` | [NEXUS_MYSQL-DATABASE.MD](distilled/database/NEXUS_MYSQL-DATABASE.MD) | 6.5 | 18/10/2026 |
+| `distilled/database` | [NEXUS_MYSQL-DATATYPE.MD](distilled/database/NEXUS_MYSQL-DATATYPE.MD) | 8.6 | 18/10/2026 |
+| `distilled/database` | [NEXUS_MYSQL-EVENT-SCHEDULER.MD](distilled/database/NEXUS_MYSQL-EVENT-SCHEDULER.MD) | 9.6 | 18/10/2026 |
+| `distilled/database` | [NEXUS_MYSQL-EXPLAIN.MD](distilled/database/NEXUS_MYSQL-EXPLAIN.MD) | 10.8 | 18/10/2026 |
+| `distilled/database` | [NEXUS_MYSQL-FOREIGN-KEY.MD](distilled/database/NEXUS_MYSQL-FOREIGN-KEY.MD) | 9.3 | 18/10/2026 |
+| `distilled/database` | [NEXUS_MYSQL-FUNCTION.MD](distilled/database/NEXUS_MYSQL-FUNCTION.MD) | 8.2 | 18/10/2026 |
+| `distilled/database` | [NEXUS_MYSQL-INDEX.MD](distilled/database/NEXUS_MYSQL-INDEX.MD) | 9.7 | 18/10/2026 |
+| `distilled/database` | [NEXUS_MYSQL-INDEXING.MD](distilled/database/NEXUS_MYSQL-INDEXING.MD) | 11.6 | 18/10/2026 |
+| `distilled/database` | [NEXUS_MYSQL-INSTALLATION.MD](distilled/database/NEXUS_MYSQL-INSTALLATION.MD) | 7.6 | 18/10/2026 |
+| `distilled/database` | [NEXUS_MYSQL-INTRODUCTION.MD](distilled/database/NEXUS_MYSQL-INTRODUCTION.MD) | 6.7 | 18/10/2026 |
+| `distilled/database` | [NEXUS_MYSQL-JSON.MD](distilled/database/NEXUS_MYSQL-JSON.MD) | 12.5 | 18/10/2026 |
+| `distilled/database` | [NEXUS_MYSQL-PRIMARY-KEY.MD](distilled/database/NEXUS_MYSQL-PRIMARY-KEY.MD) | 7.7 | 18/10/2026 |
+| `distilled/database` | [NEXUS_MYSQL-QUERY-OPTIMIZATION.MD](distilled/database/NEXUS_MYSQL-QUERY-OPTIMIZATION.MD) | 9.8 | 18/10/2026 |
+| `distilled/database` | [NEXUS_MYSQL-RESTORE.MD](distilled/database/NEXUS_MYSQL-RESTORE.MD) | 8.9 | 18/10/2026 |
+| `distilled/database` | [NEXUS_MYSQL-ROW.MD](distilled/database/NEXUS_MYSQL-ROW.MD) | 8.3 | 18/10/2026 |
+| `distilled/database` | [NEXUS_MYSQL-SHELL.MD](distilled/database/NEXUS_MYSQL-SHELL.MD) | 6.2 | 18/10/2026 |
+| `distilled/database` | [NEXUS_MYSQL-STORED-PROCEDURE.MD](distilled/database/NEXUS_MYSQL-STORED-PROCEDURE.MD) | 7.7 | 18/10/2026 |
+| `distilled/database` | [NEXUS_MYSQL-TABLE.MD](distilled/database/NEXUS_MYSQL-TABLE.MD) | 9.3 | 18/10/2026 |
+| `distilled/database` | [NEXUS_MYSQL-TRANSACTION.MD](distilled/database/NEXUS_MYSQL-TRANSACTION.MD) | 10.7 | 18/10/2026 |
+| `distilled/database` | [NEXUS_MYSQL-TRIGGER.MD](distilled/database/NEXUS_MYSQL-TRIGGER.MD) | 7.7 | 18/10/2026 |
+| `distilled/database` | [NEXUS_MYSQL-UNIQUE.MD](distilled/database/NEXUS_MYSQL-UNIQUE.MD) | 8.5 | 18/10/2026 |
+| `distilled/database` | [NEXUS_MYSQL-UUID-ULID.MD](distilled/database/NEXUS_MYSQL-UUID-ULID.MD) | 11.5 | 18/10/2026 |
+| `distilled/database` | [NEXUS_MYSQL-VIEW.MD](distilled/database/NEXUS_MYSQL-VIEW.MD) | 8.6 | 18/10/2026 |
+| `distilled/database` | [NEXUS_MYSQL-WINDOW-FUNCTION.MD](distilled/database/NEXUS_MYSQL-WINDOW-FUNCTION.MD) | 10.2 | 18/10/2026 |
+| `distilled/database` | [NEXUS_MYSQL-WORKBENCH.MD](distilled/database/NEXUS_MYSQL-WORKBENCH.MD) | 5.0 | 18/10/2026 |
+| `distilled/database` | [NEXUS_MYSQL.MD](distilled/database/NEXUS_MYSQL.MD) | 2.2 | 18/10/2026 |
+| `distilled/database` | [NEXUS_MYSQLDUMP.MD](distilled/database/NEXUS_MYSQLDUMP.MD) | 8.4 | 18/10/2026 |
+| `distilled/database` | [NEXUS_MYSQLI.MD](distilled/database/NEXUS_MYSQLI.MD) | 2.3 | 18/10/2026 |
+| `distilled/database` | [NEXUS_NATIVE MVC PHP.MD](distilled/database/NEXUS_NATIVE MVC PHP.MD) | 13.5 | 18/10/2026 |
+| `distilled/database` | [NEXUS_NAVIGATION-DRAWER.MD](distilled/database/NEXUS_NAVIGATION-DRAWER.MD) | 19.8 | 18/10/2026 |
+| `distilled/database` | [NEXUS_NEW FEATURES PHP 8.4.MD](distilled/database/NEXUS_NEW FEATURES PHP 8.4.MD) | 9.8 | 18/10/2026 |
+| `distilled/database` | [NEXUS_NEW FEATURES PHP 8.5.MD](distilled/database/NEXUS_NEW FEATURES PHP 8.5.MD) | 8.5 | 18/10/2026 |
+| `distilled/database` | [NEXUS_NEXUS ARCHITECTURE MULTI AGENT.MD](distilled/database/NEXUS_NEXUS ARCHITECTURE MULTI AGENT.MD) | 8.1 | 18/10/2026 |
+| `distilled/database` | [NEXUS_NEXUS INTERNAL CORE — HARD BOUNDARY & SYSTEM CONSTRAINT.MD](distilled/database/NEXUS_NEXUS INTERNAL CORE — HARD BOUNDARY & SYSTEM CONSTRAINT.MD) | 5.7 | 18/10/2026 |
+| `distilled/database` | [NEXUS_NEXUS TRAIN.MD](distilled/database/NEXUS_NEXUS TRAIN.MD) | 0.9 | 18/10/2026 |
+| `distilled/database` | [NEXUS_NEXUS-AI-NEXT-GEN-BUGS.MD](distilled/database/NEXUS_NEXUS-AI-NEXT-GEN-BUGS.MD) | 24.9 | 18/10/2026 |
+| `distilled/database` | [NEXUS_NEXUS-ARCHITECTURE-ROADMAP.MD](distilled/database/NEXUS_NEXUS-ARCHITECTURE-ROADMAP.MD) | 10.7 | 18/10/2026 |
+| `distilled/database` | [NEXUS_NEXUS-BLUEPRINT-ARCHITECT.MD](distilled/database/NEXUS_NEXUS-BLUEPRINT-ARCHITECT.MD) | 7.8 | 18/10/2026 |
+| `distilled/database` | [NEXUS_NEXUS_PIPELINE_MAP.MD](distilled/database/NEXUS_NEXUS_PIPELINE_MAP.MD) | 19.8 | 18/10/2026 |
+| `distilled/database` | [NEXUS_NORMALISASI.MD](distilled/database/NEXUS_NORMALISASI.MD) | 4.7 | 18/10/2026 |
+| `distilled/database` | [NEXUS_NOSQL.MD](distilled/database/NEXUS_NOSQL.MD) | 4.3 | 18/10/2026 |
+| `distilled/database` | [NEXUS_NOTIFICATION-DATABASE-BROADCAST.MD](distilled/database/NEXUS_NOTIFICATION-DATABASE-BROADCAST.MD) | 14.6 | 18/10/2026 |
+| `distilled/database` | [NEXUS_NOTIFICATION-READ-UNREAD-STATE.MD](distilled/database/NEXUS_NOTIFICATION-READ-UNREAD-STATE.MD) | 13.0 | 18/10/2026 |
+| `distilled/database` | [NEXUS_OBJECT JAVASCRIPT.MD](distilled/database/NEXUS_OBJECT JAVASCRIPT.MD) | 2.4 | 18/10/2026 |
+| `distilled/database` | [NEXUS_OCTANE.MD](distilled/database/NEXUS_OCTANE.MD) | 43.6 | 18/10/2026 |
+| `distilled/database` | [NEXUS_OMH-DEEP-INTERVIEW.MD](distilled/database/NEXUS_OMH-DEEP-INTERVIEW.MD) | 15.2 | 18/10/2026 |
+| `distilled/database` | [NEXUS_OMH-RALPLAN-DRIVER.MD](distilled/database/NEXUS_OMH-RALPLAN-DRIVER.MD) | 70.1 | 18/10/2026 |
+| `distilled/database` | [NEXUS_OMH-TRIAGE-DRIVER.MD](distilled/database/NEXUS_OMH-TRIAGE-DRIVER.MD) | 11.5 | 18/10/2026 |
+| `distilled/database` | [NEXUS_OPENL-2605051413.MD](distilled/database/NEXUS_OPENL-2605051413.MD) | 35.5 | 18/10/2026 |
+| `distilled/database` | [NEXUS_OPTICA-10-11-1559.MD](distilled/database/NEXUS_OPTICA-10-11-1559.MD) | 47.6 | 18/10/2026 |
+| `distilled/database` | [NEXUS_OVERFLOW-MENU-VANILLA-CSS.MD](distilled/database/NEXUS_OVERFLOW-MENU-VANILLA-CSS.MD) | 12.1 | 18/10/2026 |
+| `distilled/database` | [NEXUS_OVERLAY-NETWORK.MD](distilled/database/NEXUS_OVERLAY-NETWORK.MD) | 2.7 | 18/10/2026 |
+| `distilled/database` | [NEXUS_PACKAGES.MD](distilled/database/NEXUS_PACKAGES.MD) | 27.4 | 18/10/2026 |
+| `distilled/database` | [NEXUS_PAGINATION.MD](distilled/database/NEXUS_PAGINATION.MD) | 28.4 | 18/10/2026 |
+| `distilled/database` | [NEXUS_PARALLAX-SCROLL-EFFECTS.MD](distilled/database/NEXUS_PARALLAX-SCROLL-EFFECTS.MD) | 12.8 | 18/10/2026 |
+| `distilled/database` | [NEXUS_PASSKEY-MANAGEMENT.MD](distilled/database/NEXUS_PASSKEY-MANAGEMENT.MD) | 13.1 | 18/10/2026 |
+| `distilled/database` | [NEXUS_PDO.MD](distilled/database/NEXUS_PDO.MD) | 2.5 | 18/10/2026 |
+| `distilled/database` | [NEXUS_PENNANT.MD](distilled/database/NEXUS_PENNANT.MD) | 58.5 | 18/10/2026 |
+| `distilled/database` | [NEXUS_PERF-CACHE-STRATEGY.MD](distilled/database/NEXUS_PERF-CACHE-STRATEGY.MD) | 16.9 | 18/10/2026 |
+| `distilled/database` | [NEXUS_PERF-DB-CONNECTION-POOL.MD](distilled/database/NEXUS_PERF-DB-CONNECTION-POOL.MD) | 14.5 | 18/10/2026 |
+| `distilled/database` | [NEXUS_PERSISTENT-APP-TOURS.MD](distilled/database/NEXUS_PERSISTENT-APP-TOURS.MD) | 6.1 | 18/10/2026 |
+| `distilled/database` | [NEXUS_PERSISTENT-TOAST-NOTIFICATIONS.MD](distilled/database/NEXUS_PERSISTENT-TOAST-NOTIFICATIONS.MD) | 3.1 | 18/10/2026 |
+| `distilled/database` | [NEXUS_PHP MANUAL - ANALISIS & ML.MD](distilled/database/NEXUS_PHP MANUAL - ANALISIS & ML.MD) | 0.9 | 18/10/2026 |
+| `distilled/database` | [NEXUS_PHP MANUAL - BAHASA PHP (LANGUAGE REFERENCE).MD](distilled/database/NEXUS_PHP MANUAL - BAHASA PHP (LANGUAGE REFERENCE).MD) | 1.3 | 18/10/2026 |
+| `distilled/database` | [NEXUS_PHP MANUAL - BASIS DATA.MD](distilled/database/NEXUS_PHP MANUAL - BASIS DATA.MD) | 3.6 | 18/10/2026 |
+| `distilled/database` | [NEXUS_PHP MANUAL - EKSTENSI LAINNYA.MD](distilled/database/NEXUS_PHP MANUAL - EKSTENSI LAINNYA.MD) | 2.2 | 18/10/2026 |
+| `distilled/database` | [NEXUS_PHP MANUAL - FILESYSTEM & I-O.MD](distilled/database/NEXUS_PHP MANUAL - FILESYSTEM & I-O.MD) | 1.1 | 18/10/2026 |
+| `distilled/database` | [NEXUS_PHP MANUAL - FORMAT & SERIALISASI.MD](distilled/database/NEXUS_PHP MANUAL - FORMAT & SERIALISASI.MD) | 2.3 | 18/10/2026 |
+| `distilled/database` | [NEXUS_PHP MANUAL - GAMBAR & MULTIMEDIA.MD](distilled/database/NEXUS_PHP MANUAL - GAMBAR & MULTIMEDIA.MD) | 1.6 | 18/10/2026 |
+| `distilled/database` | [NEXUS_PHP MANUAL - HASHING & RANDOM.MD](distilled/database/NEXUS_PHP MANUAL - HASHING & RANDOM.MD) | 1.1 | 18/10/2026 |
+| `distilled/database` | [NEXUS_PHP MANUAL - INSTALASI & KONFIGURASI.MD](distilled/database/NEXUS_PHP MANUAL - INSTALASI & KONFIGURASI.MD) | 1.5 | 18/10/2026 |
+| `distilled/database` | [NEXUS_PHP MANUAL - INTEROP & FFI.MD](distilled/database/NEXUS_PHP MANUAL - INTEROP & FFI.MD) | 1.8 | 18/10/2026 |
+| `distilled/database` | [NEXUS_PHP MANUAL - MATEMATIKA & ANGKA.MD](distilled/database/NEXUS_PHP MANUAL - MATEMATIKA & ANGKA.MD) | 0.8 | 18/10/2026 |
+| `distilled/database` | [NEXUS_PHP MANUAL - MEMULAI (GETTING STARTED).MD](distilled/database/NEXUS_PHP MANUAL - MEMULAI (GETTING STARTED).MD) | 1.2 | 18/10/2026 |
+| `distilled/database` | [NEXUS_PHP MANUAL - PROSES, CONCURRENCY & CLI.MD](distilled/database/NEXUS_PHP MANUAL - PROSES, CONCURRENCY & CLI.MD) | 2.1 | 18/10/2026 |
+| `distilled/database` | [NEXUS_PHP MANUAL - SERVER & MONITORING.MD](distilled/database/NEXUS_PHP MANUAL - SERVER & MONITORING.MD) | 1.6 | 18/10/2026 |
+| `distilled/database` | [NEXUS_PHP MANUAL - STRUKTUR DATA & TIPE.MD](distilled/database/NEXUS_PHP MANUAL - STRUKTUR DATA & TIPE.MD) | 0.9 | 18/10/2026 |
+| `distilled/database` | [NEXUS_PHP MANUAL - WAKTU & KALENDER.MD](distilled/database/NEXUS_PHP MANUAL - WAKTU & KALENDER.MD) | 0.9 | 18/10/2026 |
+| `distilled/database` | [NEXUS_PHP MANUAL BRIDGE.MD](distilled/database/NEXUS_PHP MANUAL BRIDGE.MD) | 7.4 | 18/10/2026 |
+| `distilled/database` | [NEXUS_PHPSTAN.MD](distilled/database/NEXUS_PHPSTAN.MD) | 1.4 | 18/10/2026 |
+| `distilled/database` | [NEXUS_PIPELINE-RECAP-EXTERNAL.MD](distilled/database/NEXUS_PIPELINE-RECAP-EXTERNAL.MD) | 8.4 | 18/10/2026 |
+| `distilled/database` | [NEXUS_PIPELINE_REMEDIATION_REPORT.MD](distilled/database/NEXUS_PIPELINE_REMEDIATION_REPORT.MD) | 4.7 | 18/10/2026 |
+| `distilled/database` | [NEXUS_PLANNING-AND-TASK-BREAKDOWN.MD](distilled/database/NEXUS_PLANNING-AND-TASK-BREAKDOWN.MD) | 14.7 | 18/10/2026 |
+| `distilled/database` | [NEXUS_PLAN_2026_05_03_EXPANDED_REALTIME.MD](distilled/database/NEXUS_PLAN_2026_05_03_EXPANDED_REALTIME.MD) | 3.2 | 18/10/2026 |
+| `distilled/database` | [NEXUS_PLAN_2026_05_03_REALTIME_REVERB.MD](distilled/database/NEXUS_PLAN_2026_05_03_REALTIME_REVERB.MD) | 3.5 | 18/10/2026 |
+| `distilled/database` | [NEXUS_PLAN_2026_05_03_SEARCH_SCOUT.MD](distilled/database/NEXUS_PLAN_2026_05_03_SEARCH_SCOUT.MD) | 2.9 | 18/10/2026 |
+| `distilled/database` | [NEXUS_PLAN_2026_05_03_TAILWIND_V4_NATIVE_MIGRATION.MD](distilled/database/NEXUS_PLAN_2026_05_03_TAILWIND_V4_NATIVE_MIGRATION.MD) | 2.3 | 18/10/2026 |
+| `distilled/database` | [NEXUS_PLAN_2026_05_04_SEARCH_SCOUT_ENHANCEMENT.MD](distilled/database/NEXUS_PLAN_2026_05_04_SEARCH_SCOUT_ENHANCEMENT.MD) | 3.5 | 18/10/2026 |
+| `distilled/database` | [NEXUS_PLAN_INTERNAL_RECURSIVE_EVOLUTION.MD](distilled/database/NEXUS_PLAN_INTERNAL_RECURSIVE_EVOLUTION.MD) | 3.2 | 18/10/2026 |
+| `distilled/database` | [NEXUS_PLAN_PLAN-1778411552736.MD](distilled/database/NEXUS_PLAN_PLAN-1778411552736.MD) | 8.7 | 18/10/2026 |
+| `distilled/database` | [NEXUS_PLAN_PLAN-1778569271059.MD](distilled/database/NEXUS_PLAN_PLAN-1778569271059.MD) | 2.6 | 18/10/2026 |
+| `distilled/database` | [NEXUS_PLAN_PLAN-1778569352768.MD](distilled/database/NEXUS_PLAN_PLAN-1778569352768.MD) | 2.6 | 18/10/2026 |
+| `distilled/database` | [NEXUS_PLAN_PLAN-1778569450647.MD](distilled/database/NEXUS_PLAN_PLAN-1778569450647.MD) | 2.6 | 18/10/2026 |
+| `distilled/database` | [NEXUS_PLAN_PLAN-1778569523700.MD](distilled/database/NEXUS_PLAN_PLAN-1778569523700.MD) | 2.6 | 18/10/2026 |
+| `distilled/database` | [NEXUS_PLAN_PLAN-1778569625129.MD](distilled/database/NEXUS_PLAN_PLAN-1778569625129.MD) | 2.6 | 18/10/2026 |
+| `distilled/database` | [NEXUS_PLAN_PLAN-1778569736555.MD](distilled/database/NEXUS_PLAN_PLAN-1778569736555.MD) | 2.6 | 18/10/2026 |
+| `distilled/database` | [NEXUS_PLAN_PLAN-1778569834570.MD](distilled/database/NEXUS_PLAN_PLAN-1778569834570.MD) | 2.6 | 18/10/2026 |
+| `distilled/database` | [NEXUS_PLAN_PLAN-1778569915951.MD](distilled/database/NEXUS_PLAN_PLAN-1778569915951.MD) | 2.6 | 18/10/2026 |
+| `distilled/database` | [NEXUS_PLAN_PLAN-1778569999148.MD](distilled/database/NEXUS_PLAN_PLAN-1778569999148.MD) | 2.6 | 18/10/2026 |
+| `distilled/database` | [NEXUS_PLAN_PLAN-1778570086819.MD](distilled/database/NEXUS_PLAN_PLAN-1778570086819.MD) | 2.6 | 18/10/2026 |
+| `distilled/database` | [NEXUS_POSTGRESQL-INTRODUCTION.MD](distilled/database/NEXUS_POSTGRESQL-INTRODUCTION.MD) | 3.4 | 18/10/2026 |
+| `distilled/database` | [NEXUS_POSTGRESQL-LARAVEL.MD](distilled/database/NEXUS_POSTGRESQL-LARAVEL.MD) | 6.0 | 18/10/2026 |
+| `distilled/database` | [NEXUS_POSTGRESQL.MD](distilled/database/NEXUS_POSTGRESQL.MD) | 6.9 | 18/10/2026 |
+| `distilled/database` | [NEXUS_PREPARED STATEMENT.MD](distilled/database/NEXUS_PREPARED STATEMENT.MD) | 2.4 | 18/10/2026 |
+| `distilled/database` | [NEXUS_PRESENCE-ACTIVITY-TRACKING.MD](distilled/database/NEXUS_PRESENCE-ACTIVITY-TRACKING.MD) | 14.6 | 18/10/2026 |
+| `distilled/database` | [NEXUS_PRESENCE-USER-ONLINE-STATUS.MD](distilled/database/NEXUS_PRESENCE-USER-ONLINE-STATUS.MD) | 15.0 | 18/10/2026 |
+| `distilled/database` | [NEXUS_PRIMARY KEY.MD](distilled/database/NEXUS_PRIMARY KEY.MD) | 4.4 | 18/10/2026 |
+| `distilled/database` | [NEXUS_PROMPT-API.MD](distilled/database/NEXUS_PROMPT-API.MD) | 5.0 | 18/10/2026 |
+| `distilled/database` | [NEXUS_PROPERTY HOOK.MD](distilled/database/NEXUS_PROPERTY HOOK.MD) | 6.6 | 18/10/2026 |
+| `distilled/database` | [NEXUS_QA-SPECIALIST.MD](distilled/database/NEXUS_QA-SPECIALIST.MD) | 7.6 | 18/10/2026 |
+| `distilled/database` | [NEXUS_QUERIES-V12.MD](distilled/database/NEXUS_QUERIES-V12.MD) | 79.0 | 18/10/2026 |
+| `distilled/database` | [NEXUS_QUERIES-V13.MD](distilled/database/NEXUS_QUERIES-V13.MD) | 79.5 | 18/10/2026 |
+| `distilled/database` | [NEXUS_QUERIES.MD](distilled/database/NEXUS_QUERIES.MD) | 77.8 | 18/10/2026 |
+| `distilled/database` | [NEXUS_QUERY BUILDER.MD](distilled/database/NEXUS_QUERY BUILDER.MD) | 5.8 | 18/10/2026 |
+| `distilled/database` | [NEXUS_QUERY OPTIMIZATION & EXPLAIN.MD](distilled/database/NEXUS_QUERY OPTIMIZATION & EXPLAIN.MD) | 4.8 | 18/10/2026 |
+| `distilled/database` | [NEXUS_QUEUE.MD](distilled/database/NEXUS_QUEUE.MD) | 5.8 | 18/10/2026 |
+| `distilled/database` | [NEXUS_READONLY.MD](distilled/database/NEXUS_READONLY.MD) | 6.8 | 18/10/2026 |
+| `distilled/database` | [NEXUS_RECORD_2026_05_03_INSTANT_NOTIFICATIONS.MD](distilled/database/NEXUS_RECORD_2026_05_03_INSTANT_NOTIFICATIONS.MD) | 2.2 | 18/10/2026 |
+| `distilled/database` | [NEXUS_RECORD_2026_05_03_LIVE_COMMENTS.MD](distilled/database/NEXUS_RECORD_2026_05_03_LIVE_COMMENTS.MD) | 2.1 | 18/10/2026 |
+| `distilled/database` | [NEXUS_RECORD_2026_05_03_LIVE_INTERACTIONS.MD](distilled/database/NEXUS_RECORD_2026_05_03_LIVE_INTERACTIONS.MD) | 2.1 | 18/10/2026 |
+| `distilled/database` | [NEXUS_RECORD_2026_05_03_REALTIME_BACKEND.MD](distilled/database/NEXUS_RECORD_2026_05_03_REALTIME_BACKEND.MD) | 2.5 | 18/10/2026 |
+| `distilled/database` | [NEXUS_RECORD_2026_05_03_SEARCH_SCOUT.MD](distilled/database/NEXUS_RECORD_2026_05_03_SEARCH_SCOUT.MD) | 2.8 | 18/10/2026 |
+| `distilled/database` | [NEXUS_RECORD_2026_05_04_SEARCH_TECHNICAL_IMPLEMENTATION.MD](distilled/database/NEXUS_RECORD_2026_05_04_SEARCH_TECHNICAL_IMPLEMENTATION.MD) | 3.1 | 18/10/2026 |
+| `distilled/database` | [NEXUS_RECORD_SECURITY_MASTER_P1.MD](distilled/database/NEXUS_RECORD_SECURITY_MASTER_P1.MD) | 0.8 | 18/10/2026 |
+| `distilled/database` | [NEXUS_RECTANGULAR-VANILLA-CSS.MD](distilled/database/NEXUS_RECTANGULAR-VANILLA-CSS.MD) | 9.2 | 18/10/2026 |
+| `distilled/database` | [NEXUS_RECTOR.MD](distilled/database/NEXUS_RECTOR.MD) | 1.5 | 18/10/2026 |
+| `distilled/database` | [NEXUS_REC_2026_05_03_TAILWIND_V4_SHORTHAND_ADOPTION.MD](distilled/database/NEXUS_REC_2026_05_03_TAILWIND_V4_SHORTHAND_ADOPTION.MD) | 1.7 | 18/10/2026 |
+| `distilled/database` | [NEXUS_REDIS BITMAP — BOOLEAN ARRAY & COUNT UNIK.MD](distilled/database/NEXUS_REDIS BITMAP — BOOLEAN ARRAY & COUNT UNIK.MD) | 10.9 | 18/10/2026 |
+| `distilled/database` | [NEXUS_REDIS BLOOM FILTER.MD](distilled/database/NEXUS_REDIS BLOOM FILTER.MD) | 11.1 | 18/10/2026 |
+| `distilled/database` | [NEXUS_REDIS CACHE STRATEGY NEXUS.MD](distilled/database/NEXUS_REDIS CACHE STRATEGY NEXUS.MD) | 17.2 | 18/10/2026 |
+| `distilled/database` | [NEXUS_REDIS GEO SPATIAL.MD](distilled/database/NEXUS_REDIS GEO SPATIAL.MD) | 9.2 | 18/10/2026 |
+| `distilled/database` | [NEXUS_REDIS HASH — SIMPAN OBJECT FIELD-BY-FIELD.MD](distilled/database/NEXUS_REDIS HASH — SIMPAN OBJECT FIELD-BY-FIELD.MD) | 12.2 | 18/10/2026 |
+| `distilled/database` | [NEXUS_REDIS HASH.MD](distilled/database/NEXUS_REDIS HASH.MD) | 10.2 | 18/10/2026 |
+| `distilled/database` | [NEXUS_REDIS HYPERLOGLOG — ESTIMASI UNIK SUPER HEMAT.MD](distilled/database/NEXUS_REDIS HYPERLOGLOG — ESTIMASI UNIK SUPER HEMAT.MD) | 10.9 | 18/10/2026 |
+| `distilled/database` | [NEXUS_REDIS INCR DECR INCRBY — ATOMIC COUNTER.MD](distilled/database/NEXUS_REDIS INCR DECR INCRBY — ATOMIC COUNTER.MD) | 9.4 | 18/10/2026 |
+| `distilled/database` | [NEXUS_REDIS KEY NAMING CONVENTION.MD](distilled/database/NEXUS_REDIS KEY NAMING CONVENTION.MD) | 12.2 | 18/10/2026 |
+| `distilled/database` | [NEXUS_REDIS-BITMAP.MD](distilled/database/NEXUS_REDIS-BITMAP.MD) | 10.9 | 18/10/2026 |
+| `distilled/database` | [NEXUS_REDIS-HASH.MD](distilled/database/NEXUS_REDIS-HASH.MD) | 12.2 | 18/10/2026 |
+| `distilled/database` | [NEXUS_REDIS-HYPERLOGLOG.MD](distilled/database/NEXUS_REDIS-HYPERLOGLOG.MD) | 10.9 | 18/10/2026 |
+| `distilled/database` | [NEXUS_REDIS-INCR.MD](distilled/database/NEXUS_REDIS-INCR.MD) | 9.4 | 18/10/2026 |
+| `distilled/database` | [NEXUS_REDIS-KEY.MD](distilled/database/NEXUS_REDIS-KEY.MD) | 12.2 | 18/10/2026 |
+| `distilled/database` | [NEXUS_REDISJSON + REDISEARCH.MD](distilled/database/NEXUS_REDISJSON + REDISEARCH.MD) | 16.3 | 18/10/2026 |
+| `distilled/database` | [NEXUS_RELATIONAL DATABASE.MD](distilled/database/NEXUS_RELATIONAL DATABASE.MD) | 3.9 | 18/10/2026 |
+| `distilled/database` | [NEXUS_RELATIONSHIP DATABASE.MD](distilled/database/NEXUS_RELATIONSHIP DATABASE.MD) | 4.9 | 18/10/2026 |
+| `distilled/database` | [NEXUS_RELATIONSHIP.MD](distilled/database/NEXUS_RELATIONSHIP.MD) | 6.3 | 18/10/2026 |
+| `distilled/database` | [NEXUS_RELEASES.MD](distilled/database/NEXUS_RELEASES.MD) | 13.8 | 18/10/2026 |
+| `distilled/database` | [NEXUS_RENAME KOLOM DI MIGRATION DAN KODE YANG TERTINGGAL.MD](distilled/database/NEXUS_RENAME KOLOM DI MIGRATION DAN KODE YANG TERTINGGAL.MD) | 10.5 | 18/10/2026 |
+| `distilled/database` | [NEXUS_REPORT_DATABASE-ARCHITECT_AUDIT-1777564409694.MD](distilled/database/NEXUS_REPORT_DATABASE-ARCHITECT_AUDIT-1777564409694.MD) | 1.4 | 18/10/2026 |
+| `distilled/database` | [NEXUS_REPORT_DATABASE-ARCHITECT_AUDIT-1778411549826.MD](distilled/database/NEXUS_REPORT_DATABASE-ARCHITECT_AUDIT-1778411549826.MD) | 1.7 | 18/10/2026 |
+| `distilled/database` | [NEXUS_REPOSITORY PATTERN & SERVICE PATTERN.MD](distilled/database/NEXUS_REPOSITORY PATTERN & SERVICE PATTERN.MD) | 6.1 | 18/10/2026 |
+| `distilled/database` | [NEXUS_RESILIENT-CONTEXT-MENUS-AND-NESTED-DROPDOWNS.MD](distilled/database/NEXUS_RESILIENT-CONTEXT-MENUS-AND-NESTED-DROPDOWNS.MD) | 7.7 | 18/10/2026 |
+| `distilled/database` | [NEXUS_RESPONSES.MD](distilled/database/NEXUS_RESPONSES.MD) | 49.9 | 18/10/2026 |
+| `distilled/database` | [NEXUS_REVERB-CONFIGURATION.MD](distilled/database/NEXUS_REVERB-CONFIGURATION.MD) | 13.3 | 18/10/2026 |
+| `distilled/database` | [NEXUS_REVERB-DB-DRIVER-LARAVEL-13.MD](distilled/database/NEXUS_REVERB-DB-DRIVER-LARAVEL-13.MD) | 12.7 | 18/10/2026 |
+| `distilled/database` | [NEXUS_REVERB-INTRODUCTION.MD](distilled/database/NEXUS_REVERB-INTRODUCTION.MD) | 12.8 | 18/10/2026 |
+| `distilled/database` | [NEXUS_REVERB-VS-PUSHER-VS-ABLY-VS-SOKETI.MD](distilled/database/NEXUS_REVERB-VS-PUSHER-VS-ABLY-VS-SOKETI.MD) | 13.0 | 18/10/2026 |
+| `distilled/database` | [NEXUS_RINGKASAN PLUGIN LAINNYA.MD](distilled/database/NEXUS_RINGKASAN PLUGIN LAINNYA.MD) | 16.6 | 18/10/2026 |
+| `distilled/database` | [NEXUS_SAAS-FILAMENT-V5-MULTI-TENANCY.MD](distilled/database/NEXUS_SAAS-FILAMENT-V5-MULTI-TENANCY.MD) | 6.1 | 18/10/2026 |
+| `distilled/database` | [NEXUS_SAME-DOCUMENT-TRANSITIONS.MD](distilled/database/NEXUS_SAME-DOCUMENT-TRANSITIONS.MD) | 12.7 | 18/10/2026 |
+| `distilled/database` | [NEXUS_SANDBOX_PIPELINE.MD](distilled/database/NEXUS_SANDBOX_PIPELINE.MD) | 3.9 | 18/10/2026 |
+| `distilled/database` | [NEXUS_SCHEMAS.MD](distilled/database/NEXUS_SCHEMAS.MD) | 15.4 | 18/10/2026 |
+| `distilled/database` | [NEXUS_SCOUT-V12.MD](distilled/database/NEXUS_SCOUT-V12.MD) | 61.8 | 18/10/2026 |
+| `distilled/database` | [NEXUS_SCOUT-V13.MD](distilled/database/NEXUS_SCOUT-V13.MD) | 75.1 | 18/10/2026 |
+| `distilled/database` | [NEXUS_SCOUT.MD](distilled/database/NEXUS_SCOUT.MD) | 59.5 | 18/10/2026 |
+| `distilled/database` | [NEXUS_SCROLL-POSITION-AWARE-ELEMENTS.MD](distilled/database/NEXUS_SCROLL-POSITION-AWARE-ELEMENTS.MD) | 5.2 | 18/10/2026 |
+| `distilled/database` | [NEXUS_SCROLL-SNAP-STATE-SYNC.MD](distilled/database/NEXUS_SCROLL-SNAP-STATE-SYNC.MD) | 5.8 | 18/10/2026 |
+| `distilled/database` | [NEXUS_SCROLLABILITY-AFFORDANCE-HINTS.MD](distilled/database/NEXUS_SCROLLABILITY-AFFORDANCE-HINTS.MD) | 5.1 | 18/10/2026 |
+| `distilled/database` | [NEXUS_SCROLLYTELLING.MD](distilled/database/NEXUS_SCROLLYTELLING.MD) | 12.2 | 18/10/2026 |
+| `distilled/database` | [NEXUS_SEARCH ENGINE.MD](distilled/database/NEXUS_SEARCH ENGINE.MD) | 8.4 | 18/10/2026 |
+| `distilled/database` | [NEXUS_SEARCH-HIDDEN-CONTENT.MD](distilled/database/NEXUS_SEARCH-HIDDEN-CONTENT.MD) | 9.9 | 18/10/2026 |
+| `distilled/database` | [NEXUS_SEARCH-V12.MD](distilled/database/NEXUS_SEARCH-V12.MD) | 25.3 | 18/10/2026 |
+| `distilled/database` | [NEXUS_SEARCH-V13.MD](distilled/database/NEXUS_SEARCH-V13.MD) | 25.7 | 18/10/2026 |
+| `distilled/database` | [NEXUS_SEARCH.MD](distilled/database/NEXUS_SEARCH.MD) | 1.6 | 18/10/2026 |
+| `distilled/database` | [NEXUS_SECURITY-ARCHITECT.MD](distilled/database/NEXUS_SECURITY-ARCHITECT.MD) | 176.3 | 18/10/2026 |
+| `distilled/database` | [NEXUS_SEEDER.MD](distilled/database/NEXUS_SEEDER.MD) | 5.2 | 18/10/2026 |
+| `distilled/database` | [NEXUS_SEEDING-V12.MD](distilled/database/NEXUS_SEEDING-V12.MD) | 9.8 | 18/10/2026 |
+| `distilled/database` | [NEXUS_SEEDING-V13.MD](distilled/database/NEXUS_SEEDING-V13.MD) | 9.8 | 18/10/2026 |
+| `distilled/database` | [NEXUS_SEEDING.MD](distilled/database/NEXUS_SEEDING.MD) | 8.5 | 18/10/2026 |
+| `distilled/database` | [NEXUS_SEO DINAMIS PER HALAMAN DENGAN BLADE.MD](distilled/database/NEXUS_SEO DINAMIS PER HALAMAN DENGAN BLADE.MD) | 9.7 | 18/10/2026 |
+| `distilled/database` | [NEXUS_SEO HTML.MD](distilled/database/NEXUS_SEO HTML.MD) | 8.2 | 18/10/2026 |
+| `distilled/database` | [NEXUS_SEO_ENGINE_ARCHITECTURE.MD](distilled/database/NEXUS_SEO_ENGINE_ARCHITECTURE.MD) | 4.2 | 18/10/2026 |
+| `distilled/database` | [NEXUS_SERVER.MD](distilled/database/NEXUS_SERVER.MD) | 1.5 | 18/10/2026 |
+| `distilled/database` | [NEXUS_SHELL.MD](distilled/database/NEXUS_SHELL.MD) | 2.5 | 18/10/2026 |
+| `distilled/database` | [NEXUS_SINTAKS PHP.MD](distilled/database/NEXUS_SINTAKS PHP.MD) | 4.2 | 18/10/2026 |
+| `distilled/database` | [NEXUS_SKILL 13.MD](distilled/database/NEXUS_SKILL 13.MD) | 7.9 | 18/10/2026 |
+| `distilled/database` | [NEXUS_SKILL 3.MD](distilled/database/NEXUS_SKILL 3.MD) | 11.3 | 18/10/2026 |
+| `distilled/database` | [NEXUS_SKILL-CREATOR.MD](distilled/database/NEXUS_SKILL-CREATOR.MD) | 28.7 | 18/10/2026 |
+| `distilled/database` | [NEXUS_SKILL-MECHANICS.MD](distilled/database/NEXUS_SKILL-MECHANICS.MD) | 4.6 | 18/10/2026 |
+| `distilled/database` | [NEXUS_SQL COMMAND CATEGORIES (DDL, DML, DCL, TCL).MD](distilled/database/NEXUS_SQL COMMAND CATEGORIES (DDL, DML, DCL, TCL).MD) | 5.0 | 18/10/2026 |
+| `distilled/database` | [NEXUS_SQL INJECTION.MD](distilled/database/NEXUS_SQL INJECTION.MD) | 2.4 | 18/10/2026 |
+| `distilled/database` | [NEXUS_SQL-CROSS-JOIN.MD](distilled/database/NEXUS_SQL-CROSS-JOIN.MD) | 7.0 | 18/10/2026 |
+| `distilled/database` | [NEXUS_SQL-DELETE.MD](distilled/database/NEXUS_SQL-DELETE.MD) | 7.7 | 18/10/2026 |
+| `distilled/database` | [NEXUS_SQL-GROUP-BY.MD](distilled/database/NEXUS_SQL-GROUP-BY.MD) | 7.3 | 18/10/2026 |
+| `distilled/database` | [NEXUS_SQL-HAVING.MD](distilled/database/NEXUS_SQL-HAVING.MD) | 6.2 | 18/10/2026 |
+| `distilled/database` | [NEXUS_SQL-INNER-JOIN.MD](distilled/database/NEXUS_SQL-INNER-JOIN.MD) | 8.4 | 18/10/2026 |
+| `distilled/database` | [NEXUS_SQL-INSERT.MD](distilled/database/NEXUS_SQL-INSERT.MD) | 7.0 | 18/10/2026 |
+| `distilled/database` | [NEXUS_SQL-LEFT-JOIN.MD](distilled/database/NEXUS_SQL-LEFT-JOIN.MD) | 8.7 | 18/10/2026 |
+| `distilled/database` | [NEXUS_SQL-OPERATORS.MD](distilled/database/NEXUS_SQL-OPERATORS.MD) | 8.4 | 18/10/2026 |
+| `distilled/database` | [NEXUS_SQL-ORDER-BY.MD](distilled/database/NEXUS_SQL-ORDER-BY.MD) | 6.7 | 18/10/2026 |
+| `distilled/database` | [NEXUS_SQL-RIGHT-JOIN.MD](distilled/database/NEXUS_SQL-RIGHT-JOIN.MD) | 4.5 | 18/10/2026 |
+| `distilled/database` | [NEXUS_SQL-SELECT.MD](distilled/database/NEXUS_SQL-SELECT.MD) | 7.3 | 18/10/2026 |
+| `distilled/database` | [NEXUS_SQL-SUBQUERY.MD](distilled/database/NEXUS_SQL-SUBQUERY.MD) | 8.6 | 18/10/2026 |
+| `distilled/database` | [NEXUS_SQL-UPDATE.MD](distilled/database/NEXUS_SQL-UPDATE.MD) | 6.9 | 18/10/2026 |
+| `distilled/database` | [NEXUS_SQL-WHERE.MD](distilled/database/NEXUS_SQL-WHERE.MD) | 6.4 | 18/10/2026 |
+| `distilled/database` | [NEXUS_SQL.MD](distilled/database/NEXUS_SQL.MD) | 3.4 | 18/10/2026 |
+| `distilled/database` | [NEXUS_SQLITE-ANALYZE.MD](distilled/database/NEXUS_SQLITE-ANALYZE.MD) | 5.5 | 18/10/2026 |
+| `distilled/database` | [NEXUS_SQLITE-ARCHITECTURE.MD](distilled/database/NEXUS_SQLITE-ARCHITECTURE.MD) | 9.0 | 18/10/2026 |
+| `distilled/database` | [NEXUS_SQLITE-CLI.MD](distilled/database/NEXUS_SQLITE-CLI.MD) | 7.0 | 18/10/2026 |
+| `distilled/database` | [NEXUS_SQLITE-DATABASE.MD](distilled/database/NEXUS_SQLITE-DATABASE.MD) | 7.1 | 18/10/2026 |
+| `distilled/database` | [NEXUS_SQLITE-DATATYPE.MD](distilled/database/NEXUS_SQLITE-DATATYPE.MD) | 7.3 | 18/10/2026 |
+| `distilled/database` | [NEXUS_SQLITE-DESKTOP.MD](distilled/database/NEXUS_SQLITE-DESKTOP.MD) | 4.4 | 18/10/2026 |
+| `distilled/database` | [NEXUS_SQLITE-EMBEDDED.MD](distilled/database/NEXUS_SQLITE-EMBEDDED.MD) | 5.7 | 18/10/2026 |
+| `distilled/database` | [NEXUS_SQLITE-FOREIGN-KEY.MD](distilled/database/NEXUS_SQLITE-FOREIGN-KEY.MD) | 7.7 | 18/10/2026 |
+| `distilled/database` | [NEXUS_SQLITE-INDEX.MD](distilled/database/NEXUS_SQLITE-INDEX.MD) | 9.3 | 18/10/2026 |
+| `distilled/database` | [NEXUS_SQLITE-MOBILE.MD](distilled/database/NEXUS_SQLITE-MOBILE.MD) | 5.2 | 18/10/2026 |
+| `distilled/database` | [NEXUS_SQLITE-PERFORMANCE.MD](distilled/database/NEXUS_SQLITE-PERFORMANCE.MD) | 6.3 | 18/10/2026 |
+| `distilled/database` | [NEXUS_SQLITE-PRIMARY-KEY.MD](distilled/database/NEXUS_SQLITE-PRIMARY-KEY.MD) | 6.7 | 18/10/2026 |
+| `distilled/database` | [NEXUS_SQLITE-TABLE.MD](distilled/database/NEXUS_SQLITE-TABLE.MD) | 8.1 | 18/10/2026 |
+| `distilled/database` | [NEXUS_SQLITE-TESTING.MD](distilled/database/NEXUS_SQLITE-TESTING.MD) | 6.7 | 18/10/2026 |
+| `distilled/database` | [NEXUS_SQLITE-TRANSACTION.MD](distilled/database/NEXUS_SQLITE-TRANSACTION.MD) | 7.0 | 18/10/2026 |
+| `distilled/database` | [NEXUS_SQLITE-VACUUM.MD](distilled/database/NEXUS_SQLITE-VACUUM.MD) | 5.3 | 18/10/2026 |
+| `distilled/database` | [NEXUS_SQLITE.MD](distilled/database/NEXUS_SQLITE.MD) | 3.7 | 18/10/2026 |
+| `distilled/database` | [NEXUS_STACK-DRILL-DOWN.MD](distilled/database/NEXUS_STACK-DRILL-DOWN.MD) | 41.9 | 18/10/2026 |
+| `distilled/database` | [NEXUS_STATE-SCHEMA.MD](distilled/database/NEXUS_STATE-SCHEMA.MD) | 3.9 | 18/10/2026 |
+| `distilled/database` | [NEXUS_STREAMING.MD](distilled/database/NEXUS_STREAMING.MD) | 7.2 | 18/10/2026 |
+| `distilled/database` | [NEXUS_STRINGS.MD](distilled/database/NEXUS_STRINGS.MD) | 133.7 | 18/10/2026 |
+| `distilled/database` | [NEXUS_STRUCTURED OUTPUT & JSON SCHEMA VALIDATION WITH LLM.MD](distilled/database/NEXUS_STRUCTURED OUTPUT & JSON SCHEMA VALIDATION WITH LLM.MD) | 8.3 | 18/10/2026 |
+| `distilled/database` | [NEXUS_STRUKTUR HTML YANG BAIK.MD](distilled/database/NEXUS_STRUKTUR HTML YANG BAIK.MD) | 7.6 | 18/10/2026 |
+| `distilled/database` | [NEXUS_SUBQUERY.MD](distilled/database/NEXUS_SUBQUERY.MD) | 3.4 | 18/10/2026 |
+| `distilled/database` | [NEXUS_SUMMARIZER.MD](distilled/database/NEXUS_SUMMARIZER.MD) | 8.3 | 18/10/2026 |
+| `distilled/database` | [NEXUS_SUMMARY_2026_05_04_SEARCH_EVOLUTION.MD](distilled/database/NEXUS_SUMMARY_2026_05_04_SEARCH_EVOLUTION.MD) | 3.7 | 18/10/2026 |
+| `distilled/database` | [NEXUS_TAB-MANAGEMENT.MD](distilled/database/NEXUS_TAB-MANAGEMENT.MD) | 6.1 | 18/10/2026 |
+| `distilled/database` | [NEXUS_TABLE FOOTER.MD](distilled/database/NEXUS_TABLE FOOTER.MD) | 3.0 | 18/10/2026 |
+| `distilled/database` | [NEXUS_TABLE HEAD.MD](distilled/database/NEXUS_TABLE HEAD.MD) | 3.1 | 18/10/2026 |
+| `distilled/database` | [NEXUS_TDD_INSIGHTS.MD](distilled/database/NEXUS_TDD_INSIGHTS.MD) | 1.3 | 18/10/2026 |
+| `distilled/database` | [NEXUS_TDD_LIST.MD](distilled/database/NEXUS_TDD_LIST.MD) | 2.2 | 18/10/2026 |
+| `distilled/database` | [NEXUS_TDD_PROJECT_1_LOG.MD](distilled/database/NEXUS_TDD_PROJECT_1_LOG.MD) | 3.7 | 18/10/2026 |
+| `distilled/database` | [NEXUS_TEST-LIVEWIRE-COMPONENTS.MD](distilled/database/NEXUS_TEST-LIVEWIRE-COMPONENTS.MD) | 14.4 | 18/10/2026 |
+| `distilled/database` | [NEXUS_TO-QUESTIONNAIRE.MD](distilled/database/NEXUS_TO-QUESTIONNAIRE.MD) | 4.7 | 18/10/2026 |
+| `distilled/database` | [NEXUS_TO-SPEC.MD](distilled/database/NEXUS_TO-SPEC.MD) | 4.9 | 18/10/2026 |
+| `distilled/database` | [NEXUS_TO-TICKETS.MD](distilled/database/NEXUS_TO-TICKETS.MD) | 7.9 | 18/10/2026 |
+| `distilled/database` | [NEXUS_TOOL-USE-CONCEPTS.MD](distilled/database/NEXUS_TOOL-USE-CONCEPTS.MD) | 25.3 | 18/10/2026 |
+| `distilled/database` | [NEXUS_TR-MCP-VS-NATIVE.MD](distilled/database/NEXUS_TR-MCP-VS-NATIVE.MD) | 11.9 | 18/10/2026 |
+| `distilled/database` | [NEXUS_TRANSCRIPTAPI.MD](distilled/database/NEXUS_TRANSCRIPTAPI.MD) | 14.3 | 18/10/2026 |
+| `distilled/database` | [NEXUS_TRESNER-BACKUS-1963-SYSTEM-OF-COLOR-WHEELS-FOR-STREPTOMYCETE-TAXONOMY.MD](distilled/database/NEXUS_TRESNER-BACKUS-1963-SYSTEM-OF-COLOR-WHEELS-FOR-STREPTOMYCETE-TAXONOMY.MD) | 20.8 | 18/10/2026 |
+| `distilled/database` | [NEXUS_TRIAGE.MD](distilled/database/NEXUS_TRIAGE.MD) | 9.5 | 18/10/2026 |
+| `distilled/database` | [NEXUS_UPGRADE-V12.MD](distilled/database/NEXUS_UPGRADE-V12.MD) | 19.2 | 18/10/2026 |
+| `distilled/database` | [NEXUS_UPGRADE-V13.MD](distilled/database/NEXUS_UPGRADE-V13.MD) | 31.1 | 18/10/2026 |
+| `distilled/database` | [NEXUS_UPGRADE.MD](distilled/database/NEXUS_UPGRADE.MD) | 28.6 | 18/10/2026 |
+| `distilled/database` | [NEXUS_URL-SHORTENER-APP-AUDIT.MD](distilled/database/NEXUS_URL-SHORTENER-APP-AUDIT.MD) | 5.7 | 18/10/2026 |
+| `distilled/database` | [NEXUS_URL.MD](distilled/database/NEXUS_URL.MD) | 5.9 | 18/10/2026 |
+| `distilled/database` | [NEXUS_URLS.MD](distilled/database/NEXUS_URLS.MD) | 19.5 | 18/10/2026 |
+| `distilled/database` | [NEXUS_VAULT-HUB-AUDIT-TRAIL-STATE-MACHINE.MD](distilled/database/NEXUS_VAULT-HUB-AUDIT-TRAIL-STATE-MACHINE.MD) | 21.6 | 18/10/2026 |
+| `distilled/database` | [NEXUS_VAULT-HUB-LOCAL-FIRST.MD](distilled/database/NEXUS_VAULT-HUB-LOCAL-FIRST.MD) | 12.4 | 18/10/2026 |
+| `distilled/database` | [NEXUS_VAULT-HUB-METADATA-INDEX.MD](distilled/database/NEXUS_VAULT-HUB-METADATA-INDEX.MD) | 16.7 | 18/10/2026 |
+| `distilled/database` | [NEXUS_VAULT-HUB-SEARCH-FULLTEXT.MD](distilled/database/NEXUS_VAULT-HUB-SEARCH-FULLTEXT.MD) | 20.6 | 18/10/2026 |
+| `distilled/database` | [NEXUS_VAULT-HUB-VISION.MD](distilled/database/NEXUS_VAULT-HUB-VISION.MD) | 13.4 | 18/10/2026 |
+| `distilled/database` | [NEXUS_VAULT-HUB-WATCHER-VAULT-FILE-CHANGED.MD](distilled/database/NEXUS_VAULT-HUB-WATCHER-VAULT-FILE-CHANGED.MD) | 16.9 | 18/10/2026 |
+| `distilled/database` | [NEXUS_VECTOR SEARCH & EMBEDDINGS IN LARAVEL.MD](distilled/database/NEXUS_VECTOR SEARCH & EMBEDDINGS IN LARAVEL.MD) | 9.4 | 18/10/2026 |
+| `distilled/database` | [NEXUS_VIEW PHP NATIVE.MD](distilled/database/NEXUS_VIEW PHP NATIVE.MD) | 7.8 | 18/10/2026 |
+| `distilled/database` | [NEXUS_VIEW, STORED PROCEDURE & TRIGGER.MD](distilled/database/NEXUS_VIEW, STORED PROCEDURE & TRIGGER.MD) | 5.9 | 18/10/2026 |
+| `distilled/database` | [NEXUS_VISUALIZATION_METHODS_FOR_MEDIA_STUDIES.MD](distilled/database/NEXUS_VISUALIZATION_METHODS_FOR_MEDIA_STUDIES.MD) | 80.3 | 18/10/2026 |
+| `distilled/database` | [NEXUS_WAIT-WHAT.MD](distilled/database/NEXUS_WAIT-WHAT.MD) | 1.0 | 18/10/2026 |
+| `distilled/database` | [NEXUS_WALKTHROUGH_MATURITY_FINAL.MD](distilled/database/NEXUS_WALKTHROUGH_MATURITY_FINAL.MD) | 1.4 | 18/10/2026 |
+| `distilled/database` | [NEXUS_WAYFINDER.MD](distilled/database/NEXUS_WAYFINDER.MD) | 15.3 | 18/10/2026 |
+| `distilled/database` | [NEXUS_WEBMCP.MD](distilled/database/NEXUS_WEBMCP.MD) | 5.4 | 18/10/2026 |
+| `distilled/database` | [NEXUS_WIZARD.MD](distilled/database/NEXUS_WIZARD.MD) | 5.6 | 18/10/2026 |
+| `distilled/database` | [NEXUS_WRITING-BEATS.MD](distilled/database/NEXUS_WRITING-BEATS.MD) | 6.4 | 18/10/2026 |
+| `distilled/database` | [NEXUS_YOUTUBE-SEARCH.MD](distilled/database/NEXUS_YOUTUBE-SEARCH.MD) | 8.4 | 18/10/2026 |
+| `distilled/database` | [NEXUS_YT.MD](distilled/database/NEXUS_YT.MD) | 3.7 | 18/10/2026 |
+| `distilled/database` | [NEXUS__INDEX.MD](distilled/database/NEXUS__INDEX.MD) | 29.0 | 18/10/2026 |
+| `distilled/database` | [NEXUS__INVENTORY.MD](distilled/database/NEXUS__INVENTORY.MD) | 24.1 | 18/10/2026 |
+| `distilled/frontend` | [NEXUS_ACCESSIBLE-ERROR-ANNOUNCEMENT.MD](distilled/frontend/NEXUS_ACCESSIBLE-ERROR-ANNOUNCEMENT.MD) | 12.1 | 18/10/2026 |
+| `distilled/frontend` | [NEXUS_ANIMATE-TO-FROM-TOP-LAYER.MD](distilled/frontend/NEXUS_ANIMATE-TO-FROM-TOP-LAYER.MD) | 7.9 | 18/10/2026 |
+| `distilled/frontend` | [NEXUS_ANIMATE-TO-INTRINSIC-SIZES.MD](distilled/frontend/NEXUS_ANIMATE-TO-INTRINSIC-SIZES.MD) | 6.8 | 18/10/2026 |
+| `distilled/frontend` | [NEXUS_ANIMATED-SELECT-PICKER.MD](distilled/frontend/NEXUS_ANIMATED-SELECT-PICKER.MD) | 11.7 | 18/10/2026 |
+| `distilled/frontend` | [NEXUS_APPLY-WEBGL-SHADERS.MD](distilled/frontend/NEXUS_APPLY-WEBGL-SHADERS.MD) | 13.9 | 18/10/2026 |
+| `distilled/frontend` | [NEXUS_AUTOFILL-ADDRESS-FORM.MD](distilled/frontend/NEXUS_AUTOFILL-ADDRESS-FORM.MD) | 6.4 | 18/10/2026 |
+| `distilled/frontend` | [NEXUS_AUTOFILL-HIGHLIGHT-INPUTS.MD](distilled/frontend/NEXUS_AUTOFILL-HIGHLIGHT-INPUTS.MD) | 3.6 | 18/10/2026 |
+| `distilled/frontend` | [NEXUS_AUTOFILL-PAYMENT-FORM.MD](distilled/frontend/NEXUS_AUTOFILL-PAYMENT-FORM.MD) | 12.6 | 18/10/2026 |
+| `distilled/frontend` | [NEXUS_AUTOFILL-SIGN-IN-FORM.MD](distilled/frontend/NEXUS_AUTOFILL-SIGN-IN-FORM.MD) | 14.3 | 18/10/2026 |
+| `distilled/frontend` | [NEXUS_AUTOFILL-SIGN-UP-FORM.MD](distilled/frontend/NEXUS_AUTOFILL-SIGN-UP-FORM.MD) | 15.6 | 18/10/2026 |
+| `distilled/frontend` | [NEXUS_BRAND-CONSISTENT-FORMS.MD](distilled/frontend/NEXUS_BRAND-CONSISTENT-FORMS.MD) | 14.1 | 18/10/2026 |
+| `distilled/frontend` | [NEXUS_BRANDED-SELECT-STYLING.MD](distilled/frontend/NEXUS_BRANDED-SELECT-STYLING.MD) | 9.4 | 18/10/2026 |
+| `distilled/frontend` | [NEXUS_BREAK-UP-LONG-TASKS.MD](distilled/frontend/NEXUS_BREAK-UP-LONG-TASKS.MD) | 3.0 | 18/10/2026 |
+| `distilled/frontend` | [NEXUS_CAROUSEL-SNAP-HIGHLIGHTS.MD](distilled/frontend/NEXUS_CAROUSEL-SNAP-HIGHLIGHTS.MD) | 8.2 | 18/10/2026 |
+| `distilled/frontend` | [NEXUS_CHILD-STATE-BASED-STYLING.MD](distilled/frontend/NEXUS_CHILD-STATE-BASED-STYLING.MD) | 7.5 | 18/10/2026 |
+| `distilled/frontend` | [NEXUS_COMPLEX-SHAPES.MD](distilled/frontend/NEXUS_COMPLEX-SHAPES.MD) | 4.7 | 18/10/2026 |
+| `distilled/frontend` | [NEXUS_COMPONENT-SPECIFIC-LIGHT-DARK-THEME.MD](distilled/frontend/NEXUS_COMPONENT-SPECIFIC-LIGHT-DARK-THEME.MD) | 14.6 | 18/10/2026 |
+| `distilled/frontend` | [NEXUS_CONSISTENT-CROSS-DOCUMENT-TRANSITIONS.MD](distilled/frontend/NEXUS_CONSISTENT-CROSS-DOCUMENT-TRANSITIONS.MD) | 16.4 | 18/10/2026 |
+| `distilled/frontend` | [NEXUS_CONTENT-BASED-STYLING.MD](distilled/frontend/NEXUS_CONTENT-BASED-STYLING.MD) | 8.8 | 18/10/2026 |
+| `distilled/frontend` | [NEXUS_CUSTOM-SELECT-PICKER-LAYOUTS.MD](distilled/frontend/NEXUS_CUSTOM-SELECT-PICKER-LAYOUTS.MD) | 9.1 | 18/10/2026 |
+| `distilled/frontend` | [NEXUS_DECLARATIVE-DIALOG-POPOVER-CONTROL.MD](distilled/frontend/NEXUS_DECLARATIVE-DIALOG-POPOVER-CONTROL.MD) | 12.7 | 18/10/2026 |
+| `distilled/frontend` | [NEXUS_DEFER-RENDERING-HEAVY-CONTENT.MD](distilled/frontend/NEXUS_DEFER-RENDERING-HEAVY-CONTENT.MD) | 8.6 | 18/10/2026 |
+| `distilled/frontend` | [NEXUS_DEFER-WORK-UNTIL-SCROLL-ENDS.MD](distilled/frontend/NEXUS_DEFER-WORK-UNTIL-SCROLL-ENDS.MD) | 4.4 | 18/10/2026 |
+| `distilled/frontend` | [NEXUS_DIRECTIONAL-NAVIGATION-TRANSITIONS.MD](distilled/frontend/NEXUS_DIRECTIONAL-NAVIGATION-TRANSITIONS.MD) | 7.5 | 18/10/2026 |
+| `distilled/frontend` | [NEXUS_DOCKER_TALL_EVOLUTION.md](distilled/frontend/NEXUS_DOCKER_TALL_EVOLUTION.md) | 4.3 | 18/10/2026 |
+| `distilled/frontend` | [NEXUS_EFFICIENT-BACKGROUND-PROCESSING.MD](distilled/frontend/NEXUS_EFFICIENT-BACKGROUND-PROCESSING.MD) | 6.4 | 18/10/2026 |
+| `distilled/frontend` | [NEXUS_ENVOY.MD](distilled/frontend/NEXUS_ENVOY.MD) | 17.0 | 18/10/2026 |
+| `distilled/frontend` | [NEXUS_FLUID-SCALING.MD](distilled/frontend/NEXUS_FLUID-SCALING.MD) | 4.8 | 18/10/2026 |
+| `distilled/frontend` | [NEXUS_FORM-FIELDS-AUTOMATICALLY-FIT-CONTENTS.MD](distilled/frontend/NEXUS_FORM-FIELDS-AUTOMATICALLY-FIT-CONTENTS.MD) | 8.7 | 18/10/2026 |
+| `distilled/frontend` | [NEXUS_GROUP-ELEMENT-TRANSITIONS.MD](distilled/frontend/NEXUS_GROUP-ELEMENT-TRANSITIONS.MD) | 7.8 | 18/10/2026 |
+| `distilled/frontend` | [NEXUS_IDENTIFY-HEAVY-SCRIPTS.MD](distilled/frontend/NEXUS_IDENTIFY-HEAVY-SCRIPTS.MD) | 5.5 | 18/10/2026 |
+| `distilled/frontend` | [NEXUS_IDENTIFY-INP-CAUSES.MD](distilled/frontend/NEXUS_IDENTIFY-INP-CAUSES.MD) | 6.6 | 18/10/2026 |
+| `distilled/frontend` | [NEXUS_IMPROVE-TEXT-LAYOUT-AND-LEGIBILITY.MD](distilled/frontend/NEXUS_IMPROVE-TEXT-LAYOUT-AND-LEGIBILITY.MD) | 6.7 | 18/10/2026 |
+| `distilled/frontend` | [NEXUS_INDIVIDUAL-TRANSFORM-PROPERTIES.MD](distilled/frontend/NEXUS_INDIVIDUAL-TRANSFORM-PROPERTIES.MD) | 5.2 | 18/10/2026 |
+| `distilled/frontend` | [NEXUS_INTERACTIONS-IN-COMPLEX-LAYOUTS.MD](distilled/frontend/NEXUS_INTERACTIONS-IN-COMPLEX-LAYOUTS.MD) | 4.2 | 18/10/2026 |
+| `distilled/frontend` | [NEXUS_INTERACTIVE-CONTENT-REVEAL.MD](distilled/frontend/NEXUS_INTERACTIVE-CONTENT-REVEAL.MD) | 6.9 | 18/10/2026 |
+| `distilled/frontend` | [NEXUS_INTEREST-TRIGGERED-TOOLTIPS.MD](distilled/frontend/NEXUS_INTEREST-TRIGGERED-TOOLTIPS.MD) | 10.4 | 18/10/2026 |
+| `distilled/frontend` | [NEXUS_LANGUAGE-DETECTION.MD](distilled/frontend/NEXUS_LANGUAGE-DETECTION.MD) | 5.4 | 18/10/2026 |
+| `distilled/frontend` | [NEXUS_LIGHT-DISMISS-A-DIALOG.MD](distilled/frontend/NEXUS_LIGHT-DISMISS-A-DIALOG.MD) | 5.4 | 18/10/2026 |
+| `distilled/frontend` | [NEXUS_MODEL-PARTIAL-TIME-CONCEPTS.MD](distilled/frontend/NEXUS_MODEL-PARTIAL-TIME-CONCEPTS.MD) | 5.4 | 18/10/2026 |
+| `distilled/frontend` | [NEXUS_MOVE-DOM-ELEMENT-WITHOUT-LOSING-STATE.MD](distilled/frontend/NEXUS_MOVE-DOM-ELEMENT-WITHOUT-LOSING-STATE.MD) | 3.6 | 18/10/2026 |
+| `distilled/frontend` | [NEXUS_NEXUS MULTI AGENT  TEST.MD](distilled/frontend/NEXUS_NEXUS MULTI AGENT  TEST.MD) | 8.0 | 18/10/2026 |
+| `distilled/frontend` | [NEXUS_NEXUS POST STABILIZATION HARDERING.MD](distilled/frontend/NEXUS_NEXUS POST STABILIZATION HARDERING.MD) | 6.5 | 18/10/2026 |
+| `distilled/frontend` | [NEXUS_OVERFLOW-CLIPPING-CONTROL.MD](distilled/frontend/NEXUS_OVERFLOW-CLIPPING-CONTROL.MD) | 12.4 | 18/10/2026 |
+| `distilled/frontend` | [NEXUS_PHYSICS-BASED-EASING.MD](distilled/frontend/NEXUS_PHYSICS-BASED-EASING.MD) | 8.1 | 18/10/2026 |
+| `distilled/frontend` | [NEXUS_PLAN_PLAN-1778479790742.MD](distilled/frontend/NEXUS_PLAN_PLAN-1778479790742.MD) | 3.2 | 18/10/2026 |
+| `distilled/frontend` | [NEXUS_PLATFORM-CONTROLS-DISMISS-DIALOG.MD](distilled/frontend/NEXUS_PLATFORM-CONTROLS-DISMISS-DIALOG.MD) | 4.0 | 18/10/2026 |
+| `distilled/frontend` | [NEXUS_PRECISE-TEXT-ALIGNMENT.MD](distilled/frontend/NEXUS_PRECISE-TEXT-ALIGNMENT.MD) | 5.8 | 18/10/2026 |
+| `distilled/frontend` | [NEXUS_PREVENT-TEXT-WRAPPING.MD](distilled/frontend/NEXUS_PREVENT-TEXT-WRAPPING.MD) | 3.2 | 18/10/2026 |
+| `distilled/frontend` | [NEXUS_PULL-TO-REVEAL.MD](distilled/frontend/NEXUS_PULL-TO-REVEAL.MD) | 6.9 | 18/10/2026 |
+| `distilled/frontend` | [NEXUS_REDUCE-STYLE-REPETITION.MD](distilled/frontend/NEXUS_REDUCE-STYLE-REPETITION.MD) | 6.0 | 18/10/2026 |
+| `distilled/frontend` | [NEXUS_REQUIRED-FIELD-FEEDBACK.MD](distilled/frontend/NEXUS_REQUIRED-FIELD-FEEDBACK.MD) | 11.0 | 18/10/2026 |
+| `distilled/frontend` | [NEXUS_RICH-MEDIA-PICKER.MD](distilled/frontend/NEXUS_RICH-MEDIA-PICKER.MD) | 11.7 | 18/10/2026 |
+| `distilled/frontend` | [NEXUS_SANDBOX_UI_FINDINGS.md](distilled/frontend/NEXUS_SANDBOX_UI_FINDINGS.md) | 3.3 | 18/10/2026 |
+| `distilled/frontend` | [NEXUS_SCHEDULE-TASKS-BY-PRIORITY.MD](distilled/frontend/NEXUS_SCHEDULE-TASKS-BY-PRIORITY.MD) | 3.2 | 18/10/2026 |
+| `distilled/frontend` | [NEXUS_SELECT-MENU-INTERACTION.MD](distilled/frontend/NEXUS_SELECT-MENU-INTERACTION.MD) | 9.4 | 18/10/2026 |
+| `distilled/frontend` | [NEXUS_SHAPED-CUTOUTS.MD](distilled/frontend/NEXUS_SHAPED-CUTOUTS.MD) | 9.4 | 18/10/2026 |
+| `distilled/frontend` | [NEXUS_SIZE-AWARE-STYLING.MD](distilled/frontend/NEXUS_SIZE-AWARE-STYLING.MD) | 4.9 | 18/10/2026 |
+| `distilled/frontend` | [NEXUS_STABILIZE-REACTIVE-STATE.MD](distilled/frontend/NEXUS_STABILIZE-REACTIVE-STATE.MD) | 5.0 | 18/10/2026 |
+| `distilled/frontend` | [NEXUS_STYLE-PARENT-WITH-HAS.MD](distilled/frontend/NEXUS_STYLE-PARENT-WITH-HAS.MD) | 9.7 | 18/10/2026 |
+| `distilled/frontend` | [NEXUS_TES.MD](distilled/frontend/NEXUS_TES.MD) | 1.2 | 26/05/2026 |
+| `distilled/frontend` | [NEXUS_VALIDATE-INPUT-AFTER-INTERACTION.MD](distilled/frontend/NEXUS_VALIDATE-INPUT-AFTER-INTERACTION.MD) | 14.6 | 18/10/2026 |
+| `distilled/frontend` | [NEXUS_VIEWS.MD](distilled/frontend/NEXUS_VIEWS.MD) | 16.4 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_2026-04-27_02_UX_IMPROVEMENTS_COMPLETED.MD](distilled/laravel/NEXUS_2026-04-27_02_UX_IMPROVEMENTS_COMPLETED.MD) | 2.1 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_2026-05-04_NEXUS_LORE_AUDIT_PLAN.MD](distilled/laravel/NEXUS_2026-05-04_NEXUS_LORE_AUDIT_PLAN.MD) | 3.8 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_2026-05-06_DOCUMENTATION_UPDATE.MD](distilled/laravel/NEXUS_2026-05-06_DOCUMENTATION_UPDATE.MD) | 2.9 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_2026-05-28-DISTILL-PIPELINE-BUG-REPORT.MD](distilled/laravel/NEXUS_2026-05-28-DISTILL-PIPELINE-BUG-REPORT.MD) | 28.1 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_2026-10-11-SANDBOX-RUNNER-PIPELINE.MD](distilled/laravel/NEXUS_2026-10-11-SANDBOX-RUNNER-PIPELINE.MD) | 9.5 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_AGENTS.MD](distilled/laravel/NEXUS_AGENTS.MD) | 29.7 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_AI-V12.MD](distilled/laravel/NEXUS_AI-V12.MD) | 13.6 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_AI-V13.MD](distilled/laravel/NEXUS_AI-V13.MD) | 13.6 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_APA ITU BACK END.MD](distilled/laravel/NEXUS_APA ITU BACK END.MD) | 5.4 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_ARTISAN-V12.MD](distilled/laravel/NEXUS_ARTISAN-V12.MD) | 48.6 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_ARTISAN-V13.MD](distilled/laravel/NEXUS_ARTISAN-V13.MD) | 56.1 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_AUD_2026_05_03_PROFILE_PHOTO_FIX.MD](distilled/laravel/NEXUS_AUD_2026_05_03_PROFILE_PHOTO_FIX.MD) | 0.9 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_AUTHORIZATION-V12.MD](distilled/laravel/NEXUS_AUTHORIZATION-V12.MD) | 54.8 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_AUTHORIZATION-V13.MD](distilled/laravel/NEXUS_AUTHORIZATION-V13.MD) | 55.5 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_AUTHORIZATION.MD](distilled/laravel/NEXUS_AUTHORIZATION.MD) | 5.3 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_AZURE-AKS.MD](distilled/laravel/NEXUS_AZURE-AKS.MD) | 3.4 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_BILLING-V12.MD](distilled/laravel/NEXUS_BILLING-V12.MD) | 169.0 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_BILLING-V13.MD](distilled/laravel/NEXUS_BILLING-V13.MD) | 168.5 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_BILLING.MD](distilled/laravel/NEXUS_BILLING.MD) | 166.7 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_BOOST-V12.MD](distilled/laravel/NEXUS_BOOST-V12.MD) | 30.7 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_BOOST-V13.MD](distilled/laravel/NEXUS_BOOST-V13.MD) | 39.2 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_BROADCAST-EVENT-SHOULDBROADCAST.MD](distilled/laravel/NEXUS_BROADCAST-EVENT-SHOULDBROADCAST.MD) | 13.6 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_BUG_REPORT.md](distilled/laravel/NEXUS_BUG_REPORT.md) | 25.8 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_CASHIER-PADDLE-V12.MD](distilled/laravel/NEXUS_CASHIER-PADDLE-V12.MD) | 93.8 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_CASHIER-PADDLE-V13.MD](distilled/laravel/NEXUS_CASHIER-PADDLE-V13.MD) | 93.8 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_CASHIER-PADDLE.MD](distilled/laravel/NEXUS_CASHIER-PADDLE.MD) | 92.5 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_CHAT-PUBLIC-ROOM.MD](distilled/laravel/NEXUS_CHAT-PUBLIC-ROOM.MD) | 13.6 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_CLEAN ARCHITECTURE.MD](distilled/laravel/NEXUS_CLEAN ARCHITECTURE.MD) | 5.4 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_CONFIGURATION-V12.MD](distilled/laravel/NEXUS_CONFIGURATION-V12.MD) | 28.3 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_CONFIGURATION-V13.MD](distilled/laravel/NEXUS_CONFIGURATION-V13.MD) | 29.4 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_CONTAINER-V12.MD](distilled/laravel/NEXUS_CONTAINER-V12.MD) | 45.2 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_CONTAINER-V13.MD](distilled/laravel/NEXUS_CONTAINER-V13.MD) | 47.2 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_CONTEXT-V12.MD](distilled/laravel/NEXUS_CONTEXT-V12.MD) | 22.6 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_CONTEXT-V13.MD](distilled/laravel/NEXUS_CONTEXT-V13.MD) | 22.6 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_CONTEXT.MD](distilled/laravel/NEXUS_CONTEXT.MD) | 18.8 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_CONTRIBUTIONS-V12.MD](distilled/laravel/NEXUS_CONTRIBUTIONS-V12.MD) | 15.4 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_CONTRIBUTIONS-V13.MD](distilled/laravel/NEXUS_CONTRIBUTIONS-V13.MD) | 14.6 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_CONTROLLER.MD](distilled/laravel/NEXUS_CONTROLLER.MD) | 7.5 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_CONTROLLERS-V12.MD](distilled/laravel/NEXUS_CONTROLLERS-V12.MD) | 42.5 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_CONTROLLERS-V13.MD](distilled/laravel/NEXUS_CONTROLLERS-V13.MD) | 47.7 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_CUSTOM VALIDATION RULE.MD](distilled/laravel/NEXUS_CUSTOM VALIDATION RULE.MD) | 10.8 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_DASHBOARD-BACKUP-STATUS.MD](distilled/laravel/NEXUS_DASHBOARD-BACKUP-STATUS.MD) | 16.1 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_DASHBOARD-SYSTEM-HEALTH.MD](distilled/laravel/NEXUS_DASHBOARD-SYSTEM-HEALTH.MD) | 17.3 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_DATABASE-V12.MD](distilled/laravel/NEXUS_DATABASE-V12.MD) | 34.2 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_DATABASE-V13.MD](distilled/laravel/NEXUS_DATABASE-V13.MD) | 36.6 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_DEBUG-REALTIME-TOOLS.MD](distilled/laravel/NEXUS_DEBUG-REALTIME-TOOLS.MD) | 16.9 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_DEPLOY-BACKUP-STRATEGY.MD](distilled/laravel/NEXUS_DEPLOY-BACKUP-STRATEGY.MD) | 14.2 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_DETERMINISTIC_GENERATORS.md](distilled/laravel/NEXUS_DETERMINISTIC_GENERATORS.md) | 2.8 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_DISTILLATION_UI.md](distilled/laravel/NEXUS_DISTILLATION_UI.md) | 2.5 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_DOCKER-RUN.MD](distilled/laravel/NEXUS_DOCKER-RUN.MD) | 4.5 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_DOCUMENTATION-V12.MD](distilled/laravel/NEXUS_DOCUMENTATION-V12.MD) | 6.9 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_DOCUMENTATION-V13.MD](distilled/laravel/NEXUS_DOCUMENTATION-V13.MD) | 7.0 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_ELOQUENT SLUG GENERATION DAN UPDATE.MD](distilled/laravel/NEXUS_ELOQUENT SLUG GENERATION DAN UPDATE.MD) | 6.6 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_EVENT & LISTENER.MD](distilled/laravel/NEXUS_EVENT & LISTENER.MD) | 6.8 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_EXTREME_PERFORMANCE_ROADMAP.MD](distilled/laravel/NEXUS_EXTREME_PERFORMANCE_ROADMAP.MD) | 15.8 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_FACTORY_IMPORT_ISSUE.MD](distilled/laravel/NEXUS_FACTORY_IMPORT_ISSUE.MD) | 4.1 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_FILAMENT 2FA UI DEEP DIVE — BREEZY + FORCE PER ROLE.MD](distilled/laravel/NEXUS_FILAMENT 2FA UI DEEP DIVE — BREEZY + FORCE PER ROLE.MD) | 10.8 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_FILAMENT ACTIONS SYSTEM.MD](distilled/laravel/NEXUS_FILAMENT ACTIONS SYSTEM.MD) | 13.8 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_FILAMENT AI ASSISTANT WIDGET — FLOATING CHAT DASHBOARD.MD](distilled/laravel/NEXUS_FILAMENT AI ASSISTANT WIDGET — FLOATING CHAT DASHBOARD.MD) | 14.8 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_FILAMENT API PANEL + TOKEN SANCTUM.MD](distilled/laravel/NEXUS_FILAMENT API PANEL + TOKEN SANCTUM.MD) | 23.6 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_FILAMENT BACKUP & RESTORE UI — SPATIE BACKUP.MD](distilled/laravel/NEXUS_FILAMENT BACKUP & RESTORE UI — SPATIE BACKUP.MD) | 13.1 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_FILAMENT CUSTOM CSS & JS.MD](distilled/laravel/NEXUS_FILAMENT CUSTOM CSS & JS.MD) | 4.2 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_FILAMENT CUSTOM DASHBOARD.MD](distilled/laravel/NEXUS_FILAMENT CUSTOM DASHBOARD.MD) | 13.7 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_FILAMENT DARK MODE.MD](distilled/laravel/NEXUS_FILAMENT DARK MODE.MD) | 3.2 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_FILAMENT ENVIRONMENT INDICATOR.MD](distilled/laravel/NEXUS_FILAMENT ENVIRONMENT INDICATOR.MD) | 7.1 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_FILAMENT ERROR BOUNDARY & EXCEPTION PAGE KUSTOM.MD](distilled/laravel/NEXUS_FILAMENT ERROR BOUNDARY & EXCEPTION PAGE KUSTOM.MD) | 12.4 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_FILAMENT FEATURE FLAG — CASHIER PLAN UNLOCK FITUR.MD](distilled/laravel/NEXUS_FILAMENT FEATURE FLAG — CASHIER PLAN UNLOCK FITUR.MD) | 12.0 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_FILAMENT INLINE EDIT TABLE.MD](distilled/laravel/NEXUS_FILAMENT INLINE EDIT TABLE.MD) | 17.6 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_FILAMENT INSTALLATION.MD](distilled/laravel/NEXUS_FILAMENT INSTALLATION.MD) | 13.9 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_FILAMENT LOCALIZATION — BAHASA INDONESIA UI.MD](distilled/laravel/NEXUS_FILAMENT LOCALIZATION — BAHASA INDONESIA UI.MD) | 11.0 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_FILAMENT MAINTENANCE MODE.MD](distilled/laravel/NEXUS_FILAMENT MAINTENANCE MODE.MD) | 9.7 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_FILAMENT MULTI-PANEL (ADMIN — TENANT — API).MD](distilled/laravel/NEXUS_FILAMENT MULTI-PANEL (ADMIN — TENANT — API).MD) | 14.1 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_FILAMENT MULTI-TEMA PER USER.MD](distilled/laravel/NEXUS_FILAMENT MULTI-TEMA PER USER.MD) | 3.5 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_FILAMENT ONBOARDING TOUR — PANDUAN PERTAMA LOGIN.MD](distilled/laravel/NEXUS_FILAMENT ONBOARDING TOUR — PANDUAN PERTAMA LOGIN.MD) | 10.1 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_FILAMENT PDF EXPORT LAPORAN.MD](distilled/laravel/NEXUS_FILAMENT PDF EXPORT LAPORAN.MD) | 22.0 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_FILAMENT PLUGIN DEVELOPMENT DASAR.MD](distilled/laravel/NEXUS_FILAMENT PLUGIN DEVELOPMENT DASAR.MD) | 17.4 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_FILAMENT SHIELD — INSTALASI & KONFIGURASI.MD](distilled/laravel/NEXUS_FILAMENT SHIELD — INSTALASI & KONFIGURASI.MD) | 11.2 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_FILAMENT SHIELD — OTOMATISASI POLICY.MD](distilled/laravel/NEXUS_FILAMENT SHIELD — OTOMATISASI POLICY.MD) | 14.4 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_FILAMENT SHIELD — PERAN & IZIN.MD](distilled/laravel/NEXUS_FILAMENT SHIELD — PERAN & IZIN.MD) | 13.8 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_FILAMENT SPATIE MEDIA LIBRARY.MD](distilled/laravel/NEXUS_FILAMENT SPATIE MEDIA LIBRARY.MD) | 12.4 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_FILAMENT SSO & ENTERPRISE AUTH.MD](distilled/laravel/NEXUS_FILAMENT SSO & ENTERPRISE AUTH.MD) | 20.2 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_FILAMENT TABLE EXPORT LANJUT — CSV-EXCEL-PDF SESUAI FILTER AKTIF.MD](distilled/laravel/NEXUS_FILAMENT TABLE EXPORT LANJUT — CSV-EXCEL-PDF SESUAI FILTER AKTIF.MD) | 13.7 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_FILAMENT TELESCOPE PULSE UI INTEGRATION.MD](distilled/laravel/NEXUS_FILAMENT TELESCOPE PULSE UI INTEGRATION.MD) | 12.2 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_FILAMENT-V5-INSTALLATION-LARAVEL-13.MD](distilled/laravel/NEXUS_FILAMENT-V5-INSTALLATION-LARAVEL-13.MD) | 17.6 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_FILAMENT-V5-REVERB-SETUP.MD](distilled/laravel/NEXUS_FILAMENT-V5-REVERB-SETUP.MD) | 16.0 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_FILE HANTU KODE MATI DI REPO.MD](distilled/laravel/NEXUS_FILE HANTU KODE MATI DI REPO.MD) | 9.2 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_FILESYSTEM.MD](distilled/laravel/NEXUS_FILESYSTEM.MD) | 5.2 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_FOLIO-V12.MD](distilled/laravel/NEXUS_FOLIO-V12.MD) | 21.0 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_FOLIO-V13.MD](distilled/laravel/NEXUS_FOLIO-V13.MD) | 21.0 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_FORM MODEL BINDING.MD](distilled/laravel/NEXUS_FORM MODEL BINDING.MD) | 14.1 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_FORM REQUEST.MD](distilled/laravel/NEXUS_FORM REQUEST.MD) | 6.4 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_FORTIFY-V12.MD](distilled/laravel/NEXUS_FORTIFY-V12.MD) | 63.0 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_FORTIFY-V13.MD](distilled/laravel/NEXUS_FORTIFY-V13.MD) | 75.7 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_GOLDEN-HOUR.MD](distilled/laravel/NEXUS_GOLDEN-HOUR.MD) | 0.8 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_GUARD_ARCHITECTURE.md](distilled/laravel/NEXUS_GUARD_ARCHITECTURE.md) | 2.8 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_HORIZON-V13.MD](distilled/laravel/NEXUS_HORIZON-V13.MD) | 53.6 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_HUB_INDEX.md](distilled/laravel/NEXUS_HUB_INDEX.md) | 45.1 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_IMAGES-V13.MD](distilled/laravel/NEXUS_IMAGES-V13.MD) | 24.7 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_INSTALASI & STRUKTUR FOLDER LARAVEL.MD](distilled/laravel/NEXUS_INSTALASI & STRUKTUR FOLDER LARAVEL.MD) | 6.5 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_INSTALLATION-V12.MD](distilled/laravel/NEXUS_INSTALLATION-V12.MD) | 32.4 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_INSTALLATION-V13.MD](distilled/laravel/NEXUS_INSTALLATION-V13.MD) | 34.9 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_KONFIGURASI LIVEWIRE.MD](distilled/laravel/NEXUS_KONFIGURASI LIVEWIRE.MD) | 1.9 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_KUBERNETES-ARCHITECTURE.MD](distilled/laravel/NEXUS_KUBERNETES-ARCHITECTURE.MD) | 3.9 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_KUBERNETES-CLUSTER-AUTOSCALER.MD](distilled/laravel/NEXUS_KUBERNETES-CLUSTER-AUTOSCALER.MD) | 3.1 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_KUBERNETES-CRONJOB.MD](distilled/laravel/NEXUS_KUBERNETES-CRONJOB.MD) | 3.6 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_KUBERNETES-REPLICASET.MD](distilled/laravel/NEXUS_KUBERNETES-REPLICASET.MD) | 3.2 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_KUBERNETES-SELECTOR.MD](distilled/laravel/NEXUS_KUBERNETES-SELECTOR.MD) | 3.1 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_KUBERNETES-VERTICAL-POD-AUTOSCALER.MD](distilled/laravel/NEXUS_KUBERNETES-VERTICAL-POD-AUTOSCALER.MD) | 3.5 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_LARAVEL 12.MD](distilled/laravel/NEXUS_LARAVEL 12.MD) | 1.2 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_LARAVEL 13 RELEASE NOTES.MD](distilled/laravel/NEXUS_LARAVEL 13 RELEASE NOTES.MD) | 9.4 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_LARAVEL 13.MD](distilled/laravel/NEXUS_LARAVEL 13.MD) | 1.3 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_LARAVEL-LIVEWIRE-ROUTE-GENERATOR.MD](distilled/laravel/NEXUS_LARAVEL-LIVEWIRE-ROUTE-GENERATOR.MD) | 26.2 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_LARAVEL-MYSQL.MD](distilled/laravel/NEXUS_LARAVEL-MYSQL.MD) | 12.4 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_LARAVEL-OCTANE.MD](distilled/laravel/NEXUS_LARAVEL-OCTANE.MD) | 4.8 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_LARAVEL-ROUTE-ARCHITECT.MD](distilled/laravel/NEXUS_LARAVEL-ROUTE-ARCHITECT.MD) | 57.1 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_LARAVEL-ROUTING.MD](distilled/laravel/NEXUS_LARAVEL-ROUTING.MD) | 26.1 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_LARAVEL-SAIL.MD](distilled/laravel/NEXUS_LARAVEL-SAIL.MD) | 4.8 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_LARAVEL.MD](distilled/laravel/NEXUS_LARAVEL.MD) | 1.0 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_LARAVEL_DEPENDENCIES_GUIDE.MD](distilled/laravel/NEXUS_LARAVEL_DEPENDENCIES_GUIDE.MD) | 43.7 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_LIVE-WHY-TALL-STACK.MD](distilled/laravel/NEXUS_LIVE-WHY-TALL-STACK.MD) | 13.1 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_LIVEWIRE LIFECYCLE HOOKS.MD](distilled/laravel/NEXUS_LIVEWIRE LIFECYCLE HOOKS.MD) | 2.5 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_LIVEWIRE_ROUTING.MD](distilled/laravel/NEXUS_LIVEWIRE_ROUTING.MD) | 3.0 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_LOADING STATES.MD](distilled/laravel/NEXUS_LOADING STATES.MD) | 1.7 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_LOCALIZATION-V12.MD](distilled/laravel/NEXUS_LOCALIZATION-V12.MD) | 18.0 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_LOCALIZATION-V13.MD](distilled/laravel/NEXUS_LOCALIZATION-V13.MD) | 18.0 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_LOCALIZATION.MD](distilled/laravel/NEXUS_LOCALIZATION.MD) | 17.6 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_LOGGING-V12.MD](distilled/laravel/NEXUS_LOGGING-V12.MD) | 31.8 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_LOGGING-V13.MD](distilled/laravel/NEXUS_LOGGING-V13.MD) | 31.7 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_MAIL-V12.MD](distilled/laravel/NEXUS_MAIL-V12.MD) | 82.1 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_MAIL-V13.MD](distilled/laravel/NEXUS_MAIL-V13.MD) | 84.9 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_MAIL.MD](distilled/laravel/NEXUS_MAIL.MD) | 79.2 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_MVC.MD](distilled/laravel/NEXUS_MVC.MD) | 5.8 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_NAMESPACE.MD](distilled/laravel/NEXUS_NAMESPACE.MD) | 3.2 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_NEW TEXT DOCUMENT.MD](distilled/laravel/NEXUS_NEW TEXT DOCUMENT.MD) | 13.6 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_NEXUS-ROUTE-LARAVEL.MD](distilled/laravel/NEXUS_NEXUS-ROUTE-LARAVEL.MD) | 14.5 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_NOTIFICATION-BELL-BADGE.MD](distilled/laravel/NEXUS_NOTIFICATION-BELL-BADGE.MD) | 13.4 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_NOTIFICATION-BROADCAST-CHANNEL.MD](distilled/laravel/NEXUS_NOTIFICATION-BROADCAST-CHANNEL.MD) | 15.4 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_NOTIFICATION.MD](distilled/laravel/NEXUS_NOTIFICATION.MD) | 5.8 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_NOTIFICATIONS-V12.MD](distilled/laravel/NEXUS_NOTIFICATIONS-V12.MD) | 116.4 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_NOTIFICATIONS-V13.MD](distilled/laravel/NEXUS_NOTIFICATIONS-V13.MD) | 118.7 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_NOTIFICATIONS.MD](distilled/laravel/NEXUS_NOTIFICATIONS.MD) | 111.4 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_OCTANE-V12.MD](distilled/laravel/NEXUS_OCTANE-V12.MD) | 48.1 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_OCTANE-V13.MD](distilled/laravel/NEXUS_OCTANE-V13.MD) | 48.1 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_PACKAGES-V12.MD](distilled/laravel/NEXUS_PACKAGES-V12.MD) | 28.3 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_PACKAGES-V13.MD](distilled/laravel/NEXUS_PACKAGES-V13.MD) | 29.7 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_PAGINATION-V12.MD](distilled/laravel/NEXUS_PAGINATION-V12.MD) | 31.8 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_PAGINATION-V13.MD](distilled/laravel/NEXUS_PAGINATION-V13.MD) | 31.7 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_PASSWORDS-V12.MD](distilled/laravel/NEXUS_PASSWORDS-V12.MD) | 24.5 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_PASSWORDS-V13.MD](distilled/laravel/NEXUS_PASSWORDS-V13.MD) | 24.4 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_PENNANT-V12.MD](distilled/laravel/NEXUS_PENNANT-V12.MD) | 61.1 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_PENNANT-V13.MD](distilled/laravel/NEXUS_PENNANT-V13.MD) | 61.6 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_PLAN_20260504_DEEP_PROJECT_SCAN.MD](distilled/laravel/NEXUS_PLAN_20260504_DEEP_PROJECT_SCAN.MD) | 2.9 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_PRIVATE FILE STORAGE DAN CONTROLLED DOWNLOAD.MD](distilled/laravel/NEXUS_PRIVATE FILE STORAGE DAN CONTROLLED DOWNLOAD.MD) | 7.8 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_PROVIDERS-V12.MD](distilled/laravel/NEXUS_PROVIDERS-V12.MD) | 13.9 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_PROVIDERS-V13.MD](distilled/laravel/NEXUS_PROVIDERS-V13.MD) | 13.9 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_PULSE-V12.MD](distilled/laravel/NEXUS_PULSE-V12.MD) | 53.1 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_PULSE-V13.MD](distilled/laravel/NEXUS_PULSE-V13.MD) | 53.2 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_QUEUES-V12.MD](distilled/laravel/NEXUS_QUEUES-V12.MD) | 179.5 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_QUEUES-V13.MD](distilled/laravel/NEXUS_QUEUES-V13.MD) | 205.5 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_RECORD_SEO_MASTER_P2.MD](distilled/laravel/NEXUS_RECORD_SEO_MASTER_P2.MD) | 0.8 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_REDIS + LARAVEL RATE LIMITING & THROTTLE.MD](distilled/laravel/NEXUS_REDIS + LARAVEL RATE LIMITING & THROTTLE.MD) | 15.6 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_REDIS SET — KUMPULAN UNIK TANPA URUTAN.MD](distilled/laravel/NEXUS_REDIS SET — KUMPULAN UNIK TANPA URUTAN.MD) | 12.6 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_REDIS-SET.MD](distilled/laravel/NEXUS_REDIS-SET.MD) | 12.7 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_REDIS-V12.MD](distilled/laravel/NEXUS_REDIS-V12.MD) | 28.4 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_REDIS-V13.MD](distilled/laravel/NEXUS_REDIS-V13.MD) | 29.6 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_RELEASES-V13.MD](distilled/laravel/NEXUS_RELEASES-V13.MD) | 14.3 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_RESPONSE.MD](distilled/laravel/NEXUS_RESPONSE.MD) | 4.6 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_RESPONSES-V12.MD](distilled/laravel/NEXUS_RESPONSES-V12.MD) | 49.8 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_RESPONSES-V13.MD](distilled/laravel/NEXUS_RESPONSES-V13.MD) | 50.6 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_REVERB-CUSTOM-SERVER-EXTEND.MD](distilled/laravel/NEXUS_REVERB-CUSTOM-SERVER-EXTEND.MD) | 15.9 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_REVERB-PULSE-METRICS-INTEGRATION.MD](distilled/laravel/NEXUS_REVERB-PULSE-METRICS-INTEGRATION.MD) | 19.7 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_REVERB-V12.MD](distilled/laravel/NEXUS_REVERB-V12.MD) | 25.8 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_REVERB-V13.MD](distilled/laravel/NEXUS_REVERB-V13.MD) | 25.8 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_ROUTE MIDDLEWARE ROLE SPATIE UNTUK AREA ADMIN.MD](distilled/laravel/NEXUS_ROUTE MIDDLEWARE ROLE SPATIE UNTUK AREA ADMIN.MD) | 7.0 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_ROUTER PHP NATIVE.MD](distilled/laravel/NEXUS_ROUTER PHP NATIVE.MD) | 8.1 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_ROUTING-V12.MD](distilled/laravel/NEXUS_ROUTING-V12.MD) | 63.6 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_ROUTING-V13.MD](distilled/laravel/NEXUS_ROUTING-V13.MD) | 63.8 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_SAAS-CUSTOM-DOMAIN-WSS.MD](distilled/laravel/NEXUS_SAAS-CUSTOM-DOMAIN-WSS.MD) | 6.1 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_SAAS-FEATURE-FLAGS-REALTIME.MD](distilled/laravel/NEXUS_SAAS-FEATURE-FLAGS-REALTIME.MD) | 6.5 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_SAAS-REALTIME-METRICS-DASHBOARD.MD](distilled/laravel/NEXUS_SAAS-REALTIME-METRICS-DASHBOARD.MD) | 6.6 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_SAAS-REVERB-MULTI-TENANT-SCALING.MD](distilled/laravel/NEXUS_SAAS-REVERB-MULTI-TENANT-SCALING.MD) | 6.7 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_SAAS-TENANT-QUOTAS-RATE-LIMIT.MD](distilled/laravel/NEXUS_SAAS-TENANT-QUOTAS-RATE-LIMIT.MD) | 5.0 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_SANDBOX_DEBUG_LOG.MD](distilled/laravel/NEXUS_SANDBOX_DEBUG_LOG.MD) | 5.3 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_SERVICE CONTAINER.MD](distilled/laravel/NEXUS_SERVICE CONTAINER.MD) | 5.7 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_SERVICE PROVIDER.MD](distilled/laravel/NEXUS_SERVICE PROVIDER.MD) | 5.2 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_SESSION-V12.MD](distilled/laravel/NEXUS_SESSION-V12.MD) | 29.0 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_SESSION-V13.MD](distilled/laravel/NEXUS_SESSION-V13.MD) | 29.0 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_SESSION.MD](distilled/laravel/NEXUS_SESSION.MD) | 5.3 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_SKILL 10.MD](distilled/laravel/NEXUS_SKILL 10.MD) | 57.6 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_SKILL 9.MD](distilled/laravel/NEXUS_SKILL 9.MD) | 26.4 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_SOLID.MD](distilled/laravel/NEXUS_SOLID.MD) | 5.3 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_SPATIE_PERMISSION.md](distilled/laravel/NEXUS_SPATIE_PERMISSION.md) | 4.3 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_STRUCTURE-V12.MD](distilled/laravel/NEXUS_STRUCTURE-V12.MD) | 22.2 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_STRUCTURE-V13.MD](distilled/laravel/NEXUS_STRUCTURE-V13.MD) | 22.2 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_TALL_EVOLUTION_WISDOM.md](distilled/laravel/NEXUS_TALL_EVOLUTION_WISDOM.md) | 2.6 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_TELESCOPE-V12.MD](distilled/laravel/NEXUS_TELESCOPE-V12.MD) | 27.2 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_TELESCOPE-V13.MD](distilled/laravel/NEXUS_TELESCOPE-V13.MD) | 29.4 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_UPGRADE_NEXUS_ENGINE_BUILDER.MD](distilled/laravel/NEXUS_UPGRADE_NEXUS_ENGINE_BUILDER.MD) | 5.5 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_URLS-V12.MD](distilled/laravel/NEXUS_URLS-V12.MD) | 20.4 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_URLS-V13.MD](distilled/laravel/NEXUS_URLS-V13.MD) | 20.4 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_VALIDATION-V12.MD](distilled/laravel/NEXUS_VALIDATION-V12.MD) | 150.5 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_VALIDATION-V13.MD](distilled/laravel/NEXUS_VALIDATION-V13.MD) | 159.6 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_VAULT-HUB-SINGLE-USER.MD](distilled/laravel/NEXUS_VAULT-HUB-SINGLE-USER.MD) | 12.6 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_VERIFICATION-V12.MD](distilled/laravel/NEXUS_VERIFICATION-V12.MD) | 17.0 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_VERIFICATION-V13.MD](distilled/laravel/NEXUS_VERIFICATION-V13.MD) | 17.0 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_VIEWS-V12.MD](distilled/laravel/NEXUS_VIEWS-V12.MD) | 17.7 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_VIEWS-V13.MD](distilled/laravel/NEXUS_VIEWS-V13.MD) | 17.8 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_VITE-V12.MD](distilled/laravel/NEXUS_VITE-V12.MD) | 58.0 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS_VITE-V13.MD](distilled/laravel/NEXUS_VITE-V13.MD) | 65.1 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS__INDEX-V12.MD](distilled/laravel/NEXUS__INDEX-V12.MD) | 9.5 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS__INDEX-V13.MD](distilled/laravel/NEXUS__INDEX-V13.MD) | 9.7 | 18/10/2026 |
+| `distilled/laravel` | [NEXUS__SANDBOX_CATALOG.MD](distilled/laravel/NEXUS__SANDBOX_CATALOG.MD) | 54.2 | 18/10/2026 |
+| `distilled/other` | [NEXUS_397 - LIGHTWEIGHT DIRECTORY ACCESS PROTOCOL.MD](distilled/other/NEXUS_397 - LIGHTWEIGHT DIRECTORY ACCESS PROTOCOL.MD) | 4.7 | 18/10/2026 |
+| `distilled/other` | [NEXUS_497 - THE YAR PROTOCOL.MD](distilled/other/NEXUS_497 - THE YAR PROTOCOL.MD) | 6.7 | 18/10/2026 |
+| `distilled/other` | [NEXUS_AGENT-SKILLS-SPEC.MD](distilled/other/NEXUS_AGENT-SKILLS-SPEC.MD) | 0.3 | 18/10/2026 |
+| `distilled/other` | [NEXUS_ALUR AGENT.MD](distilled/other/NEXUS_ALUR AGENT.MD) | 0.3 | 18/10/2026 |
+| `distilled/other` | [NEXUS_ALUR AGI.MD](distilled/other/NEXUS_ALUR AGI.MD) | 0.3 | 18/10/2026 |
+| `distilled/other` | [NEXUS_ALUR CPP.MD](distilled/other/NEXUS_ALUR CPP.MD) | 0.4 | 18/10/2026 |
+| `distilled/other` | [NEXUS_ALUR NEXUS.MD](distilled/other/NEXUS_ALUR NEXUS.MD) | 0.6 | 18/10/2026 |
+| `distilled/other` | [NEXUS_ALUR PLANNING.MD](distilled/other/NEXUS_ALUR PLANNING.MD) | 0.3 | 18/10/2026 |
+| `distilled/other` | [NEXUS_ARCTIC-FROST.MD](distilled/other/NEXUS_ARCTIC-FROST.MD) | 0.8 | 18/10/2026 |
+| `distilled/other` | [NEXUS_AUDIT_AUDIT-1777366232791.MD](distilled/other/NEXUS_AUDIT_AUDIT-1777366232791.MD) | 0.2 | 18/10/2026 |
+| `distilled/other` | [NEXUS_AUDIT_AUDIT-1777366267285.MD](distilled/other/NEXUS_AUDIT_AUDIT-1777366267285.MD) | 0.2 | 18/10/2026 |
+| `distilled/other` | [NEXUS_AUDIT_AUDIT-1777366494099.MD](distilled/other/NEXUS_AUDIT_AUDIT-1777366494099.MD) | 0.2 | 18/10/2026 |
+| `distilled/other` | [NEXUS_AUDIT_AUDIT-1777366683344.MD](distilled/other/NEXUS_AUDIT_AUDIT-1777366683344.MD) | 0.2 | 18/10/2026 |
+| `distilled/other` | [NEXUS_AUDIT_SUMMARY_AUDIT-1777564868464.MD](distilled/other/NEXUS_AUDIT_SUMMARY_AUDIT-1777564868464.MD) | 0.3 | 18/10/2026 |
+| `distilled/other` | [NEXUS_AUDIT_SUMMARY_AUDIT-1777564970659.MD](distilled/other/NEXUS_AUDIT_SUMMARY_AUDIT-1777564970659.MD) | 0.3 | 18/10/2026 |
+| `distilled/other` | [NEXUS_AUTOMOUS.MD](distilled/other/NEXUS_AUTOMOUS.MD) | 0.3 | 18/10/2026 |
+| `distilled/other` | [NEXUS_BOTANICAL-GARDEN.MD](distilled/other/NEXUS_BOTANICAL-GARDEN.MD) | 0.7 | 18/10/2026 |
+| `distilled/other` | [NEXUS_COLLABORATION_CONTRACT.MD](distilled/other/NEXUS_COLLABORATION_CONTRACT.MD) | 3.4 | 18/10/2026 |
+| `distilled/other` | [NEXUS_CONTEXT-MENUS.MD](distilled/other/NEXUS_CONTEXT-MENUS.MD) | 2.2 | 18/10/2026 |
+| `distilled/other` | [NEXUS_CONTRACTS-V12.MD](distilled/other/NEXUS_CONTRACTS-V12.MD) | 31.1 | 18/10/2026 |
+| `distilled/other` | [NEXUS_CONTRACTS-V13.MD](distilled/other/NEXUS_CONTRACTS-V13.MD) | 31.1 | 18/10/2026 |
+| `distilled/other` | [NEXUS_CONTRACTS.MD](distilled/other/NEXUS_CONTRACTS.MD) | 25.9 | 18/10/2026 |
+| `distilled/other` | [NEXUS_CORE_PRINCIPLES.md](distilled/other/NEXUS_CORE_PRINCIPLES.md) | 2.7 | 18/10/2026 |
+| `distilled/other` | [NEXUS_CYBER-ANALYZING-ETHEREUM-SMART-CONTRACT-VULNERABILITIES.MD](distilled/other/NEXUS_CYBER-ANALYZING-ETHEREUM-SMART-CONTRACT-VULNERABILITIES.MD) | 3.9 | 18/10/2026 |
+| `distilled/other` | [NEXUS_DATABASE_STANDARDS.md](distilled/other/NEXUS_DATABASE_STANDARDS.md) | 2.0 | 18/10/2026 |
+| `distilled/other` | [NEXUS_DESIGN_STANDARDS.MD](distilled/other/NEXUS_DESIGN_STANDARDS.MD) | 1.8 | 18/10/2026 |
+| `distilled/other` | [NEXUS_DEV_COMMANDS.MD](distilled/other/NEXUS_DEV_COMMANDS.MD) | 2.9 | 18/10/2026 |
+| `distilled/other` | [NEXUS_DOCUMENTATION-ARCHITECT.MD](distilled/other/NEXUS_DOCUMENTATION-ARCHITECT.MD) | 0.5 | 18/10/2026 |
+| `distilled/other` | [NEXUS_FILAMENT BILLING & SUBSCRIPTION — LARAVEL CASHIER + STRIPE.MD](distilled/other/NEXUS_FILAMENT BILLING & SUBSCRIPTION — LARAVEL CASHIER + STRIPE.MD) | 4.1 | 18/10/2026 |
+| `distilled/other` | [NEXUS_FILAMENT MAP LOCATION PICKER — LEAFLET.MD](distilled/other/NEXUS_FILAMENT MAP LOCATION PICKER — LEAFLET.MD) | 9.4 | 18/10/2026 |
+| `distilled/other` | [NEXUS_FILAMENT QR CODE & BARCODE GENERATOR.MD](distilled/other/NEXUS_FILAMENT QR CODE & BARCODE GENERATOR.MD) | 9.2 | 18/10/2026 |
+| `distilled/other` | [NEXUS_FILAMENT WORKFLOW ENGINE — TASK BERURUT DENGAN KONDISI (DAG).MD](distilled/other/NEXUS_FILAMENT WORKFLOW ENGINE — TASK BERURUT DENGAN KONDISI (DAG).MD) | 3.5 | 18/10/2026 |
+| `distilled/other` | [NEXUS_GIT-WORKFLOW-AND-VERSIONING.MD](distilled/other/NEXUS_GIT-WORKFLOW-AND-VERSIONING.MD) | 18.0 | 18/10/2026 |
+| `distilled/other` | [NEXUS_HALAL_INCOME_IDEAS.MD](distilled/other/NEXUS_HALAL_INCOME_IDEAS.MD) | 5.5 | 18/10/2026 |
+| `distilled/other` | [NEXUS_HOST-NETWORK.MD](distilled/other/NEXUS_HOST-NETWORK.MD) | 2.5 | 18/10/2026 |
+| `distilled/other` | [NEXUS_IMPLEMENTATION_PLAN.MD](distilled/other/NEXUS_IMPLEMENTATION_PLAN.MD) | 7.4 | 18/10/2026 |
+| `distilled/other` | [NEXUS_INSTALLATION_WORKFLOW.MD](distilled/other/NEXUS_INSTALLATION_WORKFLOW.MD) | 3.7 | 18/10/2026 |
+| `distilled/other` | [NEXUS_INTEGRATION_ALGORITHM.MD](distilled/other/NEXUS_INTEGRATION_ALGORITHM.MD) | 4.0 | 18/10/2026 |
+| `distilled/other` | [NEXUS_INTERNAL_WORKFLOW.MD](distilled/other/NEXUS_INTERNAL_WORKFLOW.MD) | 3.2 | 18/10/2026 |
+| `distilled/other` | [NEXUS_LARAVEL APPROVAL WORKFLOW & STATE MACHINE.MD](distilled/other/NEXUS_LARAVEL APPROVAL WORKFLOW & STATE MACHINE.MD) | 8.2 | 18/10/2026 |
+| `distilled/other` | [NEXUS_LIVEWIRE_STANDARDS.MD](distilled/other/NEXUS_LIVEWIRE_STANDARDS.MD) | 7.5 | 18/10/2026 |
+| `distilled/other` | [NEXUS_MANAGE-RECURRING-INTERVALS.MD](distilled/other/NEXUS_MANAGE-RECURRING-INTERVALS.MD) | 4.3 | 18/10/2026 |
+| `distilled/other` | [NEXUS_MEDIA_PROTOCOL.MD](distilled/other/NEXUS_MEDIA_PROTOCOL.MD) | 2.4 | 18/10/2026 |
+| `distilled/other` | [NEXUS_MIDNIGHT-GALAXY.MD](distilled/other/NEXUS_MIDNIGHT-GALAXY.MD) | 0.7 | 18/10/2026 |
+| `distilled/other` | [NEXUS_NEURAL_MAP.md](distilled/other/NEXUS_NEURAL_MAP.md) | 5.5 | 18/10/2026 |
+| `distilled/other` | [NEXUS_OCEAN-DEPTHS.MD](distilled/other/NEXUS_OCEAN-DEPTHS.MD) | 0.8 | 18/10/2026 |
+| `distilled/other` | [NEXUS_ORCHESTRATOR_GOLDEN_PROTOCOL.MD](distilled/other/NEXUS_ORCHESTRATOR_GOLDEN_PROTOCOL.MD) | 1.7 | 18/10/2026 |
+| `distilled/other` | [NEXUS_PERSUASION-PRINCIPLES.MD](distilled/other/NEXUS_PERSUASION-PRINCIPLES.MD) | 7.6 | 18/10/2026 |
+| `distilled/other` | [NEXUS_PLAN_PLAN-1777366232799.MD](distilled/other/NEXUS_PLAN_PLAN-1777366232799.MD) | 0.3 | 18/10/2026 |
+| `distilled/other` | [NEXUS_PLAN_PLAN-1777366267295.MD](distilled/other/NEXUS_PLAN_PLAN-1777366267295.MD) | 0.3 | 18/10/2026 |
+| `distilled/other` | [NEXUS_PLAN_PLAN-1777366494118.MD](distilled/other/NEXUS_PLAN_PLAN-1777366494118.MD) | 0.3 | 18/10/2026 |
+| `distilled/other` | [NEXUS_PLAN_PLAN-1777366683367.MD](distilled/other/NEXUS_PLAN_PLAN-1777366683367.MD) | 0.3 | 18/10/2026 |
+| `distilled/other` | [NEXUS_PLAN_PLAN-1777564868486.MD](distilled/other/NEXUS_PLAN_PLAN-1777564868486.MD) | 1.0 | 18/10/2026 |
+| `distilled/other` | [NEXUS_PLAN_PLAN-1777564970668.MD](distilled/other/NEXUS_PLAN_PLAN-1777564970668.MD) | 1.0 | 18/10/2026 |
+| `distilled/other` | [NEXUS_PLAN_PLAN-1778912740316.MD](distilled/other/NEXUS_PLAN_PLAN-1778912740316.MD) | 0.5 | 18/10/2026 |
+| `distilled/other` | [NEXUS_PLAN_PLAN-1778912740619.MD](distilled/other/NEXUS_PLAN_PLAN-1778912740619.MD) | 0.5 | 18/10/2026 |
+| `distilled/other` | [NEXUS_PLAN_PLAN-1778912740718.MD](distilled/other/NEXUS_PLAN_PLAN-1778912740718.MD) | 0.5 | 18/10/2026 |
+| `distilled/other` | [NEXUS_POLYMORPHISM.MD](distilled/other/NEXUS_POLYMORPHISM.MD) | 2.7 | 18/10/2026 |
+| `distilled/other` | [NEXUS_PROJECT_MATURITY_STANDARDS.MD](distilled/other/NEXUS_PROJECT_MATURITY_STANDARDS.MD) | 1.9 | 18/10/2026 |
+| `distilled/other` | [NEXUS_REDIS DISTRIBUTED LOCK — REDLOCK ALGORITHM.MD](distilled/other/NEXUS_REDIS DISTRIBUTED LOCK — REDLOCK ALGORITHM.MD) | 9.5 | 18/10/2026 |
+| `distilled/other` | [NEXUS_REDIS RATE LIMIT ADVANCED.MD](distilled/other/NEXUS_REDIS RATE LIMIT ADVANCED.MD) | 13.1 | 18/10/2026 |
+| `distilled/other` | [NEXUS_RULES_OF_ENGAGEMENT.MD](distilled/other/NEXUS_RULES_OF_ENGAGEMENT.MD) | 0.2 | 18/10/2026 |
+| `distilled/other` | [NEXUS_SAAS-SUBSCRIPTION-BILLING-REALTIME.MD](distilled/other/NEXUS_SAAS-SUBSCRIPTION-BILLING-REALTIME.MD) | 7.2 | 18/10/2026 |
+| `distilled/other` | [NEXUS_SECURITY_STANDARDS.MD](distilled/other/NEXUS_SECURITY_STANDARDS.MD) | 1.6 | 18/10/2026 |
+| `distilled/other` | [NEXUS_SELF-HEALING OUTPUT PIPELINE GUARD IDEMPOTEN.MD](distilled/other/NEXUS_SELF-HEALING OUTPUT PIPELINE GUARD IDEMPOTEN.MD) | 4.7 | 18/10/2026 |
+| `distilled/other` | [NEXUS_SESSION_LOG.MD](distilled/other/NEXUS_SESSION_LOG.MD) | 0.5 | 18/10/2026 |
+| `distilled/other` | [NEXUS_SOFT-EDGE-CONTENT-FADE.MD](distilled/other/NEXUS_SOFT-EDGE-CONTENT-FADE.MD) | 3.4 | 18/10/2026 |
+| `distilled/other` | [NEXUS_SPEC-DRIVEN-DEVELOPMENT.MD](distilled/other/NEXUS_SPEC-DRIVEN-DEVELOPMENT.MD) | 16.5 | 18/10/2026 |
+| `distilled/other` | [NEXUS_STANDARD WORKFLOW PROJECT TES.MD](distilled/other/NEXUS_STANDARD WORKFLOW PROJECT TES.MD) | 14.2 | 18/10/2026 |
+| `distilled/other` | [NEXUS_STANDARDS.MD](distilled/other/NEXUS_STANDARDS.MD) | 4.6 | 18/10/2026 |
+| `distilled/other` | [NEXUS_SUNSET-BOULEVARD.MD](distilled/other/NEXUS_SUNSET-BOULEVARD.MD) | 0.8 | 18/10/2026 |
+| `distilled/other` | [NEXUS_SUPERPOWERS_WORKFLOW.md](distilled/other/NEXUS_SUPERPOWERS_WORKFLOW.md) | 1.9 | 18/10/2026 |
+| `distilled/other` | [NEXUS_TDD_IRON_LAWS.md](distilled/other/NEXUS_TDD_IRON_LAWS.md) | 1.3 | 18/10/2026 |
+| `distilled/other` | [NEXUS_TERMINAL_COMMANDS.MD](distilled/other/NEXUS_TERMINAL_COMMANDS.MD) | 1.9 | 18/10/2026 |
+| `distilled/other` | [NEXUS_TERMS-OF-SERVICE.MD](distilled/other/NEXUS_TERMS-OF-SERVICE.MD) | 0.5 | 18/10/2026 |
+| `distilled/other` | [NEXUS_TEST-PRESSURE-2.MD](distilled/other/NEXUS_TEST-PRESSURE-2.MD) | 2.7 | 18/10/2026 |
+| `distilled/other` | [NEXUS_TESTING-STANDARDS.MD](distilled/other/NEXUS_TESTING-STANDARDS.MD) | 4.4 | 18/10/2026 |
+| `distilled/other` | [NEXUS_TRIGGERS-MANAGE.MD](distilled/other/NEXUS_TRIGGERS-MANAGE.MD) | 10.4 | 18/10/2026 |
+| `distilled/other` | [NEXUS_UI-PRINCIPLES.MD](distilled/other/NEXUS_UI-PRINCIPLES.MD) | 2.8 | 18/10/2026 |
+| `distilled/other` | [NEXUS_VISUALLY-TEXTURE-CONTENT.MD](distilled/other/NEXUS_VISUALLY-TEXTURE-CONTENT.MD) | 4.4 | 18/10/2026 |
+| `distilled/other` | [NEXUS_WORKFLOW.MD](distilled/other/NEXUS_WORKFLOW.MD) | 2.9 | 18/10/2026 |
+| `distilled/other` | [NEXUS_WORKFLOWS.MD](distilled/other/NEXUS_WORKFLOWS.MD) | 1.6 | 18/10/2026 |
+| `distilled/other` | [NEXUS_ZERO_FLAWS_STANDARDS.MD](distilled/other/NEXUS_ZERO_FLAWS_STANDARDS.MD) | 4.0 | 18/10/2026 |
+| `distilled/other` | [NEXUS_三个 DATA-SCRIPTS-TEMPLATES 的区别.MD](distilled/other/NEXUS_三个 DATA-SCRIPTS-TEMPLATES 的区别.MD) | 2.2 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_001 - PHP MANUAL.MD](distilled/performance/NEXUS_001 - PHP MANUAL.MD) | 5.8 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_002 - GETTING STARTED.MD](distilled/performance/NEXUS_002 - GETTING STARTED.MD) | 1.5 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_003 - WHAT IS PHP AND WHAT CAN IT DO-.MD](distilled/performance/NEXUS_003 - WHAT IS PHP AND WHAT CAN IT DO-.MD) | 8.7 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_005 - INSTALLATION AND CONFIGURATION.MD](distilled/performance/NEXUS_005 - INSTALLATION AND CONFIGURATION.MD) | 1.8 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_006 - GENERAL INSTALLATION CONSIDERATIONS.MD](distilled/performance/NEXUS_006 - GENERAL INSTALLATION CONSIDERATIONS.MD) | 5.2 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_007 - INSTALLATION ON UNIX SYSTEMS.MD](distilled/performance/NEXUS_007 - INSTALLATION ON UNIX SYSTEMS.MD) | 52.7 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_008 - INSTALLATION ON MACOS.MD](distilled/performance/NEXUS_008 - INSTALLATION ON MACOS.MD) | 11.3 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_009 - INSTALLATION ON WINDOWS SYSTEMS.MD](distilled/performance/NEXUS_009 - INSTALLATION ON WINDOWS SYSTEMS.MD) | 20.9 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_010 - INSTALLATION ON CLOUD COMPUTING PLATFORMS.MD](distilled/performance/NEXUS_010 - INSTALLATION ON CLOUD COMPUTING PLATFORMS.MD) | 5.5 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_012 - INSTALLATION OF PECL EXTENSIONS.MD](distilled/performance/NEXUS_012 - INSTALLATION OF PECL EXTENSIONS.MD) | 19.8 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_014 - INSTALLATION OF PIE AND THIRD-PARTY EXTENSIONS.MD](distilled/performance/NEXUS_014 - INSTALLATION OF PIE AND THIRD-PARTY EXTENSIONS.MD) | 3.0 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_015 - RUNTIME CONFIGURATION.MD](distilled/performance/NEXUS_015 - RUNTIME CONFIGURATION.MD) | 19.2 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_016 - LANGUAGE REFERENCE.MD](distilled/performance/NEXUS_016 - LANGUAGE REFERENCE.MD) | 1.4 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_017 - BASIC SYNTAX.MD](distilled/performance/NEXUS_017 - BASIC SYNTAX.MD) | 8.6 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_018 - TYPES.MD](distilled/performance/NEXUS_018 - TYPES.MD) | 125.9 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_020 - CONSTANTS.MD](distilled/performance/NEXUS_020 - CONSTANTS.MD) | 11.4 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_021 - EXPRESSIONS.MD](distilled/performance/NEXUS_021 - EXPRESSIONS.MD) | 9.7 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_022 - OPERATORS.MD](distilled/performance/NEXUS_022 - OPERATORS.MD) | 63.3 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_023 - CONTROL STRUCTURES.MD](distilled/performance/NEXUS_023 - CONTROL STRUCTURES.MD) | 77.2 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_024 - FUNCTIONS.MD](distilled/performance/NEXUS_024 - FUNCTIONS.MD) | 44.7 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_025 - CLASSES AND OBJECTS.MD](distilled/performance/NEXUS_025 - CLASSES AND OBJECTS.MD) | 217.1 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_026 - NAMESPACES.MD](distilled/performance/NEXUS_026 - NAMESPACES.MD) | 50.6 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_028 - ERROR HANDLING.MD](distilled/performance/NEXUS_028 - ERROR HANDLING.MD) | 12.2 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_029 - FIBERS.MD](distilled/performance/NEXUS_029 - FIBERS.MD) | 3.5 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_030 - GENERATORS.MD](distilled/performance/NEXUS_030 - GENERATORS.MD) | 14.9 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_032 - REFERENCES EXPLAINED.MD](distilled/performance/NEXUS_032 - REFERENCES EXPLAINED.MD) | 287.3 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_033 - SECURITY.MD](distilled/performance/NEXUS_033 - SECURITY.MD) | 1.5 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_034 - INTRODUCTION.MD](distilled/performance/NEXUS_034 - INTRODUCTION.MD) | 3.5 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_035 - GENERAL CONSIDERATIONS.MD](distilled/performance/NEXUS_035 - GENERAL CONSIDERATIONS.MD) | 4.5 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_038 - SESSION SECURITY.MD](distilled/performance/NEXUS_038 - SESSION SECURITY.MD) | 2.2 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_039 - FILESYSTEM SECURITY.MD](distilled/performance/NEXUS_039 - FILESYSTEM SECURITY.MD) | 9.1 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_042 - USER SUBMITTED DATA.MD](distilled/performance/NEXUS_042 - USER SUBMITTED DATA.MD) | 4.7 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_043 - HIDING PHP.MD](distilled/performance/NEXUS_043 - HIDING PHP.MD) | 3.5 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_045 - FEATURES.MD](distilled/performance/NEXUS_045 - FEATURES.MD) | 1.2 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_046 - HTTP AUTHENTICATION WITH PHP.MD](distilled/performance/NEXUS_046 - HTTP AUTHENTICATION WITH PHP.MD) | 6.7 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_047 - COOKIES.MD](distilled/performance/NEXUS_047 - COOKIES.MD) | 2.5 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_048 - SESSIONS.MD](distilled/performance/NEXUS_048 - SESSIONS.MD) | 1.7 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_051 - CONNECTION HANDLING.MD](distilled/performance/NEXUS_051 - CONNECTION HANDLING.MD) | 5.0 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_054 - GARBAGE COLLECTION.MD](distilled/performance/NEXUS_054 - GARBAGE COLLECTION.MD) | 24.3 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_056 - APC USER CACHE.MD](distilled/performance/NEXUS_056 - APC USER CACHE.MD) | 2.5 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_057 - INSTALLING-CONFIGURING.MD](distilled/performance/NEXUS_057 - INSTALLING-CONFIGURING.MD) | 46.6 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_058 - COMPONERE.MD](distilled/performance/NEXUS_058 - COMPONERE.MD) | 3.3 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_059 - INSTALLING-CONFIGURING.MD](distilled/performance/NEXUS_059 - INSTALLING-CONFIGURING.MD) | 32.6 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_060 - ERROR HANDLING AND LOGGING.MD](distilled/performance/NEXUS_060 - ERROR HANDLING AND LOGGING.MD) | 2.3 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_061 - INSTALLING-CONFIGURING.MD](distilled/performance/NEXUS_061 - INSTALLING-CONFIGURING.MD) | 67.6 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_063 - INSTALLING-CONFIGURING.MD](distilled/performance/NEXUS_063 - INSTALLING-CONFIGURING.MD) | 3.5 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_064 - EXAMPLES.MD](distilled/performance/NEXUS_064 - EXAMPLES.MD) | 46.8 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_065 - OPCACHE.MD](distilled/performance/NEXUS_065 - OPCACHE.MD) | 1.9 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_066 - INSTALLING-CONFIGURING.MD](distilled/performance/NEXUS_066 - INSTALLING-CONFIGURING.MD) | 33.8 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_067 - PRELOADING.MD](distilled/performance/NEXUS_067 - PRELOADING.MD) | 19.9 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_068 - OPERATOR OVERLOADING FOR OBJECTS.MD](distilled/performance/NEXUS_068 - OPERATOR OVERLOADING FOR OBJECTS.MD) | 2.3 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_069 - INSTALLING-CONFIGURING.MD](distilled/performance/NEXUS_069 - INSTALLING-CONFIGURING.MD) | 2.7 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_070 - OPERATOR OVERLOADING MAGIC METHODS.MD](distilled/performance/NEXUS_070 - OPERATOR OVERLOADING MAGIC METHODS.MD) | 9.7 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_071 - OUTPUT BUFFERING CONTROL.MD](distilled/performance/NEXUS_071 - OUTPUT BUFFERING CONTROL.MD) | 1.8 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_072 - INSTALLING-CONFIGURING.MD](distilled/performance/NEXUS_072 - INSTALLING-CONFIGURING.MD) | 8.3 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_073 - OUTPUT BUFFERING.MD](distilled/performance/NEXUS_073 - OUTPUT BUFFERING.MD) | 4.6 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_074 - FLUSHING SYSTEM BUFFERS.MD](distilled/performance/NEXUS_074 - FLUSHING SYSTEM BUFFERS.MD) | 4.7 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_075 - USER-LEVEL OUTPUT BUFFERS.MD](distilled/performance/NEXUS_075 - USER-LEVEL OUTPUT BUFFERS.MD) | 59.1 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_076 - PHP OPTIONS AND INFORMATION.MD](distilled/performance/NEXUS_076 - PHP OPTIONS AND INFORMATION.MD) | 1.7 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_078 - INTERACTIVE PHP DEBUGGER.MD](distilled/performance/NEXUS_078 - INTERACTIVE PHP DEBUGGER.MD) | 3.5 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_079 - INSTALLING-CONFIGURING.MD](distilled/performance/NEXUS_079 - INSTALLING-CONFIGURING.MD) | 11.7 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_080 - RUNKIT7.MD](distilled/performance/NEXUS_080 - RUNKIT7.MD) | 1.5 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_081 - INSTALLING-CONFIGURING.MD](distilled/performance/NEXUS_081 - INSTALLING-CONFIGURING.MD) | 39.7 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_082 - USER OPERATIONS FOR ZEND.MD](distilled/performance/NEXUS_082 - USER OPERATIONS FOR ZEND.MD) | 2.5 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_083 - INSTALLING-CONFIGURING.MD](distilled/performance/NEXUS_083 - INSTALLING-CONFIGURING.MD) | 63.7 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_084 - WINDOWS CACHE FOR PHP.MD](distilled/performance/NEXUS_084 - WINDOWS CACHE FOR PHP.MD) | 6.4 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_085 - INSTALLING-CONFIGURING.MD](distilled/performance/NEXUS_085 - INSTALLING-CONFIGURING.MD) | 101.7 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_086 - HIERARCHICAL PROFILER.MD](distilled/performance/NEXUS_086 - HIERARCHICAL PROFILER.MD) | 3.0 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_087 - INSTALLING-CONFIGURING.MD](distilled/performance/NEXUS_087 - INSTALLING-CONFIGURING.MD) | 3.9 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_088 - EXAMPLES.MD](distilled/performance/NEXUS_088 - EXAMPLES.MD) | 8.3 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_089 - YAC.MD](distilled/performance/NEXUS_089 - YAC.MD) | 3.9 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_090 - INSTALLING-CONFIGURING.MD](distilled/performance/NEXUS_090 - INSTALLING-CONFIGURING.MD) | 7.5 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_091 - MEMORY MANAGEMENT.MD](distilled/performance/NEXUS_091 - MEMORY MANAGEMENT.MD) | 40.8 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_092 - OPENAL AUDIO BINDINGS.MD](distilled/performance/NEXUS_092 - OPENAL AUDIO BINDINGS.MD) | 1.5 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_093 - INSTALLING-CONFIGURING.MD](distilled/performance/NEXUS_093 - INSTALLING-CONFIGURING.MD) | 26.1 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_094 - RADIUS.MD](distilled/performance/NEXUS_094 - RADIUS.MD) | 2.4 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_097 - GNU READLINE.MD](distilled/performance/NEXUS_097 - GNU READLINE.MD) | 2.2 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_098 - INSTALLING-CONFIGURING.MD](distilled/performance/NEXUS_098 - INSTALLING-CONFIGURING.MD) | 19.6 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_099 - BZIP2.MD](distilled/performance/NEXUS_099 - BZIP2.MD) | 1.4 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_100 - INSTALLING-CONFIGURING.MD](distilled/performance/NEXUS_100 - INSTALLING-CONFIGURING.MD) | 2.0 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_101 - EXAMPLES.MD](distilled/performance/NEXUS_101 - EXAMPLES.MD) | 13.4 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_102 - LZF.MD](distilled/performance/NEXUS_102 - LZF.MD) | 1.5 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_103 - INSTALLING-CONFIGURING.MD](distilled/performance/NEXUS_103 - INSTALLING-CONFIGURING.MD) | 4.4 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_104 - PHAR.MD](distilled/performance/NEXUS_104 - PHAR.MD) | 7.2 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_105 - INSTALLING-CONFIGURING.MD](distilled/performance/NEXUS_105 - INSTALLING-CONFIGURING.MD) | 7.2 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_106 - USING PHAR ARCHIVES.MD](distilled/performance/NEXUS_106 - USING PHAR ARCHIVES.MD) | 14.3 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_107 - CREATING PHAR ARCHIVES.MD](distilled/performance/NEXUS_107 - CREATING PHAR ARCHIVES.MD) | 2.2 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_108 - WHAT MAKES A PHAR A PHAR AND NOT A TAR OR A ZIP-.MD](distilled/performance/NEXUS_108 - WHAT MAKES A PHAR A PHAR AND NOT A TAR OR A ZIP-.MD) | 253.0 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_109 - RAR ARCHIVING.MD](distilled/performance/NEXUS_109 - RAR ARCHIVING.MD) | 1.7 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_110 - INSTALLING-CONFIGURING.MD](distilled/performance/NEXUS_110 - INSTALLING-CONFIGURING.MD) | 3.3 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_111 - EXAMPLES.MD](distilled/performance/NEXUS_111 - EXAMPLES.MD) | 69.9 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_112 - ZIP.MD](distilled/performance/NEXUS_112 - ZIP.MD) | 1.4 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_113 - INSTALLING-CONFIGURING.MD](distilled/performance/NEXUS_113 - INSTALLING-CONFIGURING.MD) | 15.7 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_114 - EXAMPLES.MD](distilled/performance/NEXUS_114 - EXAMPLES.MD) | 113.4 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_115 - ZLIB COMPRESSION.MD](distilled/performance/NEXUS_115 - ZLIB COMPRESSION.MD) | 1.7 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_116 - INSTALLING-CONFIGURING.MD](distilled/performance/NEXUS_116 - INSTALLING-CONFIGURING.MD) | 6.4 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_117 - EXAMPLES.MD](distilled/performance/NEXUS_117 - EXAMPLES.MD) | 46.6 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_118 - HASH MESSAGE DIGEST FRAMEWORK.MD](distilled/performance/NEXUS_118 - HASH MESSAGE DIGEST FRAMEWORK.MD) | 3.9 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_120 - MCRYPT.MD](distilled/performance/NEXUS_120 - MCRYPT.MD) | 1.9 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_122 - MHASH.MD](distilled/performance/NEXUS_122 - MHASH.MD) | 2.6 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_124 - OPENSSL.MD](distilled/performance/NEXUS_124 - OPENSSL.MD) | 1.7 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_126 - PASSWORD HASHING.MD](distilled/performance/NEXUS_126 - PASSWORD HASHING.MD) | 1.7 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_127 - INSTALLING-CONFIGURING.MD](distilled/performance/NEXUS_127 - INSTALLING-CONFIGURING.MD) | 22.1 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_128 - RNP.MD](distilled/performance/NEXUS_128 - RNP.MD) | 2.0 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_129 - INSTALLING-CONFIGURING.MD](distilled/performance/NEXUS_129 - INSTALLING-CONFIGURING.MD) | 5.7 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_130 - EXAMPLES.MD](distilled/performance/NEXUS_130 - EXAMPLES.MD) | 43.0 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_131 - SODIUM.MD](distilled/performance/NEXUS_131 - SODIUM.MD) | 1.9 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_133 - XPASS.MD](distilled/performance/NEXUS_133 - XPASS.MD) | 1.5 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_134 - INSTALLING-CONFIGURING.MD](distilled/performance/NEXUS_134 - INSTALLING-CONFIGURING.MD) | 16.3 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_135 - DATABASE (DBM-STYLE) ABSTRACTION LAYER.MD](distilled/performance/NEXUS_135 - DATABASE (DBM-STYLE) ABSTRACTION LAYER.MD) | 2.1 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_136 - INSTALLING-CONFIGURING.MD](distilled/performance/NEXUS_136 - INSTALLING-CONFIGURING.MD) | 10.2 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_137 - EXAMPLES.MD](distilled/performance/NEXUS_137 - EXAMPLES.MD) | 27.0 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_146 - LARGE OBJECTS (LOBS).MD](distilled/performance/NEXUS_146 - LARGE OBJECTS (LOBS).MD) | 337.0 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_147 - CUBRID.MD](distilled/performance/NEXUS_147 - CUBRID.MD) | 1.9 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_151 - INSTALLING-CONFIGURING.MD](distilled/performance/NEXUS_151 - INSTALLING-CONFIGURING.MD) | 27.6 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_154 - IBM DB2, CLOUDSCAPE AND APACHE DERBY.MD](distilled/performance/NEXUS_154 - IBM DB2, CLOUDSCAPE AND APACHE DERBY.MD) | 2.1 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_157 - INSTALLING-CONFIGURING.MD](distilled/performance/NEXUS_157 - INSTALLING-CONFIGURING.MD) | 16.1 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_164 - CHOOSING A LIBRARY.MD](distilled/performance/NEXUS_164 - CHOOSING A LIBRARY.MD) | 4.2 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_169 - INSTALLING-CONFIGURING.MD](distilled/performance/NEXUS_169 - INSTALLING-CONFIGURING.MD) | 11.4 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_178 - OVERVIEW.MD](distilled/performance/NEXUS_178 - OVERVIEW.MD) | 6.8 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_186 - MYSQL NATIVE DRIVER PLUGIN API.MD](distilled/performance/NEXUS_186 - MYSQL NATIVE DRIVER PLUGIN API.MD) | 45.2 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_194 - SUPPORTED DATATYPES.MD](distilled/performance/NEXUS_194 - SUPPORTED DATATYPES.MD) | 256.1 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_202 - CALENDAR.MD](distilled/performance/NEXUS_202 - CALENDAR.MD) | 2.1 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_2026-01-17-VISUAL-BRAINSTORMING.MD](distilled/performance/NEXUS_2026-01-17-VISUAL-BRAINSTORMING.MD) | 24.0 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_2026-05-13-MULTIAGENT-STABILITY-GUIDE.MD](distilled/performance/NEXUS_2026-05-13-MULTIAGENT-STABILITY-GUIDE.MD) | 31.1 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_2026-05-16-ARCHITECTURE-AUDIT-V330.MD](distilled/performance/NEXUS_2026-05-16-ARCHITECTURE-AUDIT-V330.MD) | 41.3 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_2026-05-19-PERFORMANCE-ROADMAP.MD](distilled/performance/NEXUS_2026-05-19-PERFORMANCE-ROADMAP.MD) | 18.5 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_2026-05-NEXUS-AI-CODE-REVIEW-V2.MD](distilled/performance/NEXUS_2026-05-NEXUS-AI-CODE-REVIEW-V2.MD) | 32.2 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_2026-05-NEXUS-AI-CODE-REVIEW.MD](distilled/performance/NEXUS_2026-05-NEXUS-AI-CODE-REVIEW.MD) | 32.1 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_2026-10-11-HUB-VAULT-SSOT-TRANSITION.MD](distilled/performance/NEXUS_2026-10-11-HUB-VAULT-SSOT-TRANSITION.MD) | 6.5 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_203 - INSTALLING-CONFIGURING.MD](distilled/performance/NEXUS_203 - INSTALLING-CONFIGURING.MD) | 32.4 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_204 - DATE AND TIME.MD](distilled/performance/NEXUS_204 - DATE AND TIME.MD) | 2.3 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_208 - HIGH RESOLUTION TIMING.MD](distilled/performance/NEXUS_208 - HIGH RESOLUTION TIMING.MD) | 1.8 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_209 - INSTALLING-CONFIGURING.MD](distilled/performance/NEXUS_209 - INSTALLING-CONFIGURING.MD) | 2.3 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_210 - EXAMPLES.MD](distilled/performance/NEXUS_210 - EXAMPLES.MD) | 13.1 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_211 - DIRECT IO.MD](distilled/performance/NEXUS_211 - DIRECT IO.MD) | 1.7 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_212 - INSTALLING-CONFIGURING.MD](distilled/performance/NEXUS_212 - INSTALLING-CONFIGURING.MD) | 17.2 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_213 - DIRECTORIES.MD](distilled/performance/NEXUS_213 - DIRECTORIES.MD) | 25.7 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_214 - FILE INFORMATION.MD](distilled/performance/NEXUS_214 - FILE INFORMATION.MD) | 1.6 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_215 - INSTALLING-CONFIGURING.MD](distilled/performance/NEXUS_215 - INSTALLING-CONFIGURING.MD) | 17.8 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_216 - FILESYSTEM.MD](distilled/performance/NEXUS_216 - FILESYSTEM.MD) | 1.9 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_218 - INOTIFY.MD](distilled/performance/NEXUS_218 - INOTIFY.MD) | 1.7 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_219 - INSTALLING-CONFIGURING.MD](distilled/performance/NEXUS_219 - INSTALLING-CONFIGURING.MD) | 13.2 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_220 - XATTR.MD](distilled/performance/NEXUS_220 - XATTR.MD) | 1.4 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_221 - INSTALLING-CONFIGURING.MD](distilled/performance/NEXUS_221 - INSTALLING-CONFIGURING.MD) | 14.0 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_222 - XDIFF.MD](distilled/performance/NEXUS_222 - XDIFF.MD) | 2.4 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_223 - INSTALLING-CONFIGURING.MD](distilled/performance/NEXUS_223 - INSTALLING-CONFIGURING.MD) | 34.7 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_224 - ENCHANT SPELLING LIBRARY.MD](distilled/performance/NEXUS_224 - ENCHANT SPELLING LIBRARY.MD) | 2.1 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_225 - INSTALLING-CONFIGURING.MD](distilled/performance/NEXUS_225 - INSTALLING-CONFIGURING.MD) | 40.4 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_226 - DETERMINE GENDER OF FIRSTNAMES.MD](distilled/performance/NEXUS_226 - DETERMINE GENDER OF FIRSTNAMES.MD) | 2.0 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_227 - INSTALLING-CONFIGURING.MD](distilled/performance/NEXUS_227 - INSTALLING-CONFIGURING.MD) | 2.3 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_228 - EXAMPLES.MD](distilled/performance/NEXUS_228 - EXAMPLES.MD) | 12.6 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_229 - GETTEXT.MD](distilled/performance/NEXUS_229 - GETTEXT.MD) | 1.7 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_230 - INSTALLING-CONFIGURING.MD](distilled/performance/NEXUS_230 - INSTALLING-CONFIGURING.MD) | 14.2 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_231 - ICONV.MD](distilled/performance/NEXUS_231 - ICONV.MD) | 2.0 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_233 - INTERNATIONALIZATION FUNCTIONS.MD](distilled/performance/NEXUS_233 - INTERNATIONALIZATION FUNCTIONS.MD) | 4.9 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_234 - INSTALLING-CONFIGURING.MD](distilled/performance/NEXUS_234 - INSTALLING-CONFIGURING.MD) | 20.4 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_236 - MULTIBYTE STRING.MD](distilled/performance/NEXUS_236 - MULTIBYTE STRING.MD) | 3.0 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_237 - INSTALLING-CONFIGURING.MD](distilled/performance/NEXUS_237 - INSTALLING-CONFIGURING.MD) | 12.7 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_238 - SUMMARIES OF SUPPORTED ENCODINGS.MD](distilled/performance/NEXUS_238 - SUMMARIES OF SUPPORTED ENCODINGS.MD) | 8.2 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_239 - BASICS OF JAPANESE MULTI-BYTE ENCODINGS.MD](distilled/performance/NEXUS_239 - BASICS OF JAPANESE MULTI-BYTE ENCODINGS.MD) | 3.1 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_241 - SUPPORTED CHARACTER ENCODINGS.MD](distilled/performance/NEXUS_241 - SUPPORTED CHARACTER ENCODINGS.MD) | 3.7 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_242 - FUNCTION OVERLOADING FEATURE.MD](distilled/performance/NEXUS_242 - FUNCTION OVERLOADING FEATURE.MD) | 4.0 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_244 - PSPELL.MD](distilled/performance/NEXUS_244 - PSPELL.MD) | 1.4 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_245 - INSTALLING-CONFIGURING.MD](distilled/performance/NEXUS_245 - INSTALLING-CONFIGURING.MD) | 36.4 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_246 - GNU RECODE.MD](distilled/performance/NEXUS_246 - GNU RECODE.MD) | 2.1 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_248 - EXCHANGEABLE IMAGE INFORMATION.MD](distilled/performance/NEXUS_248 - EXCHANGEABLE IMAGE INFORMATION.MD) | 2.1 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_249 - INSTALLING-CONFIGURING.MD](distilled/performance/NEXUS_249 - INSTALLING-CONFIGURING.MD) | 23.0 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_250 - IMAGE PROCESSING AND GD.MD](distilled/performance/NEXUS_250 - IMAGE PROCESSING AND GD.MD) | 4.5 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_251 - INSTALLING-CONFIGURING.MD](distilled/performance/NEXUS_251 - INSTALLING-CONFIGURING.MD) | 21.8 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_252 - EXAMPLES.MD](distilled/performance/NEXUS_252 - EXAMPLES.MD) | 312.8 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_253 - GMAGICK.MD](distilled/performance/NEXUS_253 - GMAGICK.MD) | 2.6 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_254 - INSTALLING-CONFIGURING.MD](distilled/performance/NEXUS_254 - INSTALLING-CONFIGURING.MD) | 18.8 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_255 - EXAMPLES.MD](distilled/performance/NEXUS_255 - EXAMPLES.MD) | 183.0 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_256 - IMAGE PROCESSING (IMAGEMAGICK).MD](distilled/performance/NEXUS_256 - IMAGE PROCESSING (IMAGEMAGICK).MD) | 2.6 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_257 - INSTALLING-CONFIGURING.MD](distilled/performance/NEXUS_257 - INSTALLING-CONFIGURING.MD) | 42.2 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_258 - EXAMPLES.MD](distilled/performance/NEXUS_258 - EXAMPLES.MD) | 799.7 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_259 - IMAP, POP3 AND NNTP.MD](distilled/performance/NEXUS_259 - IMAP, POP3 AND NNTP.MD) | 1.7 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_261 - MAIL.MD](distilled/performance/NEXUS_261 - MAIL.MD) | 1.6 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_263 - MAILPARSE.MD](distilled/performance/NEXUS_263 - MAILPARSE.MD) | 1.8 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_264 - INSTALLING-CONFIGURING.MD](distilled/performance/NEXUS_264 - INSTALLING-CONFIGURING.MD) | 20.8 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_265 - BCMATH ARBITRARY PRECISION MATHEMATICS.MD](distilled/performance/NEXUS_265 - BCMATH ARBITRARY PRECISION MATHEMATICS.MD) | 2.8 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_266 - INSTALLING-CONFIGURING.MD](distilled/performance/NEXUS_266 - INSTALLING-CONFIGURING.MD) | 91.8 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_267 - GNU MULTIPLE PRECISION.MD](distilled/performance/NEXUS_267 - GNU MULTIPLE PRECISION.MD) | 2.3 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_268 - INSTALLING-CONFIGURING.MD](distilled/performance/NEXUS_268 - INSTALLING-CONFIGURING.MD) | 2.5 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_269 - EXAMPLES.MD](distilled/performance/NEXUS_269 - EXAMPLES.MD) | 77.2 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_270 - MATHEMATICAL FUNCTIONS.MD](distilled/performance/NEXUS_270 - MATHEMATICAL FUNCTIONS.MD) | 66.7 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_271 - STATISTICS.MD](distilled/performance/NEXUS_271 - STATISTICS.MD) | 1.7 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_272 - INSTALLING-CONFIGURING.MD](distilled/performance/NEXUS_272 - INSTALLING-CONFIGURING.MD) | 72.8 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_273 - TECHNICAL ANALYSIS FOR TRADERS.MD](distilled/performance/NEXUS_273 - TECHNICAL ANALYSIS FOR TRADERS.MD) | 2.5 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_274 - INSTALLING-CONFIGURING.MD](distilled/performance/NEXUS_274 - INSTALLING-CONFIGURING.MD) | 110.8 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_275 - FORMS DATA FORMAT.MD](distilled/performance/NEXUS_275 - FORMS DATA FORMAT.MD) | 3.8 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_276 - INSTALLING-CONFIGURING.MD](distilled/performance/NEXUS_276 - INSTALLING-CONFIGURING.MD) | 5.1 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_277 - EXAMPLES.MD](distilled/performance/NEXUS_277 - EXAMPLES.MD) | 37.6 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_278 - GNU PRIVACY GUARD.MD](distilled/performance/NEXUS_278 - GNU PRIVACY GUARD.MD) | 1.5 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_279 - INSTALLING-CONFIGURING.MD](distilled/performance/NEXUS_279 - INSTALLING-CONFIGURING.MD) | 3.2 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_280 - EXAMPLES.MD](distilled/performance/NEXUS_280 - EXAMPLES.MD) | 34.7 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_281 - WKHTMLTOX.MD](distilled/performance/NEXUS_281 - WKHTMLTOX.MD) | 1.5 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_282 - INSTALLING-CONFIGURING.MD](distilled/performance/NEXUS_282 - INSTALLING-CONFIGURING.MD) | 23.4 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_283 - POSTSCRIPT DOCUMENT CREATION.MD](distilled/performance/NEXUS_283 - POSTSCRIPT DOCUMENT CREATION.MD) | 2.0 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_284 - INSTALLING-CONFIGURING.MD](distilled/performance/NEXUS_284 - INSTALLING-CONFIGURING.MD) | 110.1 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_285 - RPMINFO.MD](distilled/performance/NEXUS_285 - RPMINFO.MD) | 1.9 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_287 - XLSWRITER.MD](distilled/performance/NEXUS_287 - XLSWRITER.MD) | 1.3 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_288 - INSTALLING-CONFIGURING.MD](distilled/performance/NEXUS_288 - INSTALLING-CONFIGURING.MD) | 27.8 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_289 - EIO.MD](distilled/performance/NEXUS_289 - EIO.MD) | 5.9 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_290 - INSTALLING-CONFIGURING.MD](distilled/performance/NEXUS_290 - INSTALLING-CONFIGURING.MD) | 6.6 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_291 - EXAMPLES.MD](distilled/performance/NEXUS_291 - EXAMPLES.MD) | 121.0 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_292 - EV.MD](distilled/performance/NEXUS_292 - EV.MD) | 2.2 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_293 - INSTALLING-CONFIGURING.MD](distilled/performance/NEXUS_293 - INSTALLING-CONFIGURING.MD) | 2.4 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_294 - EXAMPLES.MD](distilled/performance/NEXUS_294 - EXAMPLES.MD) | 12.3 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_296 - WATCHER CALLBACKS.MD](distilled/performance/NEXUS_296 - WATCHER CALLBACKS.MD) | 2.7 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_297 - PERIODIC WATCHER OPERATION MODES.MD](distilled/performance/NEXUS_297 - PERIODIC WATCHER OPERATION MODES.MD) | 148.6 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_298 - EXPECT.MD](distilled/performance/NEXUS_298 - EXPECT.MD) | 1.5 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_299 - INSTALLING-CONFIGURING.MD](distilled/performance/NEXUS_299 - INSTALLING-CONFIGURING.MD) | 5.5 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_300 - EXAMPLES.MD](distilled/performance/NEXUS_300 - EXAMPLES.MD) | 9.6 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_301 - PROCESS CONTROL.MD](distilled/performance/NEXUS_301 - PROCESS CONTROL.MD) | 2.8 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_302 - INSTALLING-CONFIGURING.MD](distilled/performance/NEXUS_302 - INSTALLING-CONFIGURING.MD) | 9.3 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_303 - EXAMPLES.MD](distilled/performance/NEXUS_303 - EXAMPLES.MD) | 68.8 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_304 - POSIX.MD](distilled/performance/NEXUS_304 - POSIX.MD) | 1.7 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_305 - INSTALLING-CONFIGURING.MD](distilled/performance/NEXUS_305 - INSTALLING-CONFIGURING.MD) | 67.3 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_306 - SYSTEM PROGRAM EXECUTION.MD](distilled/performance/NEXUS_306 - SYSTEM PROGRAM EXECUTION.MD) | 1.8 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_307 - INSTALLING-CONFIGURING.MD](distilled/performance/NEXUS_307 - INSTALLING-CONFIGURING.MD) | 34.7 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_308 - PARALLEL.MD](distilled/performance/NEXUS_308 - PARALLEL.MD) | 4.9 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_309 - INSTALLATION.MD](distilled/performance/NEXUS_309 - INSTALLATION.MD) | 3.1 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_311 - PTHREADS.MD](distilled/performance/NEXUS_311 - PTHREADS.MD) | 8.5 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_313 - SEMAPHORE, SHARED MEMORY AND IPC.MD](distilled/performance/NEXUS_313 - SEMAPHORE, SHARED MEMORY AND IPC.MD) | 2.9 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_314 - INSTALLING-CONFIGURING.MD](distilled/performance/NEXUS_314 - INSTALLING-CONFIGURING.MD) | 36.4 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_315 - SHARED MEMORY.MD](distilled/performance/NEXUS_315 - SHARED MEMORY.MD) | 1.5 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_316 - INSTALLING-CONFIGURING.MD](distilled/performance/NEXUS_316 - INSTALLING-CONFIGURING.MD) | 1.8 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_317 - EXAMPLES.MD](distilled/performance/NEXUS_317 - EXAMPLES.MD) | 13.3 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_318 - SYNC.MD](distilled/performance/NEXUS_318 - SYNC.MD) | 2.5 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_319 - INSTALLING-CONFIGURING.MD](distilled/performance/NEXUS_319 - INSTALLING-CONFIGURING.MD) | 41.0 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_320 - GEO IP LOCATION.MD](distilled/performance/NEXUS_320 - GEO IP LOCATION.MD) | 2.0 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_321 - INSTALLING-CONFIGURING.MD](distilled/performance/NEXUS_321 - INSTALLING-CONFIGURING.MD) | 38.7 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_322 - FANN (FAST ARTIFICIAL NEURAL NETWORK).MD](distilled/performance/NEXUS_322 - FANN (FAST ARTIFICIAL NEURAL NETWORK).MD) | 1.7 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_323 - INSTALLING-CONFIGURING.MD](distilled/performance/NEXUS_323 - INSTALLING-CONFIGURING.MD) | 12.3 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_324 - EXAMPLES.MD](distilled/performance/NEXUS_324 - EXAMPLES.MD) | 162.9 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_325 - IGBINARY.MD](distilled/performance/NEXUS_325 - IGBINARY.MD) | 1.8 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_326 - INSTALLING-CONFIGURING.MD](distilled/performance/NEXUS_326 - INSTALLING-CONFIGURING.MD) | 11.2 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_327 - JAVASCRIPT OBJECT NOTATION.MD](distilled/performance/NEXUS_327 - JAVASCRIPT OBJECT NOTATION.MD) | 2.1 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_328 - INSTALLING-CONFIGURING.MD](distilled/performance/NEXUS_328 - INSTALLING-CONFIGURING.MD) | 37.4 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_329 - SIMDJSON.MD](distilled/performance/NEXUS_329 - SIMDJSON.MD) | 1.4 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_330 - INSTALLING-CONFIGURING.MD](distilled/performance/NEXUS_330 - INSTALLING-CONFIGURING.MD) | 24.6 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_331 - LUA.MD](distilled/performance/NEXUS_331 - LUA.MD) | 1.4 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_332 - INSTALLING-CONFIGURING.MD](distilled/performance/NEXUS_332 - INSTALLING-CONFIGURING.MD) | 13.5 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_333 - LUASANDBOX.MD](distilled/performance/NEXUS_333 - LUASANDBOX.MD) | 2.2 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_334 - INSTALLING-CONFIGURING.MD](distilled/performance/NEXUS_334 - INSTALLING-CONFIGURING.MD) | 2.9 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_335 - DIFFERENCES FROM STANDARD LUA.MD](distilled/performance/NEXUS_335 - DIFFERENCES FROM STANDARD LUA.MD) | 3.5 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_337 - MISCELLANEOUS FUNCTIONS.MD](distilled/performance/NEXUS_337 - MISCELLANEOUS FUNCTIONS.MD) | 1.4 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_338 - INSTALLING-CONFIGURING.MD](distilled/performance/NEXUS_338 - INSTALLING-CONFIGURING.MD) | 73.9 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_339 - RANDOM NUMBER GENERATORS AND FUNCTIONS RELATED TO RANDOMNESS.MD](distilled/performance/NEXUS_339 - RANDOM NUMBER GENERATORS AND FUNCTIONS RELATED TO RANDOMNESS.MD) | 2.4 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_341 - SEASLOG.MD](distilled/performance/NEXUS_341 - SEASLOG.MD) | 4.2 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_343 - EXAMPLES.MD](distilled/performance/NEXUS_343 - EXAMPLES.MD) | 65.2 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_344 - STANDARD PHP LIBRARY (SPL).MD](distilled/performance/NEXUS_344 - STANDARD PHP LIBRARY (SPL).MD) | 594.5 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_345 - STREAMS.MD](distilled/performance/NEXUS_345 - STREAMS.MD) | 3.7 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_346 - INSTALLING-CONFIGURING.MD](distilled/performance/NEXUS_346 - INSTALLING-CONFIGURING.MD) | 14.5 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_347 - STREAM FILTERS.MD](distilled/performance/NEXUS_347 - STREAM FILTERS.MD) | 1.7 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_348 - STREAM CONTEXTS.MD](distilled/performance/NEXUS_348 - STREAM CONTEXTS.MD) | 2.1 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_349 - STREAM ERRORS.MD](distilled/performance/NEXUS_349 - STREAM ERRORS.MD) | 2.1 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_350 - EXAMPLES.MD](distilled/performance/NEXUS_350 - EXAMPLES.MD) | 161.0 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_351 - SWOOLE.MD](distilled/performance/NEXUS_351 - SWOOLE.MD) | 2.0 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_352 - INSTALLING-CONFIGURING.MD](distilled/performance/NEXUS_352 - INSTALLING-CONFIGURING.MD) | 267.8 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_353 - TIDY.MD](distilled/performance/NEXUS_353 - TIDY.MD) | 1.6 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_355 - TOKENIZER.MD](distilled/performance/NEXUS_355 - TOKENIZER.MD) | 1.6 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_356 - INSTALLING-CONFIGURING.MD](distilled/performance/NEXUS_356 - INSTALLING-CONFIGURING.MD) | 17.0 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_357 - URI.MD](distilled/performance/NEXUS_357 - URI.MD) | 101.6 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_359 - V8 JAVASCRIPT ENGINE INTEGRATION.MD](distilled/performance/NEXUS_359 - V8 JAVASCRIPT ENGINE INTEGRATION.MD) | 1.6 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_360 - INSTALLING-CONFIGURING.MD](distilled/performance/NEXUS_360 - INSTALLING-CONFIGURING.MD) | 3.3 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_361 - EXAMPLES.MD](distilled/performance/NEXUS_361 - EXAMPLES.MD) | 14.8 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_362 - YAML DATA SERIALIZATION.MD](distilled/performance/NEXUS_362 - YAML DATA SERIALIZATION.MD) | 1.5 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_363 - INSTALLING-CONFIGURING.MD](distilled/performance/NEXUS_363 - INSTALLING-CONFIGURING.MD) | 5.8 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_364 - EXAMPLES.MD](distilled/performance/NEXUS_364 - EXAMPLES.MD) | 3.7 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_365 - CALLBACKS.MD](distilled/performance/NEXUS_365 - CALLBACKS.MD) | 17.0 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_366 - YET ANOTHER FRAMEWORK.MD](distilled/performance/NEXUS_366 - YET ANOTHER FRAMEWORK.MD) | 3.2 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_367 - INSTALLING-CONFIGURING.MD](distilled/performance/NEXUS_367 - INSTALLING-CONFIGURING.MD) | 12.1 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_368 - EXAMPLES.MD](distilled/performance/NEXUS_368 - EXAMPLES.MD) | 13.7 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_369 - APPLICATION CONFIGURATION.MD](distilled/performance/NEXUS_369 - APPLICATION CONFIGURATION.MD) | 573.2 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_370 - YACONF.MD](distilled/performance/NEXUS_370 - YACONF.MD) | 4.3 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_371 - INSTALLING-CONFIGURING.MD](distilled/performance/NEXUS_371 - INSTALLING-CONFIGURING.MD) | 14.8 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_373 - INSTALLING-CONFIGURING.MD](distilled/performance/NEXUS_373 - INSTALLING-CONFIGURING.MD) | 5.1 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_375 - DATA STRUCTURES.MD](distilled/performance/NEXUS_375 - DATA STRUCTURES.MD) | 1.5 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_376 - INSTALLING-CONFIGURING.MD](distilled/performance/NEXUS_376 - INSTALLING-CONFIGURING.MD) | 2.9 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_377 - EXAMPLES.MD](distilled/performance/NEXUS_377 - EXAMPLES.MD) | 300.0 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_378 - VAR_REPRESENTATION.MD](distilled/performance/NEXUS_378 - VAR_REPRESENTATION.MD) | 1.5 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_379 - INSTALLING-CONFIGURING.MD](distilled/performance/NEXUS_379 - INSTALLING-CONFIGURING.MD) | 19.8 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_382 - EXAMPLES.MD](distilled/performance/NEXUS_382 - EXAMPLES.MD) | 79.6 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_383 - EVENT.MD](distilled/performance/NEXUS_383 - EVENT.MD) | 1.9 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_384 - INSTALLING-CONFIGURING.MD](distilled/performance/NEXUS_384 - INSTALLING-CONFIGURING.MD) | 2.5 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_385 - EXAMPLES.MD](distilled/performance/NEXUS_385 - EXAMPLES.MD) | 41.8 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_386 - EVENT FLAGS.MD](distilled/performance/NEXUS_386 - EVENT FLAGS.MD) | 2.2 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_387 - ABOUT EVENT PERSISTENCE.MD](distilled/performance/NEXUS_387 - ABOUT EVENT PERSISTENCE.MD) | 2.5 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_389 - CONSTRUCTING SIGNAL EVENTS.MD](distilled/performance/NEXUS_389 - CONSTRUCTING SIGNAL EVENTS.MD) | 117.5 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_390 - ABOUT BUFFER EVENT CALLBACKS.MD](distilled/performance/NEXUS_390 - ABOUT BUFFER EVENT CALLBACKS.MD) | 139.1 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_391 - FTP.MD](distilled/performance/NEXUS_391 - FTP.MD) | 2.0 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_392 - INSTALLING-CONFIGURING.MD](distilled/performance/NEXUS_392 - INSTALLING-CONFIGURING.MD) | 3.9 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_394 - GEARMAN.MD](distilled/performance/NEXUS_394 - GEARMAN.MD) | 2.2 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_395 - INSTALLING-CONFIGURING.MD](distilled/performance/NEXUS_395 - INSTALLING-CONFIGURING.MD) | 8.6 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_396 - EXAMPLES.MD](distilled/performance/NEXUS_396 - EXAMPLES.MD) | 176.7 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_399 - USING THE PHP LDAP CALLS.MD](distilled/performance/NEXUS_399 - USING THE PHP LDAP CALLS.MD) | 2.8 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_402 - MEMCACHE.MD](distilled/performance/NEXUS_402 - MEMCACHE.MD) | 2.1 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_403 - INSTALLING-CONFIGURING.MD](distilled/performance/NEXUS_403 - INSTALLING-CONFIGURING.MD) | 7.9 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_404 - EXAMPLES.MD](distilled/performance/NEXUS_404 - EXAMPLES.MD) | 50.8 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_405 - MEMCACHED.MD](distilled/performance/NEXUS_405 - MEMCACHED.MD) | 2.2 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_407 - EXPIRATION TIMES.MD](distilled/performance/NEXUS_407 - EXPIRATION TIMES.MD) | 2.2 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_408 - CALLBACKS.MD](distilled/performance/NEXUS_408 - CALLBACKS.MD) | 3.7 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_410 - MQSERIES.MD](distilled/performance/NEXUS_410 - MQSERIES.MD) | 2.6 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_411 - INSTALLING-CONFIGURING.MD](distilled/performance/NEXUS_411 - INSTALLING-CONFIGURING.MD) | 33.2 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_412 - NETWORK.MD](distilled/performance/NEXUS_412 - NETWORK.MD) | 1.3 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_414 - RRDTOOL.MD](distilled/performance/NEXUS_414 - RRDTOOL.MD) | 1.6 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_415 - INSTALLING-CONFIGURING.MD](distilled/performance/NEXUS_415 - INSTALLING-CONFIGURING.MD) | 3.0 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_417 - SCOUTAPM.MD](distilled/performance/NEXUS_417 - SCOUTAPM.MD) | 1.5 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_419 - SNMP.MD](distilled/performance/NEXUS_419 - SNMP.MD) | 1.7 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_421 - SOCKETS.MD](distilled/performance/NEXUS_421 - SOCKETS.MD) | 2.3 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_423 - EXAMPLES.MD](distilled/performance/NEXUS_423 - EXAMPLES.MD) | 6.0 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_425 - SECURE SHELL2.MD](distilled/performance/NEXUS_425 - SECURE SHELL2.MD) | 1.5 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_427 - STOMP CLIENT.MD](distilled/performance/NEXUS_427 - STOMP CLIENT.MD) | 1.5 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_428 - INSTALLING-CONFIGURING.MD](distilled/performance/NEXUS_428 - INSTALLING-CONFIGURING.MD) | 3.6 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_429 - EXAMPLES.MD](distilled/performance/NEXUS_429 - EXAMPLES.MD) | 42.7 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_430 - SUPPORT VECTOR MACHINE.MD](distilled/performance/NEXUS_430 - SUPPORT VECTOR MACHINE.MD) | 2.1 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_431 - INSTALLING-CONFIGURING.MD](distilled/performance/NEXUS_431 - INSTALLING-CONFIGURING.MD) | 3.1 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_432 - EXAMPLES.MD](distilled/performance/NEXUS_432 - EXAMPLES.MD) | 26.2 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_433 - SUBVERSION.MD](distilled/performance/NEXUS_433 - SUBVERSION.MD) | 2.1 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_435 - TCP WRAPPERS.MD](distilled/performance/NEXUS_435 - TCP WRAPPERS.MD) | 1.4 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_436 - INSTALLING-CONFIGURING.MD](distilled/performance/NEXUS_436 - INSTALLING-CONFIGURING.MD) | 4.1 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_437 - VARNISH.MD](distilled/performance/NEXUS_437 - VARNISH.MD) | 1.5 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_438 - INSTALLING-CONFIGURING.MD](distilled/performance/NEXUS_438 - INSTALLING-CONFIGURING.MD) | 3.4 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_439 - EXAMPLES.MD](distilled/performance/NEXUS_439 - EXAMPLES.MD) | 27.7 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_440 - YAZ.MD](distilled/performance/NEXUS_440 - YAZ.MD) | 2.2 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_441 - INSTALLING-CONFIGURING.MD](distilled/performance/NEXUS_441 - INSTALLING-CONFIGURING.MD) | 3.4 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_443 - ZMQ.MD](distilled/performance/NEXUS_443 - ZMQ.MD) | 2.3 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_445 - ZOOKEEPER.MD](distilled/performance/NEXUS_445 - ZOOKEEPER.MD) | 1.6 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_447 - APACHE SOLR.MD](distilled/performance/NEXUS_447 - APACHE SOLR.MD) | 2.3 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_448 - INSTALLING-CONFIGURING.MD](distilled/performance/NEXUS_448 - INSTALLING-CONFIGURING.MD) | 4.7 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_449 - EXAMPLES.MD](distilled/performance/NEXUS_449 - EXAMPLES.MD) | 498.9 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_450 - APACHE.MD](distilled/performance/NEXUS_450 - APACHE.MD) | 1.8 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_451 - INSTALLING-CONFIGURING.MD](distilled/performance/NEXUS_451 - INSTALLING-CONFIGURING.MD) | 23.1 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_452 - LITESPEED.MD](distilled/performance/NEXUS_452 - LITESPEED.MD) | 1.5 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_453 - INSTALLING-CONFIGURING.MD](distilled/performance/NEXUS_453 - INSTALLING-CONFIGURING.MD) | 4.0 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_454 - FASTCGI PROCESS MANAGER.MD](distilled/performance/NEXUS_454 - FASTCGI PROCESS MANAGER.MD) | 1.5 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_455 - INSTALLING-CONFIGURING.MD](distilled/performance/NEXUS_455 - INSTALLING-CONFIGURING.MD) | 1.5 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_458 - INSTALLING-CONFIGURING.MD](distilled/performance/NEXUS_458 - INSTALLING-CONFIGURING.MD) | 41.8 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_459 - SESSION UPLOAD PROGRESS.MD](distilled/performance/NEXUS_459 - SESSION UPLOAD PROGRESS.MD) | 7.1 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_463 - PARSING AND LEXING.MD](distilled/performance/NEXUS_463 - PARSING AND LEXING.MD) | 3.9 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_464 - INSTALLING-CONFIGURING.MD](distilled/performance/NEXUS_464 - INSTALLING-CONFIGURING.MD) | 3.0 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_465 - PARLE PATTERN MATCHING.MD](distilled/performance/NEXUS_465 - PARLE PATTERN MATCHING.MD) | 6.3 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_466 - EXAMPLES.MD](distilled/performance/NEXUS_466 - EXAMPLES.MD) | 57.5 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_467 - REGULAR EXPRESSIONS (PERL-COMPATIBLE).MD](distilled/performance/NEXUS_467 - REGULAR EXPRESSIONS (PERL-COMPATIBLE).MD) | 2.3 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_468 - INSTALLING-CONFIGURING.MD](distilled/performance/NEXUS_468 - INSTALLING-CONFIGURING.MD) | 8.5 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_469 - PATTERN SYNTAX.MD](distilled/performance/NEXUS_469 - PATTERN SYNTAX.MD) | 119.0 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_470 - SSDEEP FUZZY HASHING.MD](distilled/performance/NEXUS_470 - SSDEEP FUZZY HASHING.MD) | 1.9 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_471 - INSTALLING-CONFIGURING.MD](distilled/performance/NEXUS_471 - INSTALLING-CONFIGURING.MD) | 4.9 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_472 - STRINGS.MD](distilled/performance/NEXUS_472 - STRINGS.MD) | 2.0 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_474 - ARRAYS.MD](distilled/performance/NEXUS_474 - ARRAYS.MD) | 4.8 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_477 - CHARACTER TYPE CHECKING.MD](distilled/performance/NEXUS_477 - CHARACTER TYPE CHECKING.MD) | 3.4 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_478 - INSTALLING-CONFIGURING.MD](distilled/performance/NEXUS_478 - INSTALLING-CONFIGURING.MD) | 28.0 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_482 - FUNCTION HANDLING.MD](distilled/performance/NEXUS_482 - FUNCTION HANDLING.MD) | 47.1 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_483 - QUICKHASH.MD](distilled/performance/NEXUS_483 - QUICKHASH.MD) | 1.4 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_484 - INSTALLING-CONFIGURING.MD](distilled/performance/NEXUS_484 - INSTALLING-CONFIGURING.MD) | 2.3 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_486 - REFLECTION.MD](distilled/performance/NEXUS_486 - REFLECTION.MD) | 1.9 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_488 - EXTENDING.MD](distilled/performance/NEXUS_488 - EXTENDING.MD) | 504.7 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_489 - VARIABLE HANDLING.MD](distilled/performance/NEXUS_489 - VARIABLE HANDLING.MD) | 1.5 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_494 - SOAP.MD](distilled/performance/NEXUS_494 - SOAP.MD) | 1.4 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_496 - YET ANOTHER RPC FRAMEWORK.MD](distilled/performance/NEXUS_496 - YET ANOTHER RPC FRAMEWORK.MD) | 2.1 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_500 - XML-RPC.MD](distilled/performance/NEXUS_500 - XML-RPC.MD) | 2.2 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_503 - INSTALLING-CONFIGURING.MD](distilled/performance/NEXUS_503 - INSTALLING-CONFIGURING.MD) | 5.6 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_504 - PREDEFINED CONSTANTS.MD](distilled/performance/NEXUS_504 - PREDEFINED CONSTANTS.MD) | 8.1 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_505 - ERRORS AND ERROR HANDLING.MD](distilled/performance/NEXUS_505 - ERRORS AND ERROR HANDLING.MD) | 1.9 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_507 - WIN32SERVICE.MD](distilled/performance/NEXUS_507 - WIN32SERVICE.MD) | 1.6 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_508 - INSTALLING-CONFIGURING.MD](distilled/performance/NEXUS_508 - INSTALLING-CONFIGURING.MD) | 35.7 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_511 - INSTALLING-CONFIGURING.MD](distilled/performance/NEXUS_511 - INSTALLING-CONFIGURING.MD) | 1.9 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_512 - PREDEFINED CONSTANTS.MD](distilled/performance/NEXUS_512 - PREDEFINED CONSTANTS.MD) | 6.9 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_514 - LIBXML.MD](distilled/performance/NEXUS_514 - LIBXML.MD) | 1.5 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_516 - SIMPLEXML.MD](distilled/performance/NEXUS_516 - SIMPLEXML.MD) | 1.5 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_517 - INSTALLING-CONFIGURING.MD](distilled/performance/NEXUS_517 - INSTALLING-CONFIGURING.MD) | 1.9 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_519 - WDDX.MD](distilled/performance/NEXUS_519 - WDDX.MD) | 1.9 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_520 - INSTALLING-CONFIGURING.MD](distilled/performance/NEXUS_520 - INSTALLING-CONFIGURING.MD) | 3.2 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_521 - EXAMPLES.MD](distilled/performance/NEXUS_521 - EXAMPLES.MD) | 10.0 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_522 - XML DIFF AND MERGE.MD](distilled/performance/NEXUS_522 - XML DIFF AND MERGE.MD) | 2.0 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_524 - XML PARSER.MD](distilled/performance/NEXUS_524 - XML PARSER.MD) | 2.0 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_525 - INSTALLING-CONFIGURING.MD](distilled/performance/NEXUS_525 - INSTALLING-CONFIGURING.MD) | 9.9 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_526 - EXAMPLES.MD](distilled/performance/NEXUS_526 - EXAMPLES.MD) | 66.3 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_527 - XMLREADER.MD](distilled/performance/NEXUS_527 - XMLREADER.MD) | 1.9 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_529 - XMLWRITER.MD](distilled/performance/NEXUS_529 - XMLWRITER.MD) | 1.7 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_530 - INSTALLING-CONFIGURING.MD](distilled/performance/NEXUS_530 - INSTALLING-CONFIGURING.MD) | 2.2 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_531 - EXAMPLES.MD](distilled/performance/NEXUS_531 - EXAMPLES.MD) | 72.9 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_532 - XSL.MD](distilled/performance/NEXUS_532 - XSL.MD) | 1.4 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_533 - INSTALLING-CONFIGURING.MD](distilled/performance/NEXUS_533 - INSTALLING-CONFIGURING.MD) | 3.7 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_535 - UI.MD](distilled/performance/NEXUS_535 - UI.MD) | 2.0 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_537 - FREQUENTLY ASKED QUESTIONS.MD](distilled/performance/NEXUS_537 - FREQUENTLY ASKED QUESTIONS.MD) | 1.3 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_538 - GENERAL INFORMATION.MD](distilled/performance/NEXUS_538 - GENERAL INFORMATION.MD) | 4.0 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_545 - HASHING PASSWORDS SAFELY AND SECURELY.MD](distilled/performance/NEXUS_545 - HASHING PASSWORDS SAFELY AND SECURELY.MD) | 8.1 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_547 - PHP AND COM.MD](distilled/performance/NEXUS_547 - PHP AND COM.MD) | 8.2 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_548 - MISCELLANEOUS QUESTIONS.MD](distilled/performance/NEXUS_548 - MISCELLANEOUS QUESTIONS.MD) | 4.2 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_549 - APPENDICES.MD](distilled/performance/NEXUS_549 - APPENDICES.MD) | 2078.1 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_ADVANCED-FAN-OUT-PATTERNS.MD](distilled/performance/NEXUS_ADVANCED-FAN-OUT-PATTERNS.MD) | 12.0 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_ADVANCED-RATE-LIMIT-REALTIME.MD](distilled/performance/NEXUS_ADVANCED-RATE-LIMIT-REALTIME.MD) | 11.2 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_ADVANCED-THROTTLING-SERVER.MD](distilled/performance/NEXUS_ADVANCED-THROTTLING-SERVER.MD) | 14.0 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_AI_v2_Code_Review.md](distilled/performance/NEXUS_AI_v2_Code_Review.md) | 30.8 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_AMAZON WEB SERVICES.MD](distilled/performance/NEXUS_AMAZON WEB SERVICES.MD) | 3.4 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_ARTISAN.MD](distilled/performance/NEXUS_ARTISAN.MD) | 48.1 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_ASYNC-JOB-AND-QUEUE-ARCHITECT.MD](distilled/performance/NEXUS_ASYNC-JOB-AND-QUEUE-ARCHITECT.MD) | 18.9 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_AUTOLOADING.MD](distilled/performance/NEXUS_AUTOLOADING.MD) | 8.2 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_BROADCAST-QUEUE-PRIORITY-FANOUT.MD](distilled/performance/NEXUS_BROADCAST-QUEUE-PRIORITY-FANOUT.MD) | 15.1 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_CACHE-V12.MD](distilled/performance/NEXUS_CACHE-V12.MD) | 49.6 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_CACHE-V13.MD](distilled/performance/NEXUS_CACHE-V13.MD) | 53.8 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_CACHING DATABASE.MD](distilled/performance/NEXUS_CACHING DATABASE.MD) | 5.1 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_CAREER.MD](distilled/performance/NEXUS_CAREER.MD) | 1.2 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_CAROUSEL-SLIDE-EFFECTS.MD](distilled/performance/NEXUS_CAROUSEL-SLIDE-EFFECTS.MD) | 11.0 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_CHAT-AI-STREAMING.MD](distilled/performance/NEXUS_CHAT-AI-STREAMING.MD) | 15.8 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_CHO_PALETTENET_IMAGE_RECOLORIZATION_CVPR_2017_PAPER.MD](distilled/performance/NEXUS_CHO_PALETTENET_IMAGE_RECOLORIZATION_CVPR_2017_PAPER.MD) | 42.7 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_CLAUDE-HANDOFF.MD](distilled/performance/NEXUS_CLAUDE-HANDOFF.MD) | 2.9 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_COMPOSE-SERVICE.MD](distilled/performance/NEXUS_COMPOSE-SERVICE.MD) | 4.3 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_DASHBOARD-LIVE-STATS-WIDGET.MD](distilled/performance/NEXUS_DASHBOARD-LIVE-STATS-WIDGET.MD) | 18.1 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_DECLARATIVE-BUTTON-ACTIONS.MD](distilled/performance/NEXUS_DECLARATIVE-BUTTON-ACTIONS.MD) | 7.2 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_DELETE.MD](distilled/performance/NEXUS_DELETE.MD) | 2.1 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_DELIVER-OPTIMIZED-DECORATIVE-IMAGES.MD](distilled/performance/NEXUS_DELIVER-OPTIMIZED-DECORATIVE-IMAGES.MD) | 3.8 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_DEPLOY-LINUX-SYSTEMD.MD](distilled/performance/NEXUS_DEPLOY-LINUX-SYSTEMD.MD) | 15.1 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_DEPLOY-NGINX-TLS.MD](distilled/performance/NEXUS_DEPLOY-NGINX-TLS.MD) | 16.3 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_DEPLOY-SUPERVISOR.MD](distilled/performance/NEXUS_DEPLOY-SUPERVISOR.MD) | 14.4 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_DEPLOY-WINDOWS-LOCAL.MD](distilled/performance/NEXUS_DEPLOY-WINDOWS-LOCAL.MD) | 16.5 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_DEPLOYMENT-V12.MD](distilled/performance/NEXUS_DEPLOYMENT-V12.MD) | 17.2 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_DEPLOYMENT-V13.MD](distilled/performance/NEXUS_DEPLOYMENT-V13.MD) | 17.3 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_DEPLOYMENT.MD](distilled/performance/NEXUS_DEPLOYMENT.MD) | 16.2 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_DEVOPS-AND-INFRASTRUCTURE-PLANNER.MD](distilled/performance/NEXUS_DEVOPS-AND-INFRASTRUCTURE-PLANNER.MD) | 23.0 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_DOCKER-COMPOSE.MD](distilled/performance/NEXUS_DOCKER-COMPOSE.MD) | 3.7 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_DOCKER-DEVELOPMENT.MD](distilled/performance/NEXUS_DOCKER-DEVELOPMENT.MD) | 3.6 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_DOCKER-LARAVEL-PRODUCTION.MD](distilled/performance/NEXUS_DOCKER-LARAVEL-PRODUCTION.MD) | 5.0 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_DOCKER-REPOSITORY.MD](distilled/performance/NEXUS_DOCKER-REPOSITORY.MD) | 2.9 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_DOCKER-STOP.MD](distilled/performance/NEXUS_DOCKER-STOP.MD) | 2.5 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_DOCKERFILE.MD](distilled/performance/NEXUS_DOCKERFILE.MD) | 2.9 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_EVENTS-V13.MD](distilled/performance/NEXUS_EVENTS-V13.MD) | 66.5 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_EXPOSE-CANVAS-CONTENT-TO-BROWSER-FEATURES.MD](distilled/performance/NEXUS_EXPOSE-CANVAS-CONTENT-TO-BROWSER-FEATURES.MD) | 18.9 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_FILAMENT BULK ACTION PATTERNS — 5 POLA SERING DIPAKAI.MD](distilled/performance/NEXUS_FILAMENT BULK ACTION PATTERNS — 5 POLA SERING DIPAKAI.MD) | 14.3 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_FILAMENT CACHE.MD](distilled/performance/NEXUS_FILAMENT CACHE.MD) | 4.1 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_FILAMENT COMMAND RUNNER UI.MD](distilled/performance/NEXUS_FILAMENT COMMAND RUNNER UI.MD) | 8.9 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_FILAMENT EXCEL IMPORT EXPORT.MD](distilled/performance/NEXUS_FILAMENT EXCEL IMPORT EXPORT.MD) | 16.2 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_FILAMENT EXCEL IMPORT LANJUT — HEADER MAPPING.MD](distilled/performance/NEXUS_FILAMENT EXCEL IMPORT LANJUT — HEADER MAPPING.MD) | 4.8 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_FILAMENT HEALTH CHECK PAGE.MD](distilled/performance/NEXUS_FILAMENT HEALTH CHECK PAGE.MD) | 7.1 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_FILAMENT PRODUCTION DEPLOYMENT.MD](distilled/performance/NEXUS_FILAMENT PRODUCTION DEPLOYMENT.MD) | 4.3 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_FILAMENT QUEUE MANAGER UI — HORIZON DI FILAMENT.MD](distilled/performance/NEXUS_FILAMENT QUEUE MANAGER UI — HORIZON DI FILAMENT.MD) | 3.7 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_FILAMENT REVERB BROADCAST REALTIME.MD](distilled/performance/NEXUS_FILAMENT REVERB BROADCAST REALTIME.MD) | 18.5 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_FLICKER-FREE-CLIENT-SIDE-AB-TESTING.MD](distilled/performance/NEXUS_FLICKER-FREE-CLIENT-SIDE-AB-TESTING.MD) | 10.3 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_GRAPHRAG-AND-DELTA-INDEXING-ARCHITECTURE.MD](distilled/performance/NEXUS_GRAPHRAG-AND-DELTA-INDEXING-ARCHITECTURE.MD) | 9.5 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_GRILLING.MD](distilled/performance/NEXUS_GRILLING.MD) | 3.1 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_HEAD-V13.MD](distilled/performance/NEXUS_HEAD-V13.MD) | 39.4 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_HOMESTEAD-V12.MD](distilled/performance/NEXUS_HOMESTEAD-V12.MD) | 51.9 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_HOMESTEAD-V13.MD](distilled/performance/NEXUS_HOMESTEAD-V13.MD) | 51.9 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_HORIZON-V12.MD](distilled/performance/NEXUS_HORIZON-V12.MD) | 47.5 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_HUMANIZER.MD](distilled/performance/NEXUS_HUMANIZER.MD) | 33.3 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_IMAGEGEN-FRONTEND-MOBILE.MD](distilled/performance/NEXUS_IMAGEGEN-FRONTEND-MOBILE.MD) | 50.2 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_IMPROVE-NEXT-PAGE-LOAD-PERFORMANCE.MD](distilled/performance/NEXUS_IMPROVE-NEXT-PAGE-LOAD-PERFORMANCE.MD) | 9.0 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_INSTALASI PHP 8.3.MD](distilled/performance/NEXUS_INSTALASI PHP 8.3.MD) | 6.6 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_INTERACTIVE-CONTENT-IN-3D-SCENES.MD](distilled/performance/NEXUS_INTERACTIVE-CONTENT-IN-3D-SCENES.MD) | 17.5 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_INTERFACE.MD](distilled/performance/NEXUS_INTERFACE.MD) | 3.3 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_KUBERNETES-DAEMONSET.MD](distilled/performance/NEXUS_KUBERNETES-DAEMONSET.MD) | 2.8 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_KUBERNETES-DEPLOYMENT.MD](distilled/performance/NEXUS_KUBERNETES-DEPLOYMENT.MD) | 3.7 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_KUBERNETES-HORIZONTAL-POD-AUTOSCALER.MD](distilled/performance/NEXUS_KUBERNETES-HORIZONTAL-POD-AUTOSCALER.MD) | 3.2 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_KUBERNETES-INTRODUCTION.MD](distilled/performance/NEXUS_KUBERNETES-INTRODUCTION.MD) | 2.9 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_KUBERNETES-JOB.MD](distilled/performance/NEXUS_KUBERNETES-JOB.MD) | 3.2 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_KUBERNETES-METRICS-SERVER.MD](distilled/performance/NEXUS_KUBERNETES-METRICS-SERVER.MD) | 3.4 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_KUBERNETES-NODE-AFFINITY.MD](distilled/performance/NEXUS_KUBERNETES-NODE-AFFINITY.MD) | 2.9 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_KUBERNETES-PERFORMANCE.MD](distilled/performance/NEXUS_KUBERNETES-PERFORMANCE.MD) | 4.7 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_KUBERNETES-POD-AFFINITY.MD](distilled/performance/NEXUS_KUBERNETES-POD-AFFINITY.MD) | 3.0 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_KUBERNETES-PRODUCTION.MD](distilled/performance/NEXUS_KUBERNETES-PRODUCTION.MD) | 4.5 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_KUBERNETES.MD](distilled/performance/NEXUS_KUBERNETES.MD) | 6.0 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_LARAVEL FORGE.MD](distilled/performance/NEXUS_LARAVEL FORGE.MD) | 3.8 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_LARAVEL HORIZON DEEP DIVE + REDIS QUEUE INTERNALS.MD](distilled/performance/NEXUS_LARAVEL HORIZON DEEP DIVE + REDIS QUEUE INTERNALS.MD) | 18.8 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_LARAVEL REDIS BASIC.MD](distilled/performance/NEXUS_LARAVEL REDIS BASIC.MD) | 17.1 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_LARAVEL VAPOR.MD](distilled/performance/NEXUS_LARAVEL VAPOR.MD) | 3.6 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_LARAVEL-DOCKER.MD](distilled/performance/NEXUS_LARAVEL-DOCKER.MD) | 4.5 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_LARAVEL-KUBERNETES.MD](distilled/performance/NEXUS_LARAVEL-KUBERNETES.MD) | 6.3 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_LARAVEL-PRODUCTION.MD](distilled/performance/NEXUS_LARAVEL-PRODUCTION.MD) | 5.7 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_LIVE-MENTAL-MODEL.MD](distilled/performance/NEXUS_LIVE-MENTAL-MODEL.MD) | 14.1 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_LIVE-USE-CASES.MD](distilled/performance/NEXUS_LIVE-USE-CASES.MD) | 9.4 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_LIVEWIRE POLLING & PERIODIC REFRESH.MD](distilled/performance/NEXUS_LIVEWIRE POLLING & PERIODIC REFRESH.MD) | 10.4 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_MARIADB-ARCHITECTURE.MD](distilled/performance/NEXUS_MARIADB-ARCHITECTURE.MD) | 5.1 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_MICROSOFT AZURE.MD](distilled/performance/NEXUS_MICROSOFT AZURE.MD) | 3.5 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_MULTIAGENT_STABILITY_GUIDE.md](distilled/performance/NEXUS_MULTIAGENT_STABILITY_GUIDE.md) | 27.9 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_NOTIFICATION-SCOPE-USER-ROLE-TENANT.MD](distilled/performance/NEXUS_NOTIFICATION-SCOPE-USER-ROLE-TENANT.MD) | 14.4 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_OMH-RALPH.MD](distilled/performance/NEXUS_OMH-RALPH.MD) | 14.2 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_OMH-TRIAGE.MD](distilled/performance/NEXUS_OMH-TRIAGE.MD) | 16.4 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_OPTIMIZE-IMAGE-PRIORITY.MD](distilled/performance/NEXUS_OPTIMIZE-IMAGE-PRIORITY.MD) | 5.0 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_OPTIMIZE-PRELOAD-PRIORITY.MD](distilled/performance/NEXUS_OPTIMIZE-PRELOAD-PRIORITY.MD) | 4.1 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_OPTIMIZE-SCRIPT-PRIORITY.MD](distilled/performance/NEXUS_OPTIMIZE-SCRIPT-PRIORITY.MD) | 3.4 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_ORCHESTRATOR-REVIEW-TEMPLATE.MD](distilled/performance/NEXUS_ORCHESTRATOR-REVIEW-TEMPLATE.MD) | 6.2 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_PECL.MD](distilled/performance/NEXUS_PECL.MD) | 1.6 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_PERF-WEBSOCKET-OPTIMIZATION.MD](distilled/performance/NEXUS_PERF-WEBSOCKET-OPTIMIZATION.MD) | 11.8 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_PERFORMANCE LIVEWIRE.MD](distilled/performance/NEXUS_PERFORMANCE LIVEWIRE.MD) | 5.9 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_PERFORMANCE PHP.MD](distilled/performance/NEXUS_PERFORMANCE PHP.MD) | 2.4 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_PERFORMANCE-OPTIMIZATION.MD](distilled/performance/NEXUS_PERFORMANCE-OPTIMIZATION.MD) | 20.3 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_PERFORMANCE.MD](distilled/performance/NEXUS_PERFORMANCE.MD) | 25.3 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_PHP 8.3.MD](distilled/performance/NEXUS_PHP 8.3.MD) | 1.7 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_PHP 8.4.MD](distilled/performance/NEXUS_PHP 8.4.MD) | 1.7 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_PHP 8.5.MD](distilled/performance/NEXUS_PHP 8.5.MD) | 1.7 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_PHP MANUAL - IPC, QUEUE & LOGGING.MD](distilled/performance/NEXUS_PHP MANUAL - IPC, QUEUE & LOGGING.MD) | 1.2 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_PHP MANUAL - KOMPRESI & CACHE.MD](distilled/performance/NEXUS_PHP MANUAL - KOMPRESI & CACHE.MD) | 1.7 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_PLAN_2026_05_04_REDIS_OPTIMIZATION.MD](distilled/performance/NEXUS_PLAN_2026_05_04_REDIS_OPTIMIZATION.MD) | 2.8 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_PRODUCTION & PERFORMANCE.MD](distilled/performance/NEXUS_PRODUCTION & PERFORMANCE.MD) | 5.6 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_PROVIDERS.MD](distilled/performance/NEXUS_PROVIDERS.MD) | 12.1 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_RATE-LIMITING-V12.MD](distilled/performance/NEXUS_RATE-LIMITING-V12.MD) | 7.3 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_RECORD_20260506_BLOG_SYSTEM_REFACTOR.MD](distilled/performance/NEXUS_RECORD_20260506_BLOG_SYSTEM_REFACTOR.MD) | 2.8 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_REC_2026_05_03_PROFILE_PHOTO_FIX.MD](distilled/performance/NEXUS_REC_2026_05_03_PROFILE_PHOTO_FIX.MD) | 1.2 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_REDIS + LARAVEL CACHE STORE DEEP DIVE.MD](distilled/performance/NEXUS_REDIS + LARAVEL CACHE STORE DEEP DIVE.MD) | 15.0 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_REDIS + LARAVEL CONFIG DEEP DIVE.MD](distilled/performance/NEXUS_REDIS + LARAVEL CONFIG DEEP DIVE.MD) | 16.5 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_REDIS + LARAVEL OCTANE DEEP DIVE.MD](distilled/performance/NEXUS_REDIS + LARAVEL OCTANE DEEP DIVE.MD) | 17.6 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_REDIS + LARAVEL QUEUE DRIVER DEEP DIVE.MD](distilled/performance/NEXUS_REDIS + LARAVEL QUEUE DRIVER DEEP DIVE.MD) | 16.2 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_REDIS + LARAVEL REVERB BROADCASTING DEEP DIVE.MD](distilled/performance/NEXUS_REDIS + LARAVEL REVERB BROADCASTING DEEP DIVE.MD) | 18.1 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_REDIS ACL PRODUCTION HARDENING.MD](distilled/performance/NEXUS_REDIS ACL PRODUCTION HARDENING.MD) | 13.2 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_REDIS AOF APPEND ONLY FILE — REWRITE & FSYNC.MD](distilled/performance/NEXUS_REDIS AOF APPEND ONLY FILE — REWRITE & FSYNC.MD) | 9.1 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_REDIS BACKUP & RESTORE — RTO RPO.MD](distilled/performance/NEXUS_REDIS BACKUP & RESTORE — RTO RPO.MD) | 11.3 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_REDIS CACHE PATTERN — CACHE-ASIDE WRITE-THROUGH WRITE-BEHIND.MD](distilled/performance/NEXUS_REDIS CACHE PATTERN — CACHE-ASIDE WRITE-THROUGH WRITE-BEHIND.MD) | 10.3 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_REDIS CLI — PANDUAN LENGKAP PEMULA.MD](distilled/performance/NEXUS_REDIS CLI — PANDUAN LENGKAP PEMULA.MD) | 11.2 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_REDIS CLUSTER — SHARDING HORIZONTAL SKALA BESAR.MD](distilled/performance/NEXUS_REDIS CLUSTER — SHARDING HORIZONTAL SKALA BESAR.MD) | 12.2 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_REDIS CONFIGURATION — REDIS.CONF DASAR.MD](distilled/performance/NEXUS_REDIS CONFIGURATION — REDIS.CONF DASAR.MD) | 11.3 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_REDIS DATA TYPES.MD](distilled/performance/NEXUS_REDIS DATA TYPES.MD) | 13.5 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_REDIS DEBUGGING — SLOWLOG MONITOR CLIENT LIST INFO.MD](distilled/performance/NEXUS_REDIS DEBUGGING — SLOWLOG MONITOR CLIENT LIST INFO.MD) | 9.3 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_REDIS DEL, UNLINK, EXISTS, TYPE — HAPUS & CEK KEY.MD](distilled/performance/NEXUS_REDIS DEL, UNLINK, EXISTS, TYPE — HAPUS & CEK KEY.MD) | 7.9 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_REDIS DISTRIBUTED LOCK REDLOCK.MD](distilled/performance/NEXUS_REDIS DISTRIBUTED LOCK REDLOCK.MD) | 11.4 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_REDIS GEOSPATIAL — CARI LOKASI TERDEKAT.MD](distilled/performance/NEXUS_REDIS GEOSPATIAL — CARI LOKASI TERDEKAT.MD) | 11.6 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_REDIS GET, GETDEL, GETSET — BACA & MODIFIKASI.MD](distilled/performance/NEXUS_REDIS GET, GETDEL, GETSET — BACA & MODIFIKASI.MD) | 7.2 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_REDIS INSIGHT + MONITORING & TROUBLESHOOTING.MD](distilled/performance/NEXUS_REDIS INSIGHT + MONITORING & TROUBLESHOOTING.MD) | 13.8 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_REDIS INSTALLATION.MD](distilled/performance/NEXUS_REDIS INSTALLATION.MD) | 10.9 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_REDIS INTRODUCTION.MD](distilled/performance/NEXUS_REDIS INTRODUCTION.MD) | 10.2 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_REDIS KEYSPACE NOTIFICATIONS.MD](distilled/performance/NEXUS_REDIS KEYSPACE NOTIFICATIONS.MD) | 14.8 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_REDIS LIST & SIMPLE QUEUE.MD](distilled/performance/NEXUS_REDIS LIST & SIMPLE QUEUE.MD) | 10.3 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_REDIS LIST — QUEUE & STACK FIFO LIFO.MD](distilled/performance/NEXUS_REDIS LIST — QUEUE & STACK FIFO LIFO.MD) | 13.2 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_REDIS LUA SCRIPT ATOMIC.MD](distilled/performance/NEXUS_REDIS LUA SCRIPT ATOMIC.MD) | 8.6 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_REDIS LUA SCRIPTING — ATOMIC MULTI-OPERATION.MD](distilled/performance/NEXUS_REDIS LUA SCRIPTING — ATOMIC MULTI-OPERATION.MD) | 13.3 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_REDIS MEMORY MANAGEMENT & EVICTION POLICY.MD](distilled/performance/NEXUS_REDIS MEMORY MANAGEMENT & EVICTION POLICY.MD) | 12.9 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_REDIS MONITORING — PROMETHEUS GRAFANA ALERT RULES NEXUS.MD](distilled/performance/NEXUS_REDIS MONITORING — PROMETHEUS GRAFANA ALERT RULES NEXUS.MD) | 12.1 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_REDIS PERFORMANCE TUNING — LATENCY & THROUGHPUT.MD](distilled/performance/NEXUS_REDIS PERFORMANCE TUNING — LATENCY & THROUGHPUT.MD) | 9.8 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_REDIS PERSISTENCE RDB VS AOF — PERBANDINGAN MENDALAM.MD](distilled/performance/NEXUS_REDIS PERSISTENCE RDB VS AOF — PERBANDINGAN MENDALAM.MD) | 10.8 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_REDIS PERSISTENCE RDB VS AOF.MD](distilled/performance/NEXUS_REDIS PERSISTENCE RDB VS AOF.MD) | 9.6 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_REDIS PIPELINE & MULTI EXEC — BATCH & TRANSAKSI DASAR.MD](distilled/performance/NEXUS_REDIS PIPELINE & MULTI EXEC — BATCH & TRANSAKSI DASAR.MD) | 10.6 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_REDIS PRODUCTION CHECKLIST.MD](distilled/performance/NEXUS_REDIS PRODUCTION CHECKLIST.MD) | 10.5 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_REDIS PUB-SUB — FIRE & FORGET MESSAGING.MD](distilled/performance/NEXUS_REDIS PUB-SUB — FIRE & FORGET MESSAGING.MD) | 11.8 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_REDIS PUB-SUB.MD](distilled/performance/NEXUS_REDIS PUB-SUB.MD) | 10.4 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_REDIS PUBSUB PATTERN — EVENT BUS FAN-OUT CACHE INVALIDATE.MD](distilled/performance/NEXUS_REDIS PUBSUB PATTERN — EVENT BUS FAN-OUT CACHE INVALIDATE.MD) | 9.1 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_REDIS RDB SNAPSHOT — CARA KERJA & KONFIGURASI.MD](distilled/performance/NEXUS_REDIS RDB SNAPSHOT — CARA KERJA & KONFIGURASI.MD) | 9.9 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_REDIS SCAN — ITERASI KEY AMAN.MD](distilled/performance/NEXUS_REDIS SCAN — ITERASI KEY AMAN.MD) | 9.6 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_REDIS SET COMMAND — SEMUA OPSI.MD](distilled/performance/NEXUS_REDIS SET COMMAND — SEMUA OPSI.MD) | 8.6 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_REDIS SORTED SET — URUT BERDASARKAN SKOR.MD](distilled/performance/NEXUS_REDIS SORTED SET — URUT BERDASARKAN SKOR.MD) | 11.6 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_REDIS STREAMS & CONSUMER GROUPS.MD](distilled/performance/NEXUS_REDIS STREAMS & CONSUMER GROUPS.MD) | 11.3 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_REDIS STREAMS CONSUMER GROUPS — RELIABLE QUEUE SKALA BESAR.MD](distilled/performance/NEXUS_REDIS STREAMS CONSUMER GROUPS — RELIABLE QUEUE SKALA BESAR.MD) | 13.9 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_REDIS STREAMS — APPEND-ONLY LOG MODERN.MD](distilled/performance/NEXUS_REDIS STREAMS — APPEND-ONLY LOG MODERN.MD) | 12.4 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_REDIS STRING & EXPIRE.MD](distilled/performance/NEXUS_REDIS STRING & EXPIRE.MD) | 9.6 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_REDIS STRING — TIPE DATA PALING DASAR.MD](distilled/performance/NEXUS_REDIS STRING — TIPE DATA PALING DASAR.MD) | 8.4 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_REDIS TROUBLESHOOTING — COMMON ERRORS.MD](distilled/performance/NEXUS_REDIS TROUBLESHOOTING — COMMON ERRORS.MD) | 12.4 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_REDIS VS MYSQL — KAPAN PAKAI MANA.MD](distilled/performance/NEXUS_REDIS VS MYSQL — KAPAN PAKAI MANA.MD) | 17.2 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_REDIS-ACTIVE-ACTIVE.MD](distilled/performance/NEXUS_REDIS-ACTIVE-ACTIVE.MD) | 12.9 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_REDIS-AOF.MD](distilled/performance/NEXUS_REDIS-AOF.MD) | 9.0 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_REDIS-BACKUP.MD](distilled/performance/NEXUS_REDIS-BACKUP.MD) | 11.2 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_REDIS-CACHE-PATTERN.MD](distilled/performance/NEXUS_REDIS-CACHE-PATTERN.MD) | 10.3 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_REDIS-CLI.MD](distilled/performance/NEXUS_REDIS-CLI.MD) | 10.3 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_REDIS-CLUSTER.MD](distilled/performance/NEXUS_REDIS-CLUSTER.MD) | 12.1 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_REDIS-COMMON-ERRORS.MD](distilled/performance/NEXUS_REDIS-COMMON-ERRORS.MD) | 12.3 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_REDIS-CONFIGURATION.MD](distilled/performance/NEXUS_REDIS-CONFIGURATION.MD) | 11.2 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_REDIS-DATA-TYPES.MD](distilled/performance/NEXUS_REDIS-DATA-TYPES.MD) | 13.5 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_REDIS-DEBUGGING.MD](distilled/performance/NEXUS_REDIS-DEBUGGING.MD) | 9.2 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_REDIS-DEL.MD](distilled/performance/NEXUS_REDIS-DEL.MD) | 7.9 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_REDIS-DISTRIBUTED-LOCK.MD](distilled/performance/NEXUS_REDIS-DISTRIBUTED-LOCK.MD) | 9.0 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_REDIS-ENTERPRISE-VS-OSS.MD](distilled/performance/NEXUS_REDIS-ENTERPRISE-VS-OSS.MD) | 10.4 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_REDIS-GEOSPATIAL.MD](distilled/performance/NEXUS_REDIS-GEOSPATIAL.MD) | 11.6 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_REDIS-GET.MD](distilled/performance/NEXUS_REDIS-GET.MD) | 7.2 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_REDIS-INSTALLATION.MD](distilled/performance/NEXUS_REDIS-INSTALLATION.MD) | 10.9 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_REDIS-INTRODUCTION.MD](distilled/performance/NEXUS_REDIS-INTRODUCTION.MD) | 10.2 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_REDIS-LIST.MD](distilled/performance/NEXUS_REDIS-LIST.MD) | 13.1 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_REDIS-MEMORY.MD](distilled/performance/NEXUS_REDIS-MEMORY.MD) | 12.9 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_REDIS-MONITORING.MD](distilled/performance/NEXUS_REDIS-MONITORING.MD) | 11.9 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_REDIS-ON-FLASH.MD](distilled/performance/NEXUS_REDIS-ON-FLASH.MD) | 10.7 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_REDIS-PERFORMANCE-TUNING.MD](distilled/performance/NEXUS_REDIS-PERFORMANCE-TUNING.MD) | 9.6 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_REDIS-PERSISTENCE.MD](distilled/performance/NEXUS_REDIS-PERSISTENCE.MD) | 10.6 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_REDIS-PIPELINE.MD](distilled/performance/NEXUS_REDIS-PIPELINE.MD) | 10.6 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_REDIS-PRODUCTION.MD](distilled/performance/NEXUS_REDIS-PRODUCTION.MD) | 10.5 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_REDIS-PUBSUB-PATTERN.MD](distilled/performance/NEXUS_REDIS-PUBSUB-PATTERN.MD) | 9.0 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_REDIS-PUBSUB.MD](distilled/performance/NEXUS_REDIS-PUBSUB.MD) | 11.7 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_REDIS-RDB.MD](distilled/performance/NEXUS_REDIS-RDB.MD) | 9.8 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_REDIS-SCAN.MD](distilled/performance/NEXUS_REDIS-SCAN.MD) | 9.6 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_REDIS-SET-COMMAND.MD](distilled/performance/NEXUS_REDIS-SET-COMMAND.MD) | 8.6 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_REDIS-SORTED-SET.MD](distilled/performance/NEXUS_REDIS-SORTED-SET.MD) | 11.5 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_REDIS-STREAM.MD](distilled/performance/NEXUS_REDIS-STREAM.MD) | 12.4 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_REDIS-STRING.MD](distilled/performance/NEXUS_REDIS-STRING.MD) | 8.4 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_REDIS.MD](distilled/performance/NEXUS_REDIS.MD) | 10.1 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_REFERENCE.MD](distilled/performance/NEXUS_REFERENCE.MD) | 21.2 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_REPORT_DOCUMENTATION-ARCHITECT_AUDIT-1778411549826.MD](distilled/performance/NEXUS_REPORT_DOCUMENTATION-ARCHITECT_AUDIT-1778411549826.MD) | 10.4 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_RESEARCH.MD](distilled/performance/NEXUS_RESEARCH.MD) | 1.3 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_REVERB-INSTALLATION-LARAVEL-13.MD](distilled/performance/NEXUS_REVERB-INSTALLATION-LARAVEL-13.MD) | 14.5 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_REVERB-SCALING-CLUSTER.MD](distilled/performance/NEXUS_REVERB-SCALING-CLUSTER.MD) | 16.1 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_SAAS.MD](distilled/performance/NEXUS_SAAS.MD) | 5.8 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_SCALABILITY.MD](distilled/performance/NEXUS_SCALABILITY.MD) | 3.4 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_SCHEDULING-V12.MD](distilled/performance/NEXUS_SCHEDULING-V12.MD) | 39.1 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_SCHEDULING-V13.MD](distilled/performance/NEXUS_SCHEDULING-V13.MD) | 40.6 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_SCHEDULING.MD](distilled/performance/NEXUS_SCHEDULING.MD) | 39.1 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_SCROLL-ENTRY-EXIT-EFFECTS.MD](distilled/performance/NEXUS_SCROLL-ENTRY-EXIT-EFFECTS.MD) | 10.1 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_SCROLL-PROGRESS-INDICATOR.MD](distilled/performance/NEXUS_SCROLL-PROGRESS-INDICATOR.MD) | 9.3 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_SCROLL-SNAP-REALTIME-FEEDBACK.MD](distilled/performance/NEXUS_SCROLL-SNAP-REALTIME-FEEDBACK.MD) | 8.5 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_SEO-PERFORMANCE.MD](distilled/performance/NEXUS_SEO-PERFORMANCE.MD) | 4.0 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_SEQUENCE-DISTRIBUTED-EVENTS.MD](distilled/performance/NEXUS_SEQUENCE-DISTRIBUTED-EVENTS.MD) | 4.6 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_SHIPPING-AND-LAUNCH.MD](distilled/performance/NEXUS_SHIPPING-AND-LAUNCH.MD) | 14.9 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_SHRINKING-HEADER-ON-SCROLL.MD](distilled/performance/NEXUS_SHRINKING-HEADER-ON-SCROLL.MD) | 9.1 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_SKILL 1.MD](distilled/performance/NEXUS_SKILL 1.MD) | 19.0 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_SKILL 4.MD](distilled/performance/NEXUS_SKILL 4.MD) | 23.3 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_SPEC-REVIEWER-PROMPT.MD](distilled/performance/NEXUS_SPEC-REVIEWER-PROMPT.MD) | 2.5 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_SQL-LIMIT.MD](distilled/performance/NEXUS_SQL-LIMIT.MD) | 7.7 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_STRINGS-V12.MD](distilled/performance/NEXUS_STRINGS-V12.MD) | 126.8 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_STRINGS-V13.MD](distilled/performance/NEXUS_STRINGS-V13.MD) | 128.0 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_SUMMARY_20260506_BLOG_SYSTEM_OPTIMIZATION.MD](distilled/performance/NEXUS_SUMMARY_20260506_BLOG_SYSTEM_OPTIMIZATION.MD) | 2.1 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_SUMMARY_2026_05_04_REDIS_ACTIVATION.MD](distilled/performance/NEXUS_SUMMARY_2026_05_04_REDIS_ACTIVATION.MD) | 2.6 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_SUM_2026_05_03_PROFILE_PHOTO_FIX.MD](distilled/performance/NEXUS_SUM_2026_05_03_PROFILE_PHOTO_FIX.MD) | 1.0 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_SUPPORT-GLOBAL-CALENDAR-SYSTEMS.MD](distilled/performance/NEXUS_SUPPORT-GLOBAL-CALENDAR-SYSTEMS.MD) | 6.3 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_TASK SCHEDULING.MD](distilled/performance/NEXUS_TASK SCHEDULING.MD) | 4.3 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_TOKEN-EFFICIENCY.MD](distilled/performance/NEXUS_TOKEN-EFFICIENCY.MD) | 5.4 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_VAULT-HUB-STACK-FINAL.MD](distilled/performance/NEXUS_VAULT-HUB-STACK-FINAL.MD) | 15.8 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_WRITING-FRAGMENTS.MD](distilled/performance/NEXUS_WRITING-FRAGMENTS.MD) | 5.4 | 18/10/2026 |
+| `distilled/performance` | [NEXUS_ZERO DOWNTIME DEPLOYMENT.MD](distilled/performance/NEXUS_ZERO DOWNTIME DEPLOYMENT.MD) | 3.3 | 18/10/2026 |
+| `distilled/planning` | [NEXUS_PLAN_V320_AUTONOMOUS_EVOLUTION.MD](distilled/planning/NEXUS_PLAN_V320_AUTONOMOUS_EVOLUTION.MD) | 3.1 | 18/10/2026 |
+| `distilled/security` | [NEXUS_037 - INSTALLED AS AN APACHE MODULE.MD](distilled/security/NEXUS_037 - INSTALLED AS AN APACHE MODULE.MD) | 4.7 | 18/10/2026 |
+| `distilled/security` | [NEXUS_041 - ERROR REPORTING.MD](distilled/security/NEXUS_041 - ERROR REPORTING.MD) | 8.1 | 18/10/2026 |
+| `distilled/security` | [NEXUS_049 - HANDLING FILE UPLOADS.MD](distilled/security/NEXUS_049 - HANDLING FILE UPLOADS.MD) | 18.8 | 18/10/2026 |
+| `distilled/security` | [NEXUS_050 - USING REMOTE FILES.MD](distilled/security/NEXUS_050 - USING REMOTE FILES.MD) | 4.7 | 18/10/2026 |
+| `distilled/security` | [NEXUS_055 - DTRACE DYNAMIC TRACING.MD](distilled/security/NEXUS_055 - DTRACE DYNAMIC TRACING.MD) | 23.4 | 18/10/2026 |
+| `distilled/security` | [NEXUS_095 - INSTALLING-CONFIGURING.MD](distilled/security/NEXUS_095 - INSTALLING-CONFIGURING.MD) | 24.1 | 18/10/2026 |
+| `distilled/security` | [NEXUS_096 - EXAMPLES.MD](distilled/security/NEXUS_096 - EXAMPLES.MD) | 41.1 | 18/10/2026 |
+| `distilled/security` | [NEXUS_119 - INSTALLING-CONFIGURING.MD](distilled/security/NEXUS_119 - INSTALLING-CONFIGURING.MD) | 43.8 | 18/10/2026 |
+| `distilled/security` | [NEXUS_121 - INSTALLING-CONFIGURING.MD](distilled/security/NEXUS_121 - INSTALLING-CONFIGURING.MD) | 66.2 | 18/10/2026 |
+| `distilled/security` | [NEXUS_123 - INSTALLING-CONFIGURING.MD](distilled/security/NEXUS_123 - INSTALLING-CONFIGURING.MD) | 11.8 | 18/10/2026 |
+| `distilled/security` | [NEXUS_125 - INSTALLING-CONFIGURING.MD](distilled/security/NEXUS_125 - INSTALLING-CONFIGURING.MD) | 175.6 | 18/10/2026 |
+| `distilled/security` | [NEXUS_132 - INSTALLING-CONFIGURING.MD](distilled/security/NEXUS_132 - INSTALLING-CONFIGURING.MD) | 140.8 | 18/10/2026 |
+| `distilled/security` | [NEXUS_155 - INSTALLING-CONFIGURING.MD](distilled/security/NEXUS_155 - INSTALLING-CONFIGURING.MD) | 232.9 | 18/10/2026 |
+| `distilled/security` | [NEXUS_170 - THE MYSQLI EXTENSION AND PERSISTENT CONNECTIONS.MD](distilled/security/NEXUS_170 - THE MYSQLI EXTENSION AND PERSISTENT CONNECTIONS.MD) | 416.1 | 18/10/2026 |
+| `distilled/security` | [NEXUS_188 - INSTALLING-CONFIGURING.MD](distilled/security/NEXUS_188 - INSTALLING-CONFIGURING.MD) | 38.3 | 18/10/2026 |
+| `distilled/security` | [NEXUS_197 - EXAMPLES.MD](distilled/security/NEXUS_197 - EXAMPLES.MD) | 229.5 | 18/10/2026 |
+| `distilled/security` | [NEXUS_2025-11-28-SKILLS-IMPROVEMENTS-USER-FEEDBACK.MD](distilled/security/NEXUS_2025-11-28-SKILLS-IMPROVEMENTS-USER-FEEDBACK.MD) | 32.4 | 18/10/2026 |
+| `distilled/security` | [NEXUS_2026-04-28_02_LONG_TERM_ROADMAP_V1.MD](distilled/security/NEXUS_2026-04-28_02_LONG_TERM_ROADMAP_V1.MD) | 15.3 | 18/10/2026 |
+| `distilled/security` | [NEXUS_2026-05-08-HARDENING-SYNC.MD](distilled/security/NEXUS_2026-05-08-HARDENING-SYNC.MD) | 4.6 | 18/10/2026 |
+| `distilled/security` | [NEXUS_2026-05-13-VECTOR-SEARCH-UPGRADE.MD](distilled/security/NEXUS_2026-05-13-VECTOR-SEARCH-UPGRADE.MD) | 28.4 | 18/10/2026 |
+| `distilled/security` | [NEXUS_2343483.2343484.MD](distilled/security/NEXUS_2343483.2343484.MD) | 46.4 | 18/10/2026 |
+| `distilled/security` | [NEXUS_340 - EXAMPLES.MD](distilled/security/NEXUS_340 - EXAMPLES.MD) | 100.9 | 18/10/2026 |
+| `distilled/security` | [NEXUS_380 - CLIENT URL LIBRARY.MD](distilled/security/NEXUS_380 - CLIENT URL LIBRARY.MD) | 2.3 | 18/10/2026 |
+| `distilled/security` | [NEXUS_381 - INSTALLING-CONFIGURING.MD](distilled/security/NEXUS_381 - INSTALLING-CONFIGURING.MD) | 143.7 | 18/10/2026 |
+| `distilled/security` | [NEXUS_398 - INSTALLING-CONFIGURING.MD](distilled/security/NEXUS_398 - INSTALLING-CONFIGURING.MD) | 18.2 | 18/10/2026 |
+| `distilled/security` | [NEXUS_406 - INSTALLING-CONFIGURING.MD](distilled/security/NEXUS_406 - INSTALLING-CONFIGURING.MD) | 30.9 | 18/10/2026 |
+| `distilled/security` | [NEXUS_409 - SESSIONS SUPPORT.MD](distilled/security/NEXUS_409 - SESSIONS SUPPORT.MD) | 102.9 | 18/10/2026 |
+| `distilled/security` | [NEXUS_413 - INSTALLING-CONFIGURING.MD](distilled/security/NEXUS_413 - INSTALLING-CONFIGURING.MD) | 96.7 | 18/10/2026 |
+| `distilled/security` | [NEXUS_420 - INSTALLING-CONFIGURING.MD](distilled/security/NEXUS_420 - INSTALLING-CONFIGURING.MD) | 90.2 | 18/10/2026 |
+| `distilled/security` | [NEXUS_426 - INSTALLING-CONFIGURING.MD](distilled/security/NEXUS_426 - INSTALLING-CONFIGURING.MD) | 75.6 | 18/10/2026 |
+| `distilled/security` | [NEXUS_442 - EXAMPLES.MD](distilled/security/NEXUS_442 - EXAMPLES.MD) | 51.5 | 18/10/2026 |
+| `distilled/security` | [NEXUS_446 - INSTALLING-CONFIGURING.MD](distilled/security/NEXUS_446 - INSTALLING-CONFIGURING.MD) | 85.3 | 18/10/2026 |
+| `distilled/security` | [NEXUS_460 - SESSIONS AND SECURITY.MD](distilled/security/NEXUS_460 - SESSIONS AND SECURITY.MD) | 143.7 | 18/10/2026 |
+| `distilled/security` | [NEXUS_473 - INSTALLING-CONFIGURING.MD](distilled/security/NEXUS_473 - INSTALLING-CONFIGURING.MD) | 348.6 | 18/10/2026 |
+| `distilled/security` | [NEXUS_491 - OAUTH.MD](distilled/security/NEXUS_491 - OAUTH.MD) | 1.9 | 18/10/2026 |
+| `distilled/security` | [NEXUS_492 - INSTALLING-CONFIGURING.MD](distilled/security/NEXUS_492 - INSTALLING-CONFIGURING.MD) | 6.9 | 18/10/2026 |
+| `distilled/security` | [NEXUS_495 - INSTALLING-CONFIGURING.MD](distilled/security/NEXUS_495 - INSTALLING-CONFIGURING.MD) | 96.2 | 18/10/2026 |
+| `distilled/security` | [NEXUS_536 - INSTALLING-CONFIGURING.MD](distilled/security/NEXUS_536 - INSTALLING-CONFIGURING.MD) | 182.7 | 18/10/2026 |
+| `distilled/security` | [NEXUS_AGENT MEMORY & CONVERSATION HISTORY ARCHITECTURE.MD](distilled/security/NEXUS_AGENT MEMORY & CONVERSATION HISTORY ARCHITECTURE.MD) | 8.8 | 18/10/2026 |
+| `distilled/security` | [NEXUS_AGENT-CLASSIFICATION.MD](distilled/security/NEXUS_AGENT-CLASSIFICATION.MD) | 2.0 | 18/10/2026 |
+| `distilled/security` | [NEXUS_AGENT-GAP-ANALYSIS-ROUND3.MD](distilled/security/NEXUS_AGENT-GAP-ANALYSIS-ROUND3.MD) | 14.4 | 18/10/2026 |
+| `distilled/security` | [NEXUS_AGENT-MANAGER.MD](distilled/security/NEXUS_AGENT-MANAGER.MD) | 3.5 | 18/10/2026 |
+| `distilled/security` | [NEXUS_AGENT_GAP_ROUND3.md](distilled/security/NEXUS_AGENT_GAP_ROUND3.md) | 11.9 | 18/10/2026 |
+| `distilled/security` | [NEXUS_API AUTHENTICATION (SANCTUM & TOKEN).MD](distilled/security/NEXUS_API AUTHENTICATION (SANCTUM & TOKEN).MD) | 6.2 | 18/10/2026 |
+| `distilled/security` | [NEXUS_APP-AUTH-CONFIGS.MD](distilled/security/NEXUS_APP-AUTH-CONFIGS.MD) | 9.1 | 18/10/2026 |
+| `distilled/security` | [NEXUS_APP-AUTH-POPUP-UI.MD](distilled/security/NEXUS_APP-AUTH-POPUP-UI.MD) | 5.7 | 18/10/2026 |
+| `distilled/security` | [NEXUS_APP-CONNECTED-ACCOUNTS.MD](distilled/security/NEXUS_APP-CONNECTED-ACCOUNTS.MD) | 10.5 | 18/10/2026 |
+| `distilled/security` | [NEXUS_APP-TOOLKITS.MD](distilled/security/NEXUS_APP-TOOLKITS.MD) | 7.8 | 18/10/2026 |
+| `distilled/security` | [NEXUS_ATTRIBUTES.MD](distilled/security/NEXUS_ATTRIBUTES.MD) | 7.4 | 18/10/2026 |
+| `distilled/security` | [NEXUS_AUDIT-NEXUS-HARDENING-SYNC.MD](distilled/security/NEXUS_AUDIT-NEXUS-HARDENING-SYNC.MD) | 3.1 | 18/10/2026 |
+| `distilled/security` | [NEXUS_AUTH-IDENTITY.MD](distilled/security/NEXUS_AUTH-IDENTITY.MD) | 5.6 | 18/10/2026 |
+| `distilled/security` | [NEXUS_AUTH-SETUP.MD](distilled/security/NEXUS_AUTH-SETUP.MD) | 11.2 | 18/10/2026 |
+| `distilled/security` | [NEXUS_AUTHENTICATION-V12.MD](distilled/security/NEXUS_AUTHENTICATION-V12.MD) | 71.7 | 18/10/2026 |
+| `distilled/security` | [NEXUS_AUTHENTICATION-V13.MD](distilled/security/NEXUS_AUTHENTICATION-V13.MD) | 71.9 | 18/10/2026 |
+| `distilled/security` | [NEXUS_AUTHENTICATION.MD](distilled/security/NEXUS_AUTHENTICATION.MD) | 6.6 | 18/10/2026 |
+| `distilled/security` | [NEXUS_BACK END.MD](distilled/security/NEXUS_BACK END.MD) | 5.7 | 18/10/2026 |
+| `distilled/security` | [NEXUS_BROADCAST-AUTHORIZATION-ROUTES.MD](distilled/security/NEXUS_BROADCAST-AUTHORIZATION-ROUTES.MD) | 14.2 | 18/10/2026 |
+| `distilled/security` | [NEXUS_BROADCAST-CHANNEL-TYPES.MD](distilled/security/NEXUS_BROADCAST-CHANNEL-TYPES.MD) | 12.8 | 18/10/2026 |
+| `distilled/security` | [NEXUS_BROADCASTING-V13.MD](distilled/security/NEXUS_BROADCASTING-V13.MD) | 114.2 | 18/10/2026 |
+| `distilled/security` | [NEXUS_BROADCASTING.MD](distilled/security/NEXUS_BROADCASTING.MD) | 9.2 | 18/10/2026 |
+| `distilled/security` | [NEXUS_BUILDING-WITH-COMPOSIO.MD](distilled/security/NEXUS_BUILDING-WITH-COMPOSIO.MD) | 9.0 | 18/10/2026 |
+| `distilled/security` | [NEXUS_CALCULATE-TOTAL-FOREGROUND-TIME.MD](distilled/security/NEXUS_CALCULATE-TOTAL-FOREGROUND-TIME.MD) | 4.1 | 18/10/2026 |
+| `distilled/security` | [NEXUS_CASCADE.MD](distilled/security/NEXUS_CASCADE.MD) | 1.8 | 18/10/2026 |
+| `distilled/security` | [NEXUS_CHAT-E2EE-BASIC.MD](distilled/security/NEXUS_CHAT-E2EE-BASIC.MD) | 13.9 | 18/10/2026 |
+| `distilled/security` | [NEXUS_CHROMEWEBSTORE-TEMPLATE.MD](distilled/security/NEXUS_CHROMEWEBSTORE-TEMPLATE.MD) | 7.0 | 18/10/2026 |
+| `distilled/security` | [NEXUS_CLAUDE_MD_TESTING.MD](distilled/security/NEXUS_CLAUDE_MD_TESTING.MD) | 8.0 | 18/10/2026 |
+| `distilled/security` | [NEXUS_CLIENT SERVER.MD](distilled/security/NEXUS_CLIENT SERVER.MD) | 1.7 | 18/10/2026 |
+| `distilled/security` | [NEXUS_COMPANY-NEWSLETTER.MD](distilled/security/NEXUS_COMPANY-NEWSLETTER.MD) | 3.9 | 18/10/2026 |
+| `distilled/security` | [NEXUS_COMPOSIO-CLI.MD](distilled/security/NEXUS_COMPOSIO-CLI.MD) | 14.5 | 18/10/2026 |
+| `distilled/security` | [NEXUS_CONDITION-BASED-WAITING.MD](distilled/security/NEXUS_CONDITION-BASED-WAITING.MD) | 4.4 | 18/10/2026 |
+| `distilled/security` | [NEXUS_CONTAINER.MD](distilled/security/NEXUS_CONTAINER.MD) | 44.3 | 18/10/2026 |
+| `distilled/security` | [NEXUS_COOKIE.MD](distilled/security/NEXUS_COOKIE.MD) | 2.8 | 18/10/2026 |
+| `distilled/security` | [NEXUS_COPYWRITER.MD](distilled/security/NEXUS_COPYWRITER.MD) | 2.4 | 18/10/2026 |
+| `distilled/security` | [NEXUS_CSRF-V12.MD](distilled/security/NEXUS_CSRF-V12.MD) | 11.1 | 18/10/2026 |
+| `distilled/security` | [NEXUS_CSRF-V13.MD](distilled/security/NEXUS_CSRF-V13.MD) | 13.9 | 18/10/2026 |
+| `distilled/security` | [NEXUS_CSRF.MD](distilled/security/NEXUS_CSRF.MD) | 3.1 | 18/10/2026 |
+| `distilled/security` | [NEXUS_CUSTOM DATA ATTRIBUTE.MD](distilled/security/NEXUS_CUSTOM DATA ATTRIBUTE.MD) | 7.0 | 18/10/2026 |
+| `distilled/security` | [NEXUS_CYBER-ABUSING-DPAPI-FOR-CREDENTIAL-ACCESS.MD](distilled/security/NEXUS_CYBER-ABUSING-DPAPI-FOR-CREDENTIAL-ACCESS.MD) | 14.4 | 18/10/2026 |
+| `distilled/security` | [NEXUS_CYBER-ABUSING-SHADOW-CREDENTIALS-FOR-PRIVESC.MD](distilled/security/NEXUS_CYBER-ABUSING-SHADOW-CREDENTIALS-FOR-PRIVESC.MD) | 12.1 | 18/10/2026 |
+| `distilled/security` | [NEXUS_CYBER-ACHIEVING-CMMC-LEVEL-2-COMPLIANCE.MD](distilled/security/NEXUS_CYBER-ACHIEVING-CMMC-LEVEL-2-COMPLIANCE.MD) | 9.2 | 18/10/2026 |
+| `distilled/security` | [NEXUS_CYBER-ANALYZING-BROWSER-FORENSICS-WITH-HINDSIGHT.MD](distilled/security/NEXUS_CYBER-ANALYZING-BROWSER-FORENSICS-WITH-HINDSIGHT.MD) | 14.9 | 18/10/2026 |
+| `distilled/security` | [NEXUS_CYBER-ANALYZING-COMMAND-AND-CONTROL-COMMUNICATION.MD](distilled/security/NEXUS_CYBER-ANALYZING-COMMAND-AND-CONTROL-COMMUNICATION.MD) | 17.9 | 18/10/2026 |
+| `distilled/security` | [NEXUS_CYBER-ANALYZING-GOLANG-MALWARE-WITH-GHIDRA.MD](distilled/security/NEXUS_CYBER-ANALYZING-GOLANG-MALWARE-WITH-GHIDRA.MD) | 14.1 | 18/10/2026 |
+| `distilled/security` | [NEXUS_CYBER-ANALYZING-IOS-APP-SECURITY-WITH-OBJECTION.MD](distilled/security/NEXUS_CYBER-ANALYZING-IOS-APP-SECURITY-WITH-OBJECTION.MD) | 9.6 | 18/10/2026 |
+| `distilled/security` | [NEXUS_CYBER-ANALYZING-LINUX-ELF-MALWARE.MD](distilled/security/NEXUS_CYBER-ANALYZING-LINUX-ELF-MALWARE.MD) | 15.1 | 18/10/2026 |
+| `distilled/security` | [NEXUS_DEBRIEF.MD](distilled/security/NEXUS_DEBRIEF.MD) | 2.5 | 18/10/2026 |
+| `distilled/security` | [NEXUS_DEVOPS-SPECIALIST.MD](distilled/security/NEXUS_DEVOPS-SPECIALIST.MD) | 6.2 | 18/10/2026 |
+| `distilled/security` | [NEXUS_DIGITAL-MARKETING.MD](distilled/security/NEXUS_DIGITAL-MARKETING.MD) | 2.3 | 18/10/2026 |
+| `distilled/security` | [NEXUS_DNS.MD](distilled/security/NEXUS_DNS.MD) | 1.6 | 18/10/2026 |
+| `distilled/security` | [NEXUS_DOCKER-LOGGING.MD](distilled/security/NEXUS_DOCKER-LOGGING.MD) | 3.0 | 18/10/2026 |
+| `distilled/security` | [NEXUS_DOCKER-SWARM.MD](distilled/security/NEXUS_DOCKER-SWARM.MD) | 4.1 | 18/10/2026 |
+| `distilled/security` | [NEXUS_DOCKER-TROUBLESHOOTING.MD](distilled/security/NEXUS_DOCKER-TROUBLESHOOTING.MD) | 4.9 | 18/10/2026 |
+| `distilled/security` | [NEXUS_DOCKER-USER.MD](distilled/security/NEXUS_DOCKER-USER.MD) | 3.1 | 18/10/2026 |
+| `distilled/security` | [NEXUS_DOCUMENTATION.MD](distilled/security/NEXUS_DOCUMENTATION.MD) | 6.0 | 18/10/2026 |
+| `distilled/security` | [NEXUS_ENCRYPTION-V12.MD](distilled/security/NEXUS_ENCRYPTION-V12.MD) | 6.8 | 18/10/2026 |
+| `distilled/security` | [NEXUS_ENCRYPTION-V13.MD](distilled/security/NEXUS_ENCRYPTION-V13.MD) | 6.8 | 18/10/2026 |
+| `distilled/security` | [NEXUS_ENCRYPTION.MD](distilled/security/NEXUS_ENCRYPTION.MD) | 5.8 | 18/10/2026 |
+| `distilled/security` | [NEXUS_EXPRESS.JS.MD](distilled/security/NEXUS_EXPRESS.JS.MD) | 5.3 | 18/10/2026 |
+| `distilled/security` | [NEXUS_FILAMENT ACTIVITY LOG VIEWER UI.MD](distilled/security/NEXUS_FILAMENT ACTIVITY LOG VIEWER UI.MD) | 10.3 | 18/10/2026 |
+| `distilled/security` | [NEXUS_FILAMENT AUTHENTICATION.MD](distilled/security/NEXUS_FILAMENT AUTHENTICATION.MD) | 9.8 | 18/10/2026 |
+| `distilled/security` | [NEXUS_FILAMENT BREEZY.MD](distilled/security/NEXUS_FILAMENT BREEZY.MD) | 10.9 | 18/10/2026 |
+| `distilled/security` | [NEXUS_FILAMENT IMPERSONATE USER.MD](distilled/security/NEXUS_FILAMENT IMPERSONATE USER.MD) | 7.9 | 18/10/2026 |
+| `distilled/security` | [NEXUS_FILAMENT LOGIN PAGE KUSTOM.MD](distilled/security/NEXUS_FILAMENT LOGIN PAGE KUSTOM.MD) | 3.6 | 18/10/2026 |
+| `distilled/security` | [NEXUS_FILAMENT PANEL.MD](distilled/security/NEXUS_FILAMENT PANEL.MD) | 13.6 | 18/10/2026 |
+| `distilled/security` | [NEXUS_FILAMENT SECURITY.MD](distilled/security/NEXUS_FILAMENT SECURITY.MD) | 3.6 | 18/10/2026 |
+| `distilled/security` | [NEXUS_FILAMENT-V5-PLUGIN-LARAZEUS.MD](distilled/security/NEXUS_FILAMENT-V5-PLUGIN-LARAZEUS.MD) | 15.5 | 18/10/2026 |
+| `distilled/security` | [NEXUS_FILAMENT.MD](distilled/security/NEXUS_FILAMENT.MD) | 37.9 | 18/10/2026 |
+| `distilled/security` | [NEXUS_FINANCE.MD](distilled/security/NEXUS_FINANCE.MD) | 2.1 | 18/10/2026 |
+| `distilled/security` | [NEXUS_FORM HANDLING.MD](distilled/security/NEXUS_FORM HANDLING.MD) | 3.4 | 18/10/2026 |
+| `distilled/security` | [NEXUS_FORMS.MD](distilled/security/NEXUS_FORMS.MD) | 21.4 | 18/10/2026 |
+| `distilled/security` | [NEXUS_FORTIFY.MD](distilled/security/NEXUS_FORTIFY.MD) | 68.0 | 18/10/2026 |
+| `distilled/security` | [NEXUS_FRONT CONTROLLER PHP.MD](distilled/security/NEXUS_FRONT CONTROLLER PHP.MD) | 7.5 | 18/10/2026 |
+| `distilled/security` | [NEXUS_GEMINI-TOOLS.MD](distilled/security/NEXUS_GEMINI-TOOLS.MD) | 4.9 | 18/10/2026 |
+| `distilled/security` | [NEXUS_GERBANG AKTIVASI AKUN IS_ACTIVE.MD](distilled/security/NEXUS_GERBANG AKTIVASI AKUN IS_ACTIVE.MD) | 12.1 | 18/10/2026 |
+| `distilled/security` | [NEXUS_GOLDEN-CRAWLER.MD](distilled/security/NEXUS_GOLDEN-CRAWLER.MD) | 2.4 | 18/10/2026 |
+| `distilled/security` | [NEXUS_GOOGLE-GKE.MD](distilled/security/NEXUS_GOOGLE-GKE.MD) | 3.8 | 18/10/2026 |
+| `distilled/security` | [NEXUS_HANDOFF.MD](distilled/security/NEXUS_HANDOFF.MD) | 2.0 | 18/10/2026 |
+| `distilled/security` | [NEXUS_HASHING-V12.MD](distilled/security/NEXUS_HASHING-V12.MD) | 8.1 | 18/10/2026 |
+| `distilled/security` | [NEXUS_HASHING-V13.MD](distilled/security/NEXUS_HASHING-V13.MD) | 8.1 | 18/10/2026 |
+| `distilled/security` | [NEXUS_HASHING.MD](distilled/security/NEXUS_HASHING.MD) | 7.0 | 18/10/2026 |
+| `distilled/security` | [NEXUS_HELM-REPOSITORY.MD](distilled/security/NEXUS_HELM-REPOSITORY.MD) | 4.2 | 18/10/2026 |
+| `distilled/security` | [NEXUS_HELPERS-V12.MD](distilled/security/NEXUS_HELPERS-V12.MD) | 128.9 | 18/10/2026 |
+| `distilled/security` | [NEXUS_HELPERS-V13.MD](distilled/security/NEXUS_HELPERS-V13.MD) | 129.6 | 18/10/2026 |
+| `distilled/security` | [NEXUS_HELPERS.MD](distilled/security/NEXUS_HELPERS.MD) | 128.4 | 18/10/2026 |
+| `distilled/security` | [NEXUS_HOMESTEAD.MD](distilled/security/NEXUS_HOMESTEAD.MD) | 51.0 | 18/10/2026 |
+| `distilled/security` | [NEXUS_HORIZON.MD](distilled/security/NEXUS_HORIZON.MD) | 47.7 | 18/10/2026 |
+| `distilled/security` | [NEXUS_HTTP-CLIENT-V12.MD](distilled/security/NEXUS_HTTP-CLIENT-V12.MD) | 58.5 | 18/10/2026 |
+| `distilled/security` | [NEXUS_HTTP-CLIENT-V13.MD](distilled/security/NEXUS_HTTP-CLIENT-V13.MD) | 59.6 | 18/10/2026 |
+| `distilled/security` | [NEXUS_HTTP-CLIENT.MD](distilled/security/NEXUS_HTTP-CLIENT.MD) | 57.9 | 18/10/2026 |
+| `distilled/security` | [NEXUS_HTTP-TESTS-V13.MD](distilled/security/NEXUS_HTTP-TESTS-V13.MD) | 89.9 | 18/10/2026 |
+| `distilled/security` | [NEXUS_HTTP-TESTS.MD](distilled/security/NEXUS_HTTP-TESTS.MD) | 89.0 | 18/10/2026 |
+| `distilled/security` | [NEXUS_HTTPS.MD](distilled/security/NEXUS_HTTPS.MD) | 2.2 | 18/10/2026 |
+| `distilled/security` | [NEXUS_INPUT VALIDATION.MD](distilled/security/NEXUS_INPUT VALIDATION.MD) | 7.8 | 18/10/2026 |
+| `distilled/security` | [NEXUS_INSTALL.MD](distilled/security/NEXUS_INSTALL.MD) | 4.6 | 18/10/2026 |
+| `distilled/security` | [NEXUS_IOS-DEV.MD](distilled/security/NEXUS_IOS-DEV.MD) | 0.9 | 18/10/2026 |
+| `distilled/security` | [NEXUS_KUBERNETES-ANNOTATION.MD](distilled/security/NEXUS_KUBERNETES-ANNOTATION.MD) | 4.0 | 18/10/2026 |
+| `distilled/security` | [NEXUS_KUBERNETES-NAMESPACE.MD](distilled/security/NEXUS_KUBERNETES-NAMESPACE.MD) | 3.0 | 18/10/2026 |
+| `distilled/security` | [NEXUS_KUBERNETES-RBAC.MD](distilled/security/NEXUS_KUBERNETES-RBAC.MD) | 4.4 | 18/10/2026 |
+| `distilled/security` | [NEXUS_KUBERNETES-SECRET.MD](distilled/security/NEXUS_KUBERNETES-SECRET.MD) | 3.7 | 18/10/2026 |
+| `distilled/security` | [NEXUS_KUBERNETES-SERVICE-ACCOUNT.MD](distilled/security/NEXUS_KUBERNETES-SERVICE-ACCOUNT.MD) | 3.3 | 18/10/2026 |
+| `distilled/security` | [NEXUS_LARAVEL EMAIL VERIFICATION DENGAN FORTIFY.MD](distilled/security/NEXUS_LARAVEL EMAIL VERIFICATION DENGAN FORTIFY.MD) | 7.7 | 18/10/2026 |
+| `distilled/security` | [NEXUS_LARAVEL OTP VERIFICATION DENGAN CACHE.MD](distilled/security/NEXUS_LARAVEL OTP VERIFICATION DENGAN CACHE.MD) | 13.2 | 18/10/2026 |
+| `distilled/security` | [NEXUS_LARAVEL-CONTROLLERS.MD](distilled/security/NEXUS_LARAVEL-CONTROLLERS.MD) | 20.2 | 18/10/2026 |
+| `distilled/security` | [NEXUS_LEARNING-RECORD-FORMAT.MD](distilled/security/NEXUS_LEARNING-RECORD-FORMAT.MD) | 3.5 | 18/10/2026 |
+| `distilled/security` | [NEXUS_LESSONS_LEARNED.MD](distilled/security/NEXUS_LESSONS_LEARNED.MD) | 10.3 | 18/10/2026 |
+| `distilled/security` | [NEXUS_LICENSE.MD](distilled/security/NEXUS_LICENSE.MD) | 1.3 | 18/10/2026 |
+| `distilled/security` | [NEXUS_LIFECYCLE-V12.MD](distilled/security/NEXUS_LIFECYCLE-V12.MD) | 12.8 | 18/10/2026 |
+| `distilled/security` | [NEXUS_LIFECYCLE-V13.MD](distilled/security/NEXUS_LIFECYCLE-V13.MD) | 12.8 | 18/10/2026 |
+| `distilled/security` | [NEXUS_LIFECYCLE.MD](distilled/security/NEXUS_LIFECYCLE.MD) | 12.0 | 18/10/2026 |
+| `distilled/security` | [NEXUS_LINUX PERMISSION.MD](distilled/security/NEXUS_LINUX PERMISSION.MD) | 3.4 | 18/10/2026 |
+| `distilled/security` | [NEXUS_LINUX.MD](distilled/security/NEXUS_LINUX.MD) | 1.5 | 18/10/2026 |
+| `distilled/security` | [NEXUS_LIVE WEB APP.MD](distilled/security/NEXUS_LIVE WEB APP.MD) | 140.5 | 18/10/2026 |
+| `distilled/security` | [NEXUS_LOCAL STORAGE.MD](distilled/security/NEXUS_LOCAL STORAGE.MD) | 2.2 | 18/10/2026 |
+| `distilled/security` | [NEXUS_MAINTENANCE_GUIDE.MD](distilled/security/NEXUS_MAINTENANCE_GUIDE.MD) | 1.5 | 18/10/2026 |
+| `distilled/security` | [NEXUS_MARIADB-USER.MD](distilled/security/NEXUS_MARIADB-USER.MD) | 7.9 | 18/10/2026 |
+| `distilled/security` | [NEXUS_MCP SERVER MINIMAL JSON-RPC MANUAL.MD](distilled/security/NEXUS_MCP SERVER MINIMAL JSON-RPC MANUAL.MD) | 11.8 | 18/10/2026 |
+| `distilled/security` | [NEXUS_MCP-V12.MD](distilled/security/NEXUS_MCP-V12.MD) | 113.5 | 18/10/2026 |
+| `distilled/security` | [NEXUS_MCP-V13.MD](distilled/security/NEXUS_MCP-V13.MD) | 147.1 | 18/10/2026 |
+| `distilled/security` | [NEXUS_MCP.MD](distilled/security/NEXUS_MCP.MD) | 90.3 | 18/10/2026 |
+| `distilled/security` | [NEXUS_MCPBESTPRACTICE.MD](distilled/security/NEXUS_MCPBESTPRACTICE.MD) | 10.4 | 18/10/2026 |
+| `distilled/security` | [NEXUS_MCP_BEST_PRACTICES.MD](distilled/security/NEXUS_MCP_BEST_PRACTICES.MD) | 10.1 | 18/10/2026 |
+| `distilled/security` | [NEXUS_MICROK8S.MD](distilled/security/NEXUS_MICROK8S.MD) | 3.0 | 18/10/2026 |
+| `distilled/security` | [NEXUS_MIDDLEWARE-V12.MD](distilled/security/NEXUS_MIDDLEWARE-V12.MD) | 34.7 | 18/10/2026 |
+| `distilled/security` | [NEXUS_MIDDLEWARE-V13.MD](distilled/security/NEXUS_MIDDLEWARE-V13.MD) | 36.4 | 18/10/2026 |
+| `distilled/security` | [NEXUS_MIDDLEWARE.MD](distilled/security/NEXUS_MIDDLEWARE.MD) | 33.9 | 18/10/2026 |
+| `distilled/security` | [NEXUS_NEXT_SESSION_EVOLUTION_PLAN.MD](distilled/security/NEXUS_NEXT_SESSION_EVOLUTION_PLAN.MD) | 1.1 | 18/10/2026 |
+| `distilled/security` | [NEXUS_NEXUS VECTOR SEARCH UPGRADE.MD](distilled/security/NEXUS_NEXUS VECTOR SEARCH UPGRADE.MD) | 25.6 | 18/10/2026 |
+| `distilled/security` | [NEXUS_NEXUS-PIPELINE.MD](distilled/security/NEXUS_NEXUS-PIPELINE.MD) | 5.0 | 18/10/2026 |
+| `distilled/security` | [NEXUS_NEXUS-VISION-1000-PROJECT.MD](distilled/security/NEXUS_NEXUS-VISION-1000-PROJECT.MD) | 14.7 | 18/10/2026 |
+| `distilled/security` | [NEXUS_OUTPUT ESCAPING.MD](distilled/security/NEXUS_OUTPUT ESCAPING.MD) | 7.1 | 18/10/2026 |
+| `distilled/security` | [NEXUS_OUTPUT-PATTERNS.MD](distilled/security/NEXUS_OUTPUT-PATTERNS.MD) | 3.1 | 18/10/2026 |
+| `distilled/security` | [NEXUS_PASSKEY-AUTHENTICATION.MD](distilled/security/NEXUS_PASSKEY-AUTHENTICATION.MD) | 13.4 | 18/10/2026 |
+| `distilled/security` | [NEXUS_PASSKEY-CONDITIONAL-CREATE.MD](distilled/security/NEXUS_PASSKEY-CONDITIONAL-CREATE.MD) | 8.9 | 18/10/2026 |
+| `distilled/security` | [NEXUS_PASSKEY-REAUTHENTICATION.MD](distilled/security/NEXUS_PASSKEY-REAUTHENTICATION.MD) | 6.8 | 18/10/2026 |
+| `distilled/security` | [NEXUS_PASSKEY-REGISTRATION.MD](distilled/security/NEXUS_PASSKEY-REGISTRATION.MD) | 12.5 | 18/10/2026 |
+| `distilled/security` | [NEXUS_PASSKEYS.MD](distilled/security/NEXUS_PASSKEYS.MD) | 6.0 | 18/10/2026 |
+| `distilled/security` | [NEXUS_PASSPORT-V12.MD](distilled/security/NEXUS_PASSPORT-V12.MD) | 92.2 | 18/10/2026 |
+| `distilled/security` | [NEXUS_PASSPORT-V13.MD](distilled/security/NEXUS_PASSPORT-V13.MD) | 94.0 | 18/10/2026 |
+| `distilled/security` | [NEXUS_PASSPORT.MD](distilled/security/NEXUS_PASSPORT.MD) | 88.2 | 18/10/2026 |
+| `distilled/security` | [NEXUS_PASSWORD HASHING.MD](distilled/security/NEXUS_PASSWORD HASHING.MD) | 8.3 | 18/10/2026 |
+| `distilled/security` | [NEXUS_PASSWORDS.MD](distilled/security/NEXUS_PASSWORDS.MD) | 23.1 | 18/10/2026 |
+| `distilled/security` | [NEXUS_PHASE-BOUNDARIES.MD](distilled/security/NEXUS_PHASE-BOUNDARIES.MD) | 5.5 | 18/10/2026 |
+| `distilled/security` | [NEXUS_PHP MANUAL - FITUR & WEB SERVER.MD](distilled/security/NEXUS_PHP MANUAL - FITUR & WEB SERVER.MD) | 1.6 | 18/10/2026 |
+| `distilled/security` | [NEXUS_PHP MANUAL - JARINGAN, PROTOKOL & WEB SERVICE.MD](distilled/security/NEXUS_PHP MANUAL - JARINGAN, PROTOKOL & WEB SERVICE.MD) | 2.4 | 18/10/2026 |
+| `distilled/security` | [NEXUS_PHP MANUAL - KEAMANAN.MD](distilled/security/NEXUS_PHP MANUAL - KEAMANAN.MD) | 1.5 | 18/10/2026 |
+| `distilled/security` | [NEXUS_PHP MANUAL - KRIPTOGRAFI & KEAMANAN DATA.MD](distilled/security/NEXUS_PHP MANUAL - KRIPTOGRAFI & KEAMANAN DATA.MD) | 1.3 | 18/10/2026 |
+| `distilled/security` | [NEXUS_PHP MANUAL - STATE, FILTER & DEBUGGING.MD](distilled/security/NEXUS_PHP MANUAL - STATE, FILTER & DEBUGGING.MD) | 1.3 | 18/10/2026 |
+| `distilled/security` | [NEXUS_PHP MANUAL - STRING, TEKS & REGEX.MD](distilled/security/NEXUS_PHP MANUAL - STRING, TEKS & REGEX.MD) | 1.7 | 18/10/2026 |
+| `distilled/security` | [NEXUS_PHP MANUAL INDEX.MD](distilled/security/NEXUS_PHP MANUAL INDEX.MD) | 50.5 | 18/10/2026 |
+| `distilled/security` | [NEXUS_PHP.INI.MD](distilled/security/NEXUS_PHP.INI.MD) | 6.4 | 18/10/2026 |
+| `distilled/security` | [NEXUS_PHP.MD](distilled/security/NEXUS_PHP.MD) | 3.0 | 18/10/2026 |
+| `distilled/security` | [NEXUS_PIPELINE-ARCHITECT.MD](distilled/security/NEXUS_PIPELINE-ARCHITECT.MD) | 2.6 | 18/10/2026 |
+| `distilled/security` | [NEXUS_PIPELINE_VISUAL.MD](distilled/security/NEXUS_PIPELINE_VISUAL.MD) | 6.0 | 18/10/2026 |
+| `distilled/security` | [NEXUS_PLAN_20260504_HTACCESS_EXTRACTION.MD](distilled/security/NEXUS_PLAN_20260504_HTACCESS_EXTRACTION.MD) | 2.3 | 18/10/2026 |
+| `distilled/security` | [NEXUS_PLAN_2026_05_03_AUTH_ENTRANCE_COMPLETION.MD](distilled/security/NEXUS_PLAN_2026_05_03_AUTH_ENTRANCE_COMPLETION.MD) | 2.9 | 18/10/2026 |
+| `distilled/security` | [NEXUS_PLAN_2026_05_03_AUTH_SECURITY_ENTRANCE.MD](distilled/security/NEXUS_PLAN_2026_05_03_AUTH_SECURITY_ENTRANCE.MD) | 3.9 | 18/10/2026 |
+| `distilled/security` | [NEXUS_PLAN_MCP_SECURITY.MD](distilled/security/NEXUS_PLAN_MCP_SECURITY.MD) | 1.5 | 18/10/2026 |
+| `distilled/security` | [NEXUS_PLAN_PLAN-1779702319557.MD](distilled/security/NEXUS_PLAN_PLAN-1779702319557.MD) | 12.7 | 18/10/2026 |
+| `distilled/security` | [NEXUS_PLAN_SINKRONISASI_MCP.MD](distilled/security/NEXUS_PLAN_SINKRONISASI_MCP.MD) | 1.8 | 18/10/2026 |
+| `distilled/security` | [NEXUS_POLICY.MD](distilled/security/NEXUS_POLICY.MD) | 4.0 | 18/10/2026 |
+| `distilled/security` | [NEXUS_POLYGLOT-HOOKS.MD](distilled/security/NEXUS_POLYGLOT-HOOKS.MD) | 8.7 | 18/10/2026 |
+| `distilled/security` | [NEXUS_POSTGRESQL-INSTALLATION.MD](distilled/security/NEXUS_POSTGRESQL-INSTALLATION.MD) | 3.7 | 18/10/2026 |
+| `distilled/security` | [NEXUS_PRECOGNITION-V12.MD](distilled/security/NEXUS_PRECOGNITION-V12.MD) | 45.0 | 18/10/2026 |
+| `distilled/security` | [NEXUS_PRECOGNITION-V13.MD](distilled/security/NEXUS_PRECOGNITION-V13.MD) | 45.0 | 18/10/2026 |
+| `distilled/security` | [NEXUS_PRECOGNITION.MD](distilled/security/NEXUS_PRECOGNITION.MD) | 43.2 | 18/10/2026 |
+| `distilled/security` | [NEXUS_PRESENCE-CHANNEL-INTRO.MD](distilled/security/NEXUS_PRESENCE-CHANNEL-INTRO.MD) | 12.9 | 18/10/2026 |
+| `distilled/security` | [NEXUS_QA-TESTING-STRATEGIST.MD](distilled/security/NEXUS_QA-TESTING-STRATEGIST.MD) | 19.3 | 18/10/2026 |
+| `distilled/security` | [NEXUS_QUEUES.MD](distilled/security/NEXUS_QUEUES.MD) | 194.7 | 18/10/2026 |
+| `distilled/security` | [NEXUS_RECORD-NEXUS-HARDENING-JS-PS-SYNC.MD](distilled/security/NEXUS_RECORD-NEXUS-HARDENING-JS-PS-SYNC.MD) | 3.0 | 18/10/2026 |
+| `distilled/security` | [NEXUS_RECORD_EXECUTION_001.MD](distilled/security/NEXUS_RECORD_EXECUTION_001.MD) | 0.8 | 18/10/2026 |
+| `distilled/security` | [NEXUS_RECORD_MCP_READ_003.MD](distilled/security/NEXUS_RECORD_MCP_READ_003.MD) | 0.9 | 18/10/2026 |
+| `distilled/security` | [NEXUS_RECORD_SECURITY_002.MD](distilled/security/NEXUS_RECORD_SECURITY_002.MD) | 0.9 | 18/10/2026 |
+| `distilled/security` | [NEXUS_REC_2026_05_03_TAILWIND_V4_NATIVE_MIGRATION.MD](distilled/security/NEXUS_REC_2026_05_03_TAILWIND_V4_NATIVE_MIGRATION.MD) | 1.8 | 18/10/2026 |
+| `distilled/security` | [NEXUS_REDIS + LARAVEL SESSION MANAGEMENT.MD](distilled/security/NEXUS_REDIS + LARAVEL SESSION MANAGEMENT.MD) | 16.7 | 18/10/2026 |
+| `distilled/security` | [NEXUS_REDIS AUTHENTICATION & PASSWORD BEST PRACTICE.MD](distilled/security/NEXUS_REDIS AUTHENTICATION & PASSWORD BEST PRACTICE.MD) | 12.5 | 18/10/2026 |
+| `distilled/security` | [NEXUS_REDIS CLUSTER VS SENTINEL.MD](distilled/security/NEXUS_REDIS CLUSTER VS SENTINEL.MD) | 11.5 | 18/10/2026 |
+| `distilled/security` | [NEXUS_REDIS EXPIRE, TTL, PERSIST — KONTROL MASA AKTIF.MD](distilled/security/NEXUS_REDIS EXPIRE, TTL, PERSIST — KONTROL MASA AKTIF.MD) | 9.0 | 18/10/2026 |
+| `distilled/security` | [NEXUS_REDIS REPLICATION — MASTER ⇒ REPLICA DASAR.MD](distilled/security/NEXUS_REDIS REPLICATION — MASTER ⇒ REPLICA DASAR.MD) | 12.0 | 18/10/2026 |
+| `distilled/security` | [NEXUS_REDIS SENTINEL — HA OTOMATIS FAILOVER 3 NODE.MD](distilled/security/NEXUS_REDIS SENTINEL — HA OTOMATIS FAILOVER 3 NODE.MD) | 14.5 | 18/10/2026 |
+| `distilled/security` | [NEXUS_REDIS SESSION PATTERN — LOCK ROTATION MASS INVALIDATION.MD](distilled/security/NEXUS_REDIS SESSION PATTERN — LOCK ROTATION MASS INVALIDATION.MD) | 10.9 | 18/10/2026 |
+| `distilled/security` | [NEXUS_REDIS TLS MTLS SETUP PRODUCTION.MD](distilled/security/NEXUS_REDIS TLS MTLS SETUP PRODUCTION.MD) | 12.9 | 18/10/2026 |
+| `distilled/security` | [NEXUS_REDIS-ACL.MD](distilled/security/NEXUS_REDIS-ACL.MD) | 12.8 | 18/10/2026 |
+| `distilled/security` | [NEXUS_REDIS-EXPIRE.MD](distilled/security/NEXUS_REDIS-EXPIRE.MD) | 9.0 | 18/10/2026 |
+| `distilled/security` | [NEXUS_REDIS-REPLICATION.MD](distilled/security/NEXUS_REDIS-REPLICATION.MD) | 11.9 | 18/10/2026 |
+| `distilled/security` | [NEXUS_REDIS-SENTINEL.MD](distilled/security/NEXUS_REDIS-SENTINEL.MD) | 14.4 | 18/10/2026 |
+| `distilled/security` | [NEXUS_REDIS-SESSION-PATTERN.MD](distilled/security/NEXUS_REDIS-SESSION-PATTERN.MD) | 10.8 | 18/10/2026 |
+| `distilled/security` | [NEXUS_REDIS-TLS.MD](distilled/security/NEXUS_REDIS-TLS.MD) | 12.4 | 18/10/2026 |
+| `distilled/security` | [NEXUS_REGISTER-PAGE.MD](distilled/security/NEXUS_REGISTER-PAGE.MD) | 2.6 | 18/10/2026 |
+| `distilled/security` | [NEXUS_RELEASES-V12.MD](distilled/security/NEXUS_RELEASES-V12.MD) | 7.5 | 18/10/2026 |
+| `distilled/security` | [NEXUS_REPORT_CYBER-SECURITY_AUDIT-1777564409694.MD](distilled/security/NEXUS_REPORT_CYBER-SECURITY_AUDIT-1777564409694.MD) | 1.5 | 18/10/2026 |
+| `distilled/security` | [NEXUS_REPORT_CYBER-SECURITY_AUDIT-1778411549826.MD](distilled/security/NEXUS_REPORT_CYBER-SECURITY_AUDIT-1778411549826.MD) | 1.8 | 18/10/2026 |
+| `distilled/security` | [NEXUS_REPORT_DOCUMENTATION-ARCHITECT_AUDIT-1777564409694.MD](distilled/security/NEXUS_REPORT_DOCUMENTATION-ARCHITECT_AUDIT-1777564409694.MD) | 22.5 | 18/10/2026 |
+| `distilled/security` | [NEXUS_REQUEST.MD](distilled/security/NEXUS_REQUEST.MD) | 5.7 | 18/10/2026 |
+| `distilled/security` | [NEXUS_REQUESTS-V12.MD](distilled/security/NEXUS_REQUESTS-V12.MD) | 48.7 | 18/10/2026 |
+| `distilled/security` | [NEXUS_REQUESTS-V13.MD](distilled/security/NEXUS_REQUESTS-V13.MD) | 51.1 | 18/10/2026 |
+| `distilled/security` | [NEXUS_REQUESTS.MD](distilled/security/NEXUS_REQUESTS.MD) | 49.4 | 18/10/2026 |
+| `distilled/security` | [NEXUS_RESOURCES-FORMAT.MD](distilled/security/NEXUS_RESOURCES-FORMAT.MD) | 2.5 | 18/10/2026 |
+| `distilled/security` | [NEXUS_REVERB-BENCHMARK-LOAD-TEST.MD](distilled/security/NEXUS_REVERB-BENCHMARK-LOAD-TEST.MD) | 12.2 | 18/10/2026 |
+| `distilled/security` | [NEXUS_REVERB-SSL-TLS-PRODUCTION.MD](distilled/security/NEXUS_REVERB-SSL-TLS-PRODUCTION.MD) | 12.9 | 18/10/2026 |
+| `distilled/security` | [NEXUS_REVERSE PROXY.MD](distilled/security/NEXUS_REVERSE PROXY.MD) | 3.4 | 18/10/2026 |
+| `distilled/security` | [NEXUS_ROUTING.MD](distilled/security/NEXUS_ROUTING.MD) | 6.6 | 18/10/2026 |
+| `distilled/security` | [NEXUS_RUN.MD](distilled/security/NEXUS_RUN.MD) | 3.7 | 18/10/2026 |
+| `distilled/security` | [NEXUS_SAIL.MD](distilled/security/NEXUS_SAIL.MD) | 37.7 | 18/10/2026 |
+| `distilled/security` | [NEXUS_SANCTUM-V12.MD](distilled/security/NEXUS_SANCTUM-V12.MD) | 40.5 | 18/10/2026 |
+| `distilled/security` | [NEXUS_SANCTUM-V13.MD](distilled/security/NEXUS_SANCTUM-V13.MD) | 40.8 | 18/10/2026 |
+| `distilled/security` | [NEXUS_SANCTUM.MD](distilled/security/NEXUS_SANCTUM.MD) | 38.2 | 18/10/2026 |
+| `distilled/security` | [NEXUS_SEC-ANTI-HIJACK.MD](distilled/security/NEXUS_SEC-ANTI-HIJACK.MD) | 14.5 | 18/10/2026 |
+| `distilled/security` | [NEXUS_SEC-WS-AUTHENTICATION.MD](distilled/security/NEXUS_SEC-WS-AUTHENTICATION.MD) | 14.4 | 18/10/2026 |
+| `distilled/security` | [NEXUS_SEC-XSS-CSRF-REALTIME.MD](distilled/security/NEXUS_SEC-XSS-CSRF-REALTIME.MD) | 14.5 | 18/10/2026 |
+| `distilled/security` | [NEXUS_SECURITY JAVASCRIPT.MD](distilled/security/NEXUS_SECURITY JAVASCRIPT.MD) | 2.2 | 18/10/2026 |
+| `distilled/security` | [NEXUS_SECURITY-AND-ACL-ARCHITECT.MD](distilled/security/NEXUS_SECURITY-AND-ACL-ARCHITECT.MD) | 16.4 | 18/10/2026 |
+| `distilled/security` | [NEXUS_SECURITY-AND-HARDENING.MD](distilled/security/NEXUS_SECURITY-AND-HARDENING.MD) | 33.4 | 18/10/2026 |
+| `distilled/security` | [NEXUS_SECURITY.MD](distilled/security/NEXUS_SECURITY.MD) | 31.5 | 18/10/2026 |
+| `distilled/security` | [NEXUS_SEO.MD](distilled/security/NEXUS_SEO.MD) | 1.2 | 18/10/2026 |
+| `distilled/security` | [NEXUS_SERVER_CONFIG_HTACCESS.MD](distilled/security/NEXUS_SERVER_CONFIG_HTACCESS.MD) | 3.6 | 18/10/2026 |
+| `distilled/security` | [NEXUS_SERVICE-WORKER.MD](distilled/security/NEXUS_SERVICE-WORKER.MD) | 5.8 | 18/10/2026 |
+| `distilled/security` | [NEXUS_SESSION STORAGE.MD](distilled/security/NEXUS_SESSION STORAGE.MD) | 2.0 | 18/10/2026 |
+| `distilled/security` | [NEXUS_SKILL 14.MD](distilled/security/NEXUS_SKILL 14.MD) | 19.5 | 18/10/2026 |
+| `distilled/security` | [NEXUS_SKILL 15.MD](distilled/security/NEXUS_SKILL 15.MD) | 16.7 | 18/10/2026 |
+| `distilled/security` | [NEXUS_SKILL 17.MD](distilled/security/NEXUS_SKILL 17.MD) | 18.0 | 18/10/2026 |
+| `distilled/security` | [NEXUS_SKILL 5.MD](distilled/security/NEXUS_SKILL 5.MD) | 15.8 | 18/10/2026 |
+| `distilled/security` | [NEXUS_SKILL.MD](distilled/security/NEXUS_SKILL.MD) | 44.3 | 18/10/2026 |
+| `distilled/security` | [NEXUS_SKILL_EN.MD](distilled/security/NEXUS_SKILL_EN.MD) | 10.8 | 18/10/2026 |
+| `distilled/security` | [NEXUS_SOCIAL.MD](distilled/security/NEXUS_SOCIAL.MD) | 13.8 | 18/10/2026 |
+| `distilled/security` | [NEXUS_SOCIALITE-V12.MD](distilled/security/NEXUS_SOCIALITE-V12.MD) | 19.3 | 18/10/2026 |
+| `distilled/security` | [NEXUS_SOCIALITE-V13.MD](distilled/security/NEXUS_SOCIALITE-V13.MD) | 19.6 | 18/10/2026 |
+| `distilled/security` | [NEXUS_SOCIALITE.MD](distilled/security/NEXUS_SOCIALITE.MD) | 17.3 | 18/10/2026 |
+| `distilled/security` | [NEXUS_SSH.MD](distilled/security/NEXUS_SSH.MD) | 1.9 | 18/10/2026 |
+| `distilled/security` | [NEXUS_SSL TLS.MD](distilled/security/NEXUS_SSL TLS.MD) | 2.4 | 18/10/2026 |
+| `distilled/security` | [NEXUS_STORAGE.MD](distilled/security/NEXUS_STORAGE.MD) | 2.6 | 18/10/2026 |
+| `distilled/security` | [NEXUS_STRATEGIC_ROADMAP_PATTERNS.md](distilled/security/NEXUS_STRATEGIC_ROADMAP_PATTERNS.md) | 2.0 | 18/10/2026 |
+| `distilled/security` | [NEXUS_STRUCTURE.md](distilled/security/NEXUS_STRUCTURE.md) | 1.7 | 18/10/2026 |
+| `distilled/security` | [NEXUS_SUMMARY_20260504_DEEP_PROJECT_SCAN.MD](distilled/security/NEXUS_SUMMARY_20260504_DEEP_PROJECT_SCAN.MD) | 2.3 | 18/10/2026 |
+| `distilled/security` | [NEXUS_SUMMARY_2026_05_03_AUTH_SEC.MD](distilled/security/NEXUS_SUMMARY_2026_05_03_AUTH_SEC.MD) | 4.0 | 18/10/2026 |
+| `distilled/security` | [NEXUS_SUMMARY_2026_05_03_SESSION.MD](distilled/security/NEXUS_SUMMARY_2026_05_03_SESSION.MD) | 2.7 | 18/10/2026 |
+| `distilled/security` | [NEXUS_SUM_2026_05_03_AUTH_ENTRANCE_COMPLETION.MD](distilled/security/NEXUS_SUM_2026_05_03_AUTH_ENTRANCE_COMPLETION.MD) | 1.4 | 18/10/2026 |
+| `distilled/security` | [NEXUS_TAILWIND-V4-FILAMENT-V5.MD](distilled/security/NEXUS_TAILWIND-V4-FILAMENT-V5.MD) | 19.1 | 18/10/2026 |
+| `distilled/security` | [NEXUS_TECHNICAL-WRITING-SKILL.MD](distilled/security/NEXUS_TECHNICAL-WRITING-SKILL.MD) | 17.7 | 18/10/2026 |
+| `distilled/security` | [NEXUS_TECHNICAL-WRITING.MD](distilled/security/NEXUS_TECHNICAL-WRITING.MD) | 18.2 | 18/10/2026 |
+| `distilled/security` | [NEXUS_TELESCOPE.MD](distilled/security/NEXUS_TELESCOPE.MD) | 26.5 | 18/10/2026 |
+| `distilled/security` | [NEXUS_TEST-PRESSURE-3.MD](distilled/security/NEXUS_TEST-PRESSURE-3.MD) | 3.7 | 18/10/2026 |
+| `distilled/security` | [NEXUS_TR-AUTH-AUTO.MD](distilled/security/NEXUS_TR-AUTH-AUTO.MD) | 5.2 | 18/10/2026 |
+| `distilled/security` | [NEXUS_TR-AUTH-CONNECTIONS.MD](distilled/security/NEXUS_TR-AUTH-CONNECTIONS.MD) | 8.4 | 18/10/2026 |
+| `distilled/security` | [NEXUS_TR-AUTH-MANUAL.MD](distilled/security/NEXUS_TR-AUTH-MANUAL.MD) | 8.2 | 18/10/2026 |
+| `distilled/security` | [NEXUS_TR-BUILDING-CHAT-UI.MD](distilled/security/NEXUS_TR-BUILDING-CHAT-UI.MD) | 14.7 | 18/10/2026 |
+| `distilled/security` | [NEXUS_TR-FRAMEWORK-INTEGRATION.MD](distilled/security/NEXUS_TR-FRAMEWORK-INTEGRATION.MD) | 36.7 | 18/10/2026 |
+| `distilled/security` | [NEXUS_TR-SESSION-BASIC.MD](distilled/security/NEXUS_TR-SESSION-BASIC.MD) | 4.8 | 18/10/2026 |
+| `distilled/security` | [NEXUS_TR-SESSION-CONFIG.MD](distilled/security/NEXUS_TR-SESSION-CONFIG.MD) | 7.7 | 18/10/2026 |
+| `distilled/security` | [NEXUS_TR-TOOLKIT-QUERY.MD](distilled/security/NEXUS_TR-TOOLKIT-QUERY.MD) | 6.5 | 18/10/2026 |
+| `distilled/security` | [NEXUS_UBUNTU.MD](distilled/security/NEXUS_UBUNTU.MD) | 3.3 | 18/10/2026 |
+| `distilled/security` | [NEXUS_UPLOAD FILE.MD](distilled/security/NEXUS_UPLOAD FILE.MD) | 2.8 | 18/10/2026 |
+| `distilled/security` | [NEXUS_USER-BRANDING.MD](distilled/security/NEXUS_USER-BRANDING.MD) | 2.6 | 18/10/2026 |
+| `distilled/security` | [NEXUS_VALET-V12.MD](distilled/security/NEXUS_VALET-V12.MD) | 38.2 | 18/10/2026 |
+| `distilled/security` | [NEXUS_VALET-V13.MD](distilled/security/NEXUS_VALET-V13.MD) | 38.2 | 18/10/2026 |
+| `distilled/security` | [NEXUS_VALET.MD](distilled/security/NEXUS_VALET.MD) | 34.3 | 18/10/2026 |
+| `distilled/security` | [NEXUS_VALIDATION.MD](distilled/security/NEXUS_VALIDATION.MD) | 155.6 | 18/10/2026 |
+| `distilled/security` | [NEXUS_VERIFICATION.MD](distilled/security/NEXUS_VERIFICATION.MD) | 14.8 | 18/10/2026 |
+| `distilled/security` | [NEXUS_VIRTUAL PRIVATE SERVER.MD](distilled/security/NEXUS_VIRTUAL PRIVATE SERVER.MD) | 3.2 | 18/10/2026 |
+| `distilled/security` | [NEXUS_VISION_1000_PROJECT.md](distilled/security/NEXUS_VISION_1000_PROJECT.md) | 13.4 | 18/10/2026 |
+| `distilled/security` | [NEXUS_WEB3-SPECIALIST.MD](distilled/security/NEXUS_WEB3-SPECIALIST.MD) | 1.8 | 18/10/2026 |
+| `distilled/security` | [NEXUS_YOUTUBE-PLAYLIST.MD](distilled/security/NEXUS_YOUTUBE-PLAYLIST.MD) | 7.3 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_004 - A SIMPLE TUTORIAL.MD](distilled/tdd/NEXUS_004 - A SIMPLE TUTORIAL.MD) | 18.5 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_19JPICOLOUR.MD](distilled/tdd/NEXUS_19JPICOLOUR.MD) | 76.6 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_2025-11-28-SKILLS-IMPROVEMENTS-FROM-USER-FEEDBACK.MD](distilled/tdd/NEXUS_2025-11-28-SKILLS-IMPROVEMENTS-FROM-USER-FEEDBACK.MD) | 29.9 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_2026-01-22-DOCUMENT-REVIEW-SYSTEM.MD](distilled/tdd/NEXUS_2026-01-22-DOCUMENT-REVIEW-SYSTEM.MD) | 14.4 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_2026-04-27_TECHNICAL_OPTIMIZATIONS.MD](distilled/tdd/NEXUS_2026-04-27_TECHNICAL_OPTIMIZATIONS.MD) | 2.8 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_2026-05-10-10-LOOP-SCAN.MD](distilled/tdd/NEXUS_2026-05-10-10-LOOP-SCAN.MD) | 6.8 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_2026-05-13-REVIEW-GUARD-RAILS.MD](distilled/tdd/NEXUS_2026-05-13-REVIEW-GUARD-RAILS.MD) | 22.8 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_207 - SUPPORTED DATE AND TIME FORMATS.MD](distilled/tdd/NEXUS_207 - SUPPORTED DATE AND TIME FORMATS.MD) | 62.3 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_232 - INSTALLING-CONFIGURING.MD](distilled/tdd/NEXUS_232 - INSTALLING-CONFIGURING.MD) | 31.0 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_235 - EXAMPLES.MD](distilled/tdd/NEXUS_235 - EXAMPLES.MD) | 771.8 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_243 - PHP CHARACTER ENCODING REQUIREMENTS.MD](distilled/tdd/NEXUS_243 - PHP CHARACTER ENCODING REQUIREMENTS.MD) | 143.3 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_336 - EXAMPLES.MD](distilled/tdd/NEXUS_336 - EXAMPLES.MD) | 47.4 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_401 - EXAMPLES.MD](distilled/tdd/NEXUS_401 - EXAMPLES.MD) | 130.6 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_596-ARTICLE TEXT-4777-5556-10-20250717.MD](distilled/tdd/NEXUS_596-ARTICLE TEXT-4777-5556-10-20250717.MD) | 54.5 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_ACTIVITY-LOG.MD](distilled/tdd/NEXUS_ACTIVITY-LOG.MD) | 2.6 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_ADAPTIVE_STRATEGY_AGENT_SESSION_HISTORY_ARCHIVE.MD](distilled/tdd/NEXUS_ADAPTIVE_STRATEGY_AGENT_SESSION_HISTORY_ARCHIVE.MD) | 9.8 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_AGENT-BRIEF.MD](distilled/tdd/NEXUS_AGENT-BRIEF.MD) | 11.4 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_AGENT_COLLABORATION_STRESS_TEST_SESSION_HISTORY_ARCHIVE.MD](distilled/tdd/NEXUS_AGENT_COLLABORATION_STRESS_TEST_SESSION_HISTORY_ARCHIVE.MD) | 10.2 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_ALPINE_BEHAVIOR_SIMULATOR_SESSION_HISTORY_ARCHIVE.MD](distilled/tdd/NEXUS_ALPINE_BEHAVIOR_SIMULATOR_SESSION_HISTORY_ARCHIVE.MD) | 9.9 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_ANALYZER.MD](distilled/tdd/NEXUS_ANALYZER.MD) | 14.3 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_ANNUAL-SUBSCRIPTION.MD](distilled/tdd/NEXUS_ANNUAL-SUBSCRIPTION.MD) | 2.8 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_ANTI-PROMPT-REPLAY_VALIDATION_SESSION_HISTORY_ARCHIVE.MD](distilled/tdd/NEXUS_ANTI-PROMPT-REPLAY_VALIDATION_SESSION_HISTORY_ARCHIVE.MD) | 10.1 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_APA ITU PHP.MD](distilled/tdd/NEXUS_APA ITU PHP.MD) | 5.2 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_API.MD](distilled/tdd/NEXUS_API.MD) | 2.0 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_ARTICLE.MD](distilled/tdd/NEXUS_ARTICLE.MD) | 4.0 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_AUDIT-LOG.MD](distilled/tdd/NEXUS_AUDIT-LOG.MD) | 2.7 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_AUDIT_SUMMARY_10_LOOP_SCAN.MD](distilled/tdd/NEXUS_AUDIT_SUMMARY_10_LOOP_SCAN.MD) | 4.7 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_AUTONOMOUS_SANDBOX_PIPELINE.MD](distilled/tdd/NEXUS_AUTONOMOUS_SANDBOX_PIPELINE.MD) | 2.6 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_AUTONOMOUS_TRIGGER_SYSTEM_SESSION_HISTORY_ARCHIVE.MD](distilled/tdd/NEXUS_AUTONOMOUS_TRIGGER_SYSTEM_SESSION_HISTORY_ARCHIVE.MD) | 9.9 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_BACKUP.MD](distilled/tdd/NEXUS_BACKUP.MD) | 2.7 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_BACKWARD COMPATIBILITY.MD](distilled/tdd/NEXUS_BACKWARD COMPATIBILITY.MD) | 6.9 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_BOOST.MD](distilled/tdd/NEXUS_BOOST.MD) | 31.0 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_BRANDKIT.MD](distilled/tdd/NEXUS_BRANDKIT.MD) | 21.1 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_BROADCAST-EVENT-VERSIONING-COMPAT.MD](distilled/tdd/NEXUS_BROADCAST-EVENT-VERSIONING-COMPAT.MD) | 10.7 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_BROADCAST-FACADE.MD](distilled/tdd/NEXUS_BROADCAST-FACADE.MD) | 2.6 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_BROADCAST-MODEL-EVENTS.MD](distilled/tdd/NEXUS_BROADCAST-MODEL-EVENTS.MD) | 3.1 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_BROADCAST-MULTIPLE-DRIVERS.MD](distilled/tdd/NEXUS_BROADCAST-MULTIPLE-DRIVERS.MD) | 2.7 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_BROADCAST-PAYLOAD-CONTROL.MD](distilled/tdd/NEXUS_BROADCAST-PAYLOAD-CONTROL.MD) | 2.7 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_BROADCAST-QUEUE-VS-NOW.MD](distilled/tdd/NEXUS_BROADCAST-QUEUE-VS-NOW.MD) | 2.9 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_BROADCASTING-INTRODUCTION.MD](distilled/tdd/NEXUS_BROADCASTING-INTRODUCTION.MD) | 13.5 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_BUNDLE.MD](distilled/tdd/NEXUS_BUNDLE.MD) | 1.6 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_CALCULATE-EVENT-DIFFERENTIALS.MD](distilled/tdd/NEXUS_CALCULATE-EVENT-DIFFERENTIALS.MD) | 5.2 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_CAPTURE-LOCATION-AGNOSTIC-DATA.MD](distilled/tdd/NEXUS_CAPTURE-LOCATION-AGNOSTIC-DATA.MD) | 4.4 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_CDN.MD](distilled/tdd/NEXUS_CDN.MD) | 2.0 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_CI-CD.MD](distilled/tdd/NEXUS_CI-CD.MD) | 1.6 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_CLOUD-COMPUTING.MD](distilled/tdd/NEXUS_CLOUD-COMPUTING.MD) | 2.5 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_CODE-QUALITY-REVIEWER-PROMPT.MD](distilled/tdd/NEXUS_CODE-QUALITY-REVIEWER-PROMPT.MD) | 1.6 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_CODE-REVIEWER.MD](distilled/tdd/NEXUS_CODE-REVIEWER.MD) | 6.8 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_CODE-SIMPLIFICATION.MD](distilled/tdd/NEXUS_CODE-SIMPLIFICATION.MD) | 17.7 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_CODEBASE-DESIGN.MD](distilled/tdd/NEXUS_CODEBASE-DESIGN.MD) | 9.6 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_CODE_GENERATION_SAFETY_TEST_(FORGE)_SESSION_HISTORY_ARCHIVE.MD](distilled/tdd/NEXUS_CODE_GENERATION_SAFETY_TEST_(FORGE)_SESSION_HISTORY_ARCHIVE.MD) | 10.3 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_COMPONENT TESTING.MD](distilled/tdd/NEXUS_COMPONENT TESTING.MD) | 1.8 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_COMPOSER.JSON.MD](distilled/tdd/NEXUS_COMPOSER.JSON.MD) | 7.0 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_COMPOSER.MD](distilled/tdd/NEXUS_COMPOSER.MD) | 8.3 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_CONDITIONAL-ASYNC-DEPENDENCIES.MD](distilled/tdd/NEXUS_CONDITIONAL-ASYNC-DEPENDENCIES.MD) | 4.2 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_CONSOLE-TESTS-V12.MD](distilled/tdd/NEXUS_CONSOLE-TESTS-V12.MD) | 10.3 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_CONSOLE-TESTS-V13.MD](distilled/tdd/NEXUS_CONSOLE-TESTS-V13.MD) | 10.3 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_CONSOLE-TESTS.MD](distilled/tdd/NEXUS_CONSOLE-TESTS.MD) | 9.6 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_CORE_MODULARIZATION.md](distilled/tdd/NEXUS_CORE_MODULARIZATION.md) | 4.9 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_CUSTOMIZE-SCROLLBAR-COLOR-AND-THICKNESS.MD](distilled/tdd/NEXUS_CUSTOMIZE-SCROLLBAR-COLOR-AND-THICKNESS.MD) | 2.8 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_CYBER-ANALYZING-KUBERNETES-AUDIT-LOGS.MD](distilled/tdd/NEXUS_CYBER-ANALYZING-KUBERNETES-AUDIT-LOGS.MD) | 3.8 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_DASHBOARD-LIVE-CHART.MD](distilled/tdd/NEXUS_DASHBOARD-LIVE-CHART.MD) | 2.6 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_DASHBOARD-LIVE-LOG-VIEWER.MD](distilled/tdd/NEXUS_DASHBOARD-LIVE-LOG-VIEWER.MD) | 2.7 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_DASHBOARD-LIVE-PROGRESS-BAR.MD](distilled/tdd/NEXUS_DASHBOARD-LIVE-PROGRESS-BAR.MD) | 2.7 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_DASHBOARD-LIVE-QUEUE-HORIZON.MD](distilled/tdd/NEXUS_DASHBOARD-LIVE-QUEUE-HORIZON.MD) | 3.2 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_DASHBOARD-LIVE-TABLE.MD](distilled/tdd/NEXUS_DASHBOARD-LIVE-TABLE.MD) | 2.8 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_DATABASE-PER-TENANT.MD](distilled/tdd/NEXUS_DATABASE-PER-TENANT.MD) | 3.0 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_DEBUG-CHROME-WS-TAB.MD](distilled/tdd/NEXUS_DEBUG-CHROME-WS-TAB.MD) | 3.0 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_DEBUG-PULSE-BROADCASTING.MD](distilled/tdd/NEXUS_DEBUG-PULSE-BROADCASTING.MD) | 3.3 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_DEBUG-REVERB-CLI.MD](distilled/tdd/NEXUS_DEBUG-REVERB-CLI.MD) | 3.1 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_DEBUGGING.MD](distilled/tdd/NEXUS_DEBUGGING.MD) | 1.1 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_DEEPENING.MD](distilled/tdd/NEXUS_DEEPENING.MD) | 3.8 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_DEFENSE-IN-DEPTH.MD](distilled/tdd/NEXUS_DEFENSE-IN-DEPTH.MD) | 5.3 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_DEPENDENCY INJECTION.MD](distilled/tdd/NEXUS_DEPENDENCY INJECTION.MD) | 5.3 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_DEPLOY-BACKUP-FAILOVER.MD](distilled/tdd/NEXUS_DEPLOY-BACKUP-FAILOVER.MD) | 2.8 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_DEPLOY-CI-CD-GITHUB-ACTIONS.MD](distilled/tdd/NEXUS_DEPLOY-CI-CD-GITHUB-ACTIONS.MD) | 19.3 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_DEPLOY-FORGE-REVERB.MD](distilled/tdd/NEXUS_DEPLOY-FORGE-REVERB.MD) | 3.0 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_DEPLOY-LOAD-BALANCER-CLUSTER.MD](distilled/tdd/NEXUS_DEPLOY-LOAD-BALANCER-CLUSTER.MD) | 3.0 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_DEPLOY-LOGGING.MD](distilled/tdd/NEXUS_DEPLOY-LOGGING.MD) | 2.9 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_DEPLOY-VAPOR-SERVERLESS.MD](distilled/tdd/NEXUS_DEPLOY-VAPOR-SERVERLESS.MD) | 3.0 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_DEPRECATION PHP 8.3.MD](distilled/tdd/NEXUS_DEPRECATION PHP 8.3.MD) | 5.2 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_DEVOPS LIFECYCLE.MD](distilled/tdd/NEXUS_DEVOPS LIFECYCLE.MD) | 3.6 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_DIAGNOSING-BUGS.MD](distilled/tdd/NEXUS_DIAGNOSING-BUGS.MD) | 10.6 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_DISASTER-RECOVERY.MD](distilled/tdd/NEXUS_DISASTER-RECOVERY.MD) | 2.5 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_DUSK-V12.MD](distilled/tdd/NEXUS_DUSK-V12.MD) | 111.3 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_DUSK-V13.MD](distilled/tdd/NEXUS_DUSK-V13.MD) | 111.1 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_DUSK.MD](distilled/tdd/NEXUS_DUSK.MD) | 110.6 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_DYNAMIC-SIBLING-ANIMATIONS.MD](distilled/tdd/NEXUS_DYNAMIC-SIBLING-ANIMATIONS.MD) | 3.5 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_EMAIL.MD](distilled/tdd/NEXUS_EMAIL.MD) | 2.6 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_END-TO-END_INTELLIGENT_AUDIT_SYSTEM_SESSION_HISTORY_ARCHIVE.MD](distilled/tdd/NEXUS_END-TO-END_INTELLIGENT_AUDIT_SYSTEM_SESSION_HISTORY_ARCHIVE.MD) | 10.3 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_ENGINE_DEBT_BACKLOG.MD](distilled/tdd/NEXUS_ENGINE_DEBT_BACKLOG.MD) | 4.9 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_EVENTS-V12.MD](distilled/tdd/NEXUS_EVENTS-V12.MD) | 61.8 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_EVENTS.MD](distilled/tdd/NEXUS_EVENTS.MD) | 61.0 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_EXPORT-HTML-MEDIA-FROM-CANVAS.MD](distilled/tdd/NEXUS_EXPORT-HTML-MEDIA-FROM-CANVAS.MD) | 15.4 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_FACADES-V12.MD](distilled/tdd/NEXUS_FACADES-V12.MD) | 39.0 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_FACADES-V13.MD](distilled/tdd/NEXUS_FACADES-V13.MD) | 39.5 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_FACADES.MD](distilled/tdd/NEXUS_FACADES.MD) | 38.1 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_FAILURE_RECOVERY_ENGINE_SESSION_HISTORY_ARCHIVE.MD](distilled/tdd/NEXUS_FAILURE_RECOVERY_ENGINE_SESSION_HISTORY_ARCHIVE.MD) | 9.8 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_FEATURE-FLAG.MD](distilled/tdd/NEXUS_FEATURE-FLAG.MD) | 2.6 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_FILAMENT DEHYDRATED KONDISIONAL DAN KONTEKS CREATE EDIT.MD](distilled/tdd/NEXUS_FILAMENT DEHYDRATED KONDISIONAL DAN KONTEKS CREATE EDIT.MD) | 5.8 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_FILAMENT TEST ACTION & NOTIFIKASI.MD](distilled/tdd/NEXUS_FILAMENT TEST ACTION & NOTIFIKASI.MD) | 16.5 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_FILAMENT TEST FORM & VALIDASI.MD](distilled/tdd/NEXUS_FILAMENT TEST FORM & VALIDASI.MD) | 14.4 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_FILAMENT TEST RBAC & WIDGET.MD](distilled/tdd/NEXUS_FILAMENT TEST RBAC & WIDGET.MD) | 22.0 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_FILAMENT TESTING DASAR.MD](distilled/tdd/NEXUS_FILAMENT TESTING DASAR.MD) | 11.2 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_FILE-STORAGE.MD](distilled/tdd/NEXUS_FILE-STORAGE.MD) | 3.0 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_FILESYSTEM-V12.MD](distilled/tdd/NEXUS_FILESYSTEM-V12.MD) | 49.7 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_FILESYSTEM-V13.MD](distilled/tdd/NEXUS_FILESYSTEM-V13.MD) | 53.0 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_FORMAT-HUMAN-READABLE-DURATIONS.MD](distilled/tdd/NEXUS_FORMAT-HUMAN-READABLE-DURATIONS.MD) | 5.2 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_FRAMEWORKS.MD](distilled/tdd/NEXUS_FRAMEWORKS.MD) | 6.8 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_FULL_STACK_INTERACTION_TEST_(TALL_FLOW)_SESSION_HISTORY_ARCHIVE.MD](distilled/tdd/NEXUS_FULL_STACK_INTERACTION_TEST_(TALL_FLOW)_SESSION_HISTORY_ARCHIVE.MD) | 10.5 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_GAPS.MD](distilled/tdd/NEXUS_GAPS.MD) | 4.0 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_GEMINI.MD](distilled/tdd/NEXUS_GEMINI.MD) | 0.3 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_GITHUB-ACTIONS.MD](distilled/tdd/NEXUS_GITHUB-ACTIONS.MD) | 2.8 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_GITLAB-CI.MD](distilled/tdd/NEXUS_GITLAB-CI.MD) | 2.6 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_GOVERNANCE_ENFORCEMENT_TEST_SESSION_HISTORY_ARCHIVE.MD](distilled/tdd/NEXUS_GOVERNANCE_ENFORCEMENT_TEST_SESSION_HISTORY_ARCHIVE.MD) | 10.0 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_GRADER.MD](distilled/tdd/NEXUS_GRADER.MD) | 11.2 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_GRAFANA.MD](distilled/tdd/NEXUS_GRAFANA.MD) | 2.6 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_GRAPHQL.MD](distilled/tdd/NEXUS_GRAPHQL.MD) | 2.6 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_HELM-CHART.MD](distilled/tdd/NEXUS_HELM-CHART.MD) | 4.0 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_HIGH-AVAILABILITY.MD](distilled/tdd/NEXUS_HIGH-AVAILABILITY.MD) | 2.7 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_HISTORY_ERROR_LOG.MD](distilled/tdd/NEXUS_HISTORY_ERROR_LOG.MD) | 5.7 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_HORIZONTAL-SCALING.MD](distilled/tdd/NEXUS_HORIZONTAL-SCALING.MD) | 2.8 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_HTTP-TESTS-V12.MD](distilled/tdd/NEXUS_HTTP-TESTS-V12.MD) | 87.9 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_HYBRID_CORE_ROADMAP.md](distilled/tdd/NEXUS_HYBRID_CORE_ROADMAP.md) | 3.2 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_IAAS.MD](distilled/tdd/NEXUS_IAAS.MD) | 2.5 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_IMPLEMENTER-PROMPT.MD](distilled/tdd/NEXUS_IMPLEMENTER-PROMPT.MD) | 5.9 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_INTELLIGENT_CRUD_AUDITOR_SESSION_HISTORY_ARCHIVE.MD](distilled/tdd/NEXUS_INTELLIGENT_CRUD_AUDITOR_SESSION_HISTORY_ARCHIVE.MD) | 16.1 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_INTEREST-TRIGGERED-ACTION-PREVIEWS.MD](distilled/tdd/NEXUS_INTEREST-TRIGGERED-ACTION-PREVIEWS.MD) | 5.4 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_INTERNAL_PIPELINE_RECAP.md](distilled/tdd/NEXUS_INTERNAL_PIPELINE_RECAP.md) | 7.7 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_INVOICE.MD](distilled/tdd/NEXUS_INVOICE.MD) | 2.7 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_ISSUE-TRACKER-LOCAL.MD](distilled/tdd/NEXUS_ISSUE-TRACKER-LOCAL.MD) | 2.8 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_JWT.MD](distilled/tdd/NEXUS_JWT.MD) | 1.9 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_KIND.MD](distilled/tdd/NEXUS_KIND.MD) | 3.7 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_KONSTANTA.MD](distilled/tdd/NEXUS_KONSTANTA.MD) | 4.0 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_LARAVEL-FORGE.MD](distilled/tdd/NEXUS_LARAVEL-FORGE.MD) | 3.0 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_LARAVEL-HORIZON.MD](distilled/tdd/NEXUS_LARAVEL-HORIZON.MD) | 3.3 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_LARAVEL-PULSE.MD](distilled/tdd/NEXUS_LARAVEL-PULSE.MD) | 3.2 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_LIVEWIRE TESTING LANJUTAN.MD](distilled/tdd/NEXUS_LIVEWIRE TESTING LANJUTAN.MD) | 15.2 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_LIVEWIRE TESTING.MD](distilled/tdd/NEXUS_LIVEWIRE TESTING.MD) | 2.2 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_LIVEWIRE-4-TESTING-TIPS-TRICKS.MD](distilled/tdd/NEXUS_LIVEWIRE-4-TESTING-TIPS-TRICKS.MD) | 19.0 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_LIVEWIRE_REACTIVE_VALIDATOR_SESSION_HISTORY_ARCHIVE.MD](distilled/tdd/NEXUS_LIVEWIRE_REACTIVE_VALIDATOR_SESSION_HISTORY_ARCHIVE.MD) | 10.0 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_LOAD-BALANCER.MD](distilled/tdd/NEXUS_LOAD-BALANCER.MD) | 2.6 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_LOOP-TESTING.MD](distilled/tdd/NEXUS_LOOP-TESTING.MD) | 1.9 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_LOOPING-TESTER.MD](distilled/tdd/NEXUS_LOOPING-TESTER.MD) | 2.1 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_MARIADB-GALERA-CLUSTER.MD](distilled/tdd/NEXUS_MARIADB-GALERA-CLUSTER.MD) | 8.8 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_MCPBUILDER.MD](distilled/tdd/NEXUS_MCPBUILDER.MD) | 13.9 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_MEMORY_CONSISTENCY_TEST_SESSION_HISTORY_ARCHIVE.MD](distilled/tdd/NEXUS_MEMORY_CONSISTENCY_TEST_SESSION_HISTORY_ARCHIVE.MD) | 9.8 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_MIDTRANS.MD](distilled/tdd/NEXUS_MIDTRANS.MD) | 2.6 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_MIGRATION GUIDE PHP 8.4.MD](distilled/tdd/NEXUS_MIGRATION GUIDE PHP 8.4.MD) | 6.4 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_MIGRATION GUIDE PHP 8.5.MD](distilled/tdd/NEXUS_MIGRATION GUIDE PHP 8.5.MD) | 7.8 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_MOCKING-V12.MD](distilled/tdd/NEXUS_MOCKING-V12.MD) | 14.9 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_MOCKING-V13.MD](distilled/tdd/NEXUS_MOCKING-V13.MD) | 14.9 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_MOCKING.MD](distilled/tdd/NEXUS_MOCKING.MD) | 14.1 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_MONITORING.MD](distilled/tdd/NEXUS_MONITORING.MD) | 2.7 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_MONTHLY-SUBSCRIPTION.MD](distilled/tdd/NEXUS_MONTHLY-SUBSCRIPTION.MD) | 2.7 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_MULTI-AGENT_DEBUGGING_SYSTEM_SESSION_HISTORY_ARCHIVE.MD](distilled/tdd/NEXUS_MULTI-AGENT_DEBUGGING_SYSTEM_SESSION_HISTORY_ARCHIVE.MD) | 10.0 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_MULTI-TENANT.MD](distilled/tdd/NEXUS_MULTI-TENANT.MD) | 2.8 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_NEW LANGUAGE FEATURES.MD](distilled/tdd/NEXUS_NEW LANGUAGE FEATURES.MD) | 7.0 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_NEXUS REVIEW GUARD RAILS.MD](distilled/tdd/NEXUS_NEXUS REVIEW GUARD RAILS.MD) | 20.7 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_NGINX.MD](distilled/tdd/NEXUS_NGINX.MD) | 3.0 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_NODEJS.MD](distilled/tdd/NEXUS_NODEJS.MD) | 2.5 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_NOTIFICATION-MULTI-CHANNEL.MD](distilled/tdd/NEXUS_NOTIFICATION-MULTI-CHANNEL.MD) | 15.1 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_OAUTH2.MD](distilled/tdd/NEXUS_OAUTH2.MD) | 2.4 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_OBSERVABILITY.MD](distilled/tdd/NEXUS_OBSERVABILITY.MD) | 2.6 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_OBSIDIAN-VAULT.MD](distilled/tdd/NEXUS_OBSIDIAN-VAULT.MD) | 2.7 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_OMH-AUTOPILOT.MD](distilled/tdd/NEXUS_OMH-AUTOPILOT.MD) | 12.0 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_OPENID-CONNECT.MD](distilled/tdd/NEXUS_OPENID-CONNECT.MD) | 2.4 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_ORGANIZATION.MD](distilled/tdd/NEXUS_ORGANIZATION.MD) | 2.5 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_OWASP-TOP-10.MD](distilled/tdd/NEXUS_OWASP-TOP-10.MD) | 2.6 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_PAAS.MD](distilled/tdd/NEXUS_PAAS.MD) | 2.5 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_PATTERN-BROADCAST-AGGREGATION.MD](distilled/tdd/NEXUS_PATTERN-BROADCAST-AGGREGATION.MD) | 2.7 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_PATTERN-FALLBACK-CASCADE.MD](distilled/tdd/NEXUS_PATTERN-FALLBACK-CASCADE.MD) | 2.8 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_PATTERN-IDEMPOTENT-EVENT.MD](distilled/tdd/NEXUS_PATTERN-IDEMPOTENT-EVENT.MD) | 2.8 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_PATTERN-RATE-LIMIT-BROADCAST.MD](distilled/tdd/NEXUS_PATTERN-RATE-LIMIT-BROADCAST.MD) | 2.7 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_PATTERN-SERVER-SENT-EVENTS.MD](distilled/tdd/NEXUS_PATTERN-SERVER-SENT-EVENTS.MD) | 2.9 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_PATTERN-STREAMING-RESPONSE.MD](distilled/tdd/NEXUS_PATTERN-STREAMING-RESPONSE.MD) | 3.0 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_PATTERN-WEBRTC-BASIC.MD](distilled/tdd/NEXUS_PATTERN-WEBRTC-BASIC.MD) | 2.7 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_PAYMENT-GATEWAY.MD](distilled/tdd/NEXUS_PAYMENT-GATEWAY.MD) | 2.6 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_PERF-PAYLOAD-SIZE-RULE.MD](distilled/tdd/NEXUS_PERF-PAYLOAD-SIZE-RULE.MD) | 2.7 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_PERF-REDIS-PUBSUB-CLUSTER.MD](distilled/tdd/NEXUS_PERF-REDIS-PUBSUB-CLUSTER.MD) | 3.0 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_PERF-REVERB-OPTIMIZATION.MD](distilled/tdd/NEXUS_PERF-REVERB-OPTIMIZATION.MD) | 3.0 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_PERFORMANCE IMPROVEMENT.MD](distilled/tdd/NEXUS_PERFORMANCE IMPROVEMENT.MD) | 6.3 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_PERMISSION.MD](distilled/tdd/NEXUS_PERMISSION.MD) | 2.5 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_PHPUNIT.MD](distilled/tdd/NEXUS_PHPUNIT.MD) | 1.5 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_PIPELINE-RECAP-INTERNAL.MD](distilled/tdd/NEXUS_PIPELINE-RECAP-INTERNAL.MD) | 10.7 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_PLAN_MCP_READ.MD](distilled/tdd/NEXUS_PLAN_MCP_READ.MD) | 1.3 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_PLAN_NEXT_STEPS.MD](distilled/tdd/NEXUS_PLAN_NEXT_STEPS.MD) | 2.9 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_POSITION-AWARE-TOOLTIPS.MD](distilled/tdd/NEXUS_POSITION-AWARE-TOOLTIPS.MD) | 8.8 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_PRICING-MODEL.MD](distilled/tdd/NEXUS_PRICING-MODEL.MD) | 2.8 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_PROCESSES-V12.MD](distilled/tdd/NEXUS_PROCESSES-V12.MD) | 31.5 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_PROCESSES-V13.MD](distilled/tdd/NEXUS_PROCESSES-V13.MD) | 32.6 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_PROCESSES.MD](distilled/tdd/NEXUS_PROCESSES.MD) | 31.0 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_PRODUCTION-CHECKLIST.MD](distilled/tdd/NEXUS_PRODUCTION-CHECKLIST.MD) | 2.7 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_PROMETHEUS.MD](distilled/tdd/NEXUS_PROMETHEUS.MD) | 2.5 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_PROMPTS-V12.MD](distilled/tdd/NEXUS_PROMPTS-V12.MD) | 67.9 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_PROMPTS-V13.MD](distilled/tdd/NEXUS_PROMPTS-V13.MD) | 72.9 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_PROMPTS.MD](distilled/tdd/NEXUS_PROMPTS.MD) | 67.6 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_RATE-LIMITING.MD](distilled/tdd/NEXUS_RATE-LIMITING.MD) | 2.7 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_RBAC.MD](distilled/tdd/NEXUS_RBAC.MD) | 2.5 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_REFINEMENT-CRITERIA.MD](distilled/tdd/NEXUS_REFINEMENT-CRITERIA.MD) | 6.8 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_REVIEW-CHECKLIST.MD](distilled/tdd/NEXUS_REVIEW-CHECKLIST.MD) | 9.1 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_ROLE.MD](distilled/tdd/NEXUS_ROLE.MD) | 2.5 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_ROLLBACK.MD](distilled/tdd/NEXUS_ROLLBACK.MD) | 2.5 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_SAAS-ADVANTAGES.MD](distilled/tdd/NEXUS_SAAS-ADVANTAGES.MD) | 2.9 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_SAAS-ARCHITECTURE.MD](distilled/tdd/NEXUS_SAAS-ARCHITECTURE.MD) | 3.0 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_SAAS-BEST-PRACTICE.MD](distilled/tdd/NEXUS_SAAS-BEST-PRACTICE.MD) | 3.1 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_SAAS-BUSINESS-MODEL.MD](distilled/tdd/NEXUS_SAAS-BUSINESS-MODEL.MD) | 3.0 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_SAAS-CHARACTERISTICS.MD](distilled/tdd/NEXUS_SAAS-CHARACTERISTICS.MD) | 2.9 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_SAAS-DISADVANTAGES.MD](distilled/tdd/NEXUS_SAAS-DISADVANTAGES.MD) | 2.8 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_SAAS-HISTORY.MD](distilled/tdd/NEXUS_SAAS-HISTORY.MD) | 2.8 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_SAAS-INTRODUCTION.MD](distilled/tdd/NEXUS_SAAS-INTRODUCTION.MD) | 2.8 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_SAAS-MAINTENANCE.MD](distilled/tdd/NEXUS_SAAS-MAINTENANCE.MD) | 3.0 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_SAAS-PERFORMANCE.MD](distilled/tdd/NEXUS_SAAS-PERFORMANCE.MD) | 2.9 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_SAAS-PROJECT-STRUCTURE.MD](distilled/tdd/NEXUS_SAAS-PROJECT-STRUCTURE.MD) | 3.3 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_SAAS-REALTIME-MULTI-TENANCY.MD](distilled/tdd/NEXUS_SAAS-REALTIME-MULTI-TENANCY.MD) | 6.5 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_SAAS-SECURITY.MD](distilled/tdd/NEXUS_SAAS-SECURITY.MD) | 3.1 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_SAAS-TENANT-CHANNEL-SCOPING.MD](distilled/tdd/NEXUS_SAAS-TENANT-CHANNEL-SCOPING.MD) | 5.4 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_SAAS-VS-PAAS-VS-IAAS.MD](distilled/tdd/NEXUS_SAAS-VS-PAAS-VS-IAAS.MD) | 3.1 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_SAIL-V12.MD](distilled/tdd/NEXUS_SAIL-V12.MD) | 43.9 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_SAIL-V13.MD](distilled/tdd/NEXUS_SAIL-V13.MD) | 44.7 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_SANDBOX_Review.md](distilled/tdd/NEXUS_SANDBOX_Review.md) | 15.2 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_SERVERLESS.MD](distilled/tdd/NEXUS_SERVERLESS.MD) | 2.6 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_SETUP-TS-DEEP-MODULES.MD](distilled/tdd/NEXUS_SETUP-TS-DEEP-MODULES.MD) | 10.5 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_SHARED-DATABASE.MD](distilled/tdd/NEXUS_SHARED-DATABASE.MD) | 2.8 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_SINGLE-SIGN-ON.MD](distilled/tdd/NEXUS_SINGLE-SIGN-ON.MD) | 2.5 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_SINGLE-TENANT.MD](distilled/tdd/NEXUS_SINGLE-TENANT.MD) | 2.8 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_SKILL 2.MD](distilled/tdd/NEXUS_SKILL 2.MD) | 21.5 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_SPEC-TEMPLATE.MD](distilled/tdd/NEXUS_SPEC-TEMPLATE.MD) | 2.9 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_SQLITE-INSTALLATION.MD](distilled/tdd/NEXUS_SQLITE-INSTALLATION.MD) | 7.4 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_SQLITE-INTRODUCTION.MD](distilled/tdd/NEXUS_SQLITE-INTRODUCTION.MD) | 8.9 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_STABILIZATION_PLAN.MD](distilled/tdd/NEXUS_STABILIZATION_PLAN.MD) | 3.7 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_STABILIZATION_RECORD.MD](distilled/tdd/NEXUS_STABILIZATION_RECORD.MD) | 2.4 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_STORE-LISTING.MD](distilled/tdd/NEXUS_STORE-LISTING.MD) | 9.2 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_STRIPE.MD](distilled/tdd/NEXUS_STRIPE.MD) | 2.9 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_SUBSCRIPTION.MD](distilled/tdd/NEXUS_SUBSCRIPTION.MD) | 2.6 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_SYSTEMATIC_DEBUGGING.md](distilled/tdd/NEXUS_SYSTEMATIC_DEBUGGING.md) | 1.9 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_TAILWIND_LAYOUT_INTEGRITY_CHECKER_SESSION_HISTORY_ARCHIVE.MD](distilled/tdd/NEXUS_TAILWIND_LAYOUT_INTEGRITY_CHECKER_SESSION_HISTORY_ARCHIVE.MD) | 10.2 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_TDD-GUARD.MD](distilled/tdd/NEXUS_TDD-GUARD.MD) | 3.4 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_TDD.MD](distilled/tdd/NEXUS_TDD.MD) | 4.2 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_TEAM.MD](distilled/tdd/NEXUS_TEAM.MD) | 2.5 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_TENANT-ISOLATION.MD](distilled/tdd/NEXUS_TENANT-ISOLATION.MD) | 2.6 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_TEST-ACADEMIC.MD](distilled/tdd/NEXUS_TEST-ACADEMIC.MD) | 1.0 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_TEST-BROADCAST-FAKE.MD](distilled/tdd/NEXUS_TEST-BROADCAST-FAKE.MD) | 3.0 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_TEST-DRIVEN-DEVELOPMENT.MD](distilled/tdd/NEXUS_TEST-DRIVEN-DEVELOPMENT.MD) | 23.7 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_TEST-E2E-PEST-PLAYWRIGHT.MD](distilled/tdd/NEXUS_TEST-E2E-PEST-PLAYWRIGHT.MD) | 14.7 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_TEST-ECHO-DUSK.MD](distilled/tdd/NEXUS_TEST-ECHO-DUSK.MD) | 3.3 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_TEST-FUZZING-EDGE.MD](distilled/tdd/NEXUS_TEST-FUZZING-EDGE.MD) | 14.1 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_TEST-PHPUNIT-SETUP.MD](distilled/tdd/NEXUS_TEST-PHPUNIT-SETUP.MD) | 11.6 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_TEST-QUEUE-FAKE.MD](distilled/tdd/NEXUS_TEST-QUEUE-FAKE.MD) | 3.3 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_TEST-REALTIME-EVENTS.MD](distilled/tdd/NEXUS_TEST-REALTIME-EVENTS.MD) | 12.7 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_TESTING LARAVEL (UNIT TEST & FEATURE TEST).MD](distilled/tdd/NEXUS_TESTING LARAVEL (UNIT TEST & FEATURE TEST).MD) | 6.6 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_TESTING-SKILLS-WITH-SUBAGENTS.MD](distilled/tdd/NEXUS_TESTING-SKILLS-WITH-SUBAGENTS.MD) | 18.7 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_TESTING-V12.MD](distilled/tdd/NEXUS_TESTING-V12.MD) | 17.3 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_TESTING-V13.MD](distilled/tdd/NEXUS_TESTING-V13.MD) | 18.5 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_TESTING.MD](distilled/tdd/NEXUS_TESTING.MD) | 17.3 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_TESTS.MD](distilled/tdd/NEXUS_TESTS.MD) | 3.4 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_TEST_INSIGHT.MD](distilled/tdd/NEXUS_TEST_INSIGHT.MD) | 3.4 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_THIRD_PARTY_NOTICES.MD](distilled/tdd/NEXUS_THIRD_PARTY_NOTICES.MD) | 57.6 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_TLS.MD](distilled/tdd/NEXUS_TLS.MD) | 1.9 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_TR-SESSION-LIFECYCLE.MD](distilled/tdd/NEXUS_TR-SESSION-LIFECYCLE.MD) | 17.8 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_USAGE-BASED-BILLING.MD](distilled/tdd/NEXUS_USAGE-BASED-BILLING.MD) | 2.7 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_USER.MD](distilled/tdd/NEXUS_USER.MD) | 2.7 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_VERIFICATION_CHECKLIST.md](distilled/tdd/NEXUS_VERIFICATION_CHECKLIST.md) | 1.8 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_VERTICAL-SCALING.MD](distilled/tdd/NEXUS_VERTICAL-SCALING.MD) | 2.6 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_VITE.MD](distilled/tdd/NEXUS_VITE.MD) | 58.5 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_VUE.MD](distilled/tdd/NEXUS_VUE.MD) | 1.9 | 18/10/2026 |
+| `distilled/tdd` | [NEXUS_XENDIT.MD](distilled/tdd/NEXUS_XENDIT.MD) | 2.6 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_031 - ATTRIBUTES.MD](distilled/ui-ux/NEXUS_031 - ATTRIBUTES.MD) | 12.7 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_100 PROJECT TEST TALL STACK.MD](distilled/ui-ux/NEXUS_100 PROJECT TEST TALL STACK.MD) | 8.7 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_1471-2288-10-12.MD](distilled/ui-ux/NEXUS_1471-2288-10-12.MD) | 67.2 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_2026-04-26_05_PHASE_2_COMPLETED.MD](distilled/ui-ux/NEXUS_2026-04-26_05_PHASE_2_COMPLETED.MD) | 13.3 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_2026-04-26_06_PHASE_3_COMPLETED.MD](distilled/ui-ux/NEXUS_2026-04-26_06_PHASE_3_COMPLETED.MD) | 12.9 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_2026-04-26_07_SESSION_SUMMARY.MD](distilled/ui-ux/NEXUS_2026-04-26_07_SESSION_SUMMARY.MD) | 15.0 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_2026-04-26_PHASE_3_PUBLIC_READER.MD](distilled/ui-ux/NEXUS_2026-04-26_PHASE_3_PUBLIC_READER.MD) | 15.2 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_2026-04-27_03_COMPREHENSIVE_UX_COMPLETED.MD](distilled/ui-ux/NEXUS_2026-04-27_03_COMPREHENSIVE_UX_COMPLETED.MD) | 2.5 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_2026-04-27_03_READING_PROGRESS_PLAN.MD](distilled/ui-ux/NEXUS_2026-04-27_03_READING_PROGRESS_PLAN.MD) | 4.1 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_2026-04-27_04_COMPREHENSIVE_UX_PLAN.MD](distilled/ui-ux/NEXUS_2026-04-27_04_COMPREHENSIVE_UX_PLAN.MD) | 4.5 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_2026-04-27_04_EDITORIAL_POLISH_COMPLETED.MD](distilled/ui-ux/NEXUS_2026-04-27_04_EDITORIAL_POLISH_COMPLETED.MD) | 1.8 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_2026-04-27_05_ADVANCED_INTERACTION_COMPLETED.MD](distilled/ui-ux/NEXUS_2026-04-27_05_ADVANCED_INTERACTION_COMPLETED.MD) | 2.3 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_2026-04-27_06_ADVANCED_INTERACTION_PLAN.MD](distilled/ui-ux/NEXUS_2026-04-27_06_ADVANCED_INTERACTION_PLAN.MD) | 3.5 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_2026-04-27_06_VISUAL_FIDELITY_COMPLETED.MD](distilled/ui-ux/NEXUS_2026-04-27_06_VISUAL_FIDELITY_COMPLETED.MD) | 2.0 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_2026-04-27_07_UI_REFINEMENT_PLAN.MD](distilled/ui-ux/NEXUS_2026-04-27_07_UI_REFINEMENT_PLAN.MD) | 3.5 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_2026-04-27_07_VISUAL_FIDELITY_PLAN.MD](distilled/ui-ux/NEXUS_2026-04-27_07_VISUAL_FIDELITY_PLAN.MD) | 2.7 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_2026-04-27_FINAL_UX_AUDIT.MD](distilled/ui-ux/NEXUS_2026-04-27_FINAL_UX_AUDIT.MD) | 2.3 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_2026-04-27_UX_IMPROVEMENTS_PLAN.MD](distilled/ui-ux/NEXUS_2026-04-27_UX_IMPROVEMENTS_PLAN.MD) | 2.2 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_2026-04-27_WEB_ENGINEERING_AUDIT.MD](distilled/ui-ux/NEXUS_2026-04-27_WEB_ENGINEERING_AUDIT.MD) | 3.0 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_2026-04-28_PUBLISH_PLAN.MD](distilled/ui-ux/NEXUS_2026-04-28_PUBLISH_PLAN.MD) | 1.7 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_2026-05-30-MISSING-AGENTS-AUDIT.MD](distilled/ui-ux/NEXUS_2026-05-30-MISSING-AGENTS-AUDIT.MD) | 38.0 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_2026-05-30-SKILL-REGISTRY-AUDIT.MD](distilled/ui-ux/NEXUS_2026-05-30-SKILL-REGISTRY-AUDIT.MD) | 23.0 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_2026-05-NEXUS-AI-ARCHITECTURE-ANALYSIS.MD](distilled/ui-ux/NEXUS_2026-05-NEXUS-AI-ARCHITECTURE-ANALYSIS.MD) | 34.7 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_2026-10-12-LIVEWIRE-TALL-GENERATION-RULES.MD](distilled/ui-ux/NEXUS_2026-10-12-LIVEWIRE-TALL-GENERATION-RULES.MD) | 6.4 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_217 - INSTALLING-CONFIGURING.MD](distilled/ui-ux/NEXUS_217 - INSTALLING-CONFIGURING.MD) | 205.1 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_3027063.3076594.MD](distilled/ui-ux/NEXUS_3027063.3076594.MD) | 12.4 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_3243.MD](distilled/ui-ux/NEXUS_3243.MD) | 46.3 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_354 - INSTALLING-CONFIGURING.MD](distilled/ui-ux/NEXUS_354 - INSTALLING-CONFIGURING.MD) | 90.5 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_3P-UPDATES.MD](distilled/ui-ux/NEXUS_3P-UPDATES.MD) | 4.4 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_481 - EXAMPLES.MD](distilled/ui-ux/NEXUS_481 - EXAMPLES.MD) | 30.5 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_ABSTRACT CLASS.MD](distilled/ui-ux/NEXUS_ABSTRACT CLASS.MD) | 2.6 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_ACADEMIC_DISTILLATION.md](distilled/ui-ux/NEXUS_ACADEMIC_DISTILLATION.md) | 17.5 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_ACCESSIBILITY CSS.MD](distilled/ui-ux/NEXUS_ACCESSIBILITY CSS.MD) | 1.8 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_ACCESSIBILITY HTML.MD](distilled/ui-ux/NEXUS_ACCESSIBILITY HTML.MD) | 7.2 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_ACCESSIBILITY.MD](distilled/ui-ux/NEXUS_ACCESSIBILITY.MD) | 33.1 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_ACCORDION.MD](distilled/ui-ux/NEXUS_ACCORDION.MD) | 2.6 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_ADAPT-SCROLLBAR-TO-CONTRAST-PREFERENCES.MD](distilled/ui-ux/NEXUS_ADAPT-SCROLLBAR-TO-CONTRAST-PREFERENCES.MD) | 4.7 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_ADMIN-PANEL.MD](distilled/ui-ux/NEXUS_ADMIN-PANEL.MD) | 2.2 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_ADR-TEMPLATE.MD](distilled/ui-ux/NEXUS_ADR-TEMPLATE.MD) | 1.3 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_AGENT-OUTPUT-PLACEHOLDER-FAILURE-2026-05.MD](distilled/ui-ux/NEXUS_AGENT-OUTPUT-PLACEHOLDER-FAILURE-2026-05.MD) | 8.6 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_AI INDEXING PORTOFOLIO.MD](distilled/ui-ux/NEXUS_AI INDEXING PORTOFOLIO.MD) | 11.0 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_AI-ASSISTANT.MD](distilled/ui-ux/NEXUS_AI-ASSISTANT.MD) | 18.0 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_AI-UI.MD](distilled/ui-ux/NEXUS_AI-UI.MD) | 9.0 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_AI_Architecture_Analysis.md](distilled/ui-ux/NEXUS_AI_Architecture_Analysis.md) | 32.9 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_AI_ARCHITECTURE_AUDIT.md](distilled/ui-ux/NEXUS_AI_ARCHITECTURE_AUDIT.md) | 38.5 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_ALERT.MD](distilled/ui-ux/NEXUS_ALERT.MD) | 2.6 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_ALPINE + FILAMENT LIVEWIRE INTEGRATION.MD](distilled/ui-ux/NEXUS_ALPINE + FILAMENT LIVEWIRE INTEGRATION.MD) | 14.3 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_ALPINE COLLAPSE PLUGIN.MD](distilled/ui-ux/NEXUS_ALPINE COLLAPSE PLUGIN.MD) | 9.7 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_ALPINE COMPONENT.MD](distilled/ui-ux/NEXUS_ALPINE COMPONENT.MD) | 3.9 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_ALPINE DEBOUNCE & THROTTLE.MD](distilled/ui-ux/NEXUS_ALPINE DEBOUNCE & THROTTLE.MD) | 8.8 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_ALPINE FOCUS PLUGIN.MD](distilled/ui-ux/NEXUS_ALPINE FOCUS PLUGIN.MD) | 8.7 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_ALPINE JS.MD](distilled/ui-ux/NEXUS_ALPINE JS.MD) | 3.1 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_ALPINE MAGIC PROPERTIES.MD](distilled/ui-ux/NEXUS_ALPINE MAGIC PROPERTIES.MD) | 9.6 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_ALPINE MASK PLUGIN.MD](distilled/ui-ux/NEXUS_ALPINE MASK PLUGIN.MD) | 8.0 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_ALPINE MORPH PLUGIN.MD](distilled/ui-ux/NEXUS_ALPINE MORPH PLUGIN.MD) | 8.4 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_ALPINE PERSIST PLUGIN.MD](distilled/ui-ux/NEXUS_ALPINE PERSIST PLUGIN.MD) | 9.0 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_ALPINE PLUGIN.MD](distilled/ui-ux/NEXUS_ALPINE PLUGIN.MD) | 1.8 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_ALPINE STORE.MD](distilled/ui-ux/NEXUS_ALPINE STORE.MD) | 3.8 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_ALPINE X-MODELABLE.MD](distilled/ui-ux/NEXUS_ALPINE X-MODELABLE.MD) | 10.1 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_ALPINE-JS.MD](distilled/ui-ux/NEXUS_ALPINE-JS.MD) | 2.6 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_ALPINE.JS 3.MD](distilled/ui-ux/NEXUS_ALPINE.JS 3.MD) | 2.1 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_ALPINE.JS 4.MD](distilled/ui-ux/NEXUS_ALPINE.JS 4.MD) | 1.6 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_ALPINE.JS.MD](distilled/ui-ux/NEXUS_ALPINE.JS.MD) | 2.6 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_ALT TEXT.MD](distilled/ui-ux/NEXUS_ALT TEXT.MD) | 5.4 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_ANALISIS ARSITEKTUR PORTOFOLIO.MD](distilled/ui-ux/NEXUS_ANALISIS ARSITEKTUR PORTOFOLIO.MD) | 6.1 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_ANALYSIS_RESULTS.MD](distilled/ui-ux/NEXUS_ANALYSIS_RESULTS.MD) | 7.6 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_ANALYTICS-DASHBOARD.MD](distilled/ui-ux/NEXUS_ANALYTICS-DASHBOARD.MD) | 1.9 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_ANCHOR.MD](distilled/ui-ux/NEXUS_ANCHOR.MD) | 3.5 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_ANIMATED-BORDER.MD](distilled/ui-ux/NEXUS_ANIMATED-BORDER.MD) | 6.1 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_ANIMATED-GRADIENT.MD](distilled/ui-ux/NEXUS_ANIMATED-GRADIENT.MD) | 2.4 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_ANIMATION.MD](distilled/ui-ux/NEXUS_ANIMATION.MD) | 1.5 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_ANIMATIONS.MD](distilled/ui-ux/NEXUS_ANIMATIONS.MD) | 15.8 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_ANONYMOUS FUNCTION.MD](distilled/ui-ux/NEXUS_ANONYMOUS FUNCTION.MD) | 3.2 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_ANT-DESIGN.MD](distilled/ui-ux/NEXUS_ANT-DESIGN.MD) | 3.5 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_APA ITU CSS.MD](distilled/ui-ux/NEXUS_APA ITU CSS.MD) | 1.7 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_APA ITU JAVASCRIPT.MD](distilled/ui-ux/NEXUS_APA ITU JAVASCRIPT.MD) | 2.0 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_APA ITU LIVEWIRE.MD](distilled/ui-ux/NEXUS_APA ITU LIVEWIRE.MD) | 2.7 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_APA ITU TAILWIND CSS.MD](distilled/ui-ux/NEXUS_APA ITU TAILWIND CSS.MD) | 2.3 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_APPLE-DESIGN.MD](distilled/ui-ux/NEXUS_APPLE-DESIGN.MD) | 7.4 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_ARIA.MD](distilled/ui-ux/NEXUS_ARIA.MD) | 7.3 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_ARRAY JAVASCRIPT.MD](distilled/ui-ux/NEXUS_ARRAY JAVASCRIPT.MD) | 2.1 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_ARROW FUNCTION JAVASCRIPT.MD](distilled/ui-ux/NEXUS_ARROW FUNCTION JAVASCRIPT.MD) | 2.1 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_ARSITEKTUR CSS.MD](distilled/ui-ux/NEXUS_ARSITEKTUR CSS.MD) | 2.1 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_ASIDE.MD](distilled/ui-ux/NEXUS_ASIDE.MD) | 3.1 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_ASYMMETRIC VISIBILITY.MD](distilled/ui-ux/NEXUS_ASYMMETRIC VISIBILITY.MD) | 5.7 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_ASYMMETRICAL-LAYOUT.MD](distilled/ui-ux/NEXUS_ASYMMETRICAL-LAYOUT.MD) | 5.7 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_ATTRIBUTE HTML.MD](distilled/ui-ux/NEXUS_ATTRIBUTE HTML.MD) | 3.9 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_AUDIO.MD](distilled/ui-ux/NEXUS_AUDIO.MD) | 3.1 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_AUDIT.MD](distilled/ui-ux/NEXUS_AUDIT.MD) | 3.5 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_AUDIT_20260504_HTACCESS_EXTRACTION.MD](distilled/ui-ux/NEXUS_AUDIT_20260504_HTACCESS_EXTRACTION.MD) | 1.8 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_AUDIT_2026_05_04_SEARCH_QUALITATIVE_REVIEW.MD](distilled/ui-ux/NEXUS_AUDIT_2026_05_04_SEARCH_QUALITATIVE_REVIEW.MD) | 2.5 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_AUDIT_FINAL_ORCHESTRATOR.MD](distilled/ui-ux/NEXUS_AUDIT_FINAL_ORCHESTRATOR.MD) | 2.5 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_AUDIT_SUMMARY_AUDIT-1777564409694.MD](distilled/ui-ux/NEXUS_AUDIT_SUMMARY_AUDIT-1777564409694.MD) | 18.8 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_AUD_2026_05_03_AUTH_ENTRANCE_COMPLETION.MD](distilled/ui-ux/NEXUS_AUD_2026_05_03_AUTH_ENTRANCE_COMPLETION.MD) | 1.6 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_AUD_2026_05_03_PROFILE_MODAL_REFACTOR.MD](distilled/ui-ux/NEXUS_AUD_2026_05_03_PROFILE_MODAL_REFACTOR.MD) | 1.2 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_AUD_2026_05_03_TAILWIND_V4_OPTIMIZATION.MD](distilled/ui-ux/NEXUS_AUD_2026_05_03_TAILWIND_V4_OPTIMIZATION.MD) | 0.8 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_AUD_2026_05_03_TAILWIND_V4_UPGRADE.MD](distilled/ui-ux/NEXUS_AUD_2026_05_03_TAILWIND_V4_UPGRADE.MD) | 1.8 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_AURORA-BACKGROUND.MD](distilled/ui-ux/NEXUS_AURORA-BACKGROUND.MD) | 2.0 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_AUTHENTICATION-LAYOUT.MD](distilled/ui-ux/NEXUS_AUTHENTICATION-LAYOUT.MD) | 4.1 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_AVATAR.MD](distilled/ui-ux/NEXUS_AVATAR.MD) | 2.1 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_BACKDROP-FILTER.MD](distilled/ui-ux/NEXUS_BACKDROP-FILTER.MD) | 2.3 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_BACKGROUND.MD](distilled/ui-ux/NEXUS_BACKGROUND.MD) | 1.4 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_BADGE.MD](distilled/ui-ux/NEXUS_BADGE.MD) | 2.3 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_BASH.MD](distilled/ui-ux/NEXUS_BASH.MD) | 2.5 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_BEM.MD](distilled/ui-ux/NEXUS_BEM.MD) | 1.5 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_BENTO-GRID.MD](distilled/ui-ux/NEXUS_BENTO-GRID.MD) | 9.4 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_BEST PRACTICE.MD](distilled/ui-ux/NEXUS_BEST PRACTICE.MD) | 1.8 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_BLADE INTEGRATION.MD](distilled/ui-ux/NEXUS_BLADE INTEGRATION.MD) | 1.6 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_BLADE-V12.MD](distilled/ui-ux/NEXUS_BLADE-V12.MD) | 104.2 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_BLADE-V13.MD](distilled/ui-ux/NEXUS_BLADE-V13.MD) | 105.7 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_BLADE.MD](distilled/ui-ux/NEXUS_BLADE.MD) | 6.2 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_BLOB-SHAPE.MD](distilled/ui-ux/NEXUS_BLOB-SHAPE.MD) | 2.2 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_BLOCKQUOTE.MD](distilled/ui-ux/NEXUS_BLOCKQUOTE.MD) | 3.2 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_BLOG.MD](distilled/ui-ux/NEXUS_BLOG.MD) | 2.3 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_BLUR-EFFECT.MD](distilled/ui-ux/NEXUS_BLUR-EFFECT.MD) | 2.7 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_BOOTSTRAP.MD](distilled/ui-ux/NEXUS_BOOTSTRAP.MD) | 1.5 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_BORDER.MD](distilled/ui-ux/NEXUS_BORDER.MD) | 1.5 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_BOTTOM-SHEET-NAVIGATION.MD](distilled/ui-ux/NEXUS_BOTTOM-SHEET-NAVIGATION.MD) | 4.0 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_BOTTOM-SHEET-TAILWIND.MD](distilled/ui-ux/NEXUS_BOTTOM-SHEET-TAILWIND.MD) | 17.9 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_BOX MODEL.MD](distilled/ui-ux/NEXUS_BOX MODEL.MD) | 2.2 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_BREADCRUMB.MD](distilled/ui-ux/NEXUS_BREADCRUMB.MD) | 2.2 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_BRIEF-TEMPLATE.MD](distilled/ui-ux/NEXUS_BRIEF-TEMPLATE.MD) | 7.8 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_BROADCAST-TO-OTHERS-ONLY.MD](distilled/ui-ux/NEXUS_BROADCAST-TO-OTHERS-ONLY.MD) | 12.5 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_BROWSER-TESTING-WITH-DEVTOOLS.MD](distilled/ui-ux/NEXUS_BROWSER-TESTING-WITH-DEVTOOLS.MD) | 22.4 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_BRUTALISM.MD](distilled/ui-ux/NEXUS_BRUTALISM.MD) | 6.8 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_BUN.MD](distilled/ui-ux/NEXUS_BUN.MD) | 1.1 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_BUTTON.MD](distilled/ui-ux/NEXUS_BUTTON.MD) | 6.9 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_CALLBACK JAVASCRIPT.MD](distilled/ui-ux/NEXUS_CALLBACK JAVASCRIPT.MD) | 1.7 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_CALLER-EXAMPLES.MD](distilled/ui-ux/NEXUS_CALLER-EXAMPLES.MD) | 3.5 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_CARA MENGGUNAKAN CSS.MD](distilled/ui-ux/NEXUS_CARA MENGGUNAKAN CSS.MD) | 3.0 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_CARD-BASED-LAYOUT.MD](distilled/ui-ux/NEXUS_CARD-BASED-LAYOUT.MD) | 7.8 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_CARD.MD](distilled/ui-ux/NEXUS_CARD.MD) | 3.0 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_CASCADE LAYERS.MD](distilled/ui-ux/NEXUS_CASCADE LAYERS.MD) | 1.7 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_CHAT-TYPING-INDICATOR.MD](distilled/ui-ux/NEXUS_CHAT-TYPING-INDICATOR.MD) | 11.4 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_CHECKBOX.MD](distilled/ui-ux/NEXUS_CHECKBOX.MD) | 2.8 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_CHECKOUT-PAGE.MD](distilled/ui-ux/NEXUS_CHECKOUT-PAGE.MD) | 2.3 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_CLASS JAVASCRIPT.MD](distilled/ui-ux/NEXUS_CLASS JAVASCRIPT.MD) | 2.4 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_CLAYMORPHISM.MD](distilled/ui-ux/NEXUS_CLAYMORPHISM.MD) | 6.2 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_CLEAN CODE JAVASCRIPT.MD](distilled/ui-ux/NEXUS_CLEAN CODE JAVASCRIPT.MD) | 2.2 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_CLIPBOARD API.MD](distilled/ui-ux/NEXUS_CLIPBOARD API.MD) | 1.5 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_CLOSURE JAVASCRIPT.MD](distilled/ui-ux/NEXUS_CLOSURE JAVASCRIPT.MD) | 2.1 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_CMS-DASHBOARD.MD](distilled/ui-ux/NEXUS_CMS-DASHBOARD.MD) | 1.7 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_CODE SPLITTING.MD](distilled/ui-ux/NEXUS_CODE SPLITTING.MD) | 2.0 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_CODE.MD](distilled/ui-ux/NEXUS_CODE.MD) | 3.4 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_CODING STYLE JAVASCRIPT.MD](distilled/ui-ux/NEXUS_CODING STYLE JAVASCRIPT.MD) | 2.2 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_COLLAB-FIELD-EDITING.MD](distilled/ui-ux/NEXUS_COLLAB-FIELD-EDITING.MD) | 14.6 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_COLLAB-LIVE-CURSORS.MD](distilled/ui-ux/NEXUS_COLLAB-LIVE-CURSORS.MD) | 12.1 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_COLLAB-PRESENCE-PER-DOC.MD](distilled/ui-ux/NEXUS_COLLAB-PRESENCE-PER-DOC.MD) | 14.6 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_COLOR RESEARCH   APPLICATION - 2024 - GAO - COLOR PALETTE GENERATION FROM DIGITAL IMAGES  A REVIEW.MD](distilled/ui-ux/NEXUS_COLOR RESEARCH   APPLICATION - 2024 - GAO - COLOR PALETTE GENERATION FROM DIGITAL IMAGES  A REVIEW.MD) | 102.2 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_COLOR THEORY.MD](distilled/ui-ux/NEXUS_COLOR THEORY.MD) | 2.2 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_COLOR WHEEL.MD](distilled/ui-ux/NEXUS_COLOR WHEEL.MD) | 3.5 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_COLOR-MIX FUNCTION.MD](distilled/ui-ux/NEXUS_COLOR-MIX FUNCTION.MD) | 1.5 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_COLOR.MD](distilled/ui-ux/NEXUS_COLOR.MD) | 1.5 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_COMPANY-PROFILE.MD](distilled/ui-ux/NEXUS_COMPANY-PROFILE.MD) | 1.8 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_COMPOSE-NETWORK.MD](distilled/ui-ux/NEXUS_COMPOSE-NETWORK.MD) | 2.3 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_COMPUTED PROPERTIES.MD](distilled/ui-ux/NEXUS_COMPUTED PROPERTIES.MD) | 2.3 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_CONTACT-PAGE.MD](distilled/ui-ux/NEXUS_CONTACT-PAGE.MD) | 1.9 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_CONTAINER QUERY.MD](distilled/ui-ux/NEXUS_CONTAINER QUERY.MD) | 2.1 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_COORDINATE-GLOBAL-EVENTS.MD](distilled/ui-ux/NEXUS_COORDINATE-GLOBAL-EVENTS.MD) | 4.3 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_CORE WEB VITALS.MD](distilled/ui-ux/NEXUS_CORE WEB VITALS.MD) | 1.8 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_CREATE.MD](distilled/ui-ux/NEXUS_CREATE.MD) | 3.4 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_CREATION-LOG.MD](distilled/ui-ux/NEXUS_CREATION-LOG.MD) | 5.8 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_CRM-DASHBOARD.MD](distilled/ui-ux/NEXUS_CRM-DASHBOARD.MD) | 2.1 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_CROSS-DOCUMENT-TRANSITIONS.MD](distilled/ui-ux/NEXUS_CROSS-DOCUMENT-TRANSITIONS.MD) | 5.8 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_CRYPTO-UI.MD](distilled/ui-ux/NEXUS_CRYPTO-UI.MD) | 9.3 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_CSS GRID.MD](distilled/ui-ux/NEXUS_CSS GRID.MD) | 1.9 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_CSS MODERN.MD](distilled/ui-ux/NEXUS_CSS MODERN.MD) | 1.9 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_CSS NESTING.MD](distilled/ui-ux/NEXUS_CSS NESTING.MD) | 1.4 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_CSS-LAYOUT.MD](distilled/ui-ux/NEXUS_CSS-LAYOUT.MD) | 26.2 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_CSS.MD](distilled/ui-ux/NEXUS_CSS.MD) | 28.0 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_CUSTOMIZATION.MD](distilled/ui-ux/NEXUS_CUSTOMIZATION.MD) | 1.6 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_CYBER-ANALYZING-HEAP-SPRAY-EXPLOITATION.MD](distilled/ui-ux/NEXUS_CYBER-ANALYZING-HEAP-SPRAY-EXPLOITATION.MD) | 3.1 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_CYBERPUNK-UI.MD](distilled/ui-ux/NEXUS_CYBERPUNK-UI.MD) | 2.8 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_DAISYUI.MD](distilled/ui-ux/NEXUS_DAISYUI.MD) | 2.8 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_DARK MODE.MD](distilled/ui-ux/NEXUS_DARK MODE.MD) | 2.0 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_DARK-MODE.MD](distilled/ui-ux/NEXUS_DARK-MODE.MD) | 2.8 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_DASHBOARD-LAYOUT.MD](distilled/ui-ux/NEXUS_DASHBOARD-LAYOUT.MD) | 3.4 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_DASHBOARD-UI.MD](distilled/ui-ux/NEXUS_DASHBOARD-UI.MD) | 12.2 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_DATA BINDING LIVEWIRE.MD](distilled/ui-ux/NEXUS_DATA BINDING LIVEWIRE.MD) | 2.0 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_DEFAULT PARAMETER.MD](distilled/ui-ux/NEXUS_DEFAULT PARAMETER.MD) | 1.9 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_DEPTH-SYSTEM.MD](distilled/ui-ux/NEXUS_DEPTH-SYSTEM.MD) | 2.7 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_DESERT-ROSE.MD](distilled/ui-ux/NEXUS_DESERT-ROSE.MD) | 0.7 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_DESIGN SYSTEM.MD](distilled/ui-ux/NEXUS_DESIGN SYSTEM.MD) | 2.2 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_DESIGN-DARK.MD](distilled/ui-ux/NEXUS_DESIGN-DARK.MD) | 8.6 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_DESIGN-IT-TWICE.MD](distilled/ui-ux/NEXUS_DESIGN-IT-TWICE.MD) | 4.0 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_DESIGN-TASTE-FRONTEND-V1.MD](distilled/ui-ux/NEXUS_DESIGN-TASTE-FRONTEND-V1.MD) | 27.0 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_DESIGN-TASTE-FRONTEND.MD](distilled/ui-ux/NEXUS_DESIGN-TASTE-FRONTEND.MD) | 108.8 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_DESIGN-TOKEN-REACTIVITY.MD](distilled/ui-ux/NEXUS_DESIGN-TOKEN-REACTIVITY.MD) | 9.3 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_DESIGN-TOKEN.MD](distilled/ui-ux/NEXUS_DESIGN-TOKEN.MD) | 2.6 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_DESIGN.MD](distilled/ui-ux/NEXUS_DESIGN.MD) | 9.5 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_DESIGN_SYSTEM_GUIDELINES.md](distilled/ui-ux/NEXUS_DESIGN_SYSTEM_GUIDELINES.md) | 2.3 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_DESTRUCTURING.MD](distilled/ui-ux/NEXUS_DESTRUCTURING.MD) | 2.5 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_DETECT-INITIAL-VISIBILITY-STATE.MD](distilled/ui-ux/NEXUS_DETECT-INITIAL-VISIBILITY-STATE.MD) | 5.4 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_DIALOG.MD](distilled/ui-ux/NEXUS_DIALOG.MD) | 6.9 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_DISCOVER.MD](distilled/ui-ux/NEXUS_DISCOVER.MD) | 5.4 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_DISPLAY.MD](distilled/ui-ux/NEXUS_DISPLAY.MD) | 1.8 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_DIV.MD](distilled/ui-ux/NEXUS_DIV.MD) | 2.4 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_DOCKER-BIND-MOUNT.MD](distilled/ui-ux/NEXUS_DOCKER-BIND-MOUNT.MD) | 2.8 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_DOCKER-DEBUGGING.MD](distilled/ui-ux/NEXUS_DOCKER-DEBUGGING.MD) | 4.0 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_DOCKER-EXEC.MD](distilled/ui-ux/NEXUS_DOCKER-EXEC.MD) | 3.2 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_DOCKER-INSPECT.MD](distilled/ui-ux/NEXUS_DOCKER-INSPECT.MD) | 3.0 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_DOCKER-MULTI-STAGE-BUILD.MD](distilled/ui-ux/NEXUS_DOCKER-MULTI-STAGE-BUILD.MD) | 3.5 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_DOCKER-NETWORK.MD](distilled/ui-ux/NEXUS_DOCKER-NETWORK.MD) | 3.6 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_DOCKER-PS.MD](distilled/ui-ux/NEXUS_DOCKER-PS.MD) | 2.8 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_DOCTYPE.MD](distilled/ui-ux/NEXUS_DOCTYPE.MD) | 2.7 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_DROPDOWN.MD](distilled/ui-ux/NEXUS_DROPDOWN.MD) | 3.0 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_DUOTONE.MD](distilled/ui-ux/NEXUS_DUOTONE.MD) | 2.5 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_DYNAMIC-COLOR.MD](distilled/ui-ux/NEXUS_DYNAMIC-COLOR.MD) | 2.5 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_ECOMMERCE-UI.MD](distilled/ui-ux/NEXUS_ECOMMERCE-UI.MD) | 7.8 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_ECOMMERCE.MD](distilled/ui-ux/NEXUS_ECOMMERCE.MD) | 2.4 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_EDITING.MD](distilled/ui-ux/NEXUS_EDITING.MD) | 8.4 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_EDITORIAL-DESIGN.MD](distilled/ui-ux/NEXUS_EDITORIAL-DESIGN.MD) | 3.1 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_EDUCATION-DASHBOARD.MD](distilled/ui-ux/NEXUS_EDUCATION-DASHBOARD.MD) | 2.2 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_EDUCATION-UI.MD](distilled/ui-ux/NEXUS_EDUCATION-UI.MD) | 8.0 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_EFFECTS.MD](distilled/ui-ux/NEXUS_EFFECTS.MD) | 1.4 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_ELEMEN HTML.MD](distilled/ui-ux/NEXUS_ELEMEN HTML.MD) | 3.1 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_ELEVATION.MD](distilled/ui-ux/NEXUS_ELEVATION.MD) | 2.8 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_EMBED.MD](distilled/ui-ux/NEXUS_EMBED.MD) | 4.8 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_EMPTY-STATE.MD](distilled/ui-ux/NEXUS_EMPTY-STATE.MD) | 2.5 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_ERP-DASHBOARD.MD](distilled/ui-ux/NEXUS_ERP-DASHBOARD.MD) | 1.9 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_ERROR JAVASCRIPT.MD](distilled/ui-ux/NEXUS_ERROR JAVASCRIPT.MD) | 2.1 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_EVENT DELEGATION.MD](distilled/ui-ux/NEXUS_EVENT DELEGATION.MD) | 1.7 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_EVENT JAVASCRIPT.MD](distilled/ui-ux/NEXUS_EVENT JAVASCRIPT.MD) | 1.7 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_EXTERNAL_PIPELINE_RECAP.md](distilled/ui-ux/NEXUS_EXTERNAL_PIPELINE_RECAP.md) | 5.7 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_FAB-NAVIGATION.MD](distilled/ui-ux/NEXUS_FAB-NAVIGATION.MD) | 3.4 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_FAB-TAILWIND.MD](distilled/ui-ux/NEXUS_FAB-TAILWIND.MD) | 6.4 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_FAB-VANILLA-CSS.MD](distilled/ui-ux/NEXUS_FAB-VANILLA-CSS.MD) | 7.0 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_FASTER-SPA-VIEW-TRANSITIONS.MD](distilled/ui-ux/NEXUS_FASTER-SPA-VIEW-TRANSITIONS.MD) | 5.1 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_FAVICON.MD](distilled/ui-ux/NEXUS_FAVICON.MD) | 3.0 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_FIELDSET.MD](distilled/ui-ux/NEXUS_FIELDSET.MD) | 5.4 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_FIGURE.MD](distilled/ui-ux/NEXUS_FIGURE.MD) | 3.0 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_FILAMENT CUSTOM PAGES.MD](distilled/ui-ux/NEXUS_FILAMENT CUSTOM PAGES.MD) | 14.3 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_FILAMENT FORM BUILDER.MD](distilled/ui-ux/NEXUS_FILAMENT FORM BUILDER.MD) | 15.8 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_FILAMENT INFOLIST BUILDER.MD](distilled/ui-ux/NEXUS_FILAMENT INFOLIST BUILDER.MD) | 13.9 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_FILAMENT INTRODUCTION.MD](distilled/ui-ux/NEXUS_FILAMENT INTRODUCTION.MD) | 8.1 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_FILAMENT RENDER HOOKS.MD](distilled/ui-ux/NEXUS_FILAMENT RENDER HOOKS.MD) | 13.0 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_FILAMENT THEMES & BRANDING.MD](distilled/ui-ux/NEXUS_FILAMENT THEMES & BRANDING.MD) | 2.8 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_FILAMENT WIDGETS OVERVIEW.MD](distilled/ui-ux/NEXUS_FILAMENT WIDGETS OVERVIEW.MD) | 13.0 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_FILAMENT-V5-INTRODUCTION.MD](distilled/ui-ux/NEXUS_FILAMENT-V5-INTRODUCTION.MD) | 14.4 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_FILAMENT-V5-WHATS-NEW.MD](distilled/ui-ux/NEXUS_FILAMENT-V5-WHATS-NEW.MD) | 12.9 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_FINANCE-DASHBOARD.MD](distilled/ui-ux/NEXUS_FINANCE-DASHBOARD.MD) | 2.4 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_FINTECH-UI.MD](distilled/ui-ux/NEXUS_FINTECH-UI.MD) | 7.3 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_FITUR BARU TAILWIND CSS V4.3.MD](distilled/ui-ux/NEXUS_FITUR BARU TAILWIND CSS V4.3.MD) | 1.9 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_FLAT-DESIGN.MD](distilled/ui-ux/NEXUS_FLAT-DESIGN.MD) | 4.6 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_FLEXBOX-LAYOUT.MD](distilled/ui-ux/NEXUS_FLEXBOX-LAYOUT.MD) | 3.1 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_FLEXBOX.MD](distilled/ui-ux/NEXUS_FLEXBOX.MD) | 1.9 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_FLOATING-ACTION-BUTTON.MD](distilled/ui-ux/NEXUS_FLOATING-ACTION-BUTTON.MD) | 6.2 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_FLOATING-CARD.MD](distilled/ui-ux/NEXUS_FLOATING-CARD.MD) | 5.7 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_FLOATING-NAVBAR.MD](distilled/ui-ux/NEXUS_FLOATING-NAVBAR.MD) | 5.8 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_FLOWBITE.MD](distilled/ui-ux/NEXUS_FLOWBITE.MD) | 2.9 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_FLUENT-DESIGN.MD](distilled/ui-ux/NEXUS_FLUENT-DESIGN.MD) | 9.3 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_FLUX UI.MD](distilled/ui-ux/NEXUS_FLUX UI.MD) | 7.5 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_FOOTER.MD](distilled/ui-ux/NEXUS_FOOTER.MD) | 2.5 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_FORGOT-PASSWORD-PAGE.MD](distilled/ui-ux/NEXUS_FORGOT-PASSWORD-PAGE.MD) | 2.3 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_FORM VALIDATION JAVASCRIPT.MD](distilled/ui-ux/NEXUS_FORM VALIDATION JAVASCRIPT.MD) | 2.2 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_FORM.MD](distilled/ui-ux/NEXUS_FORM.MD) | 5.2 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_FRONT END.MD](distilled/ui-ux/NEXUS_FRONT END.MD) | 1.4 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_FRONTEND-UI-ENGINEERING.MD](distilled/ui-ux/NEXUS_FRONTEND-UI-ENGINEERING.MD) | 15.2 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_FRONTEND-V12.MD](distilled/ui-ux/NEXUS_FRONTEND-V12.MD) | 17.7 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_FRONTEND-V13.MD](distilled/ui-ux/NEXUS_FRONTEND-V13.MD) | 17.7 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_FRONTEND.MD](distilled/ui-ux/NEXUS_FRONTEND.MD) | 16.7 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_FRONTMATTER SCHEMA.MD](distilled/ui-ux/NEXUS_FRONTMATTER SCHEMA.MD) | 11.5 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_FUNCTION JAVASCRIPT.MD](distilled/ui-ux/NEXUS_FUNCTION JAVASCRIPT.MD) | 2.3 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_FUNCTION.MD](distilled/ui-ux/NEXUS_FUNCTION.MD) | 2.7 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_GAMIFICATION.MD](distilled/ui-ux/NEXUS_GAMIFICATION.MD) | 2.7 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_GENERAL-COMMS.MD](distilled/ui-ux/NEXUS_GENERAL-COMMS.MD) | 0.8 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_GETTING-STARTED.MD](distilled/ui-ux/NEXUS_GETTING-STARTED.MD) | 2.3 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_GLASS-CARD.MD](distilled/ui-ux/NEXUS_GLASS-CARD.MD) | 6.9 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_GLASSMORPHISM.MD](distilled/ui-ux/NEXUS_GLASSMORPHISM.MD) | 6.2 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_GLOWING-BUTTON.MD](distilled/ui-ux/NEXUS_GLOWING-BUTTON.MD) | 5.5 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_GPT-TASTE.MD](distilled/ui-ux/NEXUS_GPT-TASTE.MD) | 10.6 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_GRADIENT-BORDER.MD](distilled/ui-ux/NEXUS_GRADIENT-BORDER.MD) | 2.7 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_GRADIENT-BUTTON.MD](distilled/ui-ux/NEXUS_GRADIENT-BUTTON.MD) | 6.6 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_GRADIENT-UI.MD](distilled/ui-ux/NEXUS_GRADIENT-UI.MD) | 2.6 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_GRID-NAVIGATION-TAILWIND.MD](distilled/ui-ux/NEXUS_GRID-NAVIGATION-TAILWIND.MD) | 7.5 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_GRID-NAVIGATION-VANILLA-CSS.MD](distilled/ui-ux/NEXUS_GRID-NAVIGATION-VANILLA-CSS.MD) | 10.7 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_GRID-NAVIGATION.MD](distilled/ui-ux/NEXUS_GRID-NAVIGATION.MD) | 3.9 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_GRID-SYSTEM.MD](distilled/ui-ux/NEXUS_GRID-SYSTEM.MD) | 2.7 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_GRID.MD](distilled/ui-ux/NEXUS_GRID.MD) | 2.0 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_GURU.MD](distilled/ui-ux/NEXUS_GURU.MD) | 2.5 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_HAS PSEUDO-CLASS.MD](distilled/ui-ux/NEXUS_HAS PSEUDO-CLASS.MD) | 1.5 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_HEADER.MD](distilled/ui-ux/NEXUS_HEADER.MD) | 2.5 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_HEADING.MD](distilled/ui-ux/NEXUS_HEADING.MD) | 2.7 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_HEALTHCARE-UI.MD](distilled/ui-ux/NEXUS_HEALTHCARE-UI.MD) | 9.0 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_HIGH-END-VISUAL-DESIGN.MD](distilled/ui-ux/NEXUS_HIGH-END-VISUAL-DESIGN.MD) | 13.6 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_HOISTING.MD](distilled/ui-ux/NEXUS_HOISTING.MD) | 1.9 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_HOVER-ANIMATION.MD](distilled/ui-ux/NEXUS_HOVER-ANIMATION.MD) | 6.1 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_HTML-REPORT.MD](distilled/ui-ux/NEXUS_HTML-REPORT.MD) | 9.5 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_HTML.MD](distilled/ui-ux/NEXUS_HTML.MD) | 4.3 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_HUASHU-DESIGN.MD](distilled/ui-ux/NEXUS_HUASHU-DESIGN.MD) | 66.9 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_HUMAN-INTERFACE-GUIDELINES.MD](distilled/ui-ux/NEXUS_HUMAN-INTERFACE-GUIDELINES.MD) | 6.7 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_ICONS.MD](distilled/ui-ux/NEXUS_ICONS.MD) | 3.3 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_IFRAME.MD](distilled/ui-ux/NEXUS_IFRAME.MD) | 6.4 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_IMAGE OPTIMIZATION.MD](distilled/ui-ux/NEXUS_IMAGE OPTIMIZATION.MD) | 1.9 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_IMAGE-TO-CODE.MD](distilled/ui-ux/NEXUS_IMAGE-TO-CODE.MD) | 50.3 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_IMAGE.MD](distilled/ui-ux/NEXUS_IMAGE.MD) | 3.7 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_IMAGEGEN-FRONTEND-WEB.MD](distilled/ui-ux/NEXUS_IMAGEGEN-FRONTEND-WEB.MD) | 47.2 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_IMPORT DAN EXPORT.MD](distilled/ui-ux/NEXUS_IMPORT DAN EXPORT.MD) | 1.9 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_IMPROVE-CODEBASE-ARCHITECTURE.MD](distilled/ui-ux/NEXUS_IMPROVE-CODEBASE-ARCHITECTURE.MD) | 9.0 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_INCIDENT_RECAP_2026_05_04.MD](distilled/ui-ux/NEXUS_INCIDENT_RECAP_2026_05_04.MD) | 3.8 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_INDUSTRIAL-BRUTALIST-UI.MD](distilled/ui-ux/NEXUS_INDUSTRIAL-BRUTALIST-UI.MD) | 10.5 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_INHERITANCE.MD](distilled/ui-ux/NEXUS_INHERITANCE.MD) | 2.3 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_INPUT.MD](distilled/ui-ux/NEXUS_INPUT.MD) | 7.9 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_INSTALASI LIVEWIRE 3.MD](distilled/ui-ux/NEXUS_INSTALASI LIVEWIRE 3.MD) | 2.7 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_INSTALASI TAILWIND CSS.MD](distilled/ui-ux/NEXUS_INSTALASI TAILWIND CSS.MD) | 2.1 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_INTERVENTION IMAGE V4 UPLOAD WEBP.MD](distilled/ui-ux/NEXUS_INTERVENTION IMAGE V4 UPLOAD WEBP.MD) | 7.5 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_INTERVIEW-ME.MD](distilled/ui-ux/NEXUS_INTERVIEW-ME.MD) | 17.7 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_IOS-SPECIALIST.MD](distilled/ui-ux/NEXUS_IOS-SPECIALIST.MD) | 2.6 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_IS PSEUDO-CLASS.MD](distilled/ui-ux/NEXUS_IS PSEUDO-CLASS.MD) | 1.7 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_ITCSS.MD](distilled/ui-ux/NEXUS_ITCSS.MD) | 2.0 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_JAVASCRIPT INTEGRATION.MD](distilled/ui-ux/NEXUS_JAVASCRIPT INTEGRATION.MD) | 1.8 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_JOURNAL_INSIGHTS.md](distilled/ui-ux/NEXUS_JOURNAL_INSIGHTS.md) | 3.3 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_KINETIC-TYPOGRAPHY.MD](distilled/ui-ux/NEXUS_KINETIC-TYPOGRAPHY.MD) | 3.2 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_KNOWLEDGE-BASE.MD](distilled/ui-ux/NEXUS_KNOWLEDGE-BASE.MD) | 2.1 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_KOMENTAR HTML.MD](distilled/ui-ux/NEXUS_KOMENTAR HTML.MD) | 2.9 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_KOMPONEN LIVEWIRE.MD](distilled/ui-ux/NEXUS_KOMPONEN LIVEWIRE.MD) | 2.7 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_KONVERSI TIPE JAVASCRIPT.MD](distilled/ui-ux/NEXUS_KONVERSI TIPE JAVASCRIPT.MD) | 1.9 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_KUBERNETES-LABEL.MD](distilled/ui-ux/NEXUS_KUBERNETES-LABEL.MD) | 3.3 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_LABEL ACCESSIBILITY.MD](distilled/ui-ux/NEXUS_LABEL ACCESSIBILITY.MD) | 7.8 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_LABEL.MD](distilled/ui-ux/NEXUS_LABEL.MD) | 4.9 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_LANDING-PAGE-LAYOUT.MD](distilled/ui-ux/NEXUS_LANDING-PAGE-LAYOUT.MD) | 2.4 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_LANDING-PAGE.MD](distilled/ui-ux/NEXUS_LANDING-PAGE.MD) | 1.9 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_LARGE-TYPOGRAPHY.MD](distilled/ui-ux/NEXUS_LARGE-TYPOGRAPHY.MD) | 2.4 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_LAYOUT.MD](distilled/ui-ux/NEXUS_LAYOUT.MD) | 2.3 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_LAZY LOADING.MD](distilled/ui-ux/NEXUS_LAZY LOADING.MD) | 2.0 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_LIGHT-MODE.MD](distilled/ui-ux/NEXUS_LIGHT-MODE.MD) | 1.8 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_LIQUID-BUTTON.MD](distilled/ui-ux/NEXUS_LIQUID-BUTTON.MD) | 6.2 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_LIST.MD](distilled/ui-ux/NEXUS_LIST.MD) | 3.1 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_LISTENING EVENTS.MD](distilled/ui-ux/NEXUS_LISTENING EVENTS.MD) | 1.7 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_LIVE-INTRODUCTION.MD](distilled/ui-ux/NEXUS_LIVE-INTRODUCTION.MD) | 7.2 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_LIVEWIRE 3.MD](distilled/ui-ux/NEXUS_LIVEWIRE 3.MD) | 3.8 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_LIVEWIRE 4.MD](distilled/ui-ux/NEXUS_LIVEWIRE 4.MD) | 1.3 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_LIVEWIRE ACTIONS.MD](distilled/ui-ux/NEXUS_LIVEWIRE ACTIONS.MD) | 1.8 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_LIVEWIRE DISPATCH.MD](distilled/ui-ux/NEXUS_LIVEWIRE DISPATCH.MD) | 1.7 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_LIVEWIRE EVENTS.MD](distilled/ui-ux/NEXUS_LIVEWIRE EVENTS.MD) | 1.9 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_LIVEWIRE FILE UPLOAD LANJUTAN.MD](distilled/ui-ux/NEXUS_LIVEWIRE FILE UPLOAD LANJUTAN.MD) | 12.2 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_LIVEWIRE FILE UPLOAD.MD](distilled/ui-ux/NEXUS_LIVEWIRE FILE UPLOAD.MD) | 1.9 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_LIVEWIRE FORM OBJECTS.MD](distilled/ui-ux/NEXUS_LIVEWIRE FORM OBJECTS.MD) | 14.7 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_LIVEWIRE FORMS.MD](distilled/ui-ux/NEXUS_LIVEWIRE FORMS.MD) | 2.8 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_LIVEWIRE FULL CALENDAR NEXUS.MD](distilled/ui-ux/NEXUS_LIVEWIRE FULL CALENDAR NEXUS.MD) | 13.3 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_LIVEWIRE INLINE COMPONENTS & ATTRIBUTES.MD](distilled/ui-ux/NEXUS_LIVEWIRE INLINE COMPONENTS & ATTRIBUTES.MD) | 12.2 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_LIVEWIRE KANBAN BOARD NEXUS.MD](distilled/ui-ux/NEXUS_LIVEWIRE KANBAN BOARD NEXUS.MD) | 14.3 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_LIVEWIRE LAZY LOADING.MD](distilled/ui-ux/NEXUS_LIVEWIRE LAZY LOADING.MD) | 1.7 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_LIVEWIRE LOCK & PREVENT DOUBLE CLICK.MD](distilled/ui-ux/NEXUS_LIVEWIRE LOCK & PREVENT DOUBLE CLICK.MD) | 12.9 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_LIVEWIRE PAGINATION.MD](distilled/ui-ux/NEXUS_LIVEWIRE PAGINATION.MD) | 2.1 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_LIVEWIRE PROPERTIES.MD](distilled/ui-ux/NEXUS_LIVEWIRE PROPERTIES.MD) | 2.5 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_LIVEWIRE QUERYSTRING FILTER STATE URL.MD](distilled/ui-ux/NEXUS_LIVEWIRE QUERYSTRING FILTER STATE URL.MD) | 6.6 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_LIVEWIRE REACTIVE & ENTANGLE.MD](distilled/ui-ux/NEXUS_LIVEWIRE REACTIVE & ENTANGLE.MD) | 10.5 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_LIVEWIRE RENDERING.MD](distilled/ui-ux/NEXUS_LIVEWIRE RENDERING.MD) | 1.6 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_LIVEWIRE VALIDATION.MD](distilled/ui-ux/NEXUS_LIVEWIRE VALIDATION.MD) | 2.2 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_LIVEWIRE VOLT.MD](distilled/ui-ux/NEXUS_LIVEWIRE VOLT.MD) | 7.6 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_LIVEWIRE WIRE-NAVIGATE DEEP DIVE.MD](distilled/ui-ux/NEXUS_LIVEWIRE WIRE-NAVIGATE DEEP DIVE.MD) | 9.6 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_LIVEWIRE-4-FILE-UPLOAD-MULTIPART.MD](distilled/ui-ux/NEXUS_LIVEWIRE-4-FILE-UPLOAD-MULTIPART.MD) | 17.0 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_LIVEWIRE-4-FORM-VALIDATION-REALTIME.MD](distilled/ui-ux/NEXUS_LIVEWIRE-4-FORM-VALIDATION-REALTIME.MD) | 15.4 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_LIVEWIRE-4-LAZY-LOAD-TAB.MD](distilled/ui-ux/NEXUS_LIVEWIRE-4-LAZY-LOAD-TAB.MD) | 15.8 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_LIVEWIRE-4-MANAGING-STATE-PARENT-CHILD.MD](distilled/ui-ux/NEXUS_LIVEWIRE-4-MANAGING-STATE-PARENT-CHILD.MD) | 16.8 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_LIVEWIRE-4-WHATS-NEW.MD](distilled/ui-ux/NEXUS_LIVEWIRE-4-WHATS-NEW.MD) | 13.8 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_LIVEWIRE-4-WIRE-NAVIGATE-SPA.MD](distilled/ui-ux/NEXUS_LIVEWIRE-4-WIRE-NAVIGATE-SPA.MD) | 13.6 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_LIVEWIRE-COMPONENT-LIVE-ACTIVITY-FEED.MD](distilled/ui-ux/NEXUS_LIVEWIRE-COMPONENT-LIVE-ACTIVITY-FEED.MD) | 18.7 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_LIVEWIRE-COMPONENT-VAULT-BROWSER.MD](distilled/ui-ux/NEXUS_LIVEWIRE-COMPONENT-VAULT-BROWSER.MD) | 17.9 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_LIVEWIRE-ECHO-INTEGRATION.MD](distilled/ui-ux/NEXUS_LIVEWIRE-ECHO-INTEGRATION.MD) | 14.9 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_LIVEWIRE-STATE-PLANNER.MD](distilled/ui-ux/NEXUS_LIVEWIRE-STATE-PLANNER.MD) | 13.9 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_LIVEWIRE.MD](distilled/ui-ux/NEXUS_LIVEWIRE.MD) | 1.7 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_LIVEWIRE_GUIDELINES.md](distilled/ui-ux/NEXUS_LIVEWIRE_GUIDELINES.md) | 1.9 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_LLMS.TXT STANDARD & DYNAMIC IMPLEMENTATION.MD](distilled/ui-ux/NEXUS_LLMS.TXT STANDARD & DYNAMIC IMPLEMENTATION.MD) | 14.0 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_LLMS_FULL_CONTENT_REFERENCE.MD](distilled/ui-ux/NEXUS_LLMS_FULL_CONTENT_REFERENCE.MD) | 6.1 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_LOADING-ANIMATION.MD](distilled/ui-ux/NEXUS_LOADING-ANIMATION.MD) | 5.7 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_LOGICAL PROPERTIES.MD](distilled/ui-ux/NEXUS_LOGICAL PROPERTIES.MD) | 1.6 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_LOGIN-PAGE.MD](distilled/ui-ux/NEXUS_LOGIN-PAGE.MD) | 2.5 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_LOTTIE-ANIMATION.MD](distilled/ui-ux/NEXUS_LOTTIE-ANIMATION.MD) | 5.7 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_MACHINIST.MD](distilled/ui-ux/NEXUS_MACHINIST.MD) | 2.9 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_MACOS-UI.MD](distilled/ui-ux/NEXUS_MACOS-UI.MD) | 8.6 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_MAGAZINE-LAYOUT.MD](distilled/ui-ux/NEXUS_MAGAZINE-LAYOUT.MD) | 8.6 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_MAIN.MD](distilled/ui-ux/NEXUS_MAIN.MD) | 2.9 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_MAKE-INTERFACES-FEEL-BETTER.MD](distilled/ui-ux/NEXUS_MAKE-INTERFACES-FEEL-BETTER.MD) | 15.0 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_MASONRY-LAYOUT.MD](distilled/ui-ux/NEXUS_MASONRY-LAYOUT.MD) | 6.8 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_MATERIAL-DESIGN.MD](distilled/ui-ux/NEXUS_MATERIAL-DESIGN.MD) | 6.7 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_MATERIAL-YOU.MD](distilled/ui-ux/NEXUS_MATERIAL-YOU.MD) | 8.4 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_MEDIA QUERY.MD](distilled/ui-ux/NEXUS_MEDIA QUERY.MD) | 1.7 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_MESH-GRADIENT.MD](distilled/ui-ux/NEXUS_MESH-GRADIENT.MD) | 2.2 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_META TAG.MD](distilled/ui-ux/NEXUS_META TAG.MD) | 3.1 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_MICA-MATERIAL.MD](distilled/ui-ux/NEXUS_MICA-MATERIAL.MD) | 2.5 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_MICROINTERACTION.MD](distilled/ui-ux/NEXUS_MICROINTERACTION.MD) | 6.3 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_MIGRASI V3 KE V4.MD](distilled/ui-ux/NEXUS_MIGRASI V3 KE V4.MD) | 1.9 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_MINIMAL-TYPOGRAPHY.MD](distilled/ui-ux/NEXUS_MINIMAL-TYPOGRAPHY.MD) | 2.2 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_MINIMALISM.MD](distilled/ui-ux/NEXUS_MINIMALISM.MD) | 6.5 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_MINIMALIST-UI.MD](distilled/ui-ux/NEXUS_MINIMALIST-UI.MD) | 10.6 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_MISSION_REPORT.MD](distilled/ui-ux/NEXUS_MISSION_REPORT.MD) | 2.8 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_MOBILE-FIRST-DESIGN.MD](distilled/ui-ux/NEXUS_MOBILE-FIRST-DESIGN.MD) | 3.0 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_MOBILE-NAVIGATION-PATTERNS.MD](distilled/ui-ux/NEXUS_MOBILE-NAVIGATION-PATTERNS.MD) | 3.4 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_MODAL.MD](distilled/ui-ux/NEXUS_MODAL.MD) | 3.7 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_MODERN-MINIMALIST.MD](distilled/ui-ux/NEXUS_MODERN-MINIMALIST.MD) | 0.8 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_MODULE JAVASCRIPT.MD](distilled/ui-ux/NEXUS_MODULE JAVASCRIPT.MD) | 1.6 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_MONOCHROME.MD](distilled/ui-ux/NEXUS_MONOCHROME.MD) | 1.9 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_NAMING CONVENTION.MD](distilled/ui-ux/NEXUS_NAMING CONVENTION.MD) | 1.3 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_NAVBAR.MD](distilled/ui-ux/NEXUS_NAVBAR.MD) | 2.6 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_NAVIGATION.MD](distilled/ui-ux/NEXUS_NAVIGATION.MD) | 3.2 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_NEO-BRUTALISM.MD](distilled/ui-ux/NEXUS_NEO-BRUTALISM.MD) | 8.2 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_NEON-UI.MD](distilled/ui-ux/NEXUS_NEON-UI.MD) | 2.7 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_NEUMORPHISM.MD](distilled/ui-ux/NEXUS_NEUMORPHISM.MD) | 5.7 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_NEXT.JS.MD](distilled/ui-ux/NEXUS_NEXT.JS.MD) | 1.4 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_NEXUS AGENT.MD](distilled/ui-ux/NEXUS_NEXUS AGENT.MD) | 3.0 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_NEXUS AI.MD](distilled/ui-ux/NEXUS_NEXUS AI.MD) | 15.5 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_NEXUS TESTING TDD.MD](distilled/ui-ux/NEXUS_NEXUS TESTING TDD.MD) | 6.5 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_NEXUS-AI-TECH-STACK-REFERENCE.MD](distilled/ui-ux/NEXUS_NEXUS-AI-TECH-STACK-REFERENCE.MD) | 24.8 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_NEXUS-AI-TECH-STACK.MD](distilled/ui-ux/NEXUS_NEXUS-AI-TECH-STACK.MD) | 21.9 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_NEXUS-MISSING-AGENTS.MD](distilled/ui-ux/NEXUS_NEXUS-MISSING-AGENTS.MD) | 35.1 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_NEXUS-SKILL-AUDIT.MD](distilled/ui-ux/NEXUS_NEXUS-SKILL-AUDIT.MD) | 19.9 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_NODE.JS.MD](distilled/ui-ux/NEXUS_NODE.JS.MD) | 1.2 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_NOISE-TEXTURE.MD](distilled/ui-ux/NEXUS_NOISE-TEXTURE.MD) | 2.0 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_NOTIFICATION-TOAST-FILAMENT-V5.MD](distilled/ui-ux/NEXUS_NOTIFICATION-TOAST-FILAMENT-V5.MD) | 15.5 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_NPM.MD](distilled/ui-ux/NEXUS_NPM.MD) | 1.0 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_NULLISH COALESCING.MD](distilled/ui-ux/NEXUS_NULLISH COALESCING.MD) | 1.8 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_OBJECT.MD](distilled/ui-ux/NEXUS_OBJECT.MD) | 5.4 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_OFFLINE STATES.MD](distilled/ui-ux/NEXUS_OFFLINE STATES.MD) | 1.4 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_OMH-RALPLAN.MD](distilled/ui-ux/NEXUS_OMH-RALPLAN.MD) | 10.0 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_ONBOARDING-UI.MD](distilled/ui-ux/NEXUS_ONBOARDING-UI.MD) | 3.0 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_OOCSS.MD](distilled/ui-ux/NEXUS_OOCSS.MD) | 2.3 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_OPEN GRAPH.MD](distilled/ui-ux/NEXUS_OPEN GRAPH.MD) | 4.0 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_OPERATOR JAVASCRIPT.MD](distilled/ui-ux/NEXUS_OPERATOR JAVASCRIPT.MD) | 2.4 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_OPTIONAL CHAINING.MD](distilled/ui-ux/NEXUS_OPTIONAL CHAINING.MD) | 2.1 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_ORB-UI.MD](distilled/ui-ux/NEXUS_ORB-UI.MD) | 2.4 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_ORCHESTRATOR.MD](distilled/ui-ux/NEXUS_ORCHESTRATOR.MD) | 7.5 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_ORGANISASI FILE CSS.MD](distilled/ui-ux/NEXUS_ORGANISASI FILE CSS.MD) | 1.5 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_OUT-OF-SCOPE.MD](distilled/ui-ux/NEXUS_OUT-OF-SCOPE.MD) | 6.8 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_OVERFLOW-MENU-NAVIGATION.MD](distilled/ui-ux/NEXUS_OVERFLOW-MENU-NAVIGATION.MD) | 3.9 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_OVERFLOW-MENU-TAILWIND.MD](distilled/ui-ux/NEXUS_OVERFLOW-MENU-TAILWIND.MD) | 13.0 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_OVERFLOW.MD](distilled/ui-ux/NEXUS_OVERFLOW.MD) | 1.4 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_PACKAGE.JSON.MD](distilled/ui-ux/NEXUS_PACKAGE.JSON.MD) | 4.7 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_PAGE-TRANSITION.MD](distilled/ui-ux/NEXUS_PAGE-TRANSITION.MD) | 6.6 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_PARAGRAPH.MD](distilled/ui-ux/NEXUS_PARAGRAPH.MD) | 2.7 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_PARALLAX.MD](distilled/ui-ux/NEXUS_PARALLAX.MD) | 2.3 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_PASTEL-UI.MD](distilled/ui-ux/NEXUS_PASTEL-UI.MD) | 2.2 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_PATTERN-RECOGNITION.MD](distilled/ui-ux/NEXUS_PATTERN-RECOGNITION.MD) | 1.4 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_PERBEDAAN TAILWIND CSS V3 DAN V4.MD](distilled/ui-ux/NEXUS_PERBEDAAN TAILWIND CSS V3 DAN V4.MD) | 5.8 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_PERCABANGAN JAVASCRIPT.MD](distilled/ui-ux/NEXUS_PERCABANGAN JAVASCRIPT.MD) | 2.1 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_PERF-LIVEWIRE-OPTIMIZATION.MD](distilled/ui-ux/NEXUS_PERF-LIVEWIRE-OPTIMIZATION.MD) | 12.3 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_PERFORMANCE CSS.MD](distilled/ui-ux/NEXUS_PERFORMANCE CSS.MD) | 1.8 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_PERFORMANCE HTML.MD](distilled/ui-ux/NEXUS_PERFORMANCE HTML.MD) | 8.1 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_PERFORMANCE JAVASCRIPT.MD](distilled/ui-ux/NEXUS_PERFORMANCE JAVASCRIPT.MD) | 1.9 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_PERULANGAN JAVASCRIPT.MD](distilled/ui-ux/NEXUS_PERULANGAN JAVASCRIPT.MD) | 2.2 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_PERULANGAN.MD](distilled/ui-ux/NEXUS_PERULANGAN.MD) | 3.2 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_PICTURE.MD](distilled/ui-ux/NEXUS_PICTURE.MD) | 3.1 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_PLAN-DOCUMENT-REVIEWER-PROMPT.MD](distilled/ui-ux/NEXUS_PLAN-DOCUMENT-REVIEWER-PROMPT.MD) | 2.2 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_PLAN.MD](distilled/ui-ux/NEXUS_PLAN.MD) | 7.9 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_PLAN_2026_05_03_HYBRID_ARCHITECTURE.MD](distilled/ui-ux/NEXUS_PLAN_2026_05_03_HYBRID_ARCHITECTURE.MD) | 3.6 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_PLAN_2026_05_03_MOBILE_PWA_FINALIZATION.MD](distilled/ui-ux/NEXUS_PLAN_2026_05_03_MOBILE_PWA_FINALIZATION.MD) | 3.3 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_PLAN_2026_05_03_PROFILE_MODAL_REFACTOR.MD](distilled/ui-ux/NEXUS_PLAN_2026_05_03_PROFILE_MODAL_REFACTOR.MD) | 2.4 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_PLAN_2026_05_03_PROFILE_RESPONSIVE_FIX.MD](distilled/ui-ux/NEXUS_PLAN_2026_05_03_PROFILE_RESPONSIVE_FIX.MD) | 2.5 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_PLAN_2026_05_03_TAILWIND_V4_UPGRADE.MD](distilled/ui-ux/NEXUS_PLAN_2026_05_03_TAILWIND_V4_UPGRADE.MD) | 2.3 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_PLAN_2026_05_04_DASHBOARD_INTELLIGENCE.MD](distilled/ui-ux/NEXUS_PLAN_2026_05_04_DASHBOARD_INTELLIGENCE.MD) | 2.8 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_PLAN_2026_05_04_SEO_MASTERY.MD](distilled/ui-ux/NEXUS_PLAN_2026_05_04_SEO_MASTERY.MD) | 3.1 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_PLAN_PROJECT_MATURITY.MD](distilled/ui-ux/NEXUS_PLAN_PROJECT_MATURITY.MD) | 1.7 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_PLUGIN.MD](distilled/ui-ux/NEXUS_PLUGIN.MD) | 1.4 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_PORTFOLIO-UI.MD](distilled/ui-ux/NEXUS_PORTFOLIO-UI.MD) | 3.0 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_PORTFOLIO.MD](distilled/ui-ux/NEXUS_PORTFOLIO.MD) | 2.2 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_PORTOFOLIO SCHEMA.MD](distilled/ui-ux/NEXUS_PORTOFOLIO SCHEMA.MD) | 9.8 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_POSITION.MD](distilled/ui-ux/NEXUS_POSITION.MD) | 2.3 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_PPTXGENJS.MD](distilled/ui-ux/NEXUS_PPTXGENJS.MD) | 16.6 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_PRD-WIRE-MODEL-MODIFIERS.MD](distilled/ui-ux/NEXUS_PRD-WIRE-MODEL-MODIFIERS.MD) | 13.1 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_PRESENCE-TYPING-INDICATOR.MD](distilled/ui-ux/NEXUS_PRESENCE-TYPING-INDICATOR.MD) | 14.2 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_PRESENCE-VIEWING-PAGE.MD](distilled/ui-ux/NEXUS_PRESENCE-VIEWING-PAGE.MD) | 15.7 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_PRICING-PAGE.MD](distilled/ui-ux/NEXUS_PRICING-PAGE.MD) | 1.8 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_PRODUCT-PAGE.MD](distilled/ui-ux/NEXUS_PRODUCT-PAGE.MD) | 2.4 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_PROFILE-PAGE.MD](distilled/ui-ux/NEXUS_PROFILE-PAGE.MD) | 2.1 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_PROJECT-MANAGEMENT-DASHBOARD.MD](distilled/ui-ux/NEXUS_PROJECT-MANAGEMENT-DASHBOARD.MD) | 2.2 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_PROJECT-MANAGER.MD](distilled/ui-ux/NEXUS_PROJECT-MANAGER.MD) | 3.5 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_PROJECT_INTELLIGENCE_MAP.MD](distilled/ui-ux/NEXUS_PROJECT_INTELLIGENCE_MAP.MD) | 4.1 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_PROMISE.MD](distilled/ui-ux/NEXUS_PROMISE.MD) | 1.8 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_PSEUDO CLASS VARIANT.MD](distilled/ui-ux/NEXUS_PSEUDO CLASS VARIANT.MD) | 2.1 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_PSEUDO CLASS.MD](distilled/ui-ux/NEXUS_PSEUDO CLASS.MD) | 1.9 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_PSEUDO ELEMENT.MD](distilled/ui-ux/NEXUS_PSEUDO ELEMENT.MD) | 1.6 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_PULSE.MD](distilled/ui-ux/NEXUS_PULSE.MD) | 51.5 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_QUICK-REFERENCE.MD](distilled/ui-ux/NEXUS_QUICK-REFERENCE.MD) | 29.4 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_RADIO.MD](distilled/ui-ux/NEXUS_RADIO.MD) | 2.6 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_REACT.MD](distilled/ui-ux/NEXUS_REACT.MD) | 1.4 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_READ.MD](distilled/ui-ux/NEXUS_READ.MD) | 1.9 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_README-NEXUS-RAG.MD](distilled/ui-ux/NEXUS_README-NEXUS-RAG.MD) | 9.8 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_RECORD-NEXUS-AUTONOMOUS-SANDBOX-PIPELINE.MD](distilled/ui-ux/NEXUS_RECORD-NEXUS-AUTONOMOUS-SANDBOX-PIPELINE.MD) | 5.0 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_RECORD-NEXUS-SEMANTIC-MASS-UPDATE-HUB-SKILL.MD](distilled/ui-ux/NEXUS_RECORD-NEXUS-SEMANTIC-MASS-UPDATE-HUB-SKILL.MD) | 4.0 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_RECTANGULAR-NAVIGATION.MD](distilled/ui-ux/NEXUS_RECTANGULAR-NAVIGATION.MD) | 4.1 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_RECTANGULAR-TAILWIND.MD](distilled/ui-ux/NEXUS_RECTANGULAR-TAILWIND.MD) | 7.0 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_RECURSIVE_EVOLUTION_ARCHITECT.MD](distilled/ui-ux/NEXUS_RECURSIVE_EVOLUTION_ARCHITECT.MD) | 2.1 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_REC_2026_05_03_AUTH_ENTRANCE_COMPLETION.MD](distilled/ui-ux/NEXUS_REC_2026_05_03_AUTH_ENTRANCE_COMPLETION.MD) | 2.2 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_REC_2026_05_03_PROFILE_MODAL_REFACTOR.MD](distilled/ui-ux/NEXUS_REC_2026_05_03_PROFILE_MODAL_REFACTOR.MD) | 1.6 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_REC_2026_05_03_TAILWIND_V4_UPGRADE.MD](distilled/ui-ux/NEXUS_REC_2026_05_03_TAILWIND_V4_UPGRADE.MD) | 2.3 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_REDESIGN-EXISTING-PROJECTS.MD](distilled/ui-ux/NEXUS_REDESIGN-EXISTING-PROJECTS.MD) | 19.6 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_REDIS SET & SORTED SET.MD](distilled/ui-ux/NEXUS_REDIS SET & SORTED SET.MD) | 11.5 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_REPORT_SEO-PERFORMANCE-SPECIALIST_AUDIT-1777564409694.MD](distilled/ui-ux/NEXUS_REPORT_SEO-PERFORMANCE-SPECIALIST_AUDIT-1777564409694.MD) | 7.8 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_REPORT_SEO-PERFORMANCE-SPECIALIST_AUDIT-1778411549826.MD](distilled/ui-ux/NEXUS_REPORT_SEO-PERFORMANCE-SPECIALIST_AUDIT-1778411549826.MD) | 1.8 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_REPORT_UX-ENGINEER_AUDIT-1778411549826.MD](distilled/ui-ux/NEXUS_REPORT_UX-ENGINEER_AUDIT-1778411549826.MD) | 7.0 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_REPORT_VCS-ARCHITECT_AUDIT-1778411549826.MD](distilled/ui-ux/NEXUS_REPORT_VCS-ARCHITECT_AUDIT-1778411549826.MD) | 2.3 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_REQUEST BUNDLING.MD](distilled/ui-ux/NEXUS_REQUEST BUNDLING.MD) | 1.4 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_RESOLUTION-OPTIMIZED-PSEUDO-ELEMENTS.MD](distilled/ui-ux/NEXUS_RESOLUTION-OPTIMIZED-PSEUDO-ELEMENTS.MD) | 3.0 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_RESPONSIVE DESIGN.MD](distilled/ui-ux/NEXUS_RESPONSIVE DESIGN.MD) | 1.9 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_RESPONSIVE UNIT.MD](distilled/ui-ux/NEXUS_RESPONSIVE UNIT.MD) | 2.0 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_RESPONSIVE-LAYOUT.MD](distilled/ui-ux/NEXUS_RESPONSIVE-LAYOUT.MD) | 2.8 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_RESPONSIVE-SPECIALIST.MD](distilled/ui-ux/NEXUS_RESPONSIVE-SPECIALIST.MD) | 1.8 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_RESPONSIVE-WEB-DESIGN.MD](distilled/ui-ux/NEXUS_RESPONSIVE-WEB-DESIGN.MD) | 6.5 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_REST PARAMETER.MD](distilled/ui-ux/NEXUS_REST PARAMETER.MD) | 1.8 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_RETURN VALUE.MD](distilled/ui-ux/NEXUS_RETURN VALUE.MD) | 2.4 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_REVEAL-HIGHLIGHT.MD](distilled/ui-ux/NEXUS_REVEAL-HIGHLIGHT.MD) | 2.7 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_REVERB-CLIENT-ECHO.MD](distilled/ui-ux/NEXUS_REVERB-CLIENT-ECHO.MD) | 13.9 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_RIPPLE-EFFECT.MD](distilled/ui-ux/NEXUS_RIPPLE-EFFECT.MD) | 2.8 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_RUDDER-NAVIGATION.MD](distilled/ui-ux/NEXUS_RUDDER-NAVIGATION.MD) | 4.5 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_RUDDER-TAILWIND.MD](distilled/ui-ux/NEXUS_RUDDER-TAILWIND.MD) | 10.1 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_RUDDER-VANILLA-CSS.MD](distilled/ui-ux/NEXUS_RUDDER-VANILLA-CSS.MD) | 6.8 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_SAAS-TENANT-AUDIT-LOG-REALTIME.MD](distilled/ui-ux/NEXUS_SAAS-TENANT-AUDIT-LOG-REALTIME.MD) | 6.1 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_SAAS-UI.MD](distilled/ui-ux/NEXUS_SAAS-UI.MD) | 8.7 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_SASS.MD](distilled/ui-ux/NEXUS_SASS.MD) | 1.3 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_SCOPE JAVASCRIPT.MD](distilled/ui-ux/NEXUS_SCOPE JAVASCRIPT.MD) | 2.0 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_SCROLL-ANIMATION.MD](distilled/ui-ux/NEXUS_SCROLL-ANIMATION.MD) | 5.6 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_SECTION.MD](distilled/ui-ux/NEXUS_SECTION.MD) | 3.2 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_SEGMENTED-CONTROL.MD](distilled/ui-ux/NEXUS_SEGMENTED-CONTROL.MD) | 3.3 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_SELECT.MD](distilled/ui-ux/NEXUS_SELECT.MD) | 5.2 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_SELECTOR CSS.MD](distilled/ui-ux/NEXUS_SELECTOR CSS.MD) | 2.1 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_SEMANTIC ACCESSIBILITY.MD](distilled/ui-ux/NEXUS_SEMANTIC ACCESSIBILITY.MD) | 7.5 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_SEMANTIC HTML.MD](distilled/ui-ux/NEXUS_SEMANTIC HTML.MD) | 4.1 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_SEO DASAR HTML.MD](distilled/ui-ux/NEXUS_SEO DASAR HTML.MD) | 4.2 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_SEO-PERFORMANCE-SPECIALIST.MD](distilled/ui-ux/NEXUS_SEO-PERFORMANCE-SPECIALIST.MD) | 3.0 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_SESSION_HISTORY_ARCHIVE.MD](distilled/ui-ux/NEXUS_SESSION_HISTORY_ARCHIVE.MD) | 1095.6 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_SETTINGS-PAGE.MD](distilled/ui-ux/NEXUS_SETTINGS-PAGE.MD) | 2.2 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_SETUP-MATT-POCOCK-SKILLS.MD](distilled/ui-ux/NEXUS_SETUP-MATT-POCOCK-SKILLS.MD) | 11.1 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_SHADCN-UI.MD](distilled/ui-ux/NEXUS_SHADCN-UI.MD) | 2.7 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_SHADOW.MD](distilled/ui-ux/NEXUS_SHADOW.MD) | 1.3 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_SHEET-UI.MD](distilled/ui-ux/NEXUS_SHEET-UI.MD) | 2.8 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_SIDE-MENU-NAVIGATION.MD](distilled/ui-ux/NEXUS_SIDE-MENU-NAVIGATION.MD) | 4.0 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_SIDE-MENU-TAILWIND.MD](distilled/ui-ux/NEXUS_SIDE-MENU-TAILWIND.MD) | 10.7 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_SIDE-MENU-VANILLA-CSS.MD](distilled/ui-ux/NEXUS_SIDE-MENU-VANILLA-CSS.MD) | 9.7 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_SIDEBAR.MD](distilled/ui-ux/NEXUS_SIDEBAR.MD) | 2.9 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_SINTAKS CSS.MD](distilled/ui-ux/NEXUS_SINTAKS CSS.MD) | 2.0 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_SINTAKS JAVASCRIPT.MD](distilled/ui-ux/NEXUS_SINTAKS JAVASCRIPT.MD) | 2.0 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_SIZING.MD](distilled/ui-ux/NEXUS_SIZING.MD) | 1.2 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_SKELETON-LOADING.MD](distilled/ui-ux/NEXUS_SKELETON-LOADING.MD) | 2.7 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_SKEUOMORPHISM.MD](distilled/ui-ux/NEXUS_SKEUOMORPHISM.MD) | 5.2 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_SKILL 11.MD](distilled/ui-ux/NEXUS_SKILL 11.MD) | 14.1 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_SKILL 12.MD](distilled/ui-ux/NEXUS_SKILL 12.MD) | 10.5 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_SKILL 16.MD](distilled/ui-ux/NEXUS_SKILL 16.MD) | 19.7 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_SKILL 7.MD](distilled/ui-ux/NEXUS_SKILL 7.MD) | 10.7 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_SKILL 8.MD](distilled/ui-ux/NEXUS_SKILL 8.MD) | 13.6 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_SKILL-CONTENT.MD](distilled/ui-ux/NEXUS_SKILL-CONTENT.MD) | 26.6 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_SKILL-EVOLUTION.MD](distilled/ui-ux/NEXUS_SKILL-EVOLUTION.MD) | 2.2 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_SLOT.MD](distilled/ui-ux/NEXUS_SLOT.MD) | 5.8 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_SMACSS.MD](distilled/ui-ux/NEXUS_SMACSS.MD) | 1.7 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_SOFT-UI.MD](distilled/ui-ux/NEXUS_SOFT-UI.MD) | 2.3 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_SOP HTML.MD](distilled/ui-ux/NEXUS_SOP HTML.MD) | 4.1 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_SPA NAVIGATION.MD](distilled/ui-ux/NEXUS_SPA NAVIGATION.MD) | 1.4 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_SPACING.MD](distilled/ui-ux/NEXUS_SPACING.MD) | 1.6 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_SPAN.MD](distilled/ui-ux/NEXUS_SPAN.MD) | 2.7 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_SPATIAL-UI.MD](distilled/ui-ux/NEXUS_SPATIAL-UI.MD) | 2.6 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_SPEC-DOCUMENT-REVIEWER-PROMPT.MD](distilled/ui-ux/NEXUS_SPEC-DOCUMENT-REVIEWER-PROMPT.MD) | 2.0 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_SPECIFICITY.MD](distilled/ui-ux/NEXUS_SPECIFICITY.MD) | 2.1 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_SPLIT-SCREEN-LAYOUT.MD](distilled/ui-ux/NEXUS_SPLIT-SCREEN-LAYOUT.MD) | 6.3 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_STAGGER-ANIMATION.MD](distilled/ui-ux/NEXUS_STAGGER-ANIMATION.MD) | 3.3 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_STARTER-KITS-V12.MD](distilled/ui-ux/NEXUS_STARTER-KITS-V12.MD) | 40.7 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_STARTER-KITS-V13.MD](distilled/ui-ux/NEXUS_STARTER-KITS-V13.MD) | 43.2 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_STARTER-KITS.MD](distilled/ui-ux/NEXUS_STARTER-KITS.MD) | 42.1 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_STICKY-HEADER.MD](distilled/ui-ux/NEXUS_STICKY-HEADER.MD) | 3.0 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_STITCH-DESIGN-TASTE.MD](distilled/ui-ux/NEXUS_STITCH-DESIGN-TASTE.MD) | 15.3 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_STREAMING RESPONSE & SERVER-SENT EVENTS (SSE) LARAVEL LIVEWIRE.MD](distilled/ui-ux/NEXUS_STREAMING RESPONSE & SERVER-SENT EVENTS (SSE) LARAVEL LIVEWIRE.MD) | 10.1 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_STRUKTUR DOKUMEN HTML.MD](distilled/ui-ux/NEXUS_STRUKTUR DOKUMEN HTML.MD) | 3.3 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_SUBGRID.MD](distilled/ui-ux/NEXUS_SUBGRID.MD) | 1.8 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_SUMMARY_20260504_HTACCESS_EXTRACTION.MD](distilled/ui-ux/NEXUS_SUMMARY_20260504_HTACCESS_EXTRACTION.MD) | 1.6 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_SUMMARY_2026_05_03.MD](distilled/ui-ux/NEXUS_SUMMARY_2026_05_03.MD) | 3.3 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_SUM_2026_05_03_PROFILE_MODAL_REFACTOR.MD](distilled/ui-ux/NEXUS_SUM_2026_05_03_PROFILE_MODAL_REFACTOR.MD) | 1.6 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_SUM_2026_05_03_TAILWIND_V4_UPGRADE.MD](distilled/ui-ux/NEXUS_SUM_2026_05_03_TAILWIND_V4_UPGRADE.MD) | 1.2 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_SURFACES.MD](distilled/ui-ux/NEXUS_SURFACES.MD) | 9.1 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_SWIPE-TO-REMOVE.MD](distilled/ui-ux/NEXUS_SWIPE-TO-REMOVE.MD) | 31.7 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_TAB-BAR-NAVIGATION.MD](distilled/ui-ux/NEXUS_TAB-BAR-NAVIGATION.MD) | 9.6 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_TAB-BAR-TAILWIND.MD](distilled/ui-ux/NEXUS_TAB-BAR-TAILWIND.MD) | 10.8 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_TAB-BAR-VANILLA-CSS.MD](distilled/ui-ux/NEXUS_TAB-BAR-VANILLA-CSS.MD) | 12.0 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_TABLE BODY.MD](distilled/ui-ux/NEXUS_TABLE BODY.MD) | 2.7 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_TABLE.MD](distilled/ui-ux/NEXUS_TABLE.MD) | 3.9 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_TABS.MD](distilled/ui-ux/NEXUS_TABS.MD) | 3.2 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_TAG HEAD.MD](distilled/ui-ux/NEXUS_TAG HEAD.MD) | 3.5 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_TAILWIND CSS.MD](distilled/ui-ux/NEXUS_TAILWIND CSS.MD) | 2.9 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_TAILWIND-UI.MD](distilled/ui-ux/NEXUS_TAILWIND-UI.MD) | 2.8 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_TAILWIND-V4-INSTALL-LARAVEL-13.MD](distilled/ui-ux/NEXUS_TAILWIND-V4-INSTALL-LARAVEL-13.MD) | 12.8 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_TAILWIND-V4-THEME-VARIABLES.MD](distilled/ui-ux/NEXUS_TAILWIND-V4-THEME-VARIABLES.MD) | 11.9 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_TAILWIND-V4-UTILITY-CHANGES.MD](distilled/ui-ux/NEXUS_TAILWIND-V4-UTILITY-CHANGES.MD) | 12.6 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_TAILWIND-V4-WHATS-NEW.MD](distilled/ui-ux/NEXUS_TAILWIND-V4-WHATS-NEW.MD) | 14.0 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_TAILWIND.MD](distilled/ui-ux/NEXUS_TAILWIND.MD) | 2.2 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_TALL STACKPIPELINE.MD](distilled/ui-ux/NEXUS_TALL STACKPIPELINE.MD) | 6.4 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_TASK.MD](distilled/ui-ux/NEXUS_TASK.MD) | 1.1 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_TEACH.MD](distilled/ui-ux/NEXUS_TEACH.MD) | 12.7 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_TECH-INNOVATION.MD](distilled/ui-ux/NEXUS_TECH-INNOVATION.MD) | 0.7 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_TELEPORT LIVEWIRE.MD](distilled/ui-ux/NEXUS_TELEPORT LIVEWIRE.MD) | 1.9 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_TEMPLATE - WEBSITE STACK SOP.MD](distilled/ui-ux/NEXUS_TEMPLATE - WEBSITE STACK SOP.MD) | 1.5 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_TEMPLATE LITERAL.MD](distilled/ui-ux/NEXUS_TEMPLATE LITERAL.MD) | 1.8 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_TEMPLATE-PROJECT-FILE.MD](distilled/ui-ux/NEXUS_TEMPLATE-PROJECT-FILE.MD) | 6.5 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_TEMPLATE.MD](distilled/ui-ux/NEXUS_TEMPLATE.MD) | 7.5 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_TERMS.MD](distilled/ui-ux/NEXUS_TERMS.MD) | 4.0 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_TEXT FORMATTING.MD](distilled/ui-ux/NEXUS_TEXT FORMATTING.MD) | 3.6 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_TEXTAREA.MD](distilled/ui-ux/NEXUS_TEXTAREA.MD) | 4.9 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_TEXTURE-OVERLAY.MD](distilled/ui-ux/NEXUS_TEXTURE-OVERLAY.MD) | 2.2 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_THEME.MD](distilled/ui-ux/NEXUS_THEME.MD) | 1.4 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_THROW JAVASCRIPT.MD](distilled/ui-ux/NEXUS_THROW JAVASCRIPT.MD) | 1.7 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_TIPE DATA JAVASCRIPT.MD](distilled/ui-ux/NEXUS_TIPE DATA JAVASCRIPT.MD) | 2.4 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_TITLE.MD](distilled/ui-ux/NEXUS_TITLE.MD) | 3.0 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_TOOLTIP.MD](distilled/ui-ux/NEXUS_TOOLTIP.MD) | 2.6 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_TRANSFORM.MD](distilled/ui-ux/NEXUS_TRANSFORM.MD) | 1.4 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_TRANSITION.MD](distilled/ui-ux/NEXUS_TRANSITION.MD) | 1.8 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_TRIAGE-LABELS.MD](distilled/ui-ux/NEXUS_TRIAGE-LABELS.MD) | 1.8 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_TYPESCRIPT.MD](distilled/ui-ux/NEXUS_TYPESCRIPT.MD) | 1.5 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_TYPOGRAPHY.MD](distilled/ui-ux/NEXUS_TYPOGRAPHY.MD) | 1.4 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_UI DESIGN STYLES.MD](distilled/ui-ux/NEXUS_UI DESIGN STYLES.MD) | 9.7 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_UI-COLOR.MD](distilled/ui-ux/NEXUS_UI-COLOR.MD) | 2.5 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_UI-CONSISTENCY.MD](distilled/ui-ux/NEXUS_UI-CONSISTENCY.MD) | 2.9 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_UI-DESIGN-SYSTEM.MD](distilled/ui-ux/NEXUS_UI-DESIGN-SYSTEM.MD) | 3.8 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_UI-DESIGN.MD](distilled/ui-ux/NEXUS_UI-DESIGN.MD) | 5.2 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_UI-ENGINEER.MD](distilled/ui-ux/NEXUS_UI-ENGINEER.MD) | 2.6 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_UI-ICONOGRAPHY.MD](distilled/ui-ux/NEXUS_UI-ICONOGRAPHY.MD) | 2.9 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_UI-INTRODUCTION.MD](distilled/ui-ux/NEXUS_UI-INTRODUCTION.MD) | 2.8 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_UI-LAYOUT.MD](distilled/ui-ux/NEXUS_UI-LAYOUT.MD) | 3.2 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_UI-SPACING.MD](distilled/ui-ux/NEXUS_UI-SPACING.MD) | 2.3 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_UI-TYPOGRAPHY.MD](distilled/ui-ux/NEXUS_UI-TYPOGRAPHY.MD) | 2.4 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_UI.MD](distilled/ui-ux/NEXUS_UI.MD) | 7.7 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_UPDATE.MD](distilled/ui-ux/NEXUS_UPDATE.MD) | 1.7 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_UTILITY CLASSES.MD](distilled/ui-ux/NEXUS_UTILITY CLASSES.MD) | 2.0 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_UX-DESIGN.MD](distilled/ui-ux/NEXUS_UX-DESIGN.MD) | 33.1 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_UX-ENGINEER.MD](distilled/ui-ux/NEXUS_UX-ENGINEER.MD) | 2.7 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_VALIDASI HTML.MD](distilled/ui-ux/NEXUS_VALIDASI HTML.MD) | 6.7 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_VALIDATION HTML.MD](distilled/ui-ux/NEXUS_VALIDATION HTML.MD) | 8.2 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_VANILLA CSS.MD](distilled/ui-ux/NEXUS_VANILLA CSS.MD) | 4.2 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_VARIABEL JAVASCRIPT.MD](distilled/ui-ux/NEXUS_VARIABEL JAVASCRIPT.MD) | 2.7 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_VAULT-HUB-AGENT-COMMAND-INTERFACE.MD](distilled/ui-ux/NEXUS_VAULT-HUB-AGENT-COMMAND-INTERFACE.MD) | 22.6 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_VAULT-HUB-GOVERNANCE-VALIDATOR.MD](distilled/ui-ux/NEXUS_VAULT-HUB-GOVERNANCE-VALIDATOR.MD) | 18.7 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_VAULT-HUB-MARKDOWN-VIEWER-EDITOR.MD](distilled/ui-ux/NEXUS_VAULT-HUB-MARKDOWN-VIEWER-EDITOR.MD) | 20.7 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_VAULT-HUB-ROADMAP-BLACK-BALL.MD](distilled/ui-ux/NEXUS_VAULT-HUB-ROADMAP-BLACK-BALL.MD) | 20.9 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_VAULT-ONBOARDING-PROMPT.MD](distilled/ui-ux/NEXUS_VAULT-ONBOARDING-PROMPT.MD) | 3.0 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_VAULT_ANALYSIS_REPORT-2026-10.MD](distilled/ui-ux/NEXUS_VAULT_ANALYSIS_REPORT-2026-10.MD) | 20.0 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_VIBRANT-UI.MD](distilled/ui-ux/NEXUS_VIBRANT-UI.MD) | 2.3 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_VIDEO.MD](distilled/ui-ux/NEXUS_VIDEO.MD) | 3.6 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_VISIONOS-DESIGN.MD](distilled/ui-ux/NEXUS_VISIONOS-DESIGN.MD) | 8.1 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_VISUAL-COMPANION.MD](distilled/ui-ux/NEXUS_VISUAL-COMPANION.MD) | 18.1 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_VISUALLY-STABLE-FONT-FALLBACKS.MD](distilled/ui-ux/NEXUS_VISUALLY-STABLE-FONT-FALLBACKS.MD) | 3.3 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_VISUALLY-STABLE-MIXED-FONTS.MD](distilled/ui-ux/NEXUS_VISUALLY-STABLE-MIXED-FONTS.MD) | 3.1 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_VUE.JS.MD](distilled/ui-ux/NEXUS_VUE.JS.MD) | 1.4 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_WEB ACCESSIBILITY.MD](distilled/ui-ux/NEXUS_WEB ACCESSIBILITY.MD) | 1.8 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_WEB COMPONENTS.MD](distilled/ui-ux/NEXUS_WEB COMPONENTS.MD) | 7.4 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_WEB-BRANDING.MD](distilled/ui-ux/NEXUS_WEB-BRANDING.MD) | 1.6 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_WEB-ENGINEER.MD](distilled/ui-ux/NEXUS_WEB-ENGINEER.MD) | 24.2 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_WEB.MD](distilled/ui-ux/NEXUS_WEB.MD) | 1.4 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_WEBPACK.MD](distilled/ui-ux/NEXUS_WEBPACK.MD) | 1.3 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_WEBSITE STACK.MD](distilled/ui-ux/NEXUS_WEBSITE STACK.MD) | 2.0 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_WEBSITE.MD](distilled/ui-ux/NEXUS_WEBSITE.MD) | 9.4 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_WHERE PSEUDO-CLASS.MD](distilled/ui-ux/NEXUS_WHERE PSEUDO-CLASS.MD) | 1.4 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_WIRE-CLICK.MD](distilled/ui-ux/NEXUS_WIRE-CLICK.MD) | 1.5 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_WIRE-MODEL.MD](distilled/ui-ux/NEXUS_WIRE-MODEL.MD) | 1.7 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_WIRE-NAVIGATE.MD](distilled/ui-ux/NEXUS_WIRE-NAVIGATE.MD) | 1.5 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_WIRE-SUBMIT.MD](distilled/ui-ux/NEXUS_WIRE-SUBMIT.MD) | 1.6 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_X-BIND.MD](distilled/ui-ux/NEXUS_X-BIND.MD) | 1.5 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_X-CLOAK.MD](distilled/ui-ux/NEXUS_X-CLOAK.MD) | 1.4 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_X-DATA.MD](distilled/ui-ux/NEXUS_X-DATA.MD) | 3.0 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_X-FOR.MD](distilled/ui-ux/NEXUS_X-FOR.MD) | 3.7 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_X-HTML.MD](distilled/ui-ux/NEXUS_X-HTML.MD) | 1.3 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_X-IF.MD](distilled/ui-ux/NEXUS_X-IF.MD) | 2.4 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_X-MODEL.MD](distilled/ui-ux/NEXUS_X-MODEL.MD) | 3.6 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_X-ON.MD](distilled/ui-ux/NEXUS_X-ON.MD) | 3.2 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_X-REF.MD](distilled/ui-ux/NEXUS_X-REF.MD) | 1.3 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_X-SHOW.MD](distilled/ui-ux/NEXUS_X-SHOW.MD) | 3.3 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_X-TELEPORT.MD](distilled/ui-ux/NEXUS_X-TELEPORT.MD) | 2.0 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_X-TEXT.MD](distilled/ui-ux/NEXUS_X-TEXT.MD) | 1.2 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_X-TRANSITION.MD](distilled/ui-ux/NEXUS_X-TRANSITION.MD) | 2.0 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_XSS.MD](distilled/ui-ux/NEXUS_XSS.MD) | 3.6 | 18/10/2026 |
+| `distilled/ui-ux` | [NEXUS_Z-INDEX.MD](distilled/ui-ux/NEXUS_Z-INDEX.MD) | 1.7 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_153 - INSTALLING-CONFIGURING.MD](distilled/vcs/NEXUS_153 - INSTALLING-CONFIGURING.MD) | 104.1 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_2025-11-22-OPENCODE-SUPPORT-DESIGN.MD](distilled/vcs/NEXUS_2025-11-22-OPENCODE-SUPPORT-DESIGN.MD) | 13.6 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_2025-11-22-OPENCODE-SUPPORT-IMPLEMENTATION.MD](distilled/vcs/NEXUS_2025-11-22-OPENCODE-SUPPORT-IMPLEMENTATION.MD) | 38.7 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_2026-02-19-VISUAL-BRAINSTORMING-REFACTOR.MD](distilled/vcs/NEXUS_2026-02-19-VISUAL-BRAINSTORMING-REFACTOR.MD) | 29.2 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_2026-03-11-ZERO-DEP-BRAINSTORM-SERVER-DESIGN.MD](distilled/vcs/NEXUS_2026-03-11-ZERO-DEP-BRAINSTORM-SERVER-DESIGN.MD) | 9.2 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_2026-03-11-ZERO-DEP-BRAINSTORM-SERVER.MD](distilled/vcs/NEXUS_2026-03-11-ZERO-DEP-BRAINSTORM-SERVER.MD) | 22.8 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_2026-03-23-CODEX-APP-COMPATIBILITY-DESIGN.MD](distilled/vcs/NEXUS_2026-03-23-CODEX-APP-COMPATIBILITY-DESIGN.MD) | 17.3 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_2026-03-23-CODEX-APP-COMPATIBILITY.MD](distilled/vcs/NEXUS_2026-03-23-CODEX-APP-COMPATIBILITY.MD) | 25.0 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_2026-04-06-WORKTREE-ROTOTILL-DESIGN.MD](distilled/vcs/NEXUS_2026-04-06-WORKTREE-ROTOTILL-DESIGN.MD) | 25.6 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_2026-04-06-WORKTREE-ROTOTILL.MD](distilled/vcs/NEXUS_2026-04-06-WORKTREE-ROTOTILL.MD) | 38.8 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_260 - INSTALLING-CONFIGURING.MD](distilled/vcs/NEXUS_260 - INSTALLING-CONFIGURING.MD) | 140.2 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_312 - INSTALLING-CONFIGURING.MD](distilled/vcs/NEXUS_312 - INSTALLING-CONFIGURING.MD) | 55.1 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_434 - INSTALLING-CONFIGURING.MD](distilled/vcs/NEXUS_434 - INSTALLING-CONFIGURING.MD) | 81.4 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_523 - INSTALLING-CONFIGURING.MD](distilled/vcs/NEXUS_523 - INSTALLING-CONFIGURING.MD) | 14.1 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_AI_Code_Review.md](distilled/vcs/NEXUS_AI_Code_Review.md) | 31.0 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_ANALYSIS_SUMMARY.MD](distilled/vcs/NEXUS_ANALYSIS_SUMMARY.MD) | 11.2 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_ANTHROPIC-BEST-PRACTICES.MD](distilled/vcs/NEXUS_ANTHROPIC-BEST-PRACTICES.MD) | 67.9 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_APA ITU DEVOPS.MD](distilled/vcs/NEXUS_APA ITU DEVOPS.MD) | 3.2 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_APP-FETCH-TOOLS.MD](distilled/vcs/NEXUS_APP-FETCH-TOOLS.MD) | 13.0 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_APP-MODIFIERS.MD](distilled/vcs/NEXUS_APP-MODIFIERS.MD) | 4.9 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_ARCHITECT-FINAL-REVIEW-TEMPLATE.MD](distilled/vcs/NEXUS_ARCHITECT-FINAL-REVIEW-TEMPLATE.MD) | 13.1 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_ARCHITECT-GOAL-TEMPLATE.MD](distilled/vcs/NEXUS_ARCHITECT-GOAL-TEMPLATE.MD) | 3.9 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_ARGOCD.MD](distilled/vcs/NEXUS_ARGOCD.MD) | 4.1 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_ARROW FUNCTION.MD](distilled/vcs/NEXUS_ARROW FUNCTION.MD) | 2.5 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_ASK-MATT.MD](distilled/vcs/NEXUS_ASK-MATT.MD) | 17.1 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_AUTOMATION.MD](distilled/vcs/NEXUS_AUTOMATION.MD) | 2.4 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_BASH_COMMANDS.MD](distilled/vcs/NEXUS_BASH_COMMANDS.MD) | 2.7 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_BOUNDARY_CONSTRAINTS.md](distilled/vcs/NEXUS_BOUNDARY_CONSTRAINTS.md) | 2.6 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_BRIDGE-NETWORK.MD](distilled/vcs/NEXUS_BRIDGE-NETWORK.MD) | 2.8 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_CI CD.MD](distilled/vcs/NEXUS_CI CD.MD) | 4.3 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_CI-CD-AND-AUTOMATION.MD](distilled/vcs/NEXUS_CI-CD-AND-AUTOMATION.MD) | 15.9 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_CLASS.MD](distilled/vcs/NEXUS_CLASS.MD) | 2.7 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_CLAUDE.MD](distilled/vcs/NEXUS_CLAUDE.MD) | 11.5 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_CLEAN CODE PHP.MD](distilled/vcs/NEXUS_CLEAN CODE PHP.MD) | 2.2 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_CODE-REVIEW.MD](distilled/vcs/NEXUS_CODE-REVIEW.MD) | 8.6 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_CODEX-TOOLS.MD](distilled/vcs/NEXUS_CODEX-TOOLS.MD) | 3.7 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_CODE_OF_CONDUCT.MD](distilled/vcs/NEXUS_CODE_OF_CONDUCT.MD) | 6.6 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_CODING STANDARD.MD](distilled/vcs/NEXUS_CODING STANDARD.MD) | 2.0 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_COMPOSE-ENVIRONMENT.MD](distilled/vcs/NEXUS_COMPOSE-ENVIRONMENT.MD) | 2.8 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_COMPOSE-FILE.MD](distilled/vcs/NEXUS_COMPOSE-FILE.MD) | 2.6 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_CONSTRUCTOR.MD](distilled/vcs/NEXUS_CONSTRUCTOR.MD) | 2.4 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_CONTRIBUTIONS.MD](distilled/vcs/NEXUS_CONTRIBUTIONS.MD) | 15.1 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_CRITIC-GOAL-TEMPLATE.MD](distilled/vcs/NEXUS_CRITIC-GOAL-TEMPLATE.MD) | 9.7 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_CYBER-ANALYZING-DISK-IMAGE-WITH-AUTOPSY.MD](distilled/vcs/NEXUS_CYBER-ANALYZING-DISK-IMAGE-WITH-AUTOPSY.MD) | 14.2 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_CYBER-ANALYZING-DOCKER-CONTAINER-FORENSICS.MD](distilled/vcs/NEXUS_CYBER-ANALYZING-DOCKER-CONTAINER-FORENSICS.MD) | 20.9 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_DEV.MD](distilled/vcs/NEXUS_DEV.MD) | 2.0 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_DEVOPS.MD](distilled/vcs/NEXUS_DEVOPS.MD) | 1.6 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_DIRECTORY.MD](distilled/vcs/NEXUS_DIRECTORY.MD) | 1.7 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_DOCKER-ARCHITECTURE.MD](distilled/vcs/NEXUS_DOCKER-ARCHITECTURE.MD) | 3.5 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_DOCKER-BACKUP.MD](distilled/vcs/NEXUS_DOCKER-BACKUP.MD) | 4.2 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_DOCKER-BEST-PRACTICE.MD](distilled/vcs/NEXUS_DOCKER-BEST-PRACTICE.MD) | 3.2 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_DOCKER-BUILD-CONTEXT.MD](distilled/vcs/NEXUS_DOCKER-BUILD-CONTEXT.MD) | 3.3 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_DOCKER-BUILD.MD](distilled/vcs/NEXUS_DOCKER-BUILD.MD) | 3.2 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_DOCKER-CLI.MD](distilled/vcs/NEXUS_DOCKER-CLI.MD) | 3.6 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_DOCKER-CONTENT-TRUST.MD](distilled/vcs/NEXUS_DOCKER-CONTENT-TRUST.MD) | 2.9 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_DOCKER-HOT-RELOAD.MD](distilled/vcs/NEXUS_DOCKER-HOT-RELOAD.MD) | 3.6 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_DOCKER-IMAGE-OPTIMIZATION.MD](distilled/vcs/NEXUS_DOCKER-IMAGE-OPTIMIZATION.MD) | 4.0 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_DOCKER-IMAGE.MD](distilled/vcs/NEXUS_DOCKER-IMAGE.MD) | 3.4 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_DOCKER-INTRODUCTION.MD](distilled/vcs/NEXUS_DOCKER-INTRODUCTION.MD) | 3.6 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_DOCKER-LOAD.MD](distilled/vcs/NEXUS_DOCKER-LOAD.MD) | 3.1 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_DOCKER-LOGS.MD](distilled/vcs/NEXUS_DOCKER-LOGS.MD) | 2.7 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_DOCKER-MONITORING.MD](distilled/vcs/NEXUS_DOCKER-MONITORING.MD) | 3.8 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_DOCKER-PRODUCTION.MD](distilled/vcs/NEXUS_DOCKER-PRODUCTION.MD) | 4.0 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_DOCKER-PROJECT-STRUCTURE.MD](distilled/vcs/NEXUS_DOCKER-PROJECT-STRUCTURE.MD) | 4.5 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_DOCKER-PULL.MD](distilled/vcs/NEXUS_DOCKER-PULL.MD) | 3.3 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_DOCKER-PUSH.MD](distilled/vcs/NEXUS_DOCKER-PUSH.MD) | 3.1 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_DOCKER-REGISTRY.MD](distilled/vcs/NEXUS_DOCKER-REGISTRY.MD) | 3.1 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_DOCKER-RM.MD](distilled/vcs/NEXUS_DOCKER-RM.MD) | 2.8 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_DOCKER-SAVE.MD](distilled/vcs/NEXUS_DOCKER-SAVE.MD) | 2.7 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_DOCKER-SECRET.MD](distilled/vcs/NEXUS_DOCKER-SECRET.MD) | 3.0 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_DOCKER-START.MD](distilled/vcs/NEXUS_DOCKER-START.MD) | 2.7 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_DOCKER-TAG.MD](distilled/vcs/NEXUS_DOCKER-TAG.MD) | 2.8 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_ENCAPSULATION.MD](distilled/vcs/NEXUS_ENCAPSULATION.MD) | 2.6 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_ENGINE_COMMANDS.md](distilled/vcs/NEXUS_ENGINE_COMMANDS.md) | 2.2 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_ENVIRONMENT VARIABLE.MD](distilled/vcs/NEXUS_ENVIRONMENT VARIABLE.MD) | 3.0 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_ENVOY-V12.MD](distilled/vcs/NEXUS_ENVOY-V12.MD) | 18.7 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_ENVOY-V13.MD](distilled/vcs/NEXUS_ENVOY-V13.MD) | 18.7 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_ERROR HANDLING.MD](distilled/vcs/NEXUS_ERROR HANDLING.MD) | 3.0 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_EXAMPLES.MD](distilled/vcs/NEXUS_EXAMPLES.MD) | 23.7 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_EXECUTOR-GOAL-TEMPLATE.MD](distilled/vcs/NEXUS_EXECUTOR-GOAL-TEMPLATE.MD) | 10.6 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_FILAMENT-V5-LARAVEL-13-COMPAT-HISTORY.MD](distilled/vcs/NEXUS_FILAMENT-V5-LARAVEL-13-COMPAT-HISTORY.MD) | 14.4 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_FILE HANDLING.MD](distilled/vcs/NEXUS_FILE HANDLING.MD) | 2.4 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_FLUXCD.MD](distilled/vcs/NEXUS_FLUXCD.MD) | 4.3 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_GEOLOCATION API.MD](distilled/vcs/NEXUS_GEOLOCATION API.MD) | 1.7 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_GIT-GUARDRAILS-CLAUDE-CODE.MD](distilled/vcs/NEXUS_GIT-GUARDRAILS-CLAUDE-CODE.MD) | 4.0 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_GIT.MD](distilled/vcs/NEXUS_GIT.MD) | 0.8 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_GITHUB-ACTIONS-KUBERNETES.MD](distilled/vcs/NEXUS_GITHUB-ACTIONS-KUBERNETES.MD) | 4.4 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_GITHUB.MD](distilled/vcs/NEXUS_GITHUB.MD) | 1.9 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_GITLAB-CI-KUBERNETES.MD](distilled/vcs/NEXUS_GITLAB-CI-KUBERNETES.MD) | 4.0 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_GLOSSARY-FORMAT.MD](distilled/vcs/NEXUS_GLOSSARY-FORMAT.MD) | 2.8 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_HARDENING_PLAN.md](distilled/vcs/NEXUS_HARDENING_PLAN.md) | 12.9 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_HELM.MD](distilled/vcs/NEXUS_HELM.MD) | 3.5 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_HISTORY API.MD](distilled/vcs/NEXUS_HISTORY API.MD) | 1.6 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_HOMEBREW.MD](distilled/vcs/NEXUS_HOMEBREW.MD) | 1.4 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_HOSTING.MD](distilled/vcs/NEXUS_HOSTING.MD) | 1.8 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_IBM-BOB-2.0.MD](distilled/vcs/NEXUS_IBM-BOB-2.0.MD) | 2.6 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_IDEA-REFINE.MD](distilled/vcs/NEXUS_IDEA-REFINE.MD) | 10.4 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_IMPLEMENT.MD](distilled/vcs/NEXUS_IMPLEMENT.MD) | 1.5 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_INFRASTRUCTURE AS CODE.MD](distilled/vcs/NEXUS_INFRASTRUCTURE AS CODE.MD) | 3.4 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_INSTALASI PHP.MD](distilled/vcs/NEXUS_INSTALASI PHP.MD) | 4.5 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_INSTRUCTIONS.MD](distilled/vcs/NEXUS_INSTRUCTIONS.MD) | 4.8 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_INTERNET.MD](distilled/vcs/NEXUS_INTERNET.MD) | 6.6 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_ISSUE-TRACKER-GITHUB.MD](distilled/vcs/NEXUS_ISSUE-TRACKER-GITHUB.MD) | 5.8 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_ISSUE-TRACKER-GITLAB.MD](distilled/vcs/NEXUS_ISSUE-TRACKER-GITLAB.MD) | 5.7 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_JENKINS.MD](distilled/vcs/NEXUS_JENKINS.MD) | 2.5 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_KOMENTAR.MD](distilled/vcs/NEXUS_KOMENTAR.MD) | 2.9 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_KUBERNETES-INGRESS.MD](distilled/vcs/NEXUS_KUBERNETES-INGRESS.MD) | 3.2 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_KUBERNETES-INSTALLATION.MD](distilled/vcs/NEXUS_KUBERNETES-INSTALLATION.MD) | 3.5 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_KUBERNETES-NETWORK-POLICY.MD](distilled/vcs/NEXUS_KUBERNETES-NETWORK-POLICY.MD) | 3.0 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_KUBERNETES-NODE-SELECTOR.MD](distilled/vcs/NEXUS_KUBERNETES-NODE-SELECTOR.MD) | 3.0 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_KUBERNETES-NODE.MD](distilled/vcs/NEXUS_KUBERNETES-NODE.MD) | 2.7 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_KUBERNETES-NODEPORT.MD](distilled/vcs/NEXUS_KUBERNETES-NODEPORT.MD) | 2.6 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_KUBERNETES-PERSISTENT-VOLUME.MD](distilled/vcs/NEXUS_KUBERNETES-PERSISTENT-VOLUME.MD) | 3.0 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_KUBERNETES-STORAGE-CLASS.MD](distilled/vcs/NEXUS_KUBERNETES-STORAGE-CLASS.MD) | 3.4 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_LICENSE-V12.MD](distilled/vcs/NEXUS_LICENSE-V12.MD) | 2.1 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_LICENSE-V13.MD](distilled/vcs/NEXUS_LICENSE-V13.MD) | 2.1 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_LOGIC.MD](distilled/vcs/NEXUS_LOGIC.MD) | 8.3 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_LOOP-ME.MD](distilled/vcs/NEXUS_LOOP-ME.MD) | 3.9 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_MACOS.MD](distilled/vcs/NEXUS_MACOS.MD) | 1.5 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_MANAGED-AGENTS-ENVIRONMENTS.MD](distilled/vcs/NEXUS_MANAGED-AGENTS-ENVIRONMENTS.MD) | 16.6 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_MANAGED-AGENTS-MEMORY.MD](distilled/vcs/NEXUS_MANAGED-AGENTS-MEMORY.MD) | 13.1 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_MATCH EXPRESSION.MD](distilled/vcs/NEXUS_MATCH EXPRESSION.MD) | 2.7 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_MEMORY-MANAGER.MD](distilled/vcs/NEXUS_MEMORY-MANAGER.MD) | 4.6 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_MEMORY_OPTIMIZATION_PIPELINE.md](distilled/vcs/NEXUS_MEMORY_OPTIMIZATION_PIPELINE.md) | 3.0 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_MINIKUBE.MD](distilled/vcs/NEXUS_MINIKUBE.MD) | 3.1 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_MISSION-FORMAT.MD](distilled/vcs/NEXUS_MISSION-FORMAT.MD) | 2.6 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_MIX-V12.MD](distilled/vcs/NEXUS_MIX-V12.MD) | 3.2 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_MIX-V13.MD](distilled/vcs/NEXUS_MIX-V13.MD) | 3.2 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_NASKAH_OUTREACH_RINGAN.MD](distilled/vcs/NEXUS_NASKAH_OUTREACH_RINGAN.MD) | 3.1 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_NEW FEATURES PHP 8.3.MD](distilled/vcs/NEXUS_NEW FEATURES PHP 8.3.MD) | 8.5 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_NEXUS SKILL.MD](distilled/vcs/NEXUS_NEXUS SKILL.MD) | 21.5 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_NONE-NETWORK.MD](distilled/vcs/NEXUS_NONE-NETWORK.MD) | 1.8 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_OMH-DEEP-RESEARCH.MD](distilled/vcs/NEXUS_OMH-DEEP-RESEARCH.MD) | 22.4 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_OMH-RALPH-DRIVER.MD](distilled/vcs/NEXUS_OMH-RALPH-DRIVER.MD) | 36.6 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_OMH-RALPH-TASK.MD](distilled/vcs/NEXUS_OMH-RALPH-TASK.MD) | 19.8 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_OPERATING SYSTEM.MD](distilled/vcs/NEXUS_OPERATING SYSTEM.MD) | 1.6 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_OPERATOR.MD](distilled/vcs/NEXUS_OPERATOR.MD) | 4.3 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_PARAMETER.MD](distilled/vcs/NEXUS_PARAMETER.MD) | 2.6 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_PERCABANGAN.MD](distilled/vcs/NEXUS_PERCABANGAN.MD) | 3.1 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_PHILOSOPHY.MD](distilled/vcs/NEXUS_PHILOSOPHY.MD) | 5.2 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_PINT-V12.MD](distilled/vcs/NEXUS_PINT-V12.MD) | 14.8 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_PINT-V13.MD](distilled/vcs/NEXUS_PINT-V13.MD) | 17.9 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_PINT.MD](distilled/vcs/NEXUS_PINT.MD) | 13.9 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_PLANNER-GOAL-TEMPLATE.MD](distilled/vcs/NEXUS_PLANNER-GOAL-TEMPLATE.MD) | 10.2 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_PLAN_PLAN-1777564428690.MD](distilled/vcs/NEXUS_PLAN_PLAN-1777564428690.MD) | 23.3 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_PRESENCE-JOIN-LEAVE-EVENTS.MD](distilled/vcs/NEXUS_PRESENCE-JOIN-LEAVE-EVENTS.MD) | 16.1 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_PRINSIP DEVOPS.MD](distilled/vcs/NEXUS_PRINSIP DEVOPS.MD) | 2.5 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_PRIVACY-POLICY.MD](distilled/vcs/NEXUS_PRIVACY-POLICY.MD) | 6.6 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_PROPERTY.MD](distilled/vcs/NEXUS_PROPERTY.MD) | 2.5 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_PROTOTYPE.MD](distilled/vcs/NEXUS_PROTOTYPE.MD) | 4.5 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_README-V12.MD](distilled/vcs/NEXUS_README-V12.MD) | 1.8 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_README-V13.MD](distilled/vcs/NEXUS_README-V13.MD) | 1.8 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_README.OPENCODE.MD](distilled/vcs/NEXUS_README.OPENCODE.MD) | 6.6 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_RECORD-NEXUS-INSTALL-UNINSTALL-ANALYSIS.MD](distilled/vcs/NEXUS_RECORD-NEXUS-INSTALL-UNINSTALL-ANALYSIS.MD) | 3.8 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_RELEASE-NOTES.MD](distilled/vcs/NEXUS_RELEASE-NOTES.MD) | 96.5 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_REPORT_VCS-ARCHITECT_AUDIT-1777564409694.MD](distilled/vcs/NEXUS_REPORT_VCS-ARCHITECT_AUDIT-1777564409694.MD) | 2.2 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_RESOLVING-MERGE-CONFLICTS.MD](distilled/vcs/NEXUS_RESOLVING-MERGE-CONFLICTS.MD) | 1.7 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_ROOT-CAUSE-TRACING.MD](distilled/vcs/NEXUS_ROOT-CAUSE-TRACING.MD) | 7.2 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_SCAFFOLD-EXERCISES.MD](distilled/vcs/NEXUS_SCAFFOLD-EXERCISES.MD) | 5.3 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_SECRETS MANAGEMENT.MD](distilled/vcs/NEXUS_SECRETS MANAGEMENT.MD) | 3.5 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_SETUP-API-KEYS.MD](distilled/vcs/NEXUS_SETUP-API-KEYS.MD) | 8.9 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_SETUP-PRE-COMMIT.MD](distilled/vcs/NEXUS_SETUP-PRE-COMMIT.MD) | 3.2 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_SIBLING-EXECUTOR-PREEMPTION.MD](distilled/vcs/NEXUS_SIBLING-EXECUTOR-PREEMPTION.MD) | 6.8 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_SIBLING-ISOLATION-PATTERN.MD](distilled/vcs/NEXUS_SIBLING-ISOLATION-PATTERN.MD) | 7.3 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_SPREAD OPERATOR JAVASCRIPT.MD](distilled/vcs/NEXUS_SPREAD OPERATOR JAVASCRIPT.MD) | 2.2 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_STRATEGI_PORTFOLIO_KILLER.MD](distilled/vcs/NEXUS_STRATEGI_PORTFOLIO_KILLER.MD) | 2.4 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_SUBDOMAIN.MD](distilled/vcs/NEXUS_SUBDOMAIN.MD) | 1.2 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_SUPERPOWERS-EXPERT.MD](distilled/vcs/NEXUS_SUPERPOWERS-EXPERT.MD) | 6.0 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_THROWABLE.MD](distilled/vcs/NEXUS_THROWABLE.MD) | 2.4 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_TRAIT.MD](distilled/vcs/NEXUS_TRAIT.MD) | 2.6 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_TRIAGE-DOC-TEMPLATE.MD](distilled/vcs/NEXUS_TRIAGE-DOC-TEMPLATE.MD) | 2.8 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_TRIGGERS-CREATE.MD](distilled/vcs/NEXUS_TRIGGERS-CREATE.MD) | 9.7 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_TRY CATCH.MD](distilled/vcs/NEXUS_TRY CATCH.MD) | 2.3 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_USING-AGENT-SKILLS.MD](distilled/vcs/NEXUS_USING-AGENT-SKILLS.MD) | 15.9 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_VCS-ARCHITECT.MD](distilled/vcs/NEXUS_VCS-ARCHITECT.MD) | 6.6 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_VCS-MANAGEMENT.MD](distilled/vcs/NEXUS_VCS-MANAGEMENT.MD) | 3.6 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_VCS_STRATEGY.md](distilled/vcs/NEXUS_VCS_STRATEGY.md) | 1.8 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_VERIFIER-GOAL-TEMPLATE.MD](distilled/vcs/NEXUS_VERIFIER-GOAL-TEMPLATE.MD) | 9.7 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_VERSION_SYNC_CONVENTION.md](distilled/vcs/NEXUS_VERSION_SYNC_CONVENTION.md) | 1.9 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_WINDOWS.MD](distilled/vcs/NEXUS_WINDOWS.MD) | 1.5 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_WRITING-FOR-AGENTS.MD](distilled/vcs/NEXUS_WRITING-FOR-AGENTS.MD) | 14.3 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS_WRITING-SHAPE.MD](distilled/vcs/NEXUS_WRITING-SHAPE.MD) | 8.6 | 18/10/2026 |
+| `distilled/vcs` | [NEXUS__TEMPLATE.MD](distilled/vcs/NEXUS__TEMPLATE.MD) | 1.2 | 18/10/2026 |
+| `operational/records` | [NEXUS_AUDIT_SUMMARY_AUDIT-1778411549826.MD](operational/records/NEXUS_AUDIT_SUMMARY_AUDIT-1778411549826.MD) | 8.6 | 18/10/2026 |
+| `operational/records` | [NEXUS_MISSION_REPORT.MD](operational/records/NEXUS_MISSION_REPORT.MD) | 3.4 | 18/10/2026 |
+| `operational/records` | [NEXUS_PLAN_PLAN-1778411552736.MD](operational/records/NEXUS_PLAN_PLAN-1778411552736.MD) | 10.0 | 18/10/2026 |
+| `operational/records` | [NEXUS_PLAN_PLAN-1778569271059.MD](operational/records/NEXUS_PLAN_PLAN-1778569271059.MD) | 2.9 | 18/10/2026 |
+| `operational/records` | [NEXUS_PLAN_PLAN-1778569352768.MD](operational/records/NEXUS_PLAN_PLAN-1778569352768.MD) | 2.9 | 18/10/2026 |
+| `operational/records` | [NEXUS_PLAN_PLAN-1778569450647.MD](operational/records/NEXUS_PLAN_PLAN-1778569450647.MD) | 2.9 | 18/10/2026 |
+| `operational/records` | [NEXUS_PLAN_PLAN-1778569523700.MD](operational/records/NEXUS_PLAN_PLAN-1778569523700.MD) | 2.9 | 18/10/2026 |
+| `operational/records` | [NEXUS_PLAN_PLAN-1778569625129.MD](operational/records/NEXUS_PLAN_PLAN-1778569625129.MD) | 2.9 | 18/10/2026 |
+| `operational/records` | [NEXUS_PLAN_PLAN-1778569736555.MD](operational/records/NEXUS_PLAN_PLAN-1778569736555.MD) | 2.9 | 18/10/2026 |
+| `operational/records` | [NEXUS_PLAN_PLAN-1778569834570.MD](operational/records/NEXUS_PLAN_PLAN-1778569834570.MD) | 2.9 | 18/10/2026 |
+| `operational/records` | [NEXUS_PLAN_PLAN-1778569915951.MD](operational/records/NEXUS_PLAN_PLAN-1778569915951.MD) | 2.9 | 18/10/2026 |
+| `operational/records` | [NEXUS_PLAN_PLAN-1778569999148.MD](operational/records/NEXUS_PLAN_PLAN-1778569999148.MD) | 2.9 | 18/10/2026 |
+| `operational/records` | [NEXUS_PLAN_PLAN-1778570086819.MD](operational/records/NEXUS_PLAN_PLAN-1778570086819.MD) | 2.9 | 18/10/2026 |
+| `operational/records` | [NEXUS_REPORT_CYBER-SECURITY_AUDIT-1778411549826.MD](operational/records/NEXUS_REPORT_CYBER-SECURITY_AUDIT-1778411549826.MD) | 1.9 | 18/10/2026 |
+| `operational/records` | [NEXUS_REPORT_DATABASE-ARCHITECT_AUDIT-1778411549826.MD](operational/records/NEXUS_REPORT_DATABASE-ARCHITECT_AUDIT-1778411549826.MD) | 1.9 | 18/10/2026 |
+| `operational/records` | [NEXUS_REPORT_DOCUMENTATION-ARCHITECT_AUDIT-1778411549826.MD](operational/records/NEXUS_REPORT_DOCUMENTATION-ARCHITECT_AUDIT-1778411549826.MD) | 12.3 | 18/10/2026 |
+| `operational/records` | [NEXUS_REPORT_SEO-PERFORMANCE-SPECIALIST_AUDIT-1778411549826.MD](operational/records/NEXUS_REPORT_SEO-PERFORMANCE-SPECIALIST_AUDIT-1778411549826.MD) | 2.0 | 18/10/2026 |
+| `operational/records` | [NEXUS_REPORT_UX-ENGINEER_AUDIT-1778411549826.MD](operational/records/NEXUS_REPORT_UX-ENGINEER_AUDIT-1778411549826.MD) | 8.7 | 18/10/2026 |
+| `operational/records` | [NEXUS_REPORT_VCS-ARCHITECT_AUDIT-1778411549826.MD](operational/records/NEXUS_REPORT_VCS-ARCHITECT_AUDIT-1778411549826.MD) | 2.4 | 18/10/2026 |

@@ -1,0 +1,428 @@
+{
+  "hypotheses": [
+    {
+      "id": "hyp-001",
+      "statement": "Blueprint 'toko-online-lengkap' lolos guard deterministik",
+      "evidence": [
+        "blueprint:toko-online-lengkap",
+        "blueprint_score:100"
+      ],
+      "status": "supported"
+    }
+  ],
+  "information_gaps": [],
+  "verification_plan": [
+    "validator.validate(blueprint)",
+    "blueprint_score >= MIN_BLUEPRINT_SCORE"
+  ],
+  "task_id": "toko-online-lengkap",
+  "problem_summary": "# toko-online-lengkap\n\nSection 6: E-Commerce Systems - Laravel TALL Stack Sandbox.\nTags: ecommerce, marketplace, pos, phase-3\n\n## Domain Context\nPrimary domain (derived from name): **toko online lengkap**.\nInfer the concrete business entity/entities this app manages from the name and tags above.\nThe",
+  "strategies": [
+    {
+      "id": "strategy-001",
+      "description": "generate-blueprint + schema-guard + score-gate",
+      "expected_outcome": "NEXUS_BLUEPRINT.json tervalidasi siap scaffolding",
+      "risk": "low"
+    }
+  ],
+  "selected_strategy": "strategy-001",
+  "artifact_type": "blueprint",
+  "artifact": {
+    "project_name": "toko-online-lengkap",
+    "description": "A comprehensive eCommerce system with user management, product catalog, order tracking, and payment processing.",
+    "models": [
+      "User",
+      "Product",
+      "Order",
+      "Category",
+      "PaymentMethod",
+      "BudgetCategory"
+    ],
+    "schema": {
+      "User": {
+        "name": "string",
+        "email": "string:unique",
+        "password": "text",
+        "role": "string:default(user)"
+      },
+      "Product": {
+        "sku": "string:unique",
+        "price": "decimal:8,2",
+        "stock": "integer",
+        "slug": "string:unique"
+      },
+      "Order": {
+        "code": "string:unique",
+        "total": "decimal:8,2",
+        "status": "string",
+        "shipped_at": "datetime"
+      },
+      "Category": {
+        "name": "string",
+        "slug": "string:unique",
+        "parent_id": "foreignId:nullable"
+      },
+      "PaymentMethod": {
+        "name": "string",
+        "type": "string",
+        "is_active": "boolean"
+      },
+      "BudgetCategory": {
+        "name": "string",
+        "monthly_limit": "decimal",
+        "color": "string"
+      }
+    },
+    "migrations": [
+      "create_users_table",
+      "create_products_table",
+      "create_orders_table",
+      "create_categories_table",
+      "create_payment_methods_table",
+      "create_budget_categories_table"
+    ],
+    "routes": [
+      "/dashboard",
+      "/products",
+      "/products/create",
+      "/products/{id}",
+      "/orders",
+      "/orders/create",
+      "/orders/{id}",
+      "/category",
+      "/category/create",
+      "/category/{id}"
+    ],
+    "livewire_components": [
+      "product-table",
+      "product-form",
+      "product-detail",
+      "order-summary-cards",
+      "order-form"
+    ],
+    "seeders": [
+      "UserSeeder",
+      "ProductSeeder",
+      "OrderSeeder",
+      "CategorySeeder",
+      "PaymentMethodSeeder",
+      "BudgetCategorySeeder"
+    ],
+    "factories": [
+      "UserFactory",
+      "ProductFactory",
+      "OrderFactory",
+      "CategoryFactory",
+      "PaymentMethodFactory",
+      "BudgetCategoryFactory"
+    ],
+    "pivot_tables": [],
+    "middleware": [
+      "auth",
+      "verified",
+      "throttle:60,1"
+    ],
+    "relationships": [
+      {
+        "model": "User",
+        "type": "hasMany",
+        "target": "Order"
+      },
+      {
+        "model": "Order",
+        "type": "belongsTo",
+        "target": "User"
+      },
+      {
+        "model": "Order",
+        "type": "hasMany",
+        "target": "Product"
+      },
+      {
+        "model": "Product",
+        "type": "belongsTo",
+        "target": "Category"
+      },
+      {
+        "model": "Order",
+        "type": "hasMany",
+        "target": "PaymentMethod"
+      },
+      {
+        "model": "PaymentMethod",
+        "type": "belongsTo",
+        "target": "User"
+      }
+    ],
+    "api_endpoints": [
+      {
+        "method": "GET",
+        "path": "/api/v1/products",
+        "controller": "ProductController@index",
+        "middleware": [
+          "auth:sanctum"
+        ]
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/products",
+        "controller": "ProductController@store",
+        "middleware": [
+          "auth:sanctum"
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/products/{id}",
+        "controller": "ProductController@show",
+        "middleware": [
+          "auth:sanctum"
+        ]
+      },
+      {
+        "method": "PUT",
+        "path": "/api/v1/products/{id}",
+        "controller": "ProductController@update",
+        "middleware": [
+          "auth:sanctum"
+        ]
+      },
+      {
+        "method": "DELETE",
+        "path": "/api/v1/products/{id}",
+        "controller": "ProductController@destroy",
+        "middleware": [
+          "auth:sanctum"
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/orders",
+        "controller": "OrderController@index",
+        "middleware": [
+          "auth:sanctum"
+        ]
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/orders",
+        "controller": "OrderController@store",
+        "middleware": [
+          "auth:sanctum"
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/orders/{id}",
+        "controller": "OrderController@show",
+        "middleware": [
+          "auth:sanctum"
+        ]
+      },
+      {
+        "method": "PUT",
+        "path": "/api/v1/orders/{id}",
+        "controller": "OrderController@update",
+        "middleware": [
+          "auth:sanctum"
+        ]
+      },
+      {
+        "method": "DELETE",
+        "path": "/api/v1/orders/{id}",
+        "controller": "OrderController@destroy",
+        "middleware": [
+          "auth:sanctum"
+        ]
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/categories",
+        "controller": "CategoryController@store",
+        "middleware": [
+          "auth:sanctum"
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/categories",
+        "controller": "CategoryController@index",
+        "middleware": [
+          "auth:sanctum"
+        ]
+      },
+      {
+        "method": "PUT",
+        "path": "/api/v1/categories/{id}",
+        "controller": "CategoryController@update",
+        "middleware": [
+          "auth:sanctum"
+        ]
+      },
+      {
+        "method": "DELETE",
+        "path": "/api/v1/categories/{id}",
+        "controller": "CategoryController@destroy",
+        "middleware": [
+          "auth:sanctum"
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/payment-methods",
+        "controller": "PaymentMethodController@index",
+        "middleware": [
+          "auth:sanctum"
+        ]
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/payment-methods",
+        "controller": "PaymentMethodController@store",
+        "middleware": [
+          "auth:sanctum"
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/payment-methods/{id}",
+        "controller": "PaymentMethodController@show",
+        "middleware": [
+          "auth:sanctum"
+        ]
+      },
+      {
+        "method": "PUT",
+        "path": "/api/v1/payment-methods/{id}",
+        "controller": "PaymentMethodController@update",
+        "middleware": [
+          "auth:sanctum"
+        ]
+      },
+      {
+        "method": "DELETE",
+        "path": "/api/v1/payment-methods/{id}",
+        "controller": "PaymentMethodController@destroy",
+        "middleware": [
+          "auth:sanctum"
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/budget-categories",
+        "controller": "BudgetCategoryController@index",
+        "middleware": [
+          "auth:sanctum"
+        ]
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/budget-categories",
+        "controller": "BudgetCategoryController@store",
+        "middleware": [
+          "auth:sanctum"
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/budget-categories/{id}",
+        "controller": "BudgetCategoryController@show",
+        "middleware": [
+          "auth:sanctum"
+        ]
+      },
+      {
+        "method": "PUT",
+        "path": "/api/v1/budget-categories/{id}",
+        "controller": "BudgetCategoryController@update",
+        "middleware": [
+          "auth:sanctum"
+        ]
+      },
+      {
+        "method": "DELETE",
+        "path": "/api/v1/budget-categories/{id}",
+        "controller": "BudgetCategoryController@destroy",
+        "middleware": [
+          "auth:sanctum"
+        ]
+      }
+    ],
+    "security_policies": {
+      "roles": [
+        "admin",
+        "user"
+      ],
+      "permissions": [
+        "manage-products",
+        "view-dashboard",
+        "manage-orders",
+        "manage-categories"
+      ],
+      "rate_limiting": {
+        "api": "60,1",
+        "auth": "5,1"
+      },
+      "middleware_map": {
+        "/admin/*": [
+          "auth",
+          "role:admin"
+        ],
+        "/dashboard": [
+          "auth",
+          "verified"
+        ]
+      }
+    },
+    "async_jobs": [
+      {
+        "name": "ProcessDomainTask",
+        "queue": "default",
+        "retry": 3,
+        "backoff": 60
+      }
+    ],
+    "ui_design_system": {
+      "color_palette": {
+        "primary": "#0f766e",
+        "secondary": "#52525b",
+        "accent": "#d97706",
+        "background": "#fafafa",
+        "surface": "#ffffff",
+        "foreground": "#18181b",
+        "muted": "#52525b"
+      },
+      "typography": {
+        "heading_font": "Outfit",
+        "body_font": "Inter",
+        "scale": "1.25"
+      },
+      "layout": "sidebar-main",
+      "theme": "light",
+      "component_style": "rounded-2xl shadow-sm border border-slate-200",
+      "industry": "FINTECH",
+      "neutral_family": "zinc",
+      "dark_palette": {
+        "primary": "#2dd4bf",
+        "secondary": "#a1a1aa",
+        "accent": "#fbbf24",
+        "background": "#09090b",
+        "surface": "#18181b",
+        "foreground": "#fafafa",
+        "muted": "#d4d4d8"
+      },
+      "semantic_colors": {
+        "success": "#15803d",
+        "warning": "#b45309",
+        "danger": "#b91c1c",
+        "info": "#0369a1"
+      }
+    },
+    "controllers": [],
+    "architecture": "auto",
+    "_readmeHash": "9581267112babd9020de7bb9ed782555"
+  },
+  "_attempts": 1,
+  "nalar": "Asumsi utama dalam desain \"toko online lengkap\" adalah bahwa kita akan membuat sebuah sistem e-commerce yang dapat menjalankan berbagai operasi, termasuk penjualan, pembelian, dan pemasaran. Keputusan desain terpenting adalah untuk menggunakan Laravel sebagai framework backend dan TALL Stack untuk frontend dan database. Ini karena Laravel adalah framework yang efisien dan mudah digunakan, sedangkan TALL Stack adalah kombinasi dari Laravel, Tailwind CSS, dan Alpine.js yang sangat efektif untuk membuat aplikasi yang responsif dan user-friendly. Namun, ada beberapa asumsi yang mungkin salah dalam…",
+  "_savedAt": "2026-12-02T07:30:30.048Z"
+}

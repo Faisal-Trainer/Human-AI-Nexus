@@ -1,0 +1,217 @@
+{
+  "hypotheses": [
+    {
+      "id": "hyp-001",
+      "statement": "Blueprint 'url-shortener-app' lolos guard deterministik",
+      "evidence": [
+        "blueprint:url-shortener-app",
+        "blueprint_score:89"
+      ],
+      "status": "supported"
+    }
+  ],
+  "information_gaps": [],
+  "verification_plan": [
+    "validator.validate(blueprint)",
+    "blueprint_score >= MIN_BLUEPRINT_SCORE"
+  ],
+  "task_id": "url-shortener-app",
+  "problem_summary": "# url-shortener-app\n\nSection 1: Fundamental CRUD & Auth - Laravel TALL Stack Sandbox.\nTags: crud, auth, routing, phase-1\n\n## Domain Context\nPrimary domain (derived from name): **url shortener**.\nInfer the concrete business entity/entities this app manages from the name and tags above.\nThe blueprint ",
+  "strategies": [
+    {
+      "id": "strategy-001",
+      "description": "generate-blueprint + schema-guard + score-gate",
+      "expected_outcome": "NEXUS_BLUEPRINT.json tervalidasi siap scaffolding",
+      "risk": "low"
+    }
+  ],
+  "selected_strategy": "strategy-001",
+  "artifact_type": "blueprint",
+  "artifact": {
+    "project_name": "url-shortener-app",
+    "description": "This project is a Laravel TALL Stack application that is designed to handle the creation, editing, and deletion of short URLs. It also includes the tracking of click statistics for each short URL. The application also includes the ability to manage redirect rules for different short URLs.",
+    "models": [
+      "User",
+      "ShortUrl",
+      "ClickStat",
+      "RedirectRule"
+    ],
+    "schema": {
+      "User": {
+        "name": "string",
+        "email": "string:unique",
+        "password": "text",
+        "role": "string:default(user)"
+      },
+      "RedirectRule": {
+        "from_path": "string",
+        "to_path": "string",
+        "status_code": "integer",
+        "created_at": "datetime",
+        "original_url": "text",
+        "clicks": "integer"
+      },
+      "ShortUrl": {
+        "user_id": "foreignId:constrained"
+      },
+      "ClickStat": {
+        "short_url_id": "foreignId:constrained"
+      }
+    },
+    "migrations": [
+      "create_users_table",
+      "create_short_urls_table",
+      "create_click_stats_table",
+      "create_redirect_rules_table"
+    ],
+    "routes": [
+      "/dashboard",
+      "/short-url",
+      "/short-url/create",
+      "/short-url/{id}",
+      "/short-url/{id}/click-stats",
+      "/short-url/{id}/redirect-rule",
+      "/{shortCode}"
+    ],
+    "livewire_components": [
+      "short-url-table",
+      "short-url-form",
+      "short-url-detail",
+      "short-url-click-stats-table",
+      "short-url-redirect-rule-form"
+    ],
+    "seeders": [
+      "UserSeeder",
+      "ShortUrlSeeder",
+      "ClickStatSeeder",
+      "RedirectRuleSeeder"
+    ],
+    "factories": [
+      "UserFactory",
+      "ShortUrlFactory",
+      "ClickStatFactory",
+      "RedirectRuleFactory"
+    ],
+    "pivot_tables": [],
+    "middleware": [
+      "auth",
+      "verified",
+      "throttle:60,1"
+    ],
+    "relationships": [
+      {
+        "model": "User",
+        "type": "hasMany",
+        "target": "ShortUrl"
+      },
+      {
+        "model": "ShortUrl",
+        "type": "belongsTo",
+        "target": "User"
+      },
+      {
+        "model": "ShortUrl",
+        "type": "hasMany",
+        "target": "ClickStat"
+      },
+      {
+        "model": "ClickStat",
+        "type": "belongsTo",
+        "target": "ShortUrl"
+      },
+      {
+        "model": "User",
+        "type": "hasMany",
+        "target": "RedirectRule"
+      },
+      {
+        "model": "RedirectRule",
+        "type": "belongsTo",
+        "target": "User"
+      }
+    ],
+    "api_endpoints": [
+      {
+        "method": "GET",
+        "path": "/api/v1/short-url",
+        "controller": "ShortUrlController@index",
+        "middleware": [
+          "auth:sanctum"
+        ]
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/short-url",
+        "controller": "ShortUrlController@store",
+        "middleware": [
+          "auth:sanctum"
+        ]
+      }
+    ],
+    "security_policies": {
+      "roles": [
+        "admin",
+        "user"
+      ],
+      "permissions": [
+        "manage-items",
+        "view-dashboard"
+      ],
+      "rate_limiting": {
+        "api": "60,1",
+        "auth": "5,1"
+      },
+      "middleware_map": {
+        "/admin/*": [
+          "auth",
+          "role:admin"
+        ],
+        "/dashboard": [
+          "auth",
+          "verified"
+        ]
+      }
+    },
+    "async_jobs": [
+      {
+        "name": "ProcessDomainTask",
+        "queue": "default",
+        "retry": 3,
+        "backoff": 60
+      }
+    ],
+    "ui_design_system": {
+      "color_palette": {
+        "primary": "#4f46e5",
+        "secondary": "#64748b",
+        "accent": "#f59e0b",
+        "background": "#f8fafc",
+        "surface": "#ffffff"
+      },
+      "typography": {
+        "heading_font": "Inter",
+        "body_font": "Inter",
+        "scale": "1.25"
+      },
+      "layout": "sidebar-main",
+      "theme": "light",
+      "component_style": "rounded-2xl shadow-sm border border-slate-200"
+    },
+    "controllers": [],
+    "architecture": "auto",
+    "_typeSafeIssues": [
+      "schema model 'User' dimaterialisasi dari kanonik User",
+      "schema model 'ShortUrl' dimaterialisasi dari relasi",
+      "schema model 'ClickStat' dimaterialisasi dari relasi",
+      "Kolom fungsional di-inject: 'RedirectRule' (short-link) kehilangan tujuan → 'original_url: text'.",
+      "Kolom fungsional di-inject: 'RedirectRule' butuh penghitung analitik → 'clicks: integer'."
+    ],
+    "_shapeIssues": [
+      "schema tipis (<3 kolom): ShortUrl, ClickStat"
+    ],
+    "_readmeHash": "c74a27d7d8f1e3f417839c8577c2997b"
+  },
+  "_attempts": 1,
+  "nalar": "Asumsi utama dalam proyek \"url-shortener-app\" adalah bahwa aplikasi ini akan memproses URL dan memberikan URL shortener yang dapat digunakan oleh pengguna. Keputusan desain terpenting adalah untuk menggunakan Laravel sebagai framework backend dan TALL Stack untuk frontend. Ini karena Laravel adalah framework yang efisien dan mudah digunakan, sedangkan TALL Stack adalah kombinasi dari HTML, CSS, dan JavaScript yang mudah digunakan dan mudah dipelajari. Pada tahap ini, paling mungkin salah adalah menggunakan bahasa pemrograman yang tidak efisien atau mudah digunakan, seperti JavaScript. Ini kare…",
+  "_savedAt": "2026-11-08T06:32:11.975Z"
+}

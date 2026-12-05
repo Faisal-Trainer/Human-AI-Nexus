@@ -10,6 +10,8 @@
 # ============================================================
 param(
     [int]$Section = 0,          # 0 = semua
+    [string]$Project = "",
+    [switch]$Preheal,
     [switch]$NoDistill,
     [switch]$Status
 )
@@ -116,9 +118,9 @@ function Invoke-NexusSection {
     $exitCode = 0
     try {
         if ($scriptArgs) {
-            bun "$TddDir\$scriptFile" $scriptArgs
+            & bun "$TddDir\$scriptFile" @scriptArgs
         } else {
-            bun "$TddDir\$scriptFile"
+            & bun "$TddDir\$scriptFile"
         }
         $exitCode = $LASTEXITCODE
     } catch {
@@ -136,19 +138,14 @@ function Invoke-NexusSection {
 
 $FailedCount = 0
 
+$extraFlags = ""
+if ($Project) { $extraFlags += " --project $Project" }
+if ($Preheal) { $extraFlags += " --preheal" }
+
 for ($i = 1; $i -le 10; $i++) {
     if ($Section -eq 0 -or $Section -eq $i) {
-        $ok = $false
-        if ($i -eq 1) {
-            $ok = Invoke-NexusSection -Num 1 -File "phase1_testing.js" -Label "Section 1 - Fundamental CRUD & Auth (10 projects)"
-        } elseif ($i -eq 2) {
-            $ok = Invoke-NexusSection -Num 2 -File "setup_section2.js" -Label "Section 2 - Dashboard & Admin Panel (10 projects)"
-        } elseif ($i -eq 3) {
-            $ok = Invoke-NexusSection -Num 3 -File "setup_section3.js" -Label "Section 3 - Security & Realtime (11 projects)"
-        } else {
-            # pass the section number as an argument to the file
-            $ok = Invoke-NexusSection -Num $i -File "setup_dynamic_section.js $i" -Label "Section $i"
-        }
+        $cmdArgs = "setup_dynamic_section.js $i$extraFlags"
+        $ok = Invoke-NexusSection -Num $i -File $cmdArgs -Label "Section $i"
         if (-not $ok) { $FailedCount++ }
     }
 }

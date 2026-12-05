@@ -3,11 +3,11 @@
 A modular semantic multi-agent operating framework  
 with dynamic capability orchestration and production-grade stability guardrails.
 
-> **Version**: v3.5.1 (Distill & Forge overhaul)
-> **Updated**: 19/10/2026
+> **Version**: v3.6.0 (Nexus Office 3D Dashboard)
+> **Updated**: 20/10/2026
 
 [![Quick Guide](https://img.shields.io/badge/PANDUAN-BACA%20DULU-blueviolet?style=for-the-badge)](documentation/nexus_rules/PANDUAN_CEPAT.md)
-[![Status](https://img.shields.io/badge/STATUS-ACTIVE%20DEVELOPMENT-orange?style=for-the-badge)]()
+[![Status](https://img.shields.io/badge/STATUS-ACTIVE%20DEVELOPMENT-orange?style=for-the-badge)](<>)
 
 ---
 
@@ -144,6 +144,8 @@ NEXUS AI v3.4.0 memperkenalkan **5 Pilar Arsitektur LLM + RAG** untuk menjamin p
 
 Sejak v3.2.0 NEXUS mengimplementasikan **guardrail di level kode** — bukan hanya dokumentasi. Kini diperluas menjadi modul guard deterministik di `agent/core/guards/` (kontrak `{ id, detect, fix, idempoten }`) yang dijalankan berurutan oleh `GuardRunner` dengan telemetri frekuensi menyala ke `logs/guard-telemetry/`.
 
+> **Guard vs Bot**: Guard = invariante deterministik yang **auto-perbaiki** (nol LLM, idempoten) — seperti mesin QC pabrik; Bot (`agent/tools/scanners/`) = peninjau berbasis penilaian yang hanya **menasih** tanpa memutasi kode. Contoh guard baru: **`agent/core/guards/seo.js` → `seo-head-dynamic`** yang menjamin setiap `<head>` layout hasil `generateLayout` membuka dengan SEO dinamis penuh (title/description/keywords/robots/canonical `@yield`, OG lengkap, Twitter card, `csrf-token`, kantung `structured_data`) — **non-destruktif, idempoten, tanpa JSON-LD penuh & tanpa PII**; hanya tag yang belum ada disuntik sebelum `</head>`. Pasangan rusak→fix tercatat ke `pairs.jsonl` (bahan LoRA).
+
 ### 🔴 Critical Fixes
 
 | Masalah                                             | Fix                                                                        |
@@ -215,6 +217,162 @@ Bobot `http` dominan karena insiden awal: app berstatus "FULL APP READY" tapi
 > (`View [App\Livewire\X] not found`) — kelas bug yang sedang dijarangkan lewat
 > guard pipeline. Angka ini mencerminkan kondisi app hasil generate, bukan klaim.
 
+### Blueprint Quality Score — `scripts/blueprint_score.js`
+
+Menilai **blueprint JSON sebelum coding** (source: `memory/operational/blueprints/`),
+statis & tanpa LLM/PHP, supaya kelemahan arsitektur ketahuan sebelum sandbox makan
+berjam-jam. Lima dimensi @20 poin (total 100), grade `A ≥ 90 · B ≥ 75 · C ≥ 60 · D ≥ 45`:
+
+| Dimensi       | Bobot | Yang diukur                                                                     |
+| :------------ | :---- | :------------------------------------------------------------------------------ |
+| `structure`   | 20    | field wajib terisi (models/schema/migrations/routes/livewire/seeders/relations) |
+| `richness`    | 20    | jumlah model domain di luar `User` (≥5 = penuh)                                 |
+| `schema`      | 20    | cakupan kolom per model + kolom fungsional (bukan cuma title/description/…)     |
+| `consistency` | 20    | target relationship ∈ models, migration menutupi model, route valid             |
+| `clean`       | 20    | penalti token `<<…>>` bocor (−10), nama Forbidden (−6), livewire template (−4)  |
+
+```bash
+node scripts/blueprint_score.js --all                 # semua blueprint + tabel ranking
+node scripts/blueprint_score.js crm-sederhana url-shortener-app
+node scripts/blueprint_score.js --all --json          # JSON saja (artefak tetap disimpan)
+```
+
+**Bench pertama 100 blueprint (24/10/2026): rata‑rata 73/100** — A:11 B:39 C:32 D:14 E:4.
+Tiga nilai 100 sempurna (`membership-ecommerce`, `multi-vendor-marketplace`,
+`toko-online-lengkap`); `crm-sederhana` kaya 16 model domain. Pola yang terukur:
+model kecil **subur di app domain‑kaya** (e‑commerce/enterprise) dan **tumpul di app
+security/auth** yang memang butuh 1–2 entitas — 7 blueprint membocorkan route
+`<<domain-plural>>` hasil echo template prompt. Artefak per‑dimensi di `logs/scores/`.
+**Sesudah repair P1**: rata‑rata **83,8/100** — A:24 B:46 C:30, token bocor 0, livewire generik 0.
+**Sesudah P2b (fallback kaya domain + top‑up)**: rata‑rata **90,7/100** — **A:50 B:50 C:0**,
+75 project naik, **0 project turun**, yang tipis (< 3 model domain) **75 → 0**.
+
+> Angka 83,8 di atas adalah snapshot yang sama yang pernah dilaporkan sebagai 81. Selisihnya
+> bukan mutu yang berubah, melainkan **koreksi alat ukur**: pencocokan migration di
+> `blueprint_score.js` menormalkan nama ke lowercase sebelum regex camelCase, sehingga
+> `AuditLog` tidak pernah dianggap punya `create_audit_logs_table`. Sebelum vs sesudah selalu
+> diukur dengan alat yang sama (`node scripts/blueprint_score.js --all --dir <backup>`).
+
+### Blueprint Quality Gate — `agent/core/guards/blueprint.js`
+
+Gerbang **pra‑tulis‑cache** di `NexusEngine.blueprintApp()` (plan `BLUEPRINT_QUALITY_FIX` P0).
+Alasannya sederhana: blueprint cacat yang sekali masuk `memory/operational/blueprints/`
+akan di‑skip selamanya oleh `nexus blueprint --all` yang resume‑friendly. Rantaiannya,
+semua deterministik (nol LLM):
+
+| Langkah           | Perilaku                                                                                                                                                                                                                                                                                    |
+| :---------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Guard             | token SLOT `<<…>>` **disubstitusi** dari model domain utama (`/<<domain-plural>>` → `/tokens`), bukan dihapus buta; kunci `schema["<<PrimaryModel>>"]` ikut dibetuli                                                                                                                        |
+| Validator         | `_validateBlueprintShape()` — 6 aturan keras: field wajib terisi, ≥1 model non‑`User`, tanpa token SLOT, route diawali `/` & tanpa spasi; sisanya (model dobel, schema tipis, relasi menggantung) jadi peringatan `_shapeIssues`                                                            |
+| Pemulihan         | gagal → tambal dari `_generateFallbackBlueprint()` (hanya mengisi yang cacat/kosong), validasi ulang                                                                                                                                                                                        |
+| Gerbang skor (P4) | skor harness dihitung **in‑process** dengan rumus yang sama, lalu jadi ambang tulis‑cache: `< MIN_BLUEPRINT_SCORE` (65) → **DITOLAK** + telemetri guard `BLUEPRINT_QUALITY`; jalur `--regenerate` yang skornya lebih buruk dari cache lama → **kept‑better** (blueprint lama dipertahankan) |
+| Tolak             | masih gagal → **tidak ditulis ke cache/Vault**, dikarantina ke `logs/blueprint-rejects.json` + telemetri guard `BLUEPRINT_SHAPE`, dan batch melaporkan `⛔ DITOLAK` (bukan `✅ dibuat`)                                                                                                     |
+
+Terukur di atas cache asli (read‑only): **7/7 blueprint bocor bersih** hanya dengan
+substitusi deterministik — artinya perbaikan itu bisa gratis (P1 repair), tidak perlu
+inference. Cache lama memang **tidak diubah** oleh gerbang ini; gerbang hanya menutup
+pintu masuk cacat baru. Tes: `tests/TDD/BlueprintQuality.test.js` (`bun test`).
+
+### Blueprint Repair Harness — `scripts/blueprint_repair.js` (plan P1)
+
+Memperbaiki blueprint yang **sudah ter‑cache** tanpa memanggil LLM sama sekali —
+pada AMD Vega 8 satu generasi ulang memakan 226–268 detik (±4 menit), jadi jalur gratis ini
+dipakai lebih dulu. Harness **memakai ulang method engine** (`_ensureRelationshipClosure`,
+`_ensureFunctionalColumns`, `_ensureDeclaredModelSchemas`, `_validateBlueprintShape`)
+lewat facade `Object.create(NexusEngine.prototype)` — tidak ada rumus kedua antara
+repair dan generate.
+
+```bash
+node scripts/blueprint_repair.js                    # DRY-RUN (default, tidak menulis)
+node scripts/blueprint_repair.js --apply            # tulis + backup ke blueprints/backup/<ts>/
+node scripts/blueprint_repair.js --apply --only crm-sederhana,url-shortener-app
+node scripts/blueprint_repair.js --apply --skip-livewire
+node scripts/blueprint_repair.js --apply --skip-topup   # jangan tambah model domain
+```
+
+| Langkah                | Perilaku                                                                                                                                                                         |
+| :--------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Substitusi SLOT        | guard P0 mengganti `<<…>>` dari model domain utama                                                                                                                               |
+| Kunci `schema`         | alias (lower/singular/plural/kebab) dinormalkan ke nama model; kunci asing tidak dibuang                                                                                         |
+| Relasi & closure       | `relationships` kosong diturunkan dari schema; model yang dirujuk tapi belum ada dimaterialisasi                                                                                 |
+| Schema model deklarasi | kolom **hanya** yang tersirat dari relasi (`hasMany` → `<parent>_id`, `belongsTo` → `<target>_id`) + `User` kanonik — tidak pernah mengarang kolom                               |
+| Artefak & rute         | migrations/seeders/factories per model; `<p>`→`{p}`, spasi→`-`, wajib `/`, isi `/dashboard` bila kosong                                                                          |
+| Livewire               | seluruhnya `-manager`/`-dashboard` → nama layar dari model domain (`--skip-livewire` untuk mematikan)                                                                            |
+| Top‑up domain (P2b)    | model domain < 3 → `engine._topUpDomainModels()` menambah kandidat dari kata‑kunci README, **tanpa membuang model hasil LLM**, penyaring kembar (`--skip-topup` untuk mematikan) |
+| Gerbang                | hasil repair divalidasi `_validateBlueprintShape()`; yang masih cacat **tidak ditulis**                                                                                          |
+
+Terukur: **93/100 cache diperbaiki, 0 ditolak, 89 naik / 0 turun / 11 tetap**,
+dan dry‑run kedua melapor `0 perlu diperbaiki` (idempoten). Gelombang berikutnya
+(72 + 9 project) menaikkan rata‑rata ke **90,7** lewat top‑up domain — tetap nol inference,
+karena method yang dipanggil adalah method engine yang sama. Yang tetap tidak bisa
+diperbaiki secara gratis: **nama domain yang lebih tepat** — itu tugas prompt + generasi ulang.
+Jalur cache‑hit engine membaca ulang `NEXUS_BLUEPRINT.json` dari cache
+global, sehingga hasil repair otomatis mengalir ke sandbox tanpa menyentuh `tests/sandboxes/`.
+
+### Blueprint Domain Hints — `agent/core/blueprintHints.js` (plan P2)
+
+Sumber blueprint tipis: seed README tidak pernah menyebut entitas apa pun, dan CETAKAN
+prompt justru mengajarkan pola yang kemudian dilarang. Modul ini menurunkan **kandidat
+entitas domain** dari nama project + kata‑kunci README (27 group: `2fa` →
+`LoginAttempt/RecoveryCode/DeviceTrust`, `cqrs` → `Command/DomainEvent/ReadModelProjection`,
+`url-short` → `ShortUrl/ClickStat/RedirectRule`, …) lengkap dengan contoh kolom fungsional —
+**usulan yang boleh diganti**, bukan paksaan.
+
+| Pemakai                                                          | Efek                                                                                                                                                                   |
+| :--------------------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `NexusEngine.blueprintApp()`                                     | blok `DOMAIN ENTITY HINTS` (±374 karakter) disisipkan ke prompt + aturan 5 (kedalaman arsitektur) & 6 (penamaan livewire)                                              |
+| `_generateFallbackBlueprint()`                                   | fallback ikut memakai kandidat hint (≤ `MIN_DOMAIN_MODELS+2` model) — ini penambatan terbesar: dulu fallback menulis `User` + 1 model + livewire `-manager/-dashboard` |
+| `_topUpDomainModels()`                                           | menambah model domain sampai ambang pada hasil LLM yang sudah punya model (tidak membuang yang ada)                                                                    |
+| Seed README `agent/main.js` & STEP 5 `SandboxProjectSetup.js`    | dua baris kandidat + ambang minimum ditulis ke README scaffold baru                                                                                                    |
+| `_validateBlueprintShape()`                                      | dua peringatan lembut baru: model domain < 3, livewire seluruhnya generik                                                                                              |
+| CLI `nexus blueprint --all --regenerate --thin` & harness repair | ambang "tipis" (`isThinBlueprint`/`countDomainModels`) dibaca dari modul yang sama                                                                                     |
+
+Ambang dipakai bersama dari satu sumber: `MIN_DOMAIN_MODELS=3`, `MIN_COLUMNS_PER_MODEL=4`,
+`MIN_LIVEWIRE_COMPONENTS=3`. Terukur pada 100 project nyata: **100/100 memperoleh ≥3 kandidat
+spesifik‑domain, 0 fallback generik**. Efeknya baru terlihat pada generasi berikutnya — README
+sandbox lama tidak diubah (read‑only) dan tidak di‑invalidate secara sengaja.
+
+### Regenerasi selektif & diff skor — `nexus blueprint --all --regenerate` (plan P3)
+
+Inference lokal mahal, jadi hanya project yang perlu yang dibayar:
+
+```bash
+nexus blueprint --all --regenerate --thin        # hanya yang model domain-nya < 3
+nexus blueprint --all --regenerate --leaked      # hanya yang masih menyimpan token SLOT
+nexus blueprint --all --regenerate --below 80    # hanya yang skor harness-nya < 80
+nexus blueprint --all --regenerate --only "a,b"  # nama eksplisit (quoted: PowerShell memecah koma)
+node scripts/blueprint_score.js --all --dir memory/operational/blueprints/backup/<ts>  # skor snapshot lama
+node scripts/blueprint_diff.js --latest          # siapa yang TURUN, bukan cuma rata-rata
+```
+
+Terukur di Vega 8 (pilot 3 project, `--only`): inference **226–268 detik/project** (bukan
+2,9 menit), skor **75→77, 67→77, 67→81** — livewire menjadi nama layar nyata
+(`invoice-table/-form/-detail/-summary-cards`), tetapi **jumlah model domain tetap 1–2**
+dari model 1,5B. Kesimpulan yang mengubah urutan kerja: regenerasi bukan lever untuk
+kedalaman — fallback + top‑up P2b yang menutupnya, gratis. Gelombang penuh (75 project,
+≈5 jam) karena itu tidak dijalankan tanpa keputusan tersendiri.
+
+### Blueprint Score Gate — skor sebagai gerbang tulis‑cache (plan P4)
+
+Gerbang bentuk (P0) hanya menjamin **bentuk**; yang menjamin **mutu** adalah skor harness,
+dihitung di dalam engine lewat `_scoreBlueprintQuality()` yang **memakai modul
+`scripts/blueprint_score.js` yang sama** — tidak ada rumus kedua antara generate dan
+diagnostik. Keputusannya ada di `_blueprintQualityDecision()` (murni, bisa diuji tanpa LLM):
+
+| Kasus                                    | Aksi                                                                                                                                     |
+| :--------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------- |
+| skor kandidat ≥ `MIN_BLUEPRINT_SCORE`    | tulis cache + Vault, ringkasan CLI mencetak `skor mutu N/100 (grade)`                                                                    |
+| skor < ambang (65)                       | **DITOLAK** — tidak ditulis ke cache, dikarantina ke `logs/blueprint-rejects.json`, telemetri `BLUEPRINT_QUALITY/blueprint-quality-gate` |
+| `--regenerate` dan skor baru < skor lama | **kept‑better** — blueprint lama yang ditulis kembali, dicatat ke telemetri                                                              |
+| bukan regen dan skor baru < lama         | hasil baru dipakai (itu permintaan terbaru) + peringatan + telemetri                                                                     |
+| modul skor gagal dimuat                  | **fail‑open** — gerbang dilewati, pipeline tidak berhenti                                                                                |
+
+Ambang 65 dipilih dari data, bukan kira‑kira: sesudah P2b skor terendah cache nyata
+adalah **82** (rata‑rata 90,7), jadi 65 adalah lantai yang longgar namun tetap menahan
+blueprint rusak. Ringkasan `nexus blueprint --all` kini mencetak
+`📐 Rata-rata skor mutu batch ini: …` bersama jumlah `kept-better`. Tes: 11 pemeriksaan
+P4 di `tests/TDD/BlueprintQuality.test.js` (kelompok 9).
+
 ---
 
 ## 🏗️ Arsitektur Sistem
@@ -248,21 +406,21 @@ NexusEngine (Lazy-aware orchestrator)
 
 ## 📂 Struktur Folder
 
-| Folder                          | Deskripsi                                                                                                                                    |
-| :------------------------------ | :------------------------------------------------------------------------------------------------------------------------------------------- |
-| `📂 agent/core/`                | **Core Logic**: NexusEngine, Orchestrator, semua modul inti                                                                                  |
-| `📂 agent/core/guards/`         | **Deterministic Guards**: kontrak `{id,detect,fix,idempoten}` + GuardRunner + telemetri (null-safe, facade-imports, schema-lock, route-heal) |
-| `📂 scripts/`                   | **Dev Tooling**: `version.js` (sinkron 4 file versi) + `score_section.js` (harness skor objektif sandbox)                                    |
-| `📂 agent/tools/`               | **Tools & Specialists**: Auditor, TDDGuard, Machinist, Distiller                                                                             |
-| `📂 agent/tools/scanners/`      | **Forged Scanners**: Hanya folder ini yang boleh ditulis Machinist                                                                           |
-| `📂 agent/prompts/`             | **The Brain**: Library Agent MD (Internal & External)                                                                                        |
-| `📂 workflow/`                  | **Skill Rack**: Aturan main berbasis kategori                                                                                                |
-| `📂 memory/distilled/`          | **Smart HUB**: Knowledge yang sudah distandarisasi                                                                                           |
-| `📂 memory/archived/`           | **Backup Zone**: Versioned write backups otomatis                                                                                            |
-| `📂 memory/short_term/`         | **Cache**: Vector index & session data                                                                                                       |
-| `📂 logs/`                      | **Observability**: Agent logs, orchestration, errors, DLQ                                                                                    |
-| `📂 documentation/nexus_rules/` | **Governance**: Instruksi operasional permanen                                                                                               |
-| `📂 tests/`                     | **TDD Lab**: Pengujian otomatis berbasis Iron Laws                                                                                           |
+| Folder                          | Deskripsi                                                                                                                                            |
+| :------------------------------ | :--------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `📂 agent/core/`                | **Core Logic**: NexusEngine, Orchestrator, semua modul inti                                                                                          |
+| `📂 agent/core/guards/`         | **Deterministic Guards**: kontrak `{id,detect,fix,idempoten}` + GuardRunner + telemetri (null-safe, facade-imports, schema-lock, route-heal)         |
+| `📂 scripts/`                   | **Dev Tooling**: `version.js` (sinkron 4 file versi) + `score_section.js` (harness skor app sandbox) + `blueprint_score.js` (harness skor blueprint) |
+| `📂 agent/tools/`               | **Tools & Specialists**: Auditor, TDDGuard, Machinist, Distiller                                                                                     |
+| `📂 agent/tools/scanners/`      | **Forged Scanners**: Hanya folder ini yang boleh ditulis Machinist                                                                                   |
+| `📂 agent/prompts/`             | **The Brain**: Library Agent MD (Internal & External)                                                                                                |
+| `📂 workflow/`                  | **Skill Rack**: Aturan main berbasis kategori                                                                                                        |
+| `📂 memory/distilled/`          | **Smart HUB**: Knowledge yang sudah distandarisasi                                                                                                   |
+| `📂 memory/archived/`           | **Backup Zone**: Versioned write backups otomatis                                                                                                    |
+| `📂 memory/short_term/`         | **Cache**: Vector index & session data                                                                                                               |
+| `📂 logs/`                      | **Observability**: Agent logs, orchestration, errors, DLQ                                                                                            |
+| `📂 documentation/nexus_rules/` | **Governance**: Instruksi operasional permanen                                                                                                       |
+| `📂 tests/`                     | **TDD Lab**: Pengujian otomatis berbasis Iron Laws                                                                                                   |
 
 ---
 
@@ -291,57 +449,159 @@ Invoke-WebRequest -Uri "https://raw.githubusercontent.com/Faisal-Trainer/Human-A
 
 ### 3. Perintah CLI Lengkap
 
+> 💡 **Tip UX Ramah Pemula**: 
+> Cukup jalankan **`nexus`** tanpa argumen di terminal untuk membuka **Menu Interaktif (Arrow-Key TUI)**. 
+> Anda tidak perlu menghafal perintah, nomor section, ataupun nama project — sistem menyediakan daftar pilihan visual interaktif (`↑↓` pilih, `Enter` konfirmasi, `Esc` kembali/keluar).
+> Anda juga dapat langsung melompat ke menu kelompok tertentu (misal: `nexus sandbox`, `nexus blueprint`, `nexus knowledge`, `nexus ai`, `nexus monitor`, `nexus manage`).
+
 ```bash
-# ── CORE LIFECYCLE ─────────────────────────────────────────
-nexus run                      # Full cycle: Audit → Plan → Execute → Record
-nexus audit                    # Hanya fase Audit (scan + findings)
-nexus run --mode efficient     # Mode ringkas tanpa ADIK SIMBA detail
+# ── MENU INTERAKTIF (PILIHAN RAMAH PEMULA) ────────────────
+nexus                          # Buka Menu Interaktif (Pilih Kategori via panah ↑↓)
+nexus <kelompok>               # Buka menu kelompok langsung: sandbox, blueprint, knowledge, ai, monitor, manage
+
+# ── 1. SIKLUS UTAMA ───────────────────────────────────────
+nexus run                      # Full cycle: Audit → Plan → Build → Record
 nexus run --yes                # Auto-approve semua prompt (CI/CD mode)
+nexus audit                    # Pindai project saat ini (Audit & findings)
+nexus audit <path>             # Audit satu direktori target tertentu
+nexus audit --section N        # Audit massal per section katalog (1-10)
+nexus status                   # Real-time system health (CPU, RAM, agents, status)
 
-# ── OBSERVABILITY ──────────────────────────────────────────
-nexus status                   # 🆕 Real-time system health (CPU, RAM, agents, cycles)
-nexus dlq                      # 🆕 Lihat Dead Letter Queue (task gagal permanen)
+# ── 2. SANDBOX & TESTING ──────────────────────────────────
+nexus sandbox                  # Jalankan seluruh 100 project sandbox secara mandiri
+nexus sandbox --section <1-10> # Jalankan section tertentu (e.g. Fundamental CRUD)
+nexus sandbox --section N --project <nama> # Jalankan SATU project spesifik di section
+nexus sandbox --regenerate     # Paksa blueprint dibuat ulang (bypass cache) lalu siklus penuh
+nexus sandbox --max-minutes 60 # Hentikan paksa seluruh pipeline setelah N menit
+nexus sandbox --distill        # Jalankan + distilasi otomatis ke Golden HUB
+nexus view [project] [--port N] # Jalankan 'npm run dev' + 'php artisan serve' di sandbox
 
-# ── KNOWLEDGE PIPELINE ─────────────────────────────────────
-nexus harvest <dir>            # Panen dokumen dari proyek lain ke Golden HUB
-nexus distill                  # Shelving → Linking → Repair → Hub Index → Neural Map
+# ── 3. ARSITEKTUR & BLUEPRINT ─────────────────────────────
+nexus blueprint [project]      # Preview arsitektur blueprint sebuah proyek
+nexus blueprint <p> --regenerate # Paksa buat ulang blueprint JSON (bypass cache)
+nexus blueprint --all [--section N] # Batch blueprint 100 project sandbox sebelum run
+nexus blueprint --all --regenerate [--thin|--leaked|--below N|--only a,b] # Filter selektif batch P3
+
+# ── 4. KNOWLEDGE & HUB ────────────────────────────────────
+nexus learn <dir>              # (alias: harvest) Serap dokumen ke Golden HUB
+nexus distill                  # Shelving → Linking → Repair → Standarisasi HUB
 nexus distill --rack <name>    # Distilasi hanya pada rak tertentu (e.g. security)
+nexus forge [--apply]          # Re-forge scanner per-rak (dry-run; --apply untuk simpan)
+nexus forge <name> <file>      # Tempa scanner manual dari file wisdom
+nexus prune-scanners [--apply] # Arsipkan scanner hasil tempa yang yatim
 nexus refactor                 # Sinkronisasi massal Golden → HUB
 nexus update-skills            # Sinkronisasi massal HUB → Agent Skills
+nexus research --url <alamat>  # Bot Researcher: serap artikel online via URL
+nexus research --ingest <dir>  # Bot Researcher: serap artikel dari folder lokal
+nexus research --topic <topik> # Bot Researcher: riset via API pencarian
 
-# ── AI TOOLING ─────────────────────────────────────────────
-nexus forge <Name> <file.md>       # Forge satu scanner baru dari wisdom file (path-guarded)
-nexus forge --auto [--dry-run] [--force]  # 🆕 Tempa SEMUA wisdom HUB yang belum punya scanner
-nexus think <query>            # Tanya local AI (Qwen) untuk saran arsitektur
+# ── 5. AI ASSISTANT & MODEL ───────────────────────────────
+nexus ask <pertanyaan>         # (alias: think) Tanya saran arsitektur ke AI lokal
 nexus review <file>            # Review kode spesifik via local AI (Qwen Coder)
+nexus train [--rank N] [--epochs N] [--base-model M] [--output O] [--cpu] # Latih LoRA dari dataset → GGUF
+nexus scan-dataset --scanner <id>|--all # Rakit dataset LoRA khusus scanner
+nexus guard-dataset            # Rakit dataset LoRA perbaikan guard (guard-fixes.jsonl)
+nexus guard-forge-dataset [--refresh] # Rakit dataset LoRA guard-forge
+nexus scan-train --scanner <id> [--rank N] [--epochs N] [--dry-run] [--cpu] # Latih LoRA per-scanner
+nexus dataset                  # Analitik dataset CUDA/Colab di 3 qwen/
+nexus colab [--general|--scanner <id>|--all] [--rank N] [--epochs E] [--base-model M] # Bahan siap-Colab
+nexus extract-dataset          # Ekstrak dataset percakapan dari memori agent
+nexus retro-extract            # Ekstraksi dataset retroaktif
+nexus harness <status|probe|propose|compose|adopt> # Loop refinement guard offline
 
-# ── KNOWLEDGE INSPECTION (GraphRAG & Vault) ────────────────
-nexus graph [query]            # 🆕 Inspeksi Knowledge Graph (wikilink/backlink/GraphRAG)
-nexus graph --rebuild          # 🆕 Paksa bangun ulang graf sebelum inspeksi
-nexus vault                    # 🆕 Status Obsidian Vault + hitung blueprint (new/archive/100/3qwen)
-nexus blueprint [project]      # 🆕 Preview arsitektur blueprint sebuah proyek
-nexus lessons                  # 🆕 Lihat pelajaran self-correction dari feedback TDD otomatis
-
-# ── MODEL & DATASET (Fine-tuning) ──────────────────────────
-nexus dataset                  # 🆕 Analitik dataset CUDA/Colab di 3 qwen/
-nexus train [flags]            # 🆕 Latih LoRA dari dataset → GGUF (--rank/--epochs/--base-model/--output/--cpu)
-nexus extract-dataset          # 🆕 Ekstrak dataset percakapan dari memori agent
-nexus retro-extract            # 🆕 Ekstraksi dataset retroaktif
-
-# ── SANDBOX PIPELINE ───────────────────────────────────────
-nexus sandbox                  # 🆕 Jalankan seluruh 100 project sandbox secara mandiri
-nexus sandbox --section <1-10> # Jalankan section tertentu (e.g. Fundamental CRUD)
-nexus sandbox --distill        # Jalankan + distilasi otomatis ke Golden HUB
-
-# ── MANAGEMENT ─────────────────────────────────────────────
+# ── 6. MONITOR & GAP TRACKER ──────────────────────────────
+nexus gaps                     # Ringkasan SEMUA gap lintas keahlian (payung gaps/)
+nexus doc-gaps                 # Bucket materi/doc yang dibutuhkan tapi belum ada
+nexus qa-gaps                  # Bucket mutu halaman: error runtime + view/rute hilang
+nexus errors                   # (alias: dlq) Lihat task yang gagal permanen
+nexus graph [query]            # Inspeksi Knowledge Graph (wikilink/backlink/GraphRAG)
+nexus graph --rebuild          # Paksa bangun ulang graf dari Vault & Memory
+nexus vault                    # Status Obsidian Vault + hitung blueprint
+nexus lessons                  # Pelajaran self-correction dari feedback TDD otomatis
 nexus skills                   # List semua skill yang tersedia
-nexus agents                   # 🆕 List agen internal & eksternal yang terdaftar
-nexus install [--target <dir>] # 🆕 Install Nexus External Brain ke proyek (perintah default)
-nexus update [--target <dir>]  # 🆕 Sinkronkan prompt/workflow eksternal yang sudah ter-install
-nexus clear-cache              # 🆕 Backup semua cache ke Vault & bersihkan cache lokal
-nexus dell | uninstall         # Lepas Nexus Engine (dokumentasi tetap aman)
-nexus help                     # Tampilkan semua perintah
+nexus agents                   # List agen internal & eksternal yang terdaftar
+
+# ── 7. NEXUS OFFICE (3D DASHBOARD) ────────────────────────
+nexus office                   # Menu antarmuka Office (Web UI / Terminal UI / Background)
+nexus office [--port 3001]     # Dashboard 3D monitor sandbox + kontrol start/stop
+nexus office --background      # Jalankan server office di background
+nexus office status            # Cek status server office (PID/URL/token/uptime)
+nexus office stop              # Hentikan server office
+
+# ── 8. PENGELOLAAN SISTEM ─────────────────────────────────
+nexus install [--target <dir>] # Install Nexus External Brain ke proyek
+nexus update [--target <dir>]  # Sinkronkan prompt/workflow eksternal yang terpasang
+nexus clear-cache              # Backup semua cache ke Vault & bersihkan cache lokal
+nexus uninstall                # (alias: dell) Lepas Nexus Engine (dokumentasi aman)
+nexus help                     # Tampilkan ringkasan panduan bantuan
 ```
+
+### 🏢 Nexus Office — Mission Control 3D Sandbox
+
+`bun cli.js office` (atau `npm run office`) menjalankan server lokal di `http://127.0.0.1:3001` dengan token akses yang dicetak ke konsol (juga tersimpan di `logs/office/token.json`).
+
+- **Monitor read-only**: 10 meja (satu per section) dengan kursi per project; warna kursi = state (`working`/`done`/`failed`/`built`/`idle`) yang dibaca dari NDJSON orchestration log, cycle summary, DLQ, dan heartbeat `logs/office/`. Klik kursi untuk detail; panel Kru/Statistik/Aktivitas; tema hari/malam.
+- **Pekerja back-office animatif**: saat `nexus distill` berjalan, pustakawan Distiller muncul mengawasi rak di zona "📚 Knowledge HUB"; saat `nexus forge` berjalan, Machinist mengayun palu di zona "⚒️ Tempa" (perapian + percikan). Deteksi via heartbeat `logs/office/{distill,forge}_status.json` — hanya aktif jika PID prosesnya masih hidup.
+- **Animasi RAG Vault→Kantor**: tiap retrieval nyata dari Obsidian Vault (cache-miss `SemanticEngine.search`) tercatat ke `logs/office/rag_activity.jsonl` dan divisualkan sebagai surat terbang dari perpustakaan ke kursi pekerja yang sedang `working`; chip `🧭 RAG: N/mnt` menghitung intensitasnya.
+- **Kamera & bayangan**: drag = orbit, scroll = zoom, klik-kanan/panah = geser, R = reset; bayangan lembut VSM dari satu matahari (mode siang lebih kontras, malam samar).
+- **Kontrol aman**: tombol Start/Stop memicu `sandbox-master-runner` dengan validasi integer ketat (section 1–10, max-minutes 1–600) — input browser tidak pernah masuk ke string shell. Output runner: `logs/office/runner_output.log`.
+- **Batas keamanan**: bind 127.0.0.1 saja; semua pesan log di-redaksi (API key/token); office tidak pernah menulis ke `tests/sandboxes/`.
+- **Frontend**: source di `agent/office/ui` (Vite + three.js). Ubah UI lalu build ulang: `npm run office:build` (butuh vite — global atau `npm i -D vite`). Development: `vite --config agent/office/vite.config.mjs` (API ter-proxy ke :3001). Untuk dev, token bisa dipasang sekali di `.env` root repo (`NEXUS_OFFICE_TOKEN=<isi logs/office/token.json>`) — dev proxy menyisipkan header `x-office-token` otomatis dari sisi Node, jadi token TIDAK pernah ikut ke bundle browser (jangan pakai prefiks `VITE_`).
+
+### 🪣 Doc/Materi Gap Bucket — `docs-coverage-scanner`
+
+Scanner manual ini memeriksa arah yang terbalik dari scanner tema: bukan "dokumen apa yang harus diperbarui", tapi **kode apa yang sudah dibangun tapi belum dijelaskan** di dokumentasi project. Hasilnya tiga berkas di `memory/operational/gaps/doc/`:
+
+| Berkas           | Peran                                                                                  |
+| ---------------- | -------------------------------------------------------------------------------------- |
+| `bucket.jsonl`   | sumber mesin: satu baris per `(project, materi, jenis)` + fakta kode + `at`/`lastSeen` |
+| `gaps.md`        | bacaan manusia, dirender ulang tiap audit (editan/centangan di file ini **ditimpa**)   |
+| `resolved.jsonl` | riwayat materi yang sudah tertutup — dipakai untuk melihat progres                     |
+
+Isi tiap entri dibuat supaya langsung bisa dikerjakan, bukan sekadar daftar nama:
+
+- **Dibutuhkan di** — daftar project yang memintanya.
+- **Kodenya** — path file artefak (mis. `app/Models/ShortUrl.php`).
+- **Yang harus dijelaskan** — fakta yang dibaca scanner dari kode: kolom `$fillable` + relasi `belongsTo/hasMany` + `$table` (Model), properti publik + `view()` (Livewire), aksi publik (Controller). Tanpa ini sebuah gap cuma berbunyi "User belum ada doknya".
+- **Tulis di mana** — saran lokasi per jenis: README bagian Model Data / Layar & Komponen / Endpoint & Rute (atau `docs/models.md`, `docs/ui.md`, `docs/api.md`).
+- **Nama yang dicari di dokumentasi** — varian pencocokan (`ShortUrl` ≈ `short-url` ≈ `short url` ≈ `short_url`) sehingga penulis tahu kata apa yang membuat gap tertutup.
+- **Status** — sejak kapan bolong dan kapan terakhir dicek.
+
+Rekonsiliasi: tiap audit menulis ulang baris **project yang discan itu saja**, jadi materi yang sudah dijelaskan di README hilang dari daftar (pindah ke `resolved.jsonl`) alih-alih menumpuk selamanya. Urutan daftar mengikuti prioritas: materi yang diminta paling banyak project tampil lebih dulu; jenis yang tidak punya gap tidak dirender. Perintah `nexus doc-gaps` menampilkan ringkasan yang sama beserta jumlah yang sudah ditutup; gap lama (tercatat sebelum fitur fakta kode) menampilkan baris netral dan akan terlengkapi sendiri pada audit berikutnya.
+
+### 🩺 QA Page-Health Bucket — `qa-page-health-scanner`
+
+Ini **scanner auditor** (bukan pre-heal). Pre-heal di `ExecutionPhase` diam-diam memperbaiki kode rusak tanpa pernah melapor, dan tidak ada scanner yang memeriksa apakah halaman **bisa dibuka** — jadi kerusakan yang sama buta saat audit. Scanner ini menutup lubang itu dengan tiga lapis deterministik (tanpa LLM):
+
+| Lapis                   | Biaya | Selalu jalan? | Isi                                                                                                                                                                                                                                   |
+| ----------------------- | ----- | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **L1 · Forensik log**   | murah | ✅            | Baca `storage/logs/*.log`, kelompokkan per sidik-jari (level + kelas exception + lokasi aplikasi), laporkan gejala NYATA dari run sebelumnya                                                                                          |
+| **L2 · Peramal risiko** | murah | ✅            | Cocokkan rute ↔ view ↔ komponen Livewire SEBELUM dibuka: view tak ada, `class@method` tak ada, `route('x')` tak terdaftar, `<livewire:x>` tanpa kelas, `wire:click`/`wire:model` tanpa pasangan, `dd()`/`dump()` & `env()` tertinggal |
+| **L3 · Probe nyata**    | mahal | ⛔ opt-in     | `NEXUS_QA_PROBE=1`: nyalakan `php artisan serve` sekali, GET tiap rute statis, tandai HTTP≥400 / penanda error. Default MATI agar kecepatan 100 project tidak berubah                                                                 |
+
+Hasilnya tiga berkas di `memory/operational/gaps/qa/` (`qa.jsonl` mesin, `qa.md` bacaan yang **ditimpa tiap audit**, `resolved.jsonl` riwayat) dengan mekanik rekonsiliasi **sama persis** dengan bucket doc — keduanya memakai modul bersama `agent/tools/lib/gapBucket.js` supaya "rumus" dedup/prioritas/arsip tidak bercabang dua. Temuan yang masuk audit **dibatasi** (ringkasan + maksimal 8 item teratas) agar tidak membanjiri PlanningPhase. `nexus qa-gaps` menampilkan ringkasan berjenjang (🔴 kritis / 🟠 warning) beserta lokasi file dan cara membuka bucket.
+
+### 🧪 Roster Bot Office & `testing-e2e-scanner`
+
+Scanner yang **tampil sebagai agen ("Kru") di Nexus Office** kini diringkas ke **7 bot** sesuai peta keahlian yang benar-benar dibutuhkan pipeline:
+
+| Bot                      | Peran                                                                                                                                                                                                                                       | Bucket            |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------- |
+| `qa-page-health-scanner` | Auditor mutu halaman (L1 log + L2 statis: form `@csrf`/`@method` & view controller + L3 probe opt-in)                                                                                                                                       | `gaps/qa/`        |
+| `docs-coverage-scanner`  | Kode dibangun tapi belum didokumentasi (Model/Livewire/Controller/Command; nol doc ⇒ CRITICAL)                                                                                                                                              | `gaps/doc/`       |
+| `testing-e2e-scanner`    | Posture uji + perilaku (cakupan, test hampa/stale, runner opt-in `NEXUS_QA_TEST=1`)                                                                                                                                                         | `gaps/testing/`   |
+| `cyber-security`         | `.env` tak ter-gitignore, `APP_DEBUG=true`, secret/kunci privat, md5-sha1 password, exec berbahaya                                                                                                                                          | `gaps/cyber/`     |
+| `ux-engineer`            | Warna hardcoded, `href="#"`, `<img>` tanpa alt, viewport, `<html lang>`, label form, link generik                                                                                                                                           | `gaps/ux/`        |
+| `seo-analyzer`           | `<title>`/`<h1>`/`noindex`, canonical, OpenGraph, JSON-LD, robots+sitemap; L3 probe opt-in `NEXUS_SEO_PROBE=1`                                                                                                                              | `gaps/seo/`       |
+| `blueprint-scanner`      | Pindai cache blueprint lama (menoleh ke belakang): model tanpa schema, token SLOT bocor, `description` cacat/kosong, model tipis/kolom dangkal — **advisory**, perbaikan didelegasikan ke gerbang tulis/`scripts/repair-blueprint-cache.js` | `gaps/blueprint/` |
+
+Scanner non-esensial (`seo-performance-specialist`, `database-architect`, `vcs-architect`, `documentation-architect`, `branding-scanner`, `academics-themed-scanner`, `database-themed-scanner`) dipindah ke `agent/tools/scanners/archived/` — validasi deterministik yang dulu mereka jaga tetap berjalan lewat **guard** (`schemaGuards`/`routeGuards`/`livewireGuards`), jadi tidak ada pemeriksaan yang hilang, hanya daftar "orang" yang diringkas.
+
+Semua **7** bot pemeriksa di atas menulis bucket gap-nya sendiri lewat satu formula `lib/ledgerBucket.js` (di atas mekanik `lib/gapBucket.js`): temuan diagregasi per _checktype_, direkonsiliasi per project (gap yang hilang antar-run terarsip ke `resolved.jsonl`), lalu dirender ke `<bucket>/gaps.md`. Semua bucket berteduh di satu payung `memory/operational/gaps/<keahlian>/`; `nexus gaps` merangkum lintas keahlian, `nexus doc-gaps`/`nexus qa-gaps` tetap view per-keahlian.
+
+Satu agen tambahan di luar ketujuh scanner pemeriksa, **Researcher** (`agent/core/Researcher.js`, CLI `nexus research`), bukan pemeriksa dan tidak menulis gap: ia menyerap ilmu dari artikel — `--ingest <folder>` (serap `.md`/`.txt` lokal, sumber eksternal dibaca-tulis-hanya-ke-memory), `--url <alamat>` (fetch-by-URL deterministik, IPv4), atau `--topic <t>` (pencarian pluggable, default OFF, butuh `NEXUS_SEARCH_API`) — lalu menyalurkannya ke `Distiller.distillAcademics()` (marker `**Origin**` untuk dedupe) → rak `academics/` di HUB. Inilah jembatan bot→wisdom→forge.
+
+> **Arah jangka panjang:** tiap bot ini kelak punya "LLM sendiri" — di hardware ini diwujudkan sebagai **satu base model + LoRA adapter per scanner** (muat-on-demand), bukan banyak model resident. Fondasinya: menandai tiap sampel latihan dengan `source` sehingga kerja scanner jadi bahan latihannya sendiri.
 
 ### 4. Ikuti Alur Kerja
 
@@ -389,4 +649,4 @@ _Dikelola oleh Faisal-Trainer & AI Assistant. Mari bangun masa depan kolaborasi 
 
 ---
 
-_Terakhir Dioptimasi: 19/10/2026 (v3.5.1 - Distill & Forge overhaul)_
+_Terakhir Dioptimasi: 20/10/2026 (v3.6.0 - Nexus Office 3D Dashboard)_

@@ -5,7 +5,7 @@ const chalk = require("chalk");
 class CacheManager {
   constructor(projectRoot = null) {
     this.projectRoot = projectRoot || path.resolve(__dirname, "..", "..");
-    
+
     // Resolve Obsidian Vault destination
     const defaultVaultPath = "C:\\Users\\ACER\\Documents\\Obsidian Vault";
     const envVault = process.env.OBSIDIAN_VAULT_PATH || defaultVaultPath;
@@ -13,10 +13,30 @@ class CacheManager {
 
     // Local source cache paths
     this.sources = {
-      blueprints: path.join(this.projectRoot, "memory", "operational", "blueprints"),
-      generated_code: path.join(this.projectRoot, "memory", "cache", "generated_code"),
-      generated_code_backup: path.join(this.projectRoot, "memory", "cache", "generated_code_backup"),
-      preheal: path.join(this.projectRoot, "memory", "cache", "preheal_cache.json"),
+      blueprints: path.join(
+        this.projectRoot,
+        "memory",
+        "operational",
+        "blueprints",
+      ),
+      generated_code: path.join(
+        this.projectRoot,
+        "memory",
+        "cache",
+        "generated_code",
+      ),
+      generated_code_backup: path.join(
+        this.projectRoot,
+        "memory",
+        "cache",
+        "generated_code_backup",
+      ),
+      preheal: path.join(
+        this.projectRoot,
+        "memory",
+        "cache",
+        "preheal_cache.json",
+      ),
     };
   }
 
@@ -24,12 +44,38 @@ class CacheManager {
    * Backup all cache to Obsidian Vault and clear local cache.
    */
   async clearAndBackup(options = {}) {
-    console.log(chalk.cyan.bold("\n╔══════════════════════════════════════════════════════════╗"));
-    console.log(chalk.cyan.bold("║   🧹 NEXUS CACHE MANAGER & OBSIDIAN VAULT SYNC           ║"));
-    console.log(chalk.cyan.bold("╚══════════════════════════════════════════════════════════╝"));
+    console.log(
+      chalk.cyan.bold(
+        "\n╔══════════════════════════════════════════════════════════╗",
+      ),
+    );
+    console.log(
+      chalk.cyan.bold(
+        "║   🧹 NEXUS CACHE MANAGER & OBSIDIAN VAULT SYNC           ║",
+      ),
+    );
+    console.log(
+      chalk.cyan.bold(
+        "╚══════════════════════════════════════════════════════════╝",
+      ),
+    );
 
+    // Setiap run clear-cache ditulis ke subfolder baru berbasis waktu (lokal)
+    // → backup lama tidak tertimpa. Format: YYYY-MM-DD_HH-mm (dihindari tabrakan
+    // bila dua run terjadi pada menit yang sama dengan embusan -2, -3, ...).
     await fs.ensureDir(this.vaultCacheDir);
-    console.log(chalk.yellow(`\n💾 Target Backup Obsidian Vault: ${this.vaultCacheDir}`));
+    const pad = (x) => String(x).padStart(2, "0");
+    const now = new Date();
+    const stamp = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(
+      now.getDate(),
+    )}_${pad(now.getHours())}-${pad(now.getMinutes())}`;
+    let runDir = path.join(this.vaultCacheDir, stamp);
+    let seq = 1;
+    while (await fs.pathExists(runDir)) {
+      runDir = path.join(this.vaultCacheDir, `${stamp}-${++seq}`);
+    }
+    await fs.ensureDir(runDir);
+    console.log(chalk.yellow(`\n💾 Target Backup Obsidian Vault: ${runDir}`));
 
     const stats = {
       blueprints: 0,
@@ -39,7 +85,7 @@ class CacheManager {
 
     // ── 1. BACKUP & CLEAR BLUEPRINTS ──
     if (await fs.pathExists(this.sources.blueprints)) {
-      const targetDir = path.join(this.vaultCacheDir, "blueprints");
+      const targetDir = path.join(runDir, "blueprints");
       await fs.ensureDir(targetDir);
       const files = await fs.readdir(this.sources.blueprints);
       for (const file of files) {
@@ -53,7 +99,7 @@ class CacheManager {
 
     // ── 2. BACKUP & CLEAR GENERATED CODE ──
     if (await fs.pathExists(this.sources.generated_code)) {
-      const targetDir = path.join(this.vaultCacheDir, "generated_code");
+      const targetDir = path.join(runDir, "generated_code");
       await fs.ensureDir(targetDir);
       const files = await fs.readdir(this.sources.generated_code);
       for (const file of files) {
@@ -67,7 +113,7 @@ class CacheManager {
 
     // ── 3. BACKUP & CLEAR GENERATED CODE BACKUP ──
     if (await fs.pathExists(this.sources.generated_code_backup)) {
-      const targetDir = path.join(this.vaultCacheDir, "generated_code_backup");
+      const targetDir = path.join(runDir, "generated_code_backup");
       await fs.ensureDir(targetDir);
       const files = await fs.readdir(this.sources.generated_code_backup);
       for (const file of files) {
@@ -81,7 +127,7 @@ class CacheManager {
 
     // ── 4. BACKUP PREHEAL CACHE ──
     if (await fs.pathExists(this.sources.preheal)) {
-      const dest = path.join(this.vaultCacheDir, "preheal_cache.json");
+      const dest = path.join(runDir, "preheal_cache.json");
       await fs.copy(this.sources.preheal, dest);
       await fs.remove(this.sources.preheal);
     }
@@ -99,11 +145,31 @@ class CacheManager {
     } catch (_) {}
 
     console.log(chalk.green("\n📊 Laporan Pembersihan & Backup:"));
-    console.log(chalk.white(`   • Blueprints diarsipkan & dibersihkan      : ${chalk.bold.yellow(stats.blueprints)} file`));
-    console.log(chalk.white(`   • Kode tergenerate diarsipkan & dibersihkan: ${chalk.bold.yellow(stats.generated_code)} file`));
-    console.log(chalk.white(`   • Backup cache diarsipkan & dibersihkan   : ${chalk.bold.yellow(stats.generated_code_backup)} file`));
-    console.log(chalk.green(`\n✅ Seluruh cache berhasil diarsipkan ke Obsidian Vault dan cache lokal NEXUS telah bersih!`));
-    console.log(chalk.cyan(`👉 Anda sekarang dapat menjalankan: ${chalk.bold('nexus sandbox')} untuk fresh generation.\n`));
+    console.log(
+      chalk.white(
+        `   • Blueprints diarsipkan & dibersihkan      : ${chalk.bold.yellow(stats.blueprints)} file`,
+      ),
+    );
+    console.log(
+      chalk.white(
+        `   • Kode tergenerate diarsipkan & dibersihkan: ${chalk.bold.yellow(stats.generated_code)} file`,
+      ),
+    );
+    console.log(
+      chalk.white(
+        `   • Backup cache diarsipkan & dibersihkan   : ${chalk.bold.yellow(stats.generated_code_backup)} file`,
+      ),
+    );
+    console.log(
+      chalk.green(
+        `\n✅ Seluruh cache berhasil diarsipkan ke Obsidian Vault dan cache lokal NEXUS telah bersih!`,
+      ),
+    );
+    console.log(
+      chalk.cyan(
+        `👉 Anda sekarang dapat menjalankan: ${chalk.bold("nexus sandbox")} untuk fresh generation.\n`,
+      ),
+    );
   }
 }
 

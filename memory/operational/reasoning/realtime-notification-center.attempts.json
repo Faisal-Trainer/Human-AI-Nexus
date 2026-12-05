@@ -1,0 +1,15 @@
+{
+  "criteria": [
+    {
+      "name": "attempt1:no_slot_leaks (token <<...>> masih ada)",
+      "passed": false,
+      "evidence_ref": "283ca997e41e"
+    }
+  ],
+  "failure_kind": "unknown",
+  "next_action": "done",
+  "task_id": "realtime-notification-center.attempts",
+  "status": "partial",
+  "failure_summary": "1 percobaan gagal sebelum hasil akhir",
+  "_savedAt": "2026-10-29T05:14:28.928Z"
+}

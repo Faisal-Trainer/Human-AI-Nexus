@@ -1,0 +1,15 @@
+{
+  "criteria": [
+    {
+      "name": "attempt1:attempt_error (empty-response)",
+      "passed": false,
+      "evidence_ref": "08f747d8ff41"
+    }
+  ],
+  "failure_kind": "unknown",
+  "next_action": "done",
+  "task_id": "bookmark-manager.attempts",
+  "status": "partial",
+  "failure_summary": "1 percobaan gagal sebelum hasil akhir",
+  "_savedAt": "2026-10-29T08:21:54.732Z"
+}

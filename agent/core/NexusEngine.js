@@ -1,19 +1,18 @@
 const fs = require("fs-extra");
+const os = require("os");
 const path = require("path");
 const crypto = require("crypto");
-const { spawn } = require("child_process");
-const { AuditReport, ImplementationPlan } = require("./Contract");
 const Modifier = require("./Modifier");
 const LaravelArchitect = require("./LaravelArchitect");
 const MemoryPipeline = require("./MemoryPipeline");
-const TDDGuard = require("./../tools/TDDGuard");
+const TDDValidator = require("./../tools/TDDValidator");
 const AssetEngine = require("./../tools/AssetEngine");
 const Validator = require("./../tools/Validator");
 const TypeSafeValidator = require("./../tools/TypeSafeValidator");
 const BugHunter = require("./../tools/BugHunter");
 const Designer = require("./../tools/Designer");
 const AccessibilityScanner = require("./../tools/AccessibilityScanner");
-const SchemaGuard = require("./../tools/SchemaGuard");
+const SchemaValidator = require("./../tools/SchemaValidator");
 const QueryOptimizer = require("./../tools/QueryOptimizer");
 const WorktreeManager = require("./WorktreeManager");
 const RootCauseAnalyzer = require("./../tools/RootCauseAnalyzer");
@@ -22,7 +21,6 @@ const Distiller = require("./Distiller");
 const TDDScaffolder = require("./../tools/TDDScaffolder");
 const Logger = require("./Logger");
 const MemoryGovernor = require("./MemoryGovernor");
-const EventBus = require("./EventBus");
 const SandboxExecutor = require("./SandboxExecutor");
 const NexusClock = require("./NexusClock");
 const Orchestrator = require("./Orchestrator");
@@ -30,6 +28,29 @@ const ResourceMonitor = require("./ResourceMonitor");
 const EvolutionPiper = require("./EvolutionPiper");
 const DecisionEngine = require("./DecisionEngine");
 const SemanticEngine = require("./SemanticEngine");
+// 🛡️ Blueprint shape gate (plan_BLUEPRINT_QUALITY_FIX P0) — guard deterministik,
+// tanpa LLM: substitusi token SLOT <<...>> + validasi bentuk sebelum tulis cache.
+const GuardRunner = require("./guards/GuardRunner");
+const {
+  blueprintPlaceholderGuard,
+  blueprintMetadataGuard,
+  blueprintAccessControlGuard,
+  validateAccessControl,
+  findPlaceholderLeaks,
+} = require("./guards/blueprint");
+// 💡 P2: usulan entitas domain deterministik (satu rumus dengan seed README).
+const {
+  domainHintsPrompt,
+  deriveDomainHints,
+  countDomainModels,
+  MIN_DOMAIN_MODELS,
+  MIN_COLUMNS_PER_MODEL,
+  MIN_BLUEPRINT_SCORE,
+  buildModelSchema,
+  hintColumnsMap,
+  detectAdminPanelRequirement,
+  buildDefaultAccessControl,
+} = require("./blueprintHints");
 const redis = require("./RedisMemory");
 const localAI = require("./LocalIntelligence");
 const AgentRegistry = require("./AgentRegistry");
@@ -56,53 +77,6 @@ const STATES = {
   COMPLETED: "COMPLETED",
   FAILED: "FAILED",
 };
-
-function deepMergeBlueprint(base, enhancement) {
-  if (!enhancement) return base;
-  const result = { ...base };
-
-  const deterministicStringify = (obj) => {
-    if (obj === null || typeof obj !== "object") return JSON.stringify(obj);
-    if (Array.isArray(obj))
-      return `[${obj.map(deterministicStringify).join(",")}]`;
-    const sortedKeys = Object.keys(obj).sort();
-    let str = "{";
-    for (let i = 0; i < sortedKeys.length; i++) {
-      const k = sortedKeys[i];
-      str += `"${k}":${deterministicStringify(obj[k])}`;
-      if (i < sortedKeys.length - 1) str += ",";
-    }
-    str += "}";
-    return str;
-  };
-
-  for (const key in enhancement) {
-    if (Array.isArray(enhancement[key])) {
-      const combined = [...(base[key] || []), ...enhancement[key]];
-      const unique = [];
-      const seen = new Set();
-      for (const item of combined) {
-        const identifier =
-          typeof item === "object" && item !== null
-            ? deterministicStringify(item)
-            : item;
-        if (!seen.has(identifier)) {
-          seen.add(identifier);
-          unique.push(item);
-        }
-      }
-      result[key] = unique;
-    } else if (
-      typeof enhancement[key] === "object" &&
-      enhancement[key] !== null
-    ) {
-      result[key] = deepMergeBlueprint(base[key] || {}, enhancement[key]);
-    } else {
-      result[key] = enhancement[key];
-    }
-  }
-  return result;
-}
 
 /**
  * Robust JSON parser with auto-bracket repair for truncated LLM responses.
@@ -326,6 +300,10 @@ class NexusEngine {
 
   constructor(config = {}) {
     this.rootPath = config.rootPath || process.cwd();
+    this.readOnly = Boolean(config.readOnly);
+    this.outputDir = config.outputDir || null;
+    // Flag VRAM guard: false → jangan warm-up LLM lokal di initRedis().
+    this.preloadModel = config.preloadModel !== false;
 
     const possibleNexusPath = path.join(this.rootPath, "nexus");
     this.nexusDataPath = fs.pathExistsSync(possibleNexusPath)
@@ -414,7 +392,7 @@ class NexusEngine {
       this.auditPath,
       this.planningPath,
     );
-    this.tddGuard = new TDDGuard(this.rootPath);
+    this.tddValidator = new TDDValidator(this.rootPath);
     this.tddScaffolder = new TDDScaffolder(this.rootPath);
     this.assetEngine = new AssetEngine(this.rootPath);
     this.validator = new Validator(this.rootPath);
@@ -422,7 +400,7 @@ class NexusEngine {
     // FIX #07 — Komponen mahal/jarang dipakai TIDAK diinstansiasi di constructor
     // Gunakan lazy getter di bawah class: designer, a11yScanner, queryOptimizer,
     // worktreeManager, evolutionPiper, native
-    this.schemaGuard = new SchemaGuard(this.rootPath);
+    this.schemaValidator = new SchemaValidator(this.rootPath);
     this.rcAnalyzer = new RootCauseAnalyzer();
     this.machinist = new Machinist(this.rootPath, this.tddScaffolder);
     this.distiller = new Distiller(this.knowledgePath);
@@ -432,11 +410,17 @@ class NexusEngine {
     this.currentAudit = null;
     this.currentPlan = null;
     this.activeRack = null;
-    this.orchestrator = new Orchestrator(this.rootPath);
+    const effectiveLogRoot = this.readOnly
+      ? this.outputDir || path.join(os.tmpdir(), "nexus-audit-readonly-logs")
+      : this.rootPath;
+    this.orchestrator = new Orchestrator(this.rootPath, {
+      readOnly: this.readOnly,
+      outputDir: effectiveLogRoot,
+    });
     this.redisConnected = false;
     this.ollamaAvailable = false;
 
-    this.logger = new Logger(this.rootPath);
+    this.logger = new Logger(effectiveLogRoot);
     this.memoryGovernor = new MemoryGovernor(this.rootPath);
     this.currentCorrelationId = `CORR-${Date.now()}`;
     this.resourceMonitor = new ResourceMonitor();
@@ -534,14 +518,21 @@ class NexusEngine {
       );
     }
 
-    try {
-      await localAI.checkAvailability();
-      this.ollamaAvailable = true;
-    } catch (e) {
-      this.log(
-        `⚠️ Ollama unavailable: ${e.message}. AI features disabled.`,
-        "warning",
-      );
+    // 🔧 VRAM GUARD — warm-up model lokal hanya jika diminta. checkAvailability()
+    // memuat model penuh ke VRAM/GPU; proses lama yang tidak pernah inferensi
+    // (office server) atau yang dibuat berulang (engine sandbox per-project)
+    // tidak boleh menahan salinan model idle. LocalIntelligence tetap lazy-load
+    // lewat generate() → checkAvailability() saat pertama kali dibutuhkan.
+    if (this.preloadModel) {
+      try {
+        await localAI.checkAvailability();
+        this.ollamaAvailable = true;
+      } catch (e) {
+        this.log(
+          `⚠️ Ollama unavailable: ${e.message}. AI features disabled.`,
+          "warning",
+        );
+      }
     }
   }
 
@@ -810,7 +801,119 @@ class NexusEngine {
 
   // Modularized Delegation Methods
   async audit(targetPath = this.rootPath, options = {}) {
-    return await this.auditPhase.run({ targetPath, ...options });
+    return await this.auditPhase.run({
+      targetPath,
+      readOnly: this.readOnly,
+      outputDir: this.outputDir,
+      ...options,
+    });
+  }
+
+  /**
+   * 🛡️ Jembatan Guard->Nalar (OPT-IN, default OFF). Setelah fase guard deterministik
+   * menuntaskan kerjanya, sadap KEPUTUSAN guard yang fired/dimatikan user ke nalar
+   * model ASLI (task "reasoning_nalar" — sudah di-whitelist), tulis ke Think Stream
+   * + blok Nalar Guard di Thought Note. Hemat Vega 8: hanya saat NEXUS_GUARD_NALAR=1,
+   * maks 5 guard/run, fail-soft. Guard-nya tetap deterministik — ini lapisan penjelasan.
+   */
+  async _narrateGuardNalar() {
+    if (process.env.NEXUS_GUARD_NALAR !== "1") return;
+    const t = this._r2Think;
+    if (!t || !t.dir || !localAI?.generate) return;
+    const GReg = require("./guards/registry");
+    const picks = GReg.notable()
+      .filter((e) => e.fired || e.skipped)
+      .slice(0, 5);
+    if (!picks.length) return;
+    const lines = [];
+    for (const e of picks) {
+      try {
+        const meta = GReg.meta(e.id) || {};
+        const raw = await localAI.generate(
+          t.RN.buildGuardNalarPrompt({
+            id: e.id,
+            domain: e.domain || meta.domain,
+            description: meta.description,
+            fired: e.fired,
+            skipped: e.skipped,
+            notes: e.notes,
+          }),
+          "reasoning_nalar",
+          t.RN.NALAR_SYSTEM,
+          { expectJson: false },
+        );
+        const clean = t.RN.sanitizeNalar(raw);
+        if (!clean) continue;
+        const tag = e.skipped ? "OFF" : "ON";
+        lines.push({ id: e.id, tag, text: clean });
+        // 🧬 Flywheel (WS b): pancarkan nalar guard jadi pasangan TERSTRUKTUR ke
+        // logs/guard-telemetry/pairs.jsonl → dibaca ScannerDatasetExtractor
+        // (sumber C). Blok ini HANYA jalan di balik NEXUS_GUARD_NALAR=1 (default
+        // OFF, guard L802), jadi run default tidak menulis apa pun (byte-identical).
+        try {
+          const metaG = GReg.meta(e.id) || {};
+          const pairPath = path.join(
+            this.rootPath || process.cwd(),
+            "logs",
+            "guard-telemetry",
+            "pairs.jsonl",
+          );
+          fs.mkdirSync(path.dirname(pairPath), { recursive: true });
+          fs.appendFileSync(
+            pairPath,
+            JSON.stringify({
+              ts: new Date().toISOString(),
+              project: t.project,
+              pipeline: "guard-nalar",
+              guard: e.id,
+              domain: e.domain || metaG.domain || "guard",
+              tag,
+              nalar: String(clean).slice(0, 1200),
+              rule: metaG.description || "",
+              source: "guard-nalar",
+              key: `${e.id}|${t.stamp}`,
+            }) + "\n",
+          );
+        } catch {
+          /* penulisan pairs best-effort — tak pernah menjatuhkan run */
+        }
+        t.RN.appendThink({
+          dir: t.dir,
+          project: t.project,
+          stamp: t.stamp,
+          line: t.RN.thinkLine({
+            at: new Date(),
+            event: "guard_nalar",
+            detail: `🛡️[${tag}] ${e.id} — ${clean}`,
+          }),
+        });
+      } catch (eGN) {
+        this.log(
+          `   ⚠️ Guard-nalar dilewati (${e.id}): ${String(eGN.message).slice(0, 80)}`,
+          "warning",
+        );
+      }
+    }
+    const n = this._r2Note;
+    if (lines.length && n && this.obsidianBridge?.isActive?.()) {
+      try {
+        n.envelope.guardNalar = lines;
+        const noteMd = t.RN.renderNote({
+          envelope: n.envelope,
+          trail: n.trail,
+          projectName: n.projectName,
+          savedAt: new Date().toISOString(),
+        });
+        if (noteMd)
+          await this.obsidianBridge.saveRewrite(
+            `NEXUS_THOUGHT_${n.projectName}__${n.stamp}`,
+            noteMd,
+            "Reasoning/Thoughts",
+          );
+      } catch {
+        /* re-render note best-effort */
+      }
+    }
   }
 
   async plan(auditReport) {
@@ -895,6 +998,7 @@ class NexusEngine {
       await this.discoverSkills();
       await this.readMemory();
 
+      require("./guards/registry").resetNotable();
       await this.blueprintApp(options);
 
       const report = await this.audit(this.rootPath, options);
@@ -904,7 +1008,31 @@ class NexusEngine {
       await this.implement();
       await this.execute(plan);
 
-      await this.cleanCodeAndVerify();
+      const r3Verdict = await this.cleanCodeAndVerify();
+      // 🧾 R3 SURFACING (catat-saja / fail-soft): verdict agregat dibaca, TIDAK
+      // mengubah keputusan — siklus tetap jalan seperti sedia kala. r3Verdict
+      // adalah kontrak EvaluationResult (null bila flag OFF / gate tak jalan);
+      // diproyeksikan via readinessFromGate agar SATU formula "siap" (reuse isReady).
+      let readiness = null;
+      if (r3Verdict) {
+        const EG = require("./evaluation/EvaluationGate");
+        readiness =
+          EG.readinessFromGate(r3Verdict) || this.lastReadiness || null;
+      } else {
+        readiness = this.lastReadiness || null;
+      }
+      if (readiness && readiness.ready === false) {
+        this.log(
+          `   🧾 [R3] App belum sepenuhnya SIAP (status=${readiness.status}; gagal=${
+            (readiness.failedCriteria || []).join(",") || "-"
+          }; tanpa-bukti=${
+            (readiness.unknownCriteria || []).join(",") || "-"
+          }) — dicatat, siklus tak digagalkan.`,
+          "warning",
+        );
+      }
+      // 🛡️ Nalar keputusan guard (opt-in) — setelah semua fase guard selesai.
+      await this._narrateGuardNalar();
 
       const cycleID = `CYCLE-${Date.now()}`;
       this.state = STATES.LOGGING;
@@ -1070,7 +1198,13 @@ class NexusEngine {
           `   ⚡ Blueprint cache HIT for ${projectName} (README unchanged) — skipping regeneration.`,
           "success",
         );
-        await fs.writeJson(blueprintPath, cached, { spaces: 2 });
+        // D2: normalisasi access_control in-memory saat dibaca tanpa menimpa cache global.
+        const runtimeBlueprint = JSON.parse(JSON.stringify(cached));
+        blueprintAccessControlGuard.run(
+          { blueprint: runtimeBlueprint, projectName, readmeContent },
+          { log: (m) => this.log(m, "info") },
+        );
+        await fs.writeJson(blueprintPath, runtimeBlueprint, { spaces: 2 });
 
         // 🧠 Sync cached blueprint to Obsidian Vault (100 project & new)
         if (this.obsidianBridge && this.obsidianBridge.isActive()) {
@@ -1145,11 +1279,13 @@ class NexusEngine {
       );
     }
 
+    const designRec = this.designer.recommend(`${projectName} ${readmeContent}`);
+    const defaultHasAdmin = detectAdminPanelRequirement(projectName, readmeContent);
     const prompt = `You are a Senior Software Architect. We are building a Laravel TALL Stack application.
 Analyze the following project README carefully (paying attention to the project name, description, and tags):
 
 ${readmeContent}
-${graphContextSection}
+${graphContextSection}${domainHintsPrompt(projectName, readmeContent)}
 Identify all the essential features this application MUST have based on its name, tags, and the architectural context above.
 For a 100% complete web app, you must generate a comprehensive architecture.
 
@@ -1158,10 +1294,14 @@ CRITICAL ARCHITECTURAL RULES:
 2. Tailor ALL models, livewire_components, migrations, seeders, and routes specifically to the domain of "${projectName}".
    Examples:
    - For personal-portfolio: models=["User", "PortfolioProject", "SkillTag"], livewire_components=["project-showcase", "skills-matrix", "contact-inquiry"]
-   - For url-shortener-app: models=["User", "ShortUrl", "ClickStat"], livewire_components=["url-shortener-box", "link-analytics-table"]
+   - For url-shortener-app: models=["User", "ShortUrl", "ClickStat"], schema ShortUrl={"short_code":"string:unique","original_url":"text","title":"string:nullable","clicks":"integer","user_id":"foreignId:constrained"} and ClickStat={"short_url_id":"foreignId:constrained","ip_address":"string:nullable","user_agent":"text:nullable"}, livewire_components=["url-shortener-box", "link-analytics-table"]
    - For todo-app-realtime: models=["User", "TodoItem", "Category"], livewire_components=["task-board", "task-input"]
    - For expense-tracker: models=["User", "Expense", "BudgetCategory"], livewire_components=["expense-summary-cards", "expense-entry-form"]
 3. RELATIONSHIP COMPLETENESS (MANDATORY): every model referenced by a relationship — either as a schema value like "click_stats": "hasMany:ClickStat" / "author": "belongsTo:Author", OR as a "relationships[].target" — MUST ALSO appear in "models" AND have its own concrete "schema" entry (with at least a foreign key back to its parent plus timestamps). NEVER reference a model you did not define. Example: if ShortUrl has "click_stats": "hasMany:ClickStat", then "ClickStat" must be in models with schema {"short_url_id": "foreignId:constrained", "created_at": "datetime", "updated_at": "datetime"} and a create_click_stats_table migration.
+4. FUNCTIONAL COLUMNS (MANDATORY — DO NOT COPY THE TEMPLATE): the columns shown under "<<PrimaryModel>>" in the JSON template below (title/description/user_id) are a SHAPE EXAMPLE, NOT the answer. Every primary model MUST carry the columns its core feature actually reads and writes — its identity/lookup key PLUS the value the feature operates on — in ADDITION TO (not instead of) descriptive fields. A primary model whose schema is ONLY title/description/user_id is an incomplete placeholder and will be rejected. Concrete minimums: url/short-link/redirect entity → "short_code": "string:unique" AND "original_url": "text" (+ "clicks": "integer" if it tracks analytics); todo/task → "completed": "boolean" or "status": "string"; expense/transaction → "amount": "decimal"; post/article → "slug": "string:unique" + "body": "text". Use the SAME column names as the rules above (short_code / original_url) so the generated model, migration, seeder and redirect route all agree.
+5. ARCHITECTURE DEPTH (MANDATORY — a two-model blueprint is NOT a complete app): "models" MUST list at least 3 domain models BESIDES "User" (use the DOMAIN ENTITY HINTS above as starting candidates, renamed if you have a better domain word). Every domain model needs its own "schema" entry with at least 4 columns, of which at least 2 are domain-specific (NOT from the generic set title/description/user_id/is_active). Every model you list needs a create_<plural_table>_table migration, a <Model>Seeder and a <Model>Factory.
+6. LIVEWIRE NAMING (MANDATORY): "livewire_components" MUST contain at least 3 components named after real SCREENS/ACTIONS of this app (e.g. "<entity>-table", "<entity>-form", "<entity>-detail", "<entity>-summary-cards"). It is FORBIDDEN for every component to end in "-manager" or "-dashboard" — that pattern is a template leftover, not a design. Routes must also cover the CRUD surface of the primary entity (index + create/edit), not just "/dashboard".
+7. UI COLOR CALIBRATION: Tailor "ui_design_system.color_palette" to the domain (${designRec.industry}, neutral family "${designRec.neutralFamily}", look "${designRec.look}") using 60-30-10 balance (60% background/surface, 30% secondary/neutral, 10% single accent). Pick max 1 accent color (saturation < 80%), avoid generic AI purple/neon defaults unless requested by the domain, and ensure >=4.5:1 WCAG contrast between foreground/text and background/surface.
 
 Output strictly JSON with this exact structure (do not add any other keys, explanation, or markdown):
 {
@@ -1181,10 +1321,10 @@ Output strictly JSON with this exact structure (do not add any other keys, expla
     }
   },
   "migrations": ["create_users_table", "create_<<primary_models>>_table"],
-  "livewire_components": ["<<domain>>-manager", "<<domain>>-dashboard"],
+  "livewire_components": ["<<domain>>-table", "<<domain>>-form", "<<domain>>-detail"],
   "seeders": ["UserSeeder", "<<PrimaryModel>>Seeder"],
   "factories": ["UserFactory", "<<PrimaryModel>>Factory"],
-  "routes": ["/dashboard", "/<<domain-plural>>"],
+  "routes": ["/dashboard", "/<<domain-plural>>", "/<<domain-plural>>/create", "/<<domain-plural>>/{id}"],
   "pivot_tables": [],
   "relationships": [{"model": "User", "type": "hasMany", "target": "<<PrimaryModel>>"}],
   "middleware": ["auth", "verified", "throttle:60,1"],
@@ -1192,6 +1332,24 @@ Output strictly JSON with this exact structure (do not add any other keys, expla
     {"method": "GET", "path": "/api/v1/<<domain-plural>>", "controller": "<<PrimaryModel>>Controller@index", "middleware": ["auth:sanctum"]},
     {"method": "POST", "path": "/api/v1/<<domain-plural>>", "controller": "<<PrimaryModel>>Controller@store", "middleware": ["auth:sanctum"]}
   ],
+  "access_control": {
+    "has_admin_panel": ${defaultHasAdmin},
+    "admin_prefix": "${defaultHasAdmin ? "/admin" : ""}",
+    "roles": {
+      "admin": {
+        "role": "admin",
+        "access": {"admin_panel": ${defaultHasAdmin}},
+        "permissions": {"*": ["view", "create", "update", "delete"]},
+        "scope": {"*": "all"}
+      },
+      "user": {
+        "role": "user",
+        "access": {"admin_panel": false},
+        "permissions": {"<<primary_models>>": ["view", "create"]},
+        "scope": {"<<primary_models>>": "own"}
+      }
+    }
+  },
   "security_policies": {
     "roles": ["admin", "user"],
     "permissions": ["manage-items", "view-dashboard"],
@@ -1202,8 +1360,15 @@ Output strictly JSON with this exact structure (do not add any other keys, expla
     {"name": "ProcessDomainTask", "queue": "default", "retry": 3, "backoff": 60}
   ],
   "ui_design_system": {
-    "color_palette": {"primary": "#4f46e5", "secondary": "#64748b", "accent": "#f59e0b", "background": "#f8fafc", "surface": "#ffffff"},
-    "typography": {"heading_font": "Inter", "body_font": "Inter", "scale": "1.25"},
+    "color_palette": ${JSON.stringify({
+      primary: designRec.light.primary,
+      secondary: designRec.light.secondary,
+      accent: designRec.light.accent,
+      background: designRec.light.background,
+      surface: designRec.light.surface,
+      foreground: designRec.light.foreground,
+    })},
+    "typography": {"heading_font": "${designRec.fonts[0] || "Inter"}", "body_font": "${designRec.fonts[1] || designRec.fonts[0] || "Inter"}", "scale": "1.25"},
     "layout": "sidebar-main",
     "theme": "light",
     "component_style": "rounded-2xl shadow-sm border border-slate-200"
@@ -1211,7 +1376,95 @@ Output strictly JSON with this exact structure (do not add any other keys, expla
 }`;
     let blueprint = null;
     const MAX_BLUEPRINT_ATTEMPTS = 3;
+    // 🧠 R2 CLOSED-LOOP (default ON pascapromosi 29 Okt; NEXUS_REASONING=0 = mati): retry membawa ERROR SEBELUMNYA
+    // (prompt repair, dibatasi karakter) dan berhenti lebih awal saat fingerprint
+    // kegagalan identik 2× — bukan mengulang prompt yang sama selama 3×226 detik.
+    // Flag OFF → policy null → perilaku lama byte-identik.
+    const r2RC = require("./reasoning/ReasoningContract");
+    const r2RL = require("./reasoning/ReasoningLoop");
+    const r2policy = r2RC.isEnabled()
+      ? r2RL.createAttemptPolicy({
+          taskId: projectName,
+          maxAttempts: MAX_BLUEPRINT_ATTEMPTS,
+        })
+      : null;
+    // 📏 R5 BenchMetrics — rekaman per-attempt HANYA saat dua flag ON
+    // (NEXUS_BENCH=1 — tetap opt-in eksplisit; REASONING kini default ON). Pengukuran murni: tidak mengubah
+    // satu pun keputusan loop; appendAttempt fail-soft, jadi catatan yang
+    // gagal tulis tidak pernah menjatuhkan generasi blueprint.
+    const r2BM = require("./reasoning/BenchMetrics");
+    const benchOn = r2BM.isBenchEnabled();
+    const benchRunT0 = Date.now();
+    let benchFinalAttempt = 0;
+    let benchLastPromptChars = 0;
+    let benchGatePassed = false;
+    const benchNote = (outcome, attempt, t0) => {
+      if (!benchOn) return;
+      r2BM.appendAttempt({
+        project: projectName,
+        attempt,
+        outcome,
+        seconds: Math.round((Date.now() - t0) / 100) / 10,
+        promptChars: benchLastPromptChars,
+        rssMB: Math.round(process.memoryUsage().rss / 1048576),
+        ts: Date.now(),
+      });
+    };
+    // ⏳ Think Stream — tiap event berpikir ditulis REAL-TIME ke markdown
+    // (vault NEXUS Update/Reasoning bila aktif; fallback logs/thinking/).
+    // Filosofi sama benchNote: observasi murni, tidak menyentuh satu pun
+    // keputusan loop; gagal tulis → diam, pipeline lanjut (fail-soft).
+    const r2RN = require("./reasoning/ReasoningNote");
+    const thinkOn = r2RC.isEnabled();
+    // Stempel waktu SATU run ini — dipakai menamai Stream & Thought Note agar tiap
+    // run jadi file BARU (project yang sama di-run ulang menyimpan sejarah, tak
+    // menimpa run sebelumnya). Format YYYYMMDD-HHMMSS, jam dinding lokal.
+    const r2RunStamp = r2RN.runStamp();
+    const thinkDir = thinkOn
+      ? this.obsidianBridge?.isActive?.()
+        ? path.join(
+            this.obsidianBridge.getUpdateVaultPath(),
+            "Reasoning",
+            "Streams",
+          )
+        : path.join(this.rootPath, "logs", "thinking")
+      : null;
+    const think = (event, data = {}) => {
+      if (!thinkOn) return;
+      r2RN.appendThink({
+        dir: thinkDir,
+        project: projectName,
+        stamp: r2RunStamp,
+        line: r2RN.thinkLine({
+          at: new Date(),
+          event,
+          maxAttempts: MAX_BLUEPRINT_ATTEMPTS,
+          ...data,
+        }),
+      });
+    };
+    // Konteks Think Stream run ini disimpan di instance agar _narrateGuardNalar()
+    // (jalan setelah implement) bisa menulis ke file stamped yang sama.
+    this._r2Think = thinkOn
+      ? { RN: r2RN, dir: thinkDir, project: projectName, stamp: r2RunStamp }
+      : null;
+    // 🧠 Akumulator native thinking — kumpulkan isi <think> dari tiap attempt
+    // blueprint; attempt terakhir yang lolos gerbang jadi sumber kebenaran.
+    let nativeThinking = null;
     for (let attempt = 1; attempt <= MAX_BLUEPRINT_ATTEMPTS; attempt++) {
+      const activePrompt = r2policy ? r2policy.repairPromptFor(prompt) : prompt;
+      const attemptT0 = Date.now();
+      benchFinalAttempt = attempt;
+      benchLastPromptChars = activePrompt.length;
+      const lastFailure =
+        r2policy && r2policy.state.history.length
+          ? r2policy.state.history[r2policy.state.history.length - 1]
+          : null;
+      think("attempt-start", {
+        attempt,
+        promptChars: activePrompt.length,
+        repair: lastFailure ? lastFailure.errors.join(", ") : undefined,
+      });
       try {
         this.log(
           `   🧠 Blueprint generation attempt ${attempt}/${MAX_BLUEPRINT_ATTEMPTS} via LocalIntelligence...`,
@@ -1220,7 +1473,7 @@ Output strictly JSON with this exact structure (do not add any other keys, expla
         const systemPrompt =
           "You are an elite TALL Stack Architect for the NEXUS AI framework. Output ONLY raw JSON.";
         const response = await localAI.generate(
-          prompt,
+          activePrompt,
           "generate_architecture",
           systemPrompt,
           // Grammar GBNF constrained-decoding (plan #5): paksakan bentuk JSON
@@ -1228,11 +1481,26 @@ Output strictly JSON with this exact structure (do not add any other keys, expla
           // menjaga jalur retry+repairAndParseJson bila grammar di-skip/meleset.
           { schema: "blueprintApp", expectJson: false },
         );
+        // 🧠 Tangkap native thinking dari <think> block (Qwen3+). Disimpan
+        // per-attempt; attempt terakhir yang lolos gerbang menang. Model yang
+        // tidak mengeluarkan <think> (Qwen 2.5 dsb) → null, tidak ada efek.
+        const attemptThinking = localAI.consumeThinking();
+        if (attemptThinking) {
+          nativeThinking = attemptThinking;
+          think("native-thinking", {
+            attempt,
+            blocks: attemptThinking.length,
+            chars: attemptThinking.reduce((a, b) => a + b.length, 0),
+          });
+        }
         if (!response) {
           this.log(
             `   ⚠️ LLM returned empty response on attempt ${attempt}.`,
             "warning",
           );
+          if (r2policy) r2policy.noteFailure("empty-response");
+          benchNote(r2BM.OUTCOMES.EMPTY, attempt, attemptT0);
+          think("empty", { attempt });
           continue;
         }
         blueprint = repairAndParseJson(response);
@@ -1240,6 +1508,25 @@ Output strictly JSON with this exact structure (do not add any other keys, expla
           throw new Error(
             "Failed to parse or repair blueprint JSON from LLM response",
           );
+        }
+
+        // 🛡️ P0: pulihkan token SLOT `<<…>>` sedini mungkin lewat substitusi
+        // deterministik (nama model domain utama) SEBELUM sanitizer di bawah
+        // membuang entri. Sanitizer lama tidak menyentuh `routes` — itulah
+        // jalur yang membuat `/<<domain-plural>>` mengendap sampai ke cache.
+        if (findPlaceholderLeaks(blueprint).length) {
+          const early = new GuardRunner({
+            getProject: () => projectName,
+          }).runOne(
+            blueprintPlaceholderGuard,
+            { blueprint },
+            {
+              names: this._blueprintNames(blueprint),
+              log: (m) => this.log(m, "info"),
+            },
+            "BLUEPRINT_PARSE",
+          );
+          blueprint = early.ctx?.blueprint || blueprint;
         }
 
         // Anti-placeholder guardrail: sanitize blueprint against hallucinated/generic placeholders
@@ -1280,10 +1567,13 @@ Output strictly JSON with this exact structure (do not add any other keys, expla
               !placeholderRegex.test((e.controller || "") + (e.path || "")),
           );
         }
-        // If models or components were stripped or too few, enrich with deterministic fallback
+        // If models or components were stripped or too few, enrich with deterministic fallback.
+        // 📏 P2b: ambangnya MIN_DOMAIN_MODELS — satu angka dengan prompt & gerbang bentuk,
+        // bukan "≤ 1 model". Dengan ambang lama, hasil 1.5B berupa User + 1 model lolos
+        // diam-diam, sehingga regenerasi berbayar tidak pernah memperbaiki kedalaman
+        // (terukur: url-shortener-app 75 → 77 dan justru kehilangan model ClickStat).
         if (
-          !blueprint.models ||
-          blueprint.models.length <= 1 ||
+          countDomainModels(blueprint) < MIN_DOMAIN_MODELS ||
           !blueprint.livewire_components ||
           blueprint.livewire_components.length === 0
         ) {
@@ -1312,6 +1602,9 @@ Output strictly JSON with this exact structure (do not add any other keys, expla
             ) {
               blueprint.api_endpoints = fallback.api_endpoints;
             }
+          } else {
+            // Ada model hasil LLM → JANGAN dibuang; top-up sampai ambang.
+            this._topUpDomainModels(blueprint, fallback);
           }
           if (
             !blueprint.livewire_components ||
@@ -1321,21 +1614,86 @@ Output strictly JSON with this exact structure (do not add any other keys, expla
           }
         }
 
+        // 🧠 R2 EvaluationGate-lite: bentuk divalidasi BERBUKTI sebelum break
+        // sukses — gagal → catat & lanjut percobaan berikut dengan prompt repair.
+        if (r2policy) {
+          const gateEval = r2RL.evaluateCandidate(blueprint, {
+            taskId: `${projectName}-a${attempt}`,
+          });
+          if (gateEval.status !== "passed") {
+            const np = r2policy.noteEvaluation(gateEval);
+            const failedCrits = (gateEval.criteria || [])
+              .filter((c) => !c.passed)
+              .map((c) => c.name);
+            this.log(
+              `   🧠 [R2] Percobaan ${attempt} gagal gerbang bentuk: ${gateEval.failure_summary}` +
+                (np.noProgress
+                  ? " — fingerprint identik 2×, berhenti dini (hemat CPU)."
+                  : " — retry berikutnya membawa umpan balik error."),
+              "warning",
+            );
+            if (np.noProgress) {
+              benchNote(r2BM.OUTCOMES.FALLBACK_NO_PROGRESS, attempt, attemptT0);
+              think("no-progress", {
+                attempt,
+                detail: gateEval.failure_summary,
+                fp: np.fp,
+              });
+              blueprint = this._generateFallbackBlueprint(
+                projectName,
+                readmeContent,
+              );
+              break;
+            }
+            benchNote(r2BM.OUTCOMES.GATE_FAIL, attempt, attemptT0);
+            think("gate-fail", {
+              attempt,
+              detail: gateEval.failure_summary,
+              fp: np.fp,
+              criteria: failedCrits,
+            });
+            continue;
+          }
+        }
+
         this.log(
           `   ✅ Blueprint JSON parsed and validated on attempt ${attempt}.`,
           "success",
         );
+        benchGatePassed = true;
+        benchNote(r2BM.OUTCOMES.PASS, attempt, attemptT0);
+        think("pass", { attempt });
         break; // Success — exit retry loop
       } catch (e) {
         this.log(
           `   ⚠️ Blueprint attempt ${attempt} failed: ${e.message}`,
           "warning",
         );
+        benchNote(r2BM.OUTCOMES.EXCEPTION, attempt, attemptT0);
+        think("exception", { attempt, detail: e.message });
+        // R2 no-progress: exception yang sama 2× berturut-turut → jangan bakar
+        // sisa percobaan; fallback deterministik tetap menangani.
+        const npExc = r2policy ? r2policy.noteFailure(e.message) : null;
+        if (npExc && npExc.noProgress && attempt < MAX_BLUEPRINT_ATTEMPTS) {
+          this.log(
+            `   🔁 [R2] No-progress (error identik 2×) — berhenti dini, jatuh ke fallback deterministik.`,
+            "warning",
+          );
+          benchNote(r2BM.OUTCOMES.FALLBACK_NO_PROGRESS, attempt, attemptT0);
+          think("no-progress", { attempt, detail: e.message, fp: npExc.fp });
+          blueprint = this._generateFallbackBlueprint(
+            projectName,
+            readmeContent,
+          );
+          break;
+        }
         if (attempt === MAX_BLUEPRINT_ATTEMPTS) {
           this.log(
             `   🛟 All ${MAX_BLUEPRINT_ATTEMPTS} attempts failed. Generating fallback blueprint...`,
             "warning",
           );
+          benchNote(r2BM.OUTCOMES.FALLBACK_EXHAUSTED, attempt, attemptT0);
+          think("exhausted", { attempt });
           blueprint = this._generateFallbackBlueprint(
             projectName,
             readmeContent,
@@ -1371,7 +1729,15 @@ Output strictly JSON with this exact structure (do not add any other keys, expla
           "factories",
         ],
         // Optional array fields — injected with defaults if missing
-        optionalArrays: ["routes", "middleware", "api_endpoints", "async_jobs"],
+        optionalArrays: [
+          "routes",
+          "middleware",
+          "api_endpoints",
+          "async_jobs",
+          "controllers",
+        ],
+        // Optional string fields — injected with default if missing
+        optionalStrings: { architecture: "auto" },
         // Optional object fields — injected with defaults if missing
         optionalObjects: {
           security_policies: {
@@ -1407,6 +1773,14 @@ Output strictly JSON with this exact structure (do not add any other keys, expla
           blueprint[key] = [];
         }
       }
+      // Inject defaults for optional strings if missing
+      for (const [key, defaultValue] of Object.entries(
+        BLUEPRINT_SCHEMA.optionalStrings,
+      )) {
+        if (!(key in blueprint) || typeof blueprint[key] !== "string") {
+          blueprint[key] = defaultValue;
+        }
+      }
       // Inject defaults for optional objects if missing
       for (const [key, defaultValue] of Object.entries(
         BLUEPRINT_SCHEMA.optionalObjects,
@@ -1414,6 +1788,26 @@ Output strictly JSON with this exact structure (do not add any other keys, expla
         if (!(key in blueprint) || typeof blueprint[key] !== "object") {
           blueprint[key] = defaultValue;
         }
+      }
+
+      // Normalize & WCAG-validate ui_design_system.color_palette via Designer
+      const designEval = this.designer.validateAndNormalizePalette(
+        blueprint.ui_design_system?.color_palette,
+        `${projectName} ${readmeContent}`,
+      );
+      blueprint.ui_design_system = {
+        ...(blueprint.ui_design_system || {}),
+        industry: designEval.industry,
+        neutral_family: designEval.neutralFamily,
+        color_palette: designEval.palette,
+        dark_palette: designEval.dark,
+        semantic_colors: designEval.semantic,
+      };
+      if (designEval.adjustments.length > 0) {
+        this.log(
+          `   🎨 [Designer] Adjusted palette for WCAG/token integrity: ${designEval.adjustments.join("; ")}`,
+          "info",
+        );
       }
 
       for (const key of BLUEPRINT_SCHEMA.required) {
@@ -1469,6 +1863,14 @@ Output strictly JSON with this exact structure (do not add any other keys, expla
       // engine never hardcodes per-project fixes — the LLM still owns quality.
       this._ensureRelationshipClosure(blueprint);
 
+      // Model yang ada di `models` tapi tidak punya entri schema sama sekali (P1)
+      // — FK yang tersirat dari relasi + kanonik User; bukan karangan kolom.
+      const schemaNotes = this._ensureDeclaredModelSchemas(blueprint);
+
+      // Guard kolom fungsional (mis. short-link tanpa short_code/original_url) —
+      // deterministik & keyword-driven, supaya generator schema menurunkan kolom inti.
+      const functionalNotes = this._ensureFunctionalColumns(blueprint);
+
       // TypeSafe Blueprint Gate (Optional & fail-open)
       if (this.typeSafeValidator && this.typeSafeValidator.enabled) {
         this.log(
@@ -1501,14 +1903,357 @@ Output strictly JSON with this exact structure (do not add any other keys, expla
         }
       }
 
+      const allSchemaNotes = [
+        ...(schemaNotes || []),
+        ...(functionalNotes || []),
+      ];
+      if (allSchemaNotes.length) {
+        blueprint._typeSafeIssues = [
+          ...(blueprint._typeSafeIssues || []),
+          ...allSchemaNotes,
+        ];
+      }
+
+      // 🛡️ P0 — GATE BENTUK SEBELUM TULIS CACHE (plan_BLUEPRINT_QUALITY_FIX).
+      // Blueprint cacat tidak boleh masuk cache global: sekali ter-cache, batch
+      // resume-friendly `nexus blueprint --all` melewatinya selamanya.
+      // Urutan: (1) guard substitusi token SLOT deterministik → (2) validasi
+      // bentuk → (3) kalau masih gagal, tambal dari fallback deterministik dan
+      // validasi ulang → (4) tetap gagal = DITOLAK, tanpa tulis cache.
+      const shapeRunner = new GuardRunner({ getProject: () => projectName });
+      const applyPlaceholderGuard = (bp) => {
+        if (!findPlaceholderLeaks(bp).length) return bp;
+        const gres = shapeRunner.runOne(
+          blueprintPlaceholderGuard,
+          { blueprint: bp },
+          {
+            names: this._blueprintNames(bp),
+            log: (m) => this.log(m, "info"),
+          },
+          "BLUEPRINT_SHAPE",
+        );
+        return gres.ctx?.blueprint || bp;
+      };
+      const applyMetadataGuard = (bp) => {
+        const gres = shapeRunner.runOne(
+          blueprintMetadataGuard,
+          { blueprint: bp, projectName },
+          { log: (m) => this.log(m, "info") },
+          "BLUEPRINT_SHAPE",
+        );
+        return gres.ctx?.blueprint || bp;
+      };
+      const applyAccessControlGuard = (bp) => {
+        const gres = shapeRunner.runOne(
+          blueprintAccessControlGuard,
+          { blueprint: bp, projectName, readmeContent },
+          { log: (m) => this.log(m, "info") },
+          "BLUEPRINT_SHAPE",
+        );
+        return gres.ctx?.blueprint || bp;
+      };
+
+      blueprint = applyPlaceholderGuard(blueprint);
+      blueprint = applyMetadataGuard(blueprint);
+      blueprint = applyAccessControlGuard(blueprint);
+      let shape = this._validateBlueprintShape(blueprint);
+
+      if (!shape.ok) {
+        this.log(
+          `   🛟 Shape gate menolak (${shape.hard.length} cacat) — menambal dari fallback deterministik...`,
+          "warning",
+        );
+        blueprint = this._mergeFallbackShape(
+          blueprint,
+          projectName,
+          readmeContent,
+        );
+        blueprint = applyPlaceholderGuard(blueprint);
+        blueprint = applyMetadataGuard(blueprint);
+        blueprint = applyAccessControlGuard(blueprint);
+        shape = this._validateBlueprintShape(blueprint);
+      }
+
+      if (shape.soft.length) blueprint._shapeIssues = shape.soft;
+
+      if (!shape.ok) {
+        this.log(
+          `   ⛔ Blueprint DITOLAK oleh shape gate: ${shape.hard.join("; ")}`,
+          "error",
+        );
+        this.log(
+          `   ⛔ Tidak ditulis ke cache / Vault — perbaiki sumber generate, lalu jalankan ulang dengan --regenerate.`,
+          "warning",
+        );
+        shapeRunner.record("BLUEPRINT_SHAPE", "blueprint-shape-gate", {
+          fired: true,
+          notes: shape.hard,
+        });
+        await this._quarantineBlueprintReject(
+          projectName,
+          blueprint,
+          shape.hard,
+        );
+        return { ok: false, rejected: true, problems: shape.hard, blueprint };
+      }
+
       // Attach README hash for smart caching
       blueprint._readmeHash = readmeHash;
+
+      // 📐 P4 — SKOR SEBAGAI GERBANG TULIS-CACHE (plan_BLUEPRINT_QUALITY_FIX).
+      // Shape gate (P0) hanya menjamin BETUK; yang menjamin MUTU adalah skor
+      // harness — dihitung in-process dengan RUMUS YANG SAMA (module skor yang
+      // sama dipakai `blueprint_score.js`/`--below`), bukan angka kedua.
+      const newScore = this._scoreBlueprintQuality(blueprint, projectName);
+      const cachedBp = (await fs.pathExists(cachePath))
+        ? await fs.readJson(cachePath).catch(() => null)
+        : null;
+      const oldScore = cachedBp
+        ? this._scoreBlueprintQuality(cachedBp, projectName)
+        : null;
+      let candidate = blueprint;
+      let keptBetter = false;
+      const decision = this._blueprintQualityDecision({
+        newScore,
+        oldScore,
+        forceRegen: !!options.forceRegen,
+        minScore: MIN_BLUEPRINT_SCORE,
+      });
+      // `score` = skor KANDIDAT akhir (bisa skor cache lama bila keep-better),
+      // supaya log dan field hasil selalu menyebut angka yang benar-benar dipakai.
+      let score = decision.score;
+
+      if (decision.regressedNotRegen) {
+        // Bukan regen (README berubah / cache belum ada saat start) — tetap catat
+        // kemunduran supaya terlihat di telemetri, tapi hasil baru dipakai karena
+        // itu memang permintaan terbaru.
+        this.log(
+          `   ⚠️ Skor baru ${newScore.total} lebih rendah dari cache sebelumnya ${oldScore.total} (bukan jalur --regenerate; hasil baru tetap dipakai).`,
+          "warning",
+        );
+        shapeRunner.record("BLUEPRINT_QUALITY", "blueprint-quality-gate", {
+          fired: true,
+          notes: [`regressed-not-regen ${newScore.total}<${oldScore.total}`],
+        });
+      }
+
+      // Keep-better (§7): hasil REGENERASI yang lebih buruk tidak menggusur yang
+      // lama. Hanya di jalur forceRegen — di jalur normal cache-hit sudah return
+      // lebih awal, jadi tidak ada yang bisa "tidak sengaja" dimundurkan.
+      if (decision.action === "keep-better") {
+        this.log(
+          `   🛡️ KEPT-BETTER: hasil baru skor ${newScore.total} < cache lama ${oldScore.total} — blueprint lama DIPERTAHANKAN (${projectName}).`,
+          "warning",
+        );
+        shapeRunner.record("BLUEPRINT_QUALITY", "blueprint-quality-gate", {
+          fired: true,
+          notes: [`kept-better ${newScore.total}<${oldScore.total}`],
+        });
+        candidate = { ...cachedBp, _readmeHash: readmeHash };
+        keptBetter = true;
+      }
+
+      // Ambang terima dipakai ke KANDIDAT AKHIR (setelah keep-better), supaya tidak
+      // ada jalur yang mengizinkan blueprint di bawah ambang ikut ter-cache.
+      if (decision.action === "reject") {
+        this.log(
+          `   ⛔ Blueprint DITOLAK oleh quality gate: skor ${score.total} < ${MIN_BLUEPRINT_SCORE} (structure ${score.dims.structure}, richness ${score.dims.richness}, schema ${score.dims.schema}, consistency ${score.dims.consistency}, clean ${score.dims.clean}).`,
+          "error",
+        );
+        this.log(
+          `   ⛔ Tidak ditulis ke cache / Vault — perbaiki sumber generate, lalu jalankan ulang dengan --regenerate.`,
+          "warning",
+        );
+        shapeRunner.record("BLUEPRINT_QUALITY", "blueprint-quality-gate", {
+          fired: true,
+          notes: [`score ${score.total} < ${MIN_BLUEPRINT_SCORE}`],
+        });
+        await this._quarantineBlueprintReject(projectName, candidate, [
+          `skor ${score.total} < ambang terima ${MIN_BLUEPRINT_SCORE}`,
+        ]);
+        benchNote(r2BM.OUTCOMES.REJECTED, benchFinalAttempt, benchRunT0);
+        think("rejected", {
+          score: score.total,
+          threshold: MIN_BLUEPRINT_SCORE,
+          dims: score.dims,
+        });
+        return {
+          ok: false,
+          rejected: true,
+          reason: "low-score",
+          score: score.total,
+          problems: [`skor ${score.total} < ${MIN_BLUEPRINT_SCORE}`],
+          blueprint: candidate,
+        };
+      }
+
+      blueprint = candidate;
+      think("accepted", {
+        score: score ? score.total : null,
+        keptBetter,
+        threshold: MIN_BLUEPRINT_SCORE,
+      });
+      // Run diterima TANPA pernah lulus gerbang bentuk R2 (edge case loop habis
+      // dengan kandidat cacat tapi lolos validasi hilir) — dicatat jujur.
+      if (!benchGatePassed)
+        benchNote(r2BM.OUTCOMES.ACCEPTED, benchFinalAttempt, benchRunT0);
 
       await fs.writeJson(blueprintPath, blueprint, { spaces: 2 });
 
       // Cache globally for future runs
       await fs.ensureDir(globalCacheDir);
       await fs.writeJson(cachePath, blueprint, { spaces: 2 });
+
+      // 🧩 R1 KONTRAK DATA: selubungi hasil GENERATE yang lolos guard sebagai
+      // ReasoningResult tervalidasi (default ON pascapromosi; NEXUS_REASONING=0 → legacy, fail-soft —
+      // kontrak tidak boleh menjatuhkan generasi). Jalur cache-HIT sengaja
+      // TIDAK dibungkus: tidak ada penalaran baru di sana (pola flywheel).
+      if (require("./reasoning/ReasoningContract").isEnabled()) {
+        try {
+          const RC = require("./reasoning/ReasoningContract");
+          const envelope = RC.wrapBlueprintAsResult(blueprint, {
+            taskId: projectName,
+            goal: (readmeContent || "").slice(0, 300),
+            score: score ? score.total : null,
+            attempts: r2policy ? r2policy.state.history.length + 1 : 1,
+          });
+          // 🧠 Native Thinking: bila model mengeluarkan blok <think> (Qwen3+),
+          // simpan rantai penalaran ASLI model di envelope.nativeThinking.
+          // Ini BUKAN nalar elicitation (panggilan kedua) — ini pemikiran yang
+          // dihasilkan model SAAT membangun blueprint. Keduanya saling melengkapi.
+          if (nativeThinking && nativeThinking.length) {
+            envelope.nativeThinking = nativeThinking;
+            this.log(
+              `   💭 Native thinking tersimpan di envelope (${nativeThinking.length} blok, ${nativeThinking.reduce((a, b) => a + b.length, 0)} char)`,
+              "info",
+            );
+          }
+          // 🧠 Nalar (DEFAULT ON sejak 29 Okt): sadap nalar model ASLI lewat SATU
+          // panggilan inferensi TERISOLASI (mode bebas-grammar, bukan jalur
+          // blueprint). RC.isNalarEnabled() → true kecuali NEXUS_NALAR=0 → isi
+          // envelope.nalar (teks asli); gagal / kosong / model balas JSON →
+          // dilewati diam, note tetap jujur.
+          if (RC.isNalarEnabled() && localAI?.generate) {
+            try {
+              const RNb = require("./reasoning/ReasoningNote");
+              const rawNalar = await localAI.generate(
+                RNb.buildNalarPrompt(
+                  projectName,
+                  (readmeContent || "").slice(0, 300),
+                ),
+                "reasoning_nalar",
+                RNb.NALAR_SYSTEM,
+                { expectJson: false },
+              );
+              const cleanNalar = RNb.sanitizeNalar(rawNalar);
+              if (cleanNalar) envelope.nalar = cleanNalar;
+            } catch (eNalar) {
+              this.log(
+                `   ⚠️ Nalar model dilewati: ${eNalar.message}`,
+                "warning",
+              );
+            }
+          }
+          const saved = await RC.persistEnvelope(envelope);
+          // 💭 Simpan native thinking ke file tersendiri agar mudah dibaca.
+          // File: logs/thinking/<project>__<stamp>__native.md
+          if (nativeThinking && nativeThinking.length) {
+            try {
+              const thinkLogDir = path.join(this.rootPath, "logs", "thinking");
+              fs.mkdirSync(thinkLogDir, { recursive: true });
+              const thinkFile = path.join(
+                thinkLogDir,
+                `${projectName}__${r2RunStamp}__native.md`,
+              );
+              const thinkContent = [
+                `# 💭 Native Thinking — ${projectName}`,
+                `> Model: ${localAI?.modelName || "?"} · ${new Date().toISOString()}`,
+                "",
+                ...nativeThinking.map(
+                  (block, i) =>
+                    `## Blok ${i + 1}\n\n${block}\n`,
+                ),
+              ].join("\n");
+              fs.writeFileSync(thinkFile, thinkContent, "utf8");
+              this.log(
+                `   💭 Native thinking log: ${path.relative(this.rootPath, thinkFile)}`,
+                "info",
+              );
+            } catch (eThinkLog) {
+              this.log(
+                `   ⚠️ Gagal menulis thinking log: ${eThinkLog.message}`,
+                "warning",
+              );
+            }
+          }
+          // Trail R2: kegagalan percobaan TIDAK disembunyikan — EvaluationResult
+          // per-error disimpan sbg bukti (pola quarantine-before-trust).
+          let reasoningTrail = null;
+          if (r2policy && r2policy.state.history.length) {
+            const trail = RC.makeEvaluationResult({
+              task_id: `${projectName}.attempts`,
+              status: r2policy.state.noProgress ? "blocked" : "partial",
+              criteria: r2policy.state.history.flatMap((h, i) =>
+                h.errors.map((e) => ({
+                  name: `attempt${i + 1}:${e}`,
+                  passed: false,
+                  evidence_ref: h.fp,
+                })),
+              ),
+              failure_summary: `${r2policy.state.history.length} percobaan gagal sebelum hasil akhir`,
+            });
+            await RC.persistEnvelope(trail, { taskId: trail.task_id });
+            reasoningTrail = trail;
+          }
+          if (saved) {
+            this.log(
+              `   🧩 ReasoningResult tersimpan (kontrak R1): ${path.relative(this.rootPath, saved) || saved}`,
+              "info",
+            );
+          }
+          // 📝 Thought Note — proyeksi baca-manusia ke vault (NEXUS Update/Reasoning).
+          // Sumber kebenaran tetap JSON repo; vault mati / render gagal tidak boleh
+          // menjatuhkan pipeline (pola fail-soft saveLesson).
+          if (saved && this.obsidianBridge?.isActive?.()) {
+            try {
+              const RN = require("./reasoning/ReasoningNote");
+              // Stash argumen note agar _narrateGuardNalar bisa menulis ulang
+              // file stamped yang sama dengan blok Nalar Guard (best-effort).
+              this._r2Note = {
+                envelope,
+                trail: reasoningTrail,
+                projectName,
+                stamp: r2RunStamp,
+              };
+              const noteMd = RN.renderNote({
+                envelope,
+                trail: reasoningTrail,
+                projectName,
+                savedAt: new Date().toISOString(),
+              });
+              if (noteMd) {
+                const notePath = await this.obsidianBridge.saveRewrite(
+                  `NEXUS_THOUGHT_${projectName}__${r2RunStamp}`,
+                  noteMd,
+                  "Reasoning/Thoughts",
+                );
+                if (notePath)
+                  this.log(
+                    `   📝 Thought note terkirim ke vault: ${path.relative(this.rootPath, notePath) || notePath}`,
+                    "info",
+                  );
+              }
+            } catch (eNote) {
+              this.log(
+                `   ⚠️ Thought note dilewati: ${eNote.message}`,
+                "warning",
+              );
+            }
+          }
+        } catch (e) {
+          this.log(`   ⚠️ Kontrak reasoning dilewati: ${e.message}`, "warning");
+        }
+      }
 
       // 🧠 VAULT SYNC: Save to Obsidian Vault (new, archive, 100 project, 3 qwen for CUDA Google Colab)
       if (this.obsidianBridge && this.obsidianBridge.isActive()) {
@@ -1525,11 +2270,350 @@ Output strictly JSON with this exact structure (do not add any other keys, expla
       }
 
       this.log(
-        `   ✅ Blueprint generated, validated, and cached globally.`,
+        `   ✅ Blueprint generated, validated, and cached globally${
+          score ? ` (skor mutu ${score.total}/100 ${score.grade})` : ""
+        }${keptBetter ? " — kept-better dari cache lama" : ""}.`,
         "success",
       );
+      return {
+        ok: true,
+        rejected: false,
+        blueprint,
+        problems: shape.soft,
+        score: score ? score.total : null,
+        keptBetter,
+      };
     } catch (e) {
       this.log(`   ❌ Blueprint failed: ${e.message}`, "error");
+    }
+  }
+
+  /**
+   * 🧮 P4 — Skor mutu blueprint memakai RUMUS HARNESS yang sama sekali.
+   * `scripts/blueprint_score.js` sudah dibuat bisa di-`require` (P3), jadi engine
+   * tidak punya perumusan kedua. Fail-open: kalau modul skor gagal termuat,
+   * gerbang ini tidak boleh menghentikan pipeline (return null).
+   * @returns {{total:number, grade:string, dims:object}|null}
+   */
+  _scoreBlueprintQuality(blueprint, projectName) {
+    try {
+      const { scoreBlueprint } = require("../../scripts/blueprint_score.js");
+      return scoreBlueprint(blueprint, projectName);
+    } catch (e) {
+      this.log(
+        `   ⚠️ Skor mutu tidak tersedia (gerbang dilewati): ${e.message}`,
+        "warning",
+      );
+      return null;
+    }
+  }
+
+  /**
+   * 📐 P4 — Keputusan tulis-cache berdasarkan skor (MURNI, tanpa fs/LLM, supaya
+   * tabel kasusnya bisa diuji langsung). Prioritas: keep-better dulu (jalur regen
+   * memilih kandidat terbaik), BARU ambang terima diterapkan ke kandidat akhir —
+   * jadi tidak ada cabang yang mengizinkan skor di bawah ambang ikut ter-cache.
+   * @returns {{action:"write"|"keep-better"|"reject", score:object|null, regressedNotRegen:boolean}}
+   */
+  _blueprintQualityDecision({
+    newScore,
+    oldScore,
+    forceRegen,
+    minScore = MIN_BLUEPRINT_SCORE,
+  }) {
+    let score = newScore;
+    let regressedNotRegen = false;
+    let keptBetter = false;
+    if (newScore && oldScore && newScore.total < oldScore.total) {
+      if (forceRegen) {
+        score = oldScore;
+        keptBetter = true;
+      } else {
+        regressedNotRegen = true;
+      }
+    }
+    const action =
+      score && score.total < minScore
+        ? "reject"
+        : keptBetter
+          ? "keep-better"
+          : "write";
+    return { action, score, regressedNotRegen };
+  }
+
+  /**
+   * Nama kanonik untuk mengisi token SLOT `<<...>>` pada blueprint.
+   * Sumber = model domain utama (model pertama selain User) — memakai helper
+   * penamaan engine yang sama dengan migrasi (`_pluralSnakeLocal`) supaya route
+   * hasil substitusi konsisten dengan tabel yang benar-benar dibuat.
+   * @returns {{primary:string, table:string, kebabModel:string}|null}
+   */
+  _blueprintNames(blueprint) {
+    const models =
+      blueprint && Array.isArray(blueprint.models) ? blueprint.models : [];
+    const primary =
+      models.find(
+        (m) =>
+          typeof m === "string" &&
+          m.toLowerCase() !== "user" &&
+          !/<<|>>/.test(m),
+      ) || null;
+    if (!primary) return null;
+    return {
+      primary,
+      table: this._pluralSnakeLocal(primary),
+      kebabModel: String(primary)
+        .replace(/([a-z0-9])([A-Z])/g, "$1-$2")
+        .toLowerCase(),
+    };
+  }
+
+  /**
+   * 🛡️ Gerbang bentuk blueprint (plan_BLUEPRINT_QUALITY_FIX P0).
+   * MURNI (tidak memanggil LLM, tidak menyentuh fs) supaya bisa diuji langsung.
+   * `hard` = cacat yang membuat blueprint TIDAK LAYAK di-cache (bocor token SLOT,
+   * field wajib kosong, model tipis, route rusak) — kalau ada, tulis cache ditolak.
+   * `soft` = peringatan yang sudah ditambal guard lain (closure relationship,
+   * kolom fungsional) — dicatat ke `_shapeIssues`, tidak memblokir.
+   */
+  _validateBlueprintShape(blueprint) {
+    const hard = [];
+    const soft = [];
+    if (!blueprint || typeof blueprint !== "object")
+      return { ok: false, hard: ["blueprint bukan objek"], soft: [] };
+
+    const REQUIRED = [
+      "models",
+      "schema",
+      "migrations",
+      "routes",
+      "livewire_components",
+      "seeders",
+      "relationships",
+    ];
+    for (const k of REQUIRED) {
+      const v = blueprint[k];
+      const filled = Array.isArray(v)
+        ? v.length > 0
+        : v && typeof v === "object" && Object.keys(v).length > 0;
+      if (!filled) hard.push(`field wajib kosong/hilang: ${k}`);
+    }
+
+    const models = Array.isArray(blueprint.models) ? blueprint.models : [];
+    const domain = models.filter((m) => String(m).toLowerCase() !== "user");
+    if (models.length < 2 || domain.length < 1) {
+      hard.push(
+        `model domain kurang (total=${models.length}, non-User=${domain.length})`,
+      );
+    }
+
+    const leaks = findPlaceholderLeaks(blueprint);
+    if (leaks.length)
+      hard.push(`token SLOT masih ada: ${leaks.slice(0, 5).join(", ")}`);
+
+    const routes = Array.isArray(blueprint.routes) ? blueprint.routes : [];
+    const badRoutes = routes.filter(
+      (r) => typeof r !== "string" || !r.startsWith("/") || /\s/.test(r),
+    );
+    if (badRoutes.length)
+      hard.push(`route tidak valid: ${badRoutes.slice(0, 3).join(", ")}`);
+
+    // ── soft (sudah ada penambalnya, cukup dicatat) ─────────────────────────
+    if (new Set(models).size !== models.length) soft.push("ada model dobel");
+
+    const schema =
+      blueprint.schema && typeof blueprint.schema === "object"
+        ? blueprint.schema
+        : {};
+    const noSchema = models.filter(
+      (m) =>
+        !schema[m] ||
+        (typeof schema[m] === "object" && Object.keys(schema[m]).length === 0),
+    );
+    // KELAS A (keras): model yang dideklarasikan tapi TAK punya entri schema
+    // akan menjadi migrasi/model kosong kolom di runtime. `_mergeFallbackShape`
+    // menambal deterministik; bila masih kosong setelah tambal = DITOLAK.
+    if (noSchema.length)
+      hard.push(`model tanpa schema: ${noSchema.slice(0, 5).join(", ")}`);
+    const thin = models.filter(
+      (m) => schema[m] && Object.keys(schema[m]).length < 3,
+    );
+    if (thin.length)
+      soft.push(`schema tipis (<3 kolom): ${thin.slice(0, 5).join(", ")}`);
+
+    const mset = new Set(models);
+    const badRel = (
+      Array.isArray(blueprint.relationships) ? blueprint.relationships : []
+    ).filter((r) => r && (!mset.has(r.model) || !mset.has(r.target)));
+    if (badRel.length)
+      soft.push(`relationship merujuk model tak dikenal: ${badRel.length}`);
+
+    // 📏 P2: ambang "aplikasi utuh" belum keras — tercatat supaya terlihat di
+    // `_shapeIssues` dan di skor harness, tanpa menolak hasil yang sudah sah.
+    if (domain.length < MIN_DOMAIN_MODELS)
+      soft.push(
+        `model domain ${domain.length} < ${MIN_DOMAIN_MODELS} usulan arsitektur lengkap`,
+      );
+    const lw = Array.isArray(blueprint.livewire_components)
+      ? blueprint.livewire_components.map(String)
+      : [];
+    if (lw.length && lw.every((c) => /-(manager|dashboard)$/.test(c)))
+      soft.push("livewire seluruhnya berpola -manager/-dashboard");
+
+    const acCheck = validateAccessControl(blueprint);
+    if (acCheck.isLegacy) {
+      soft.push(
+        `legacy_access_control: ${acCheck.legacyReasons.join("; ")}`,
+      );
+    }
+    if (blueprint.access_control && !acCheck.ok) {
+      hard.push(...acCheck.issues);
+    }
+
+    return { ok: hard.length === 0, hard, soft };
+  }
+
+  /**
+   * 🛟 Jalan pemulihan terakhir sebelum sebuah blueprint ditolak (P0).
+   * Hanya MENAMBAH field yang terbukti cacat/ kosong memakai `_generateFallbackBlueprint`
+   * yang sudah deterministik — tidak pernah mengarang nama model baru dan tidak
+   * menimpa bagian yang sudah benar. Idempoten: blueprint sehat keluar utuh.
+   */
+  _mergeFallbackShape(blueprint, projectName, readmeContent) {
+    if (!blueprint || typeof blueprint !== "object") return blueprint;
+    const fallback = this._generateFallbackBlueprint(
+      projectName,
+      readmeContent,
+    );
+    const isFilled = (v) =>
+      Array.isArray(v)
+        ? v.length > 0
+        : v && typeof v === "object" && Object.keys(v).length > 0;
+
+    const models = Array.isArray(blueprint.models) ? blueprint.models : [];
+    const domain = models.filter((m) => String(m).toLowerCase() !== "user");
+    // Model domain hilang -> pakai set fallback lengkap (schema/migrations/
+    // seeders/factories ikut diganti supaya konsisten).
+    if (models.length < 2 || domain.length < 1) {
+      blueprint.models = fallback.models;
+      blueprint.schema = { ...fallback.schema, ...(blueprint.schema || {}) };
+      blueprint.migrations = fallback.migrations;
+      blueprint.seeders = fallback.seeders;
+      blueprint.factories = fallback.factories;
+    }
+
+    for (const k of [
+      "schema",
+      "migrations",
+      "routes",
+      "livewire_components",
+      "seeders",
+      "relationships",
+    ]) {
+      if (!isFilled(blueprint[k]) && isFilled(fallback[k]))
+        blueprint[k] = fallback[k];
+    }
+
+    // Route rusak (non-string / tanpa leading "/" / ber-spasi) dibuang, lalu
+    // dilengkapi dari fallback bila jadi kosong.
+    if (Array.isArray(blueprint.routes)) {
+      blueprint.routes = blueprint.routes.filter(
+        (r) => typeof r === "string" && r.startsWith("/") && !/\s/.test(r),
+      );
+      if (!blueprint.routes.length) blueprint.routes = fallback.routes;
+    }
+
+    // Relationship yang merujuk model tak dikenal -> pakai relasi fallback.
+    if (Array.isArray(blueprint.relationships)) {
+      const mset = new Set(blueprint.models || []);
+      const validRel = blueprint.relationships.filter(
+        (r) => r && mset.has(r.model) && mset.has(r.target),
+      );
+      blueprint.relationships = validRel.length
+        ? validRel
+        : fallback.relationships;
+    }
+
+    // KELAS A: isi entri schema yang hilang/kosong per model memakai template
+    // kanonik (deriveDomainHints -> OWNER -> pad). Tidak pernah menimpa schema
+    // yang sudah ada, jadi idempoten untuk blueprint sehat.
+    this._ensureModelSchemas(blueprint, projectName, readmeContent);
+
+    if (blueprint.access_control && !validateAccessControl(blueprint).ok) {
+      blueprintAccessControlGuard.run(
+        { blueprint, projectName, readmeContent },
+        { log: (m) => this.log(m, "info") },
+      );
+    }
+    return blueprint;
+  }
+
+  /**
+   * KELAS A — tambal deterministic `schema[model]` yang hilang/kosong untuk tiap
+   * model yang sudah dideklarasikan di `blueprint.models`. Memakai SATU rumus
+   * dengan fallback (`buildModelSchema`), tidak mengarang nama domain baru, dan
+   * tidak menyentuh entri yang sudah terisi. Mutasi in-place; mengembalikan
+   * jumlah model yang ditambal.
+   */
+  _ensureModelSchemas(blueprint, projectName, readmeContent) {
+    if (!blueprint || typeof blueprint !== "object") return 0;
+    const models = Array.isArray(blueprint.models) ? blueprint.models : [];
+    if (!models.length) return 0;
+    if (!blueprint.schema || typeof blueprint.schema !== "object")
+      blueprint.schema = {};
+    const hintCols = hintColumnsMap(projectName, readmeContent);
+    let filled = 0;
+    for (const m of models) {
+      const name = String(m);
+      if (/<<|>>/.test(name)) continue; // jangan bikin schema untuk token SLOT
+      const cur = blueprint.schema[name];
+      if (cur && typeof cur === "object" && Object.keys(cur).length) continue;
+      blueprint.schema[name] = buildModelSchema(
+        name,
+        hintCols,
+        MIN_COLUMNS_PER_MODEL,
+      );
+      filled++;
+    }
+    if (filled) {
+      this.log(
+        `   🛡️ blueprint-schema: menambal ${filled} model tanpa schema`,
+        "info",
+      );
+    }
+    return filled;
+  }
+
+  /**
+   * Karantina blueprint yang ditolak shape gate — supaya `rejected` bisa dibaca
+   * kembali tanpa mengotori cache. Best-effort: gagal fs tidak boleh membatalkan pipeline.
+   */
+  async _quarantineBlueprintReject(projectName, blueprint, problems) {
+    try {
+      const file = path.join(
+        this.getEngineRoot(),
+        "logs",
+        "blueprint-rejects.json",
+      );
+      await fs.ensureDir(path.dirname(file));
+      const list = (await fs.pathExists(file))
+        ? await fs.readJson(file).catch(() => [])
+        : [];
+      const rows = Array.isArray(list)
+        ? list.filter((r) => r?.project !== projectName)
+        : [];
+      rows.push({
+        ts: new Date().toISOString(),
+        project: projectName,
+        problems,
+        models: Array.isArray(blueprint?.models) ? blueprint.models : [],
+      });
+      await fs.writeJson(file, rows.slice(-200), { spaces: 2 });
+    } catch (e) {
+      this.log(
+        `   ⚠️ Gagal menulis karantina blueprint: ${e.message}`,
+        "warning",
+      );
     }
   }
 
@@ -1617,6 +2701,152 @@ Output strictly JSON with this exact structure (do not add any other keys, expla
     return blueprint;
   }
 
+  /**
+   * MATERIALISASI SKEMA UNTUK MODEL YANG DIDEKLARASIKAN TAPI KOSONG (plan P1).
+   * Model kecil sering menuliskan nama di `models` + `relationships` tetapi lupa
+   * membuat entri `schema`-nya — generator deterministik lalu menurunkan tabel
+   * tanpa kolom. Aturan yang dipakai IDENTIK dengan closure pass 1 (satu rumus
+   * untuk generate dan `scripts/blueprint_repair.js`): hanya kolom yang memang
+   * TERSIRAT dari relasi yang sudah dideklarasikan (FK `has_many`/`belongs_to`)
+   * + bentuk kanonik `User` milik engine. Timestamp TIDAK ditambahkan — migrasi
+   * generator selalu menempel `$table->timestamps()` sendiri.
+   * Kolom DOMAIN spesifik tetap tugas prompt/regenerasi (P2/P3), bukan repair.
+   * @returns {string[]} catatan deterministik (aman: tanpa token `<<`/`>>`)
+   */
+  _ensureDeclaredModelSchemas(blueprint) {
+    const notes = [];
+    if (!blueprint || typeof blueprint !== "object") return notes;
+    blueprint.models = Array.isArray(blueprint.models) ? blueprint.models : [];
+    blueprint.schema =
+      blueprint.schema && typeof blueprint.schema === "object"
+        ? blueprint.schema
+        : {};
+    const rels = Array.isArray(blueprint.relationships)
+      ? blueprint.relationships
+      : [];
+
+    for (const m of blueprint.models) {
+      if (typeof m !== "string" || !m) continue;
+      const existing = blueprint.schema[m];
+      if (existing && Object.keys(existing).length) continue;
+
+      const cols = {};
+      let why = "relasi";
+      if (/^user$/i.test(m)) {
+        Object.assign(cols, {
+          name: "string",
+          email: "string:unique",
+          password: "text",
+          role: "string:default(user)",
+        });
+        why = "kanonik User";
+      } else {
+        for (const r of rels) {
+          if (!r || typeof r !== "object") continue;
+          const type = String(r.type || "");
+          // Child (hasMany/hasOne): FK tinggal di sisi model ini, merujuk induk.
+          if (/^has(many|one)$/i.test(type) && r.target === m && r.model) {
+            cols[`${this._singularSnake(r.model)}_id`] =
+              "foreignId:constrained";
+          }
+          // Parent (belongsTo): FK merujuk target. belongsToMany memakai pivot,
+          // bukan kolom tunggal -> dilewati.
+          if (/^belongsTo$/i.test(type) && r.model === m && r.target) {
+            cols[`${this._singularSnake(r.target)}_id`] =
+              "foreignId:constrained";
+          }
+        }
+      }
+      if (!Object.keys(cols).length) continue; // jangan mengarang
+      blueprint.schema[m] = cols;
+      notes.push(`schema model '${m}' dimaterialisasi dari ${why}`);
+    }
+    return notes;
+  }
+
+  /**
+   * Guard kolom fungsional blueprint (keyword-driven, name-agnostic).
+   * Model kecil (0.8B) sering MENYALIN template <<PrimaryModel>>
+   * (title/description/user_id) tanpa kolom yang sebenarnya dibutuhkan fitur inti
+   * — mis. url-shortener kehilangan short_code/original_url. Karena generator
+   * model/migration/seeder menurunkan kolom SECARA DETERMINISTIK dari
+   * blueprint.schema, kolom yang hilang tak akan pernah muncul di kode. Deteksi
+   * kapabilitas dari nama+deskripsi, lalu INJEKSI kolom fungsional yang hilang
+   * memakai kosakata kanonik engine (short_code + original_url — sudah dikenali
+   * seeder) agar route redirect & seeder tetap konsisten. Mengembalikan daftar
+   * catatan untuk digabung ke blueprint._typeSafeIssues (agar tidak senyap).
+   */
+  _ensureFunctionalColumns(blueprint) {
+    const notes = [];
+    if (!blueprint || typeof blueprint !== "object") return notes;
+    blueprint.schema =
+      blueprint.schema && typeof blueprint.schema === "object"
+        ? blueprint.schema
+        : {};
+    const schema = blueprint.schema;
+    const text =
+      `${blueprint.project_name || ""} ${blueprint.description || ""}`.toLowerCase();
+    const isUser = (m) => /^user$/i.test(m);
+    const hasCol = (cols, re) =>
+      Object.keys(cols || {}).some((k) => re.test(k));
+
+    const nonUser = Object.keys(schema).filter((m) => !isUser(m));
+    const pickPrimary = (nameRe) =>
+      nonUser.find((m) => nameRe.test(m.toLowerCase())) || nonUser[0];
+
+    // 1) Short-link / redirect / permalink → butuh kunci pendek + URL tujuan.
+    if (
+      /shortener|short.?link|short.?url|url.?short|redirect|permalink|tiny.?url|deep.?link/.test(
+        text,
+      )
+    ) {
+      const m = pickPrimary(
+        /url|link|short|redirect|slug|page|destination|target/,
+      );
+      if (m) {
+        const cols = (schema[m] = schema[m] || {});
+        if (
+          !hasCol(
+            cols,
+            /(^|_)(short_?code|code|slug|hash|token|key)(_|$)|shortened/i,
+          )
+        ) {
+          cols.short_code = "string:unique";
+          notes.push(
+            `Kolom fungsional di-inject: '${m}' (short-link) kehilangan kunci pendek → 'short_code: string:unique'.`,
+          );
+        }
+        if (
+          !hasCol(
+            cols,
+            /(^|_)(original_?url|long_?url|destin|target|origin|source|location)(_|$)|url|link|href/i,
+          )
+        ) {
+          cols.original_url = "text";
+          notes.push(
+            `Kolom fungsional di-inject: '${m}' (short-link) kehilangan tujuan → 'original_url: text'.`,
+          );
+        }
+        if (
+          /analytic|track|statistic|\bstats?\b|metric|click|visit|counter/.test(
+            text,
+          ) &&
+          !hasCol(cols, /click|count|visit|hit|metric|total|track/i)
+        ) {
+          cols.clicks = "integer";
+          notes.push(
+            `Kolom fungsional di-inject: '${m}' butuh penghitung analitik → 'clicks: integer'.`,
+          );
+        }
+        this.log(
+          `      \u{1F9E9} Functional-column guard: entity short-link '${m}' diperiksa/diperbaiki.`,
+          "warning",
+        );
+      }
+    }
+    return notes;
+  }
+
   // PascalCase -> snake_case singular (ShortUrl -> short_url)
   _singularSnake(name) {
     return String(name)
@@ -1631,6 +2861,99 @@ Output strictly JSON with this exact structure (do not add any other keys, expla
       return snake.slice(0, -1) + "ies";
     if (/(s|sh|ch|x|z)$/.test(snake)) return snake + "es";
     return snake + "s";
+  }
+
+  /**
+   * 🧩 P2b — Top-up domain: tambah model domain dari usulan kata-kunci SAMPAI
+   * ambang MIN_DOMAIN_MODELS terpenuhi, TANPA membuang model hasil LLM.
+   * Aturan anti-duplikat:
+   *   • nama kembar setelah dinormalisasi (Short_url ≡ shortUrl) → lewati;
+   *   • model primary turunan nama project (UrlShortener) dianggap kembar bila
+   *     berbagi kata dengan model yang sudah ada (ShortUrl) → lewati;
+   *   • anak yang beda konsep (InvoiceLineItem vs Invoice) tetap boleh masuk.
+   * Deterministik & gratis: dipakai `blueprintApp` dan `scripts/blueprint_repair.js`.
+   */
+  _topUpDomainModels(blueprint, fallback) {
+    if (!blueprint || typeof blueprint !== "object" || !fallback) return [];
+    blueprint.models = Array.isArray(blueprint.models)
+      ? blueprint.models
+      : ["User"];
+    if (!blueprint.schema || typeof blueprint.schema !== "object")
+      blueprint.schema = {};
+    for (const k of ["migrations", "seeders", "factories", "relationships"]) {
+      if (!Array.isArray(blueprint[k])) blueprint[k] = [];
+    }
+    const norm = (s) => this._singularSnake(String(s).replace(/[-\s]+/g, "_"));
+    const STOP = new Set([
+      "app",
+      "system",
+      "platform",
+      "manager",
+      "tool",
+      "ui",
+      "web",
+      "saas",
+      "site",
+      "module",
+    ]);
+    const tokensOf = (s) =>
+      norm(s)
+        .split("_")
+        .filter((t) => t && !STOP.has(t));
+    const domainCandidates = (fallback.models || []).filter(
+      (m) => String(m).toLowerCase() !== "user",
+    );
+    const primaryDerived = domainCandidates[0];
+    const added = [];
+    for (const cand of domainCandidates) {
+      if (countDomainModels(blueprint) >= MIN_DOMAIN_MODELS) break;
+      const cols = fallback.schema && fallback.schema[cand];
+      if (!cols || !Object.keys(cols).length) continue;
+      if (blueprint.models.some((m) => norm(m) === norm(cand))) continue;
+      if (
+        cand === primaryDerived &&
+        blueprint.models.some((m) =>
+          tokensOf(cand).some((t) => tokensOf(m).includes(t)),
+        )
+      )
+        continue;
+      blueprint.models.push(cand);
+      blueprint.schema[cand] = { ...cols };
+      const table = this._pluralSnakeLocal(cand);
+      if (!blueprint.migrations.includes(`create_${table}_table`)) {
+        blueprint.migrations.push(`create_${table}_table`);
+      }
+      if (!blueprint.seeders.includes(`${cand}Seeder`))
+        blueprint.seeders.push(`${cand}Seeder`);
+      if (!blueprint.factories.includes(`${cand}Factory`))
+        blueprint.factories.push(`${cand}Factory`);
+      if (
+        !blueprint.relationships.some(
+          (r) => r && r.model === "User" && r.target === cand,
+        )
+      )
+        blueprint.relationships.push({
+          model: "User",
+          type: "hasMany",
+          target: cand,
+        });
+      if (
+        !blueprint.relationships.some(
+          (r) => r && r.model === cand && r.target === "User",
+        )
+      )
+        blueprint.relationships.push({
+          model: cand,
+          type: "belongsTo",
+          target: "User",
+        });
+      added.push(cand);
+      this.log(
+        `      🧩 Domain top-up: '${cand}' ditambahkan dari usulan kata-kunci (arsitektur belum utuh).`,
+        "warning",
+      );
+    }
+    return added;
   }
 
   /**
@@ -1665,52 +2988,86 @@ Output strictly JSON with this exact structure (do not add any other keys, expla
       primaryModel = "UserProfile";
     }
 
-    const tableName =
-      primaryModel
-        .replace(/([A-Z])/g, "_$1")
-        .toLowerCase()
-        .replace(/^_/, "") + "s";
+    const tableName = this._pluralSnakeLocal(primaryModel);
 
-    const models = Array.from(new Set(["User", primaryModel]));
+    // 💡 P2b: FALLBACK adalah sumber blueprint tipis terbanyak, bukan prompt.
+    // Model 1.5B sering mengembalikan ≤ 1 model domain, lalu jalur enrich di
+    // atas menimpa dengan fallback ini — jadi selama fallback berisi 2 model +
+    // nama "-manager"/"-dashboard", regenerasi mahal apa pun tidak akan pernah
+    // memenuhi ambang P2. Kandidat domain diambil dari blueprintHints (satu
+    // rumus dengan prompt, seed README, dan gerbang bentuk), bukan angka kedua.
+    const hints = deriveDomainHints(projectName, readmeContent);
+    const hintCols = new Map(hints.models.map((m) => [m.name, m.cols]));
+    const domainModels = [primaryModel];
+    for (const m of hints.models) {
+      const name = String(m.name);
+      if (name.toLowerCase() === "user") continue;
+      if (domainModels.includes(name)) continue;
+      // +2 sebagai SLACK: top-up akan membuang kandidat yang kembar dengan model
+      // hasil LLM; tanpa slack, 9/100 cache berhenti di 2 model domain (terukur).
+      if (domainModels.length >= MIN_DOMAIN_MODELS + 2) break;
+      domainModels.push(name);
+    }
+
+    // Kolom kanonik tiap model: SATU rumus lewat buildModelSchema (hint ->
+    // OWNER -> pad timestamps). User selalu basis auth.
+    const schema = {
+      User: buildModelSchema("User", hintCols, MIN_COLUMNS_PER_MODEL),
+    };
+    for (const m of domainModels) {
+      schema[m] = buildModelSchema(m, hintCols, MIN_COLUMNS_PER_MODEL);
+    }
+
+    const models = Array.from(new Set(["User", ...domainModels]));
     const migrations = Array.from(
-      new Set(["create_users_table", `create_${tableName}_table`]),
+      new Set([
+        "create_users_table",
+        ...domainModels.map((m) => `create_${this._pluralSnakeLocal(m)}_table`),
+      ]),
     );
     const seeders = Array.from(
-      new Set(["UserSeeder", `${primaryModel}Seeder`]),
+      new Set(["UserSeeder", ...domainModels.map((m) => `${m}Seeder`)]),
     );
     const factories = Array.from(
-      new Set(["UserFactory", `${primaryModel}Factory`]),
+      new Set(["UserFactory", ...domainModels.map((m) => `${m}Factory`)]),
     );
+    const kebabPrimary = primaryModel
+      .replace(/([a-z0-9])([A-Z])/g, "$1-$2")
+      .toLowerCase();
 
     return {
       project_name: projectName,
       models,
-      schema: {
-        User: {
-          name: "string",
-          email: "string:unique",
-          password: "text",
-          role: "string:default(user)",
-        },
-        [primaryModel]: {
-          title: "string",
-          description: "text:nullable",
-          user_id: "foreignId:constrained",
-          is_active: "boolean:default(true)",
-        },
-      },
+      schema,
       migrations,
+      // 🚫 Pola "<nama>-dashboard"/"<nama>-manager" dibuang: dulu fallback inilah
+      // yang menutupi livewire hasil LLM sehingga nama generik selalu menang.
+      // Nama layar nyata (table/form/detail) mengikuti template prompt P2.
       livewire_components: [
-        `${projectName}-dashboard`,
-        `${projectName}-manager`,
+        `${kebabPrimary}-table`,
+        `${kebabPrimary}-form`,
+        `${kebabPrimary}-detail`,
       ],
       seeders,
       factories,
-      routes: ["/dashboard", `/${tableName}`],
+      routes: [
+        "/dashboard",
+        `/${tableName}`,
+        `/${tableName}/create`,
+        `/${tableName}/{id}`,
+      ],
       pivot_tables: [],
       relationships: [
-        { model: "User", type: "hasMany", target: primaryModel },
-        { model: primaryModel, type: "belongsTo", target: "User" },
+        ...domainModels.map((m) => ({
+          model: "User",
+          type: "hasMany",
+          target: m,
+        })),
+        ...domainModels.map((m) => ({
+          model: m,
+          type: "belongsTo",
+          target: "User",
+        })),
       ],
       middleware: ["auth", "verified"],
       api_endpoints: [
@@ -1727,6 +3084,11 @@ Output strictly JSON with this exact structure (do not add any other keys, expla
           middleware: ["auth:sanctum"],
         },
       ],
+      access_control: buildDefaultAccessControl({
+        projectName,
+        readmeContent,
+        models: ["User", ...domainModels],
+      }),
       security_policies: {
         roles: ["admin", "user"],
         permissions: [`manage-${tableName}`, "view-dashboard"],
@@ -1785,6 +3147,18 @@ Output strictly JSON with this exact structure (do not add any other keys, expla
       metrics: this.metrics,
       agentsInvolved: Array.from(this.activeAgents),
     };
+    // 🧾 R3 SURFACING: verdict agregat (lastReadiness) ikut ditulis HANYA saat
+    // NEXUS_REASONING=1 — flag OFF ⇒ shape JSON persis seperti dulu (byte-identik).
+    // Fallback jujur "unknown" bila siklus mati sebelum cleanCodeAndVerify.
+    if (require("./reasoning/ReasoningContract").isEnabled()) {
+      summary.readiness = this.lastReadiness || {
+        ready: false,
+        status: "unknown",
+        failedCriteria: [],
+        unknownCriteria: [],
+        note: "gate tidak jalan (siklus berhenti sebelum cleanCodeAndVerify)",
+      };
+    }
     await fs.ensureDir(this.summaryPath);
     await fs.writeJson(
       path.join(this.summaryPath, `cycle_summary_${cycleID}.json`),
@@ -2285,7 +3659,6 @@ Output strictly JSON with this exact structure (do not add any other keys, expla
     // Source 2: .agents/skills/ (external SKILL.md files)
     const externalSkillsPath = path.join(this.rootPath, ".agents", "skills");
     if (await fs.pathExists(externalSkillsPath)) {
-      const normalizedExt = externalSkillsPath.replace(/\\/g, "/");
       // Only scan top-level SKILL.md per skill folder
       const extDirs = await fs.readdir(externalSkillsPath, {
         withFileTypes: true,
@@ -2438,7 +3811,10 @@ Output strictly JSON with this exact structure (do not add any other keys, expla
       }
     }
 
-    // Legacy tag mappings for DEEP WISDOM INJECTION (preserved for backward compat)
+    // Legacy tag mappings for DEEP WISDOM INJECTION (preserved for backward compat).
+    // Kunci untuk scanner yang sudah diarsipkan (database-architect, documentation-
+    // architect, seo-performance-specialist, vcs-architect) dihapus saat pembersihan
+    // tools — nama tsb tak lagi menjadi agen aktif.
     const legacyAgentMappings = {
       "cyber-security": [
         "security",
@@ -2449,26 +3825,7 @@ Output strictly JSON with this exact structure (do not add any other keys, expla
         "htaccess",
         "permission",
       ],
-      "database-architect": [
-        "database",
-        "db",
-        "migration",
-        "eloquent",
-        "laravel",
-        "sql",
-        "query",
-        "schema",
-      ],
-      "documentation-architect": ["documentation", "doc", "readme", "recap"],
       "looping-tester": ["tdd", "testing", "test", "sandbox", "assertion"],
-      "seo-performance-specialist": [
-        "performance",
-        "seo",
-        "speed",
-        "optimization",
-        "cache",
-        "cdn",
-      ],
       "ux-engineer": [
         "ui",
         "ux",
@@ -2483,7 +3840,6 @@ Output strictly JSON with this exact structure (do not add any other keys, expla
         "chrome",
         "extension",
       ],
-      "vcs-architect": ["git", "vcs", "version", "branch", "worktree"],
       guru: ["*"],
       orchestrator: ["*"],
       "pipeline-architect": ["*"],

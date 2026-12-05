@@ -1,4 +1,7 @@
 # 💾 NEXUS DATABASE STANDARDS (Distilled from Golden Standard)
+> **VERSION**: v1 | **Last Updated**: 18/10/2026
+
+
 
 Standar ini wajib diikuti untuk memastikan integritas data dan kesiapan skalabilitas (Web 3.0 Ready).
 
@@ -24,3 +27,10 @@ Standar ini wajib diikuti untuk memastikan integritas data dan kesiapan skalabil
 
 ---
 > **METADATA (NEXUS SEMANTIC TAGS)**: [security, performance, ui-ux, database, nexus_institutionalized]
+
+<!-- NEXUS_RELATED_START -->
+## 🕸️ Related Knowledge (Auto-Linked)
+- [CORE_PRINCIPLES](NEXUS_CORE_PRINCIPLES.md) `5 tags`
+- [LIVEWIRE_STANDARDS](NEXUS_LIVEWIRE_STANDARDS.MD) `5 tags`
+- [CONTRACTS](NEXUS_CONTRACTS.MD) `4 tags`
+<!-- NEXUS_RELATED_END -->

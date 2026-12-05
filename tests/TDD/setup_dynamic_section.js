@@ -1,10 +1,25 @@
 // tests/TDD/setup_dynamic_section.js
+// 🔇 Matikan log spam promosi dotenv/dotenvx agar terminal bersih
+process.env.DOTENV_CONFIG_QUIET = "true";
+process.env.DOTENVX_QUIET = "true";
+process.env.DOTENV_QUIET = "true";
+
 // NEXUS DYNAMIC SANDBOX PIPELINE
-// Handles Sections 4 through 10 dynamically.
+// Menangani SEMUA section (1-10) secara dinamis dari 100-projects-data.js.
 // v3.0: Menggunakan SandboxProjectSetup shared module + Laravel murni dari composer
+// v3.7: Satu jalur untuk Section 1-10 — menggantikan phase1_testing.js,
+//       setup_section2.js, setup_section3.js (sudah dihapus). Fitur --project
+//       dan --post-audit diport dari phase1_testing.js agar tidak ada yang hilang.
+// Entri project boleh string (tags section) atau {name, tags} (override per project).
+//
+// Penggunaan:
+//   bun tests/TDD/setup_dynamic_section.js 3
+//   bun tests/TDD/setup_dynamic_section.js 1 --project url-shortener-app
+//   bun tests/TDD/setup_dynamic_section.js 3 --post-audit --regenerate
 
 const fs = require("fs-extra");
 const path = require("path");
+const NexusEngine = require("../../agent/core/NexusEngine");
 const EvolutionPiper = require("../../agent/core/EvolutionPiper");
 const SandboxProjectSetup = require("./SandboxProjectSetup");
 const ResourceMonitor = require("../../agent/core/ResourceMonitor");
@@ -14,45 +29,81 @@ const ROOT_PATH = path.join(__dirname, "..", "..");
 
 const projectsData = require("./100-projects-data.js");
 
-const sectionArg = process.argv[2];
+// Argumen posisi = nomor section (argumen pertama yang bukan flag).
+const rawArgs = process.argv.slice(2);
+const sectionArg = rawArgs.find((a) => !a.startsWith("--"));
+const pIdx = rawArgs.indexOf("--project");
+const onlyName = pIdx >= 0 ? rawArgs[pIdx + 1] : null;
+const runPostAudit = rawArgs.includes("--post-audit");
+const runPreheal = rawArgs.includes("--preheal");
+const runReadOnly = rawArgs.includes("--read-only");
+
 if (!sectionArg || !projectsData[sectionArg]) {
-  console.error(`❌ Harap berikan argumen section yang valid (4-10).`);
+  console.error(
+    `\u274c Harap berikan argumen section yang valid (1-${Object.keys(projectsData).length}).`,
+  );
   process.exit(1);
 }
 
 const sectionConfig = projectsData[sectionArg];
 
+// Normalisasi entri: string -> {name, tags: tags section}; objek -> pakai
+// tags-nya bila ada, sisanya jatuh ke tags section.
+const sectionProjects = (sectionConfig.projects || []).map((p) =>
+  typeof p === "string"
+    ? { name: p, tags: sectionConfig.tags }
+    : { name: p.name, tags: p.tags || sectionConfig.tags },
+);
+
 async function runSection() {
+  // Filter single-project (--project <nama>) bila diberikan.
+  const projects = onlyName
+    ? sectionProjects.filter((p) => p.name === onlyName)
+    : sectionProjects;
+  if (onlyName && projects.length === 0) {
+    console.error(
+      `\u274c Project '${onlyName}' tidak ada di Section ${sectionArg}. Opsi: ${sectionProjects
+        .map((p) => p.name)
+        .join(", ")}`,
+    );
+    process.exit(1);
+  }
+
   console.log("\n╔══════════════════════════════════════════════════════╗");
   console.log(`║  🚀 NEXUS — ${sectionConfig.title} `);
   console.log(
-    `║  ${sectionConfig.projects.length} Projects | Fresh Laravel | Autonomous Pipeline`,
+    `║  ${projects.length} Projects | Fresh Laravel | Autonomous Pipeline`,
   );
   console.log("╚══════════════════════════════════════════════════════╝\n");
+  if (onlyName)
+    console.log(`\x1b[33m🎯 MODE SINGLE-PROJECT: hanya '${onlyName}'\x1b[0m\n`);
 
   const setup = new SandboxProjectSetup(ROOT_PATH, SANDBOXES_DIR, {
     sectionLabel: `SECTION ${sectionArg}`,
     mode: sectionConfig.mode,
   });
 
-  // Pastikan template Laravel murni sudah ada
-  const templateReady = await setup.ensureTemplate();
-  if (!templateReady) {
-    console.error(
-      "❌ Template Laravel murni tidak tersedia. Tidak bisa melanjutkan.",
-    );
-    process.exit(1);
+  // Pastikan template Laravel murni sudah ada (tidak diperlukan pada mode read-only)
+  if (!runReadOnly) {
+    const templateReady = await setup.ensureTemplate();
+    if (!templateReady) {
+      console.error(
+        "❌ Template Laravel murni tidak tersedia. Tidak bisa melanjutkan.",
+      );
+      process.exit(1);
+    }
   }
 
   const piper = new EvolutionPiper(ROOT_PATH);
   const resourceMonitor = new ResourceMonitor(); // FIX #7 — Active stress monitoring
-  const total = sectionConfig.projects.length;
+  const total = projects.length;
   let success = 0,
     failed = 0;
   const startTime = Date.now();
 
   for (let i = 0; i < total; i++) {
-    const projectName = sectionConfig.projects[i];
+    const project = projects[i];
+    const projectName = project.name;
     const elapsed = Math.round((Date.now() - startTime) / 1000);
     const eta = i > 0 ? Math.round((elapsed / i) * (total - i)) : "?";
     const pct = Math.round(((i + 1) / total) * 100);
@@ -83,15 +134,23 @@ async function runSection() {
     );
 
     try {
-      await setup.setupProject(
-        { name: projectName, tags: sectionConfig.tags },
-        piper,
-        {
+      if (runPreheal) {
+        const targetPath = path.join(SANDBOXES_DIR, projectName);
+        if (await fs.pathExists(targetPath)) {
+          const engine = new NexusEngine({ rootPath: targetPath, preloadModel: false });
+          const fixes = await engine.executionPhase._deterministicPreHeal(targetPath);
+          console.log(`   🛡️ [Pre-Heal] ${projectName}: ${fixes} perbaikan diterapkan.`);
+          success++;
+        } else {
+          console.log(`   ⏭️ [Pre-Heal] ${projectName}: direktori sandbox belum ada, dilewati.`);
+        }
+      } else {
+        await setup.setupProject(project, piper, {
           mode: sectionConfig.mode,
           sectionDescription: sectionConfig.title,
-        },
-      );
-      success++;
+        });
+        success++;
+      }
     } catch (err) {
       console.error(
         `\n\x1b[31m❌ GAGAL [${projectName}]: ${err.message}\x1b[0m`,
@@ -119,6 +178,33 @@ async function runSection() {
   );
   console.log(`⏱  Total waktu: ${totalElapsed}s`);
   console.log(`${"=".repeat(56)}\n`);
+
+  // ── POST-GENERATION AUDIT EXTREME (diport dari phase1_testing.js, opt-in)
+  if (runPostAudit && success > 0) {
+    console.log(
+      `\n🔍 Memulai POST-GENERATION AUDIT EXTREME untuk ${success} Web App...\n`,
+    );
+    for (const project of projects) {
+      const targetPath = path.join(SANDBOXES_DIR, project.name);
+      if (!(await fs.pathExists(targetPath))) continue;
+      try {
+        console.log(
+          `   🕵️‍♂️ Mengaudit [${project.name}] dengan 6 Spesialis AI...`,
+        );
+        const auditEngine = new NexusEngine({ rootPath: targetPath });
+        await auditEngine.audit(targetPath, { mode: "learning" });
+        console.log(
+          `      ✅ Laporan audit ekstensif tersimpan di dalam folder nexus/docs/memory/raw/`,
+        );
+      } catch (e) {
+        console.log(`      ⚠️ Gagal mengaudit ${project.name}: ${e.message}`);
+      }
+    }
+  } else {
+    console.log(
+      `\n⚡ Skipping POST-GENERATION AUDIT to optimize execution time (run with --post-audit to enable).\n`,
+    );
+  }
 
   if (failed > 0) process.exit(1);
   process.exit(0);

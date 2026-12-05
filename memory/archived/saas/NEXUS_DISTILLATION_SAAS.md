@@ -1,4 +1,4 @@
-> **VERSION**: v3 | **Last Updated**: 26/05/2026
+> **VERSION**: v4 | **Last Updated**: 18/10/2026
 
 
 
@@ -32,8 +32,8 @@ const startDate = Temporal.PlainDate.from('2024-01-31');
 const nextBillingDate = startDa...
 
 #### 🔗 Traceability:
-- [Source Context]([manage-recurring-intervals.md](NEXUS_MANAGE-RECURRING-INTERVALS.MD))
-- [Related Standards](NEXUS_CORE_PRINCIPLES.md)
+- Source Context)
+- [Related Standards](../standards/NEXUS_CORE_PRINCIPLES.md)
 
 ---
 

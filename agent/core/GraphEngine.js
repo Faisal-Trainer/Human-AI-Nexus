@@ -328,7 +328,6 @@ class GraphEngine {
    * @returns {{ seeds: Object[], connectedNotes: Object[], graphContextString: string }}
    */
   traverse(seeds, options = {}) {
-    const maxHops = Math.min(options.maxHops || 1, 2);
     const maxNeighborsPerSeed = options.maxNeighborsPerSeed || 4;
     const maxTotalChars = options.maxTotalChars || 4500;
 

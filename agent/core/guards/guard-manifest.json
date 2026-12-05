@@ -1,0 +1,968 @@
+{
+  "$comment": "🛡️ Guard manifest — SATU sumber kebenaran daftar guard deterministik (pola sama dgn agent/tools/scanners/manifest.json). Tiap entri = kunci sakler ON/OFF per-fungsi via env NEXUS_GUARD_<ID> (lihat registry.js). `id` HARUS = nilai `id:` pada guard object di folder ini (dijaga GuardRegistry.test.js). kind: 'guard' = punya object {id,run}; 'function' = diterapkan via fungsi langsung ImplementationPhase + dicatat lewat GuardRunner.record().",
+  "guards": [
+    {
+      "id": "blueprint-placeholder",
+      "domain": "blueprint",
+      "file": "blueprint.js",
+      "pipeline": "BLUEPRINT_PARSE",
+      "kind": "guard",
+      "enabled": true,
+      "description": "Substitusi deterministik token SLOT <<…>> yang tersalin mentah ke blueprint."
+    },
+    {
+      "id": "blueprint-metadata",
+      "domain": "blueprint",
+      "file": "blueprint.js",
+      "pipeline": "BLUEPRINT_SHAPE",
+      "kind": "guard",
+      "enabled": true,
+      "description": "Sanitasi description blueprint yang kosong atau memuat teks instruksi prompt."
+    },
+    {
+      "id": "blueprint-access-control",
+      "domain": "blueprint",
+      "file": "blueprint.js",
+      "pipeline": "BLUEPRINT_SHAPE",
+      "kind": "guard",
+      "enabled": true,
+      "description": "Normalisasi & validasi blok access_control (RoleClass, snake_case jamak D1, migrasi format lama D2) secara deterministik & idempoten."
+    },
+    {
+      "id": "seo-head-dynamic",
+      "domain": "seo",
+      "file": "seo.js",
+      "pipeline": "layout-generation",
+      "kind": "guard",
+      "enabled": true,
+      "description": "Suntik <head> SEO dinamis (title/description/canonical/OG/Twitter/robots/csrf) bersistem @yield."
+    },
+    {
+      "id": "livewire-route-heal",
+      "domain": "route",
+      "file": "route.js",
+      "pipeline": "route-generation",
+      "kind": "guard",
+      "enabled": true,
+      "description": "Pulihkan route Livewire yang me-render view mentah menjadi invokable full-page component."
+    },
+    {
+      "id": "facade-imports",
+      "domain": "php",
+      "file": "php.js",
+      "pipeline": "php-class",
+      "kind": "guard",
+      "enabled": true,
+      "description": "Suntik import facade (Auth/DB/Str/…) yang dipakai bare tanpa use — cegah 'Class not found'."
+    },
+    {
+      "id": "blade-loop-directives",
+      "domain": "livewire",
+      "file": "livewire.js",
+      "pipeline": "livewire-reconcile",
+      "kind": "guard",
+      "enabled": true,
+      "description": "Betulkan directive loop Blade (@foreach/@forelse) di view komponen."
+    },
+    {
+      "id": "livewire-base-class",
+      "domain": "livewire",
+      "file": "livewire.js",
+      "pipeline": "livewire-reconcile",
+      "kind": "guard",
+      "enabled": true,
+      "description": "Kunci kelas Livewire agar extends Livewire\\Component yang benar."
+    },
+    {
+      "id": "livewire-public-visibility",
+      "domain": "livewire",
+      "file": "livewire.js",
+      "pipeline": "livewire-reconcile",
+      "kind": "guard",
+      "enabled": true,
+      "description": "Pastikan properti/method yang dipanggil dari view bervisibilitas public."
+    },
+    {
+      "id": "livewire-render-method",
+      "domain": "livewire",
+      "file": "livewire.js",
+      "pipeline": "livewire-reconcile",
+      "kind": "guard",
+      "enabled": true,
+      "description": "Pastikan method render() ada & mengembalikan view komponen."
+    },
+    {
+      "id": "livewire-validate-override",
+      "domain": "livewire",
+      "file": "livewire.js",
+      "pipeline": "livewire-reconcile",
+      "kind": "guard",
+      "enabled": true,
+      "description": "Perbaiki override validate() yang menabrak kontrak Livewire."
+    },
+    {
+      "id": "livewire-model-imports",
+      "domain": "livewire",
+      "file": "livewire.js",
+      "pipeline": "livewire-reconcile",
+      "kind": "guard",
+      "enabled": true,
+      "description": "Suntik import model Eloquent yang dipakai di kelas Livewire."
+    },
+    {
+      "id": "livewire-shadow-properties",
+      "domain": "livewire",
+      "file": "livewire.js",
+      "pipeline": "livewire-reconcile",
+      "kind": "guard",
+      "enabled": true,
+      "description": "Ubah properti shadow (bentrok dengan eloquent) menjadi computed/agregat."
+    },
+    {
+      "id": "livewire-render-data",
+      "domain": "livewire",
+      "file": "livewire.js",
+      "pipeline": "livewire-reconcile",
+      "kind": "guard",
+      "enabled": true,
+      "description": "Suplai view data yang dibaca Blade ke return render()."
+    },
+    {
+      "id": "livewire-property-init",
+      "domain": "livewire",
+      "file": "livewire.js",
+      "pipeline": "livewire-reconcile",
+      "kind": "guard",
+      "enabled": true,
+      "description": "Inisialisasi properti typed agar tak 'must not be accessed before initialization'."
+    },
+    {
+      "id": "livewire-action-stubs",
+      "domain": "livewire",
+      "file": "livewire.js",
+      "pipeline": "livewire-reconcile",
+      "kind": "guard",
+      "enabled": true,
+      "description": "Buat stub action method yang direferensikan wire:click di view."
+    },
+    {
+      "id": "blade-null-safe-reads",
+      "domain": "livewire",
+      "file": "livewire.js",
+      "pipeline": "livewire-reconcile",
+      "kind": "guard",
+      "enabled": true,
+      "description": "Bacaan null-safe di Blade untuk hasil first()/find() yang bisa null."
+    },
+    {
+      "id": "php-null-safe-class-reads",
+      "domain": "livewire",
+      "file": "livewire.js",
+      "pipeline": "livewire-reconcile",
+      "kind": "guard",
+      "enabled": true,
+      "description": "Dereference null-safe di body kelas setelah first()/find()/Auth::user()."
+    },
+    {
+      "id": "migration-columns-ensure",
+      "domain": "schema",
+      "file": "schema.js",
+      "pipeline": "migration-generation",
+      "kind": "guard",
+      "enabled": true,
+      "description": "Suntik kolom nyata blueprint.schema yang hilang ke body migration."
+    },
+    {
+      "id": "migration-sanitize",
+      "domain": "schema",
+      "file": "schema.js",
+      "pipeline": "migration-generation",
+      "kind": "guard",
+      "enabled": true,
+      "description": "Buang modifier Blueprint liar hasil halusinasi model."
+    },
+    {
+      "id": "migration-dedupe",
+      "domain": "schema",
+      "file": "schema.js",
+      "pipeline": "migration-generation",
+      "kind": "guard",
+      "enabled": true,
+      "description": "Lipat pemanggilan kolom duplikat (created_at vs timestamps(), dll)."
+    },
+    {
+      "id": "model-fillable-lock",
+      "domain": "schema",
+      "file": "schema.js",
+      "pipeline": "model-generation",
+      "kind": "guard",
+      "enabled": true,
+      "description": "Kunci $fillable + relasi model ke blueprint.schema."
+    },
+    {
+      "id": "seeder-sanitize",
+      "domain": "schema",
+      "file": "schema.js",
+      "pipeline": "seeder-generation",
+      "kind": "guard",
+      "enabled": true,
+      "description": "Normalisasi pemakaian Faker liar di seeder/factory."
+    },
+    {
+      "id": "user-relations",
+      "domain": "schema",
+      "file": "schema.js",
+      "pipeline": "user-generation",
+      "kind": "function",
+      "enabled": true,
+      "description": "Daftarkan relasi hasMany inverse di model User untuk tiap FK *_user_id."
+    },
+    {
+      "id": "user-fillable-lock",
+      "domain": "schema",
+      "file": "schema.js",
+      "pipeline": "user-generation",
+      "kind": "function",
+      "enabled": true,
+      "description": "Daftarkan aditif kolom ekstra User ke $fillable/#[Fillable] model User."
+    },
+    {
+      "id": "livewire-loop-target-shadow-rename",
+      "domain": "livewire",
+      "file": "livewire.js",
+      "pipeline": "RECONCILE_LIVEWIRE",
+      "kind": "guard",
+      "enabled": true,
+      "description": "Rename properti kelas yang men-shadow alias loop view sehingga sel tabel dirender kosong."
+    },
+    {
+      "id": "theme-bootstrap",
+      "domain": "views",
+      "file": "views.js",
+      "pipeline": "VIEW_PIPELINE",
+      "kind": "guard",
+      "enabled": true,
+      "description": "Suntik @custom-variant dark + script theme pre-paint + tombol toggle ke halaman entry-point."
+    },
+    {
+      "id": "nav-links",
+      "domain": "views",
+      "file": "views.js",
+      "pipeline": "VIEW_PIPELINE",
+      "kind": "guard",
+      "enabled": true,
+      "description": "Bungkus logo/judul jadi tautan home dan suntik menu navigasi ke header."
+    },
+    {
+      "id": "blade-dark-variants",
+      "domain": "views",
+      "file": "views.js",
+      "pipeline": "VIEW_PIPELINE",
+      "kind": "guard",
+      "enabled": true,
+      "description": "Tambahkan pasangan dark: untuk utilitas Tailwind light-only (bg-white, text-gray-700, dst)."
+    },
+    {
+      "id": "page-seo-sections",
+      "domain": "views",
+      "file": "views.js",
+      "pipeline": "VIEW_PIPELINE",
+      "kind": "guard",
+      "enabled": true,
+      "description": "Suntik @section SEO per halaman + ubah <title> statis jadi @yield dinamis."
+    },
+    {
+      "id": "bootstrap-classes",
+      "domain": "views",
+      "file": "views.js",
+      "pipeline": "VIEW_PIPELINE",
+      "kind": "guard",
+      "enabled": true,
+      "description": "Terjemahkan class Bootstrap (card/btn/form-input) ke Tailwind + bungkus tabel dengan overflow-x-auto."
+    },
+    {
+      "id": "include-target-repair",
+      "domain": "views",
+      "file": "views.js",
+      "pipeline": "VIEW_PIPELINE",
+      "kind": "guard",
+      "enabled": true,
+      "description": "Validasi target @include/@extends('a.b') terhadap indeks view nyata; sinonim ditulis ulang (nav->navigation), yang tak dikenal dibuang jadi komentar Blade — halusinasi include = 500 satu aplikasi."
+    },
+    {
+      "id": "auth-user-nullsafe",
+      "domain": "views",
+      "file": "views.js",
+      "pipeline": "VIEW_PIPELINE",
+      "kind": "guard",
+      "enabled": true,
+      "description": "Konversi Auth::user()->X / auth()->user()->X menjadi ?->X agar tamu (guest) tidak memicu 500 pada nav yang tidak dibungkus @auth."
+    },
+    {
+      "id": "route-missing-fallback",
+      "domain": "views",
+      "file": "views.js",
+      "pipeline": "VIEW_PIPELINE",
+      "kind": "guard",
+      "enabled": true,
+      "description": "Bungkus route('NAME') tanpa arg dengan Route::has('NAME') ? route('NAME') : '#' — nama route tak terdefinisi (profile.edit, token) tidak lagi melempar RouteNotDefinedException 500."
+    },
+    {
+      "id": "create-form-first",
+      "domain": "views",
+      "file": "views.js",
+      "pipeline": "VIEW_PIPELINE",
+      "kind": "guard",
+      "enabled": true,
+      "description": "Reorder kartu modul Livewire di halaman entry: kartu form/create/new dipaling atas agar visitor pertama bisa langsung membuat record (UX regen #28). Deteksi via nama komponen + isi partial di disk. Idempoten via marker nexus:form-first."
+    },
+    {
+      "id": "dashboard-summary-cards",
+      "domain": "views",
+      "file": "views.js",
+      "pipeline": "VIEW_PIPELINE",
+      "kind": "guard",
+      "enabled": true,
+      "description": "Suntik section kartu ringkasan data (total + 3 record terbaru per model dari blueprint.schema, UUID/token disembunyikan) ke halaman dashboard yang kosong ('You're logged in!') — dibaca via @php blok mandiri. Marker nexus:dashboard-cards menjaga idempotensi."
+    },
+    {
+      "id": "livewire-wired-action-methods",
+      "domain": "livewire",
+      "file": "livewire.js",
+      "pipeline": "RECONCILE_LIVEWIRE",
+      "kind": "guard",
+      "enabled": true,
+      "description": "Sintesis method untuk aksi wire:click ber-argumen yang metodenya tidak ada di kelas (Redirect/View mati diam, regen #28 G1): redirect bernama redirectRow($id) (hindari tabrakan signature base API + rewrite wire:click di view) dengan redirect()->to($row->kolom_url) dari blueprint.schema, view/show($id)->selectedId, lainnya stub TODO. Nama base API nol-arg tidak disintesis."
+    },
+    {
+      "id": "route-dashboard-view-heal",
+      "domain": "route",
+      "file": "route.js",
+      "pipeline": "route-generation",
+      "kind": "guard",
+      "enabled": true,
+      "description": "/dashboard yang hanya closure alias view('welcome') diarahkan ke view('dashboard') nyata (atau komponen Livewire full-page *-dashboard) bila berkasnya ada di disk — dashboard tidak pernah tampil karena route-nya menampilkan home. Idempoten: pola alias tidak lagi cocok setelah rewrite."
+    },
+    {
+      "id": "module-purpose-lines",
+      "domain": "views",
+      "file": "views.js",
+      "pipeline": "VIEW_PIPELINE",
+      "kind": "guard",
+      "enabled": true,
+      "description": "Sisipkan baris kegunaan (nexus:module-purpose) di bawah heading tiap modul CRUD supaya tujuan halaman jelas: kalimat ditentukan oleh kind modul (table/form/detail) + nama entitas."
+    },
+    {
+      "id": "route-catch-all-last",
+      "domain": "route",
+      "file": "route.js",
+      "pipeline": "route-generation",
+      "kind": "guard",
+      "enabled": true,
+      "description": "Pindah route catch-all /{param} ke akhir web.php agar tidak menelan /login, /about (home=about=login)."
+    },
+    {
+      "id": "route-catch-all-redirect-engine",
+      "domain": "route",
+      "file": "route.js",
+      "pipeline": "route-generation",
+      "kind": "guard",
+      "enabled": true,
+      "description": "AUDIT#60 — ubah catch-all /{shortCode} yang cuma return view('welcome') menjadi redirect engine nyata: cari baris via kolom slug (blueprint.schema), increment counter klik, redirect()->away(url), abort(404) bila tak ada. Idempoten: closure welcome tidak lagi cocok setelah rewrite."
+    },
+    {
+      "id": "livewire-ghost-eager-load",
+      "domain": "livewire",
+      "file": "livewire.js",
+      "pipeline": "RECONCILE_LIVEWIRE",
+      "kind": "guard",
+      "enabled": true,
+      "description": "AUDIT#61 — buang argumen with('relasi') yang bukan relasi ter-deklarasi di file model (mis. 'clicks' nama kolom, 'redirectRule' tak ada) agar RelationNotFoundException tidak 500 di halaman detail. with() seluruh-valid tak disentuh; if-chain utuh dihapus bila semua hantu. Idempoten."
+    },
+    {
+      "id": "livewire-form-hygiene",
+      "domain": "livewire",
+      "file": "livewire.js",
+      "pipeline": "RECONCILE_LIVEWIRE",
+      "kind": "guard",
+      "enabled": true,
+      "description": "AUDIT#62 — pada komponen form, buang kolom non-input (counter clicks, timestamp created_at, trafik ip_address/user_agent/referer, kolom hantu tak ada di schema) dari properti/data/validate/view; resolve FK foreignId wajib via latest(); auto-generate slug string:unique lewat $this->prop bila kosong. Idempoten."
+    },
+    {
+      "id": "api-controller-unique-heal",
+      "domain": "consolidation",
+      "file": "consolidation.js",
+      "pipeline": "CRUD_CONSOLIDATION",
+      "kind": "function",
+      "enabled": true,
+      "description": "AUDIT#63 — heal API controller: aturan 'unique' tanpa tabel -> 'unique:<table>,<col>' (idempoten via koma) + normalkan variabel typehint model ke snake_case tunggal agar cocok route param {short_url} implicit binding. Dijalankan oleh crud-consolidation atas app/Http/Controllers/Api/*.php."
+    },
+    {
+      "id": "component-layout-include-strip",
+      "domain": "views",
+      "file": "views.js",
+      "pipeline": "VIEW_PIPELINE",
+      "kind": "guard",
+      "enabled": true,
+      "description": "AUDIT#64 — buang @include('layouts.*') dari partial komponen Livewire (resources/views/livewire/*) yang memicu navbar/layout ganda di dalam halaman ber-layout. Non-component path dan x-component lain tak tersentuh. Idempoten."
+    },
+    {
+      "id": "blade-layout-hygiene",
+      "domain": "views",
+      "file": "views.js",
+      "pipeline": "VIEW_PIPELINE",
+      "kind": "guard",
+      "enabled": true,
+      "description": "AUDIT#65 — bersihkan hallusinasi layout LLM: (1) strip naked @custom-variant dark(...) di luar <style> yang render sebagai raw text, (2) ganti HTML <slot></slot> dengan {{ $slot }} untuk sintaks Blade component. Idempoten."
+    },
+    {
+      "id": "livewire-wire-model-props",
+      "domain": "livewire",
+      "file": "livewire.js",
+      "pipeline": "RECONCILE_LIVEWIRE",
+      "kind": "guard",
+      "enabled": true,
+      "description": "Sambungkan wire:model ke properti publik yang ada (alias nama) atau deklarasikan yang hilang."
+    },
+    {
+      "id": "livewire-stub-action-alias",
+      "domain": "livewire",
+      "file": "livewire.js",
+      "pipeline": "RECONCILE_LIVEWIRE",
+      "kind": "guard",
+      "enabled": true,
+      "description": "Isi stub action kosong dengan delegasi ke method nyata satu grup sinonim (submitShortUrl -> save)."
+    },
+    {
+      "id": "livewire-crud-button-wiring",
+      "domain": "livewire",
+      "file": "livewire.js",
+      "pipeline": "RECONCILE_LIVEWIRE",
+      "kind": "guard",
+      "enabled": true,
+      "description": "Beri wire:click tombol CRUD yang inert; sintesis delete($id) aman dari alias loop."
+    },
+    {
+      "id": "livewire-form-completeness",
+      "domain": "livewire",
+      "file": "livewire.js",
+      "pipeline": "RECONCILE_LIVEWIRE",
+      "kind": "guard",
+      "enabled": true,
+      "description": "Arketipe form yang lahir inert (tanpa <form>/wire:submit/save/props) diganti sintesis schema-locked — tombol Save & New tidak mati."
+    },
+    {
+      "id": "livewire-table-row-actions",
+      "domain": "livewire",
+      "file": "livewire.js",
+      "pipeline": "RECONCILE_LIVEWIRE",
+      "kind": "guard",
+      "enabled": true,
+      "description": "Tabel cards @forelse tanpa tombol baris diberi baris View/Delete (arg UUID quoted) + show($id)/delete($id) disintesis."
+    },
+    {
+      "id": "livewire-modal-gate",
+      "domain": "livewire",
+      "file": "livewire.js",
+      "pipeline": "RECONCILE_LIVEWIRE",
+      "kind": "guard",
+      "enabled": true,
+      "description": "Direktif phantom wire:modal (bukan Livewire v3) pada overlay fixed inset-0 dibuang + dibungkus @if($NAME); bool props + toggle closeModal/show*Form disintesis agar halaman tidak beku."
+    },
+    {
+      "id": "css-dark-variant",
+      "domain": "views",
+      "file": "views.js",
+      "pipeline": "PRE-HEAL",
+      "kind": "guard",
+      "enabled": true,
+      "description": "Suntik @custom-variant dark ke resources/css/app.css (Tailwind v4) agar class .dark hasil toggle berlaku di CSS hasil build Vite."
+    },
+    {
+      "id": "html-comment-blade-safe",
+      "domain": "views",
+      "file": "views.js",
+      "pipeline": "VIEW_PIPELINE",
+      "kind": "guard",
+      "enabled": true,
+      "description": "Gandakan @ ( -> @@ ) pada token directive di dalam komentar HTML <!-- --> agar Blade tidak men-compile @vite/... jadi fatal bare-arg 500."
+    },
+    {
+      "id": "livewire-placeholder-resolver",
+      "domain": "views",
+      "file": "views.js",
+      "pipeline": "VIEW_PIPELINE",
+      "kind": "guard",
+      "enabled": true,
+      "description": "FIX#49 — `<livewire:kebab-name>` / `@livewire('component-name')` (residu template docs yang di-salin LLM) diubah jadi <button wire:click> Tailwind atau di-strip; cegah 500 ComponentNotFoundException."
+    },
+    {
+      "id": "crud-ui-polish",
+      "domain": "views",
+      "file": "views.js",
+      "pipeline": "VIEW_PIPELINE",
+      "kind": "guard",
+      "enabled": true,
+      "description": "FIX#50 — Upgrade deterministik view tabel: card rounded-xl+border+shadow-sm, tbody divide-y, tr hover state, th padding+uppercase, thead border-b, action text-link → pill indigo, empty-state <th> → <td italic>."
+    },
+    {
+      "id": "route-blueprint-completeness",
+      "domain": "route",
+      "file": "route.js",
+      "pipeline": "PRE-HEAL",
+      "kind": "function",
+      "enabled": true,
+      "description": "Tambah route wajib blueprint yang di-drop LLM dari web.php (halaman = halaman, bukan home semua); redirect /{param} tetap di ekor."
+    },
+    {
+      "id": "livewire-archetype-synth",
+      "domain": "livewire",
+      "file": "livewire.js",
+      "pipeline": "IMPLEMENTATION",
+      "kind": "function",
+      "enabled": true,
+      "description": "Sintesis komponen Livewire archetype (table/form/detail) deterministik dari blueprint.schema saat kelas/view tidak terwujud (LLM-down) — cegah embed phantom."
+    },
+    {
+      "id": "livewire-phantom-embed-neutralize",
+      "domain": "livewire",
+      "file": "livewire.js",
+      "pipeline": "PRE-HEAL",
+      "kind": "function",
+      "enabled": true,
+      "description": "Ganti embed <livewire:x /> yang kelas+view-nya tidak ada di disk dengan kartu placeholder deterministik — HOME tetap 200 alih-alih 500 ComponentNotFound."
+    },
+    {
+      "id": "livewire-base-api-stub-strip",
+      "domain": "livewire",
+      "file": "livewire.js",
+      "pipeline": "RECONCILE_LIVEWIRE",
+      "kind": "guard",
+      "enabled": true,
+      "description": "Buang stub action buatan actionMethods yang menabrak base API Livewire (bukan method karya user)."
+    },
+    {
+      "id": "livewire-nullable-model-props",
+      "domain": "livewire",
+      "file": "livewire.js",
+      "pipeline": "RECONCILE_LIVEWIRE",
+      "kind": "guard",
+      "enabled": true,
+      "description": "Beri default null pada properti bertipe model non-nullable agar tamu (Auth::user()=null) tidak fatal 500 saat render."
+    },
+    {
+      "id": "livewire-route-call-neutralize",
+      "domain": "livewire",
+      "file": "livewire.js",
+      "pipeline": "RECONCILE_LIVEWIRE",
+      "kind": "guard",
+      "enabled": true,
+      "description": "Netralisasi $this->route(...) liar di komponen Livewire (base class tak punya route()) menjadi null agar tak Method-not-found 500."
+    },
+    {
+      "id": "livewire-paginate-in-render",
+      "domain": "livewire",
+      "file": "livewire.js",
+      "pipeline": "RECONCILE_LIVEWIRE",
+      "kind": "guard",
+      "enabled": true,
+      "description": "Pindahkan query ->paginate()/simplePaginate()/cursorPaginate() dari properti public (yang tak bisa di-hydrate Livewire -> HOME 500) ke perhitungan langsung di render(); buang deklarasi + assignment properti yang dipersist."
+    },
+    {
+      "id": "livewire-mount-param-default",
+      "domain": "livewire",
+      "file": "livewire.js",
+      "pipeline": "RECONCILE_LIVEWIRE",
+      "kind": "guard",
+      "enabled": true,
+      "description": "Beri default null pada param mount() wajib yang tak punya default (dan nullable-ize tipe-nya) agar komponen Livewire full-page yang route-nya tak mengirim param tidak fatal BindingResolutionException."
+    },
+    {
+      "id": "livewire-mount-fail-graceful",
+      "domain": "livewire",
+      "file": "livewire.js",
+      "pipeline": "RECONCILE_LIVEWIRE",
+      "kind": "guard",
+      "enabled": true,
+      "description": "Ganti ->firstOrFail() menjadi ->first() di mount() yang seluruh param-nya ber-default, agar halaman yang men-embed komponen tanpa data tidak ikut 404 (regen #28: home/dashboard mati karena short-url-detail)."
+    },
+    {
+      "id": "livewire-namespace-heal",
+      "domain": "route",
+      "file": "route.js",
+      "pipeline": "route-generation",
+      "kind": "guard",
+      "enabled": true,
+      "description": "Rewrite namespace Livewire legacy App\\Http\\Livewire -> App\\Livewire pada route/kelas hasil generasi."
+    },
+    {
+      "id": "auth-sanctum-fallback",
+      "domain": "route",
+      "file": "route.js",
+      "pipeline": "route-generation",
+      "kind": "guard",
+      "enabled": true,
+      "description": "Turunkan middleware auth:sanctum -> auth saat paket laravel/sanctum tidak terpasang (cegah guard undefined fatal)."
+    },
+    {
+      "id": "auth-test-gate",
+      "domain": "route",
+      "file": "route.js",
+      "pipeline": "route-generation",
+      "kind": "guard",
+      "enabled": true,
+      "description": "Gate test Breeze auth yatim (tests/Feature/Auth, ProfileTest) saat project tidak men-wire routes/auth.php agar tdd_green jujur."
+    },
+    {
+      "id": "seeder-uuid-keys",
+      "domain": "schema",
+      "file": "schema.js",
+      "pipeline": "seeder-generation",
+      "kind": "guard",
+      "enabled": true,
+      "description": "Suntik id UUID ke insert seeder mentah untuk tabel ber-uuid agar tidak menabrak primary key saat migrate:fresh --seed."
+    },
+    {
+      "id": "crud-consolidation",
+      "domain": "consolidation",
+      "file": "consolidation.js",
+      "pipeline": "CRUD_CONSOLIDATION",
+      "kind": "guard",
+      "enabled": true,
+      "description": "Verifikasi + synthesize kelengkapan CRUD (TALL/MVC) level-aplikasi: migration, model, component/controller, routes, views."
+    },
+    {
+      "id": "responsive-viewport",
+      "domain": "web-quality",
+      "file": "web-quality.js",
+      "pipeline": "VIEW_PIPELINE",
+      "kind": "guard",
+      "enabled": true,
+      "description": "Pastikan meta viewport responsif dan tabel terbungkus container overflow-x-auto."
+    },
+    {
+      "id": "button-interactive-hover",
+      "domain": "web-quality",
+      "file": "web-quality.js",
+      "pipeline": "VIEW_PIPELINE",
+      "kind": "guard",
+      "enabled": true,
+      "description": "Suntikkan interaksi mikro hover, transition, active scale, dan cursor pointer pada tombol aksi."
+    },
+    {
+      "id": "crud-form-hygiene",
+      "domain": "web-quality",
+      "file": "web-quality.js",
+      "pipeline": "VIEW_PIPELINE",
+      "kind": "guard",
+      "enabled": true,
+      "description": "Jamin keberadaan @csrf pada form POST, container flash session feedback, dan konfirmasi delete."
+    },
+    {
+      "id": "livewire-action-loading",
+      "domain": "web-quality",
+      "file": "web-quality.js",
+      "pipeline": "RECONCILE_LIVEWIRE",
+      "kind": "guard",
+      "enabled": true,
+      "description": "Suntikkan wire:loading.attr='disabled' dan indikator loading visual saat aksi async Livewire."
+    },
+    {
+      "id": "schema-database-rules",
+      "domain": "web-quality",
+      "file": "web-quality.js",
+      "pipeline": "CRUD_CONSOLIDATION",
+      "kind": "guard",
+      "enabled": true,
+      "description": "Kawal standar migration Laravel (timestamps, constrained foreignId) dan proteksi model fillable/casts."
+    },
+    {
+      "id": "route-cli-safety",
+      "domain": "web-quality",
+      "file": "web-quality.js",
+      "pipeline": "CRUD_CONSOLIDATION",
+      "kind": "guard",
+      "enabled": true,
+      "description": "Standarisasi penamaan RESTful route kanonik dan jaminan exit code Command::SUCCESS di CLI Artisan."
+    },
+    {
+      "id": "image-a11y-performance",
+      "domain": "web-quality",
+      "file": "web-quality.js",
+      "pipeline": "VIEW_PIPELINE",
+      "kind": "guard",
+      "enabled": true,
+      "description": "Atribut alt wajib pada <img> + loading='lazy' decoding='async' untuk Core Web Vitals."
+    },
+    {
+      "id": "external-links-security",
+      "domain": "web-quality",
+      "file": "web-quality.js",
+      "pipeline": "VIEW_PIPELINE",
+      "kind": "guard",
+      "enabled": true,
+      "description": "Suntikkan rel='noopener noreferrer' pada link target='_blank' + favicon links di <head>."
+    },
+    {
+      "id": "alpine-livewire-ux",
+      "domain": "web-quality",
+      "file": "web-quality.js",
+      "pipeline": "VIEW_PIPELINE",
+      "kind": "guard",
+      "enabled": true,
+      "description": "Anti-flicker [x-cloak] styling, wire:offline alert, & tabel empty state."
+    },
+    {
+      "id": "form-a11y-error-feedback",
+      "domain": "web-quality",
+      "file": "web-quality.js",
+      "pipeline": "VIEW_PIPELINE",
+      "kind": "guard",
+      "enabled": true,
+      "description": "Autocomplete atribut pada form input & @error inline validation message feedback."
+    },
+    {
+      "id": "security-owasp-hardening",
+      "domain": "web-quality",
+      "file": "web-quality.js",
+      "pipeline": "VIEW_PIPELINE",
+      "kind": "guard",
+      "enabled": true,
+      "description": "Sanitasi Blade unescaped {!! !!} -> {{ }} & cegah mass-assignment $request->all()."
+    },
+    {
+      "id": "livewire-pagination-tailwind",
+      "domain": "web-quality",
+      "file": "web-quality.js",
+      "pipeline": "RECONCILE_LIVEWIRE",
+      "kind": "guard",
+      "enabled": true,
+      "description": "Enforce $paginationTheme = 'tailwind' saat komponen Livewire memakai WithPagination."
+    },
+    {
+      "id": "backend-image-webp-convert",
+      "domain": "web-quality",
+      "file": "web-quality.js",
+      "pipeline": "CRUD_CONSOLIDATION",
+      "kind": "guard",
+      "enabled": true,
+      "description": "Otomatis konversi upload gambar (JPG/PNG) ke format WebP di backend Controller/Livewire."
+    },
+    {
+      "id": "php-open-tag",
+      "domain": "php",
+      "file": "php.js",
+      "pipeline": "php-generation",
+      "kind": "guard",
+      "enabled": true,
+      "description": "Pastikan file PHP (non-Blade) selalu diawali tag pembuka <?php agar autoloader & php -l sinkron."
+    },
+    {
+      "id": "route-phantom-model",
+      "domain": "route",
+      "file": "route.js",
+      "pipeline": "route-generation",
+      "kind": "guard",
+      "enabled": true,
+      "description": "Hapus route web yang mereferensikan App\\Models\\<Model> yang tidak ada di disk."
+    },
+    {
+      "id": "route-breeze-auth",
+      "domain": "route",
+      "file": "route.js",
+      "pipeline": "route-generation",
+      "kind": "guard",
+      "enabled": true,
+      "description": "Pertahankan route profile.* Breeze dan require auth.php serta hapus stub /login redirect('/') bila Breeze terpasang."
+    },
+    {
+      "id": "hierarchy-route-auth",
+      "domain": "route",
+      "file": "route.js",
+      "pipeline": "route-generation",
+      "kind": "guard",
+      "enabled": true,
+      "description": "Analisis route & controller sadar-hierarki (parent group, __construct, HasMiddleware, Policy); wajibkan auth + role/permission sesuai Blueprint saat has_admin_panel: true."
+    },
+    {
+      "id": "anti-package-leakage",
+      "domain": "security",
+      "file": "security.js",
+      "pipeline": "CRUD_CONSOLIDATION",
+      "kind": "guard",
+      "enabled": true,
+      "description": "Deteksi & cegah kebocoran package berat terlarang (spatie/laravel-permission, filament/filament, laravel/breeze, laravel/jetstream) lintas composer.json/lock, PHP, config, dan Blade."
+    },
+    {
+      "id": "native-auth-mvc",
+      "domain": "security",
+      "file": "security.js",
+      "pipeline": "VIEW_PIPELINE",
+      "kind": "guard",
+      "enabled": true,
+      "description": "Tegakkan Auth MVC murni (session()->regenerate(), @csrf, bebas stub Breeze, dan redirect pasca-login mengikuti access.admin_panel RoleClass)."
+    },
+    {
+      "id": "admin-blade-mvc",
+      "domain": "security",
+      "file": "security.js",
+      "pipeline": "VIEW_PIPELINE",
+      "kind": "guard",
+      "enabled": true,
+      "description": "Guard Blade MVC admin kontekstual (hanya aktif saat has_admin_panel: true): @csrf, @method, old(), @error kontekstual, @forelse..@empty, & XSS safe-HTML."
+    },
+    {
+      "id": "ecommerce-payment-no-card-storage",
+      "domain": "ecommerce",
+      "file": "ecommerce.js",
+      "pipeline": "CRUD_CONSOLIDATION",
+      "kind": "guard",
+      "enabled": true,
+      "description": "Hapus field kartu mentah (card_number/cvv/cvc) dari $fillable & beri peringatan PCI-DSS."
+    },
+    {
+      "id": "ecommerce-webhook-signature-guard",
+      "domain": "ecommerce",
+      "file": "ecommerce.js",
+      "pipeline": "CRUD_CONSOLIDATION",
+      "kind": "guard",
+      "enabled": true,
+      "description": "Pastikan endpoint webhook/callback payment gateway punya verifikasi signature fail-closed."
+    },
+    {
+      "id": "ecommerce-order-idor-guard",
+      "domain": "ecommerce",
+      "file": "ecommerce.js",
+      "pipeline": "CRUD_CONSOLIDATION",
+      "kind": "guard",
+      "enabled": true,
+      "description": "Cegah IDOR pada Order/Address::find(OrFail) di non-Admin dengan scoping user_id."
+    },
+    {
+      "id": "ecommerce-stock-lock-guard",
+      "domain": "ecommerce",
+      "file": "ecommerce.js",
+      "pipeline": "RECONCILE_LIVEWIRE",
+      "kind": "guard",
+      "enabled": true,
+      "description": "Tambahkan ->lockForUpdate() pada query stok sebelum ->decrement('stock') untuk mencegah race condition."
+    },
+    {
+      "id": "ecommerce-seo-product-jsonld",
+      "domain": "ecommerce",
+      "file": "ecommerce.js",
+      "pipeline": "VIEW_PIPELINE",
+      "kind": "guard",
+      "enabled": true,
+      "description": "Suntikkan structured data JSON-LD Schema.org Product/Offer pada halaman detail produk."
+    },
+    {
+      "id": "ecommerce-checkout-csrf-idempotency",
+      "domain": "ecommerce",
+      "file": "ecommerce.js",
+      "pipeline": "VIEW_PIPELINE",
+      "kind": "guard",
+      "enabled": true,
+      "description": "Jamin @csrf & proteksi double-submit wire:loading.attr='disabled' pada form checkout/pembayaran."
+    },
+    {
+      "id": "ecommerce-route-throttle-guard",
+      "domain": "ecommerce",
+      "file": "ecommerce.js",
+      "pipeline": "route-generation",
+      "kind": "guard",
+      "enabled": true,
+      "description": "Tambahkan middleware throttle:10,1 pada route sensitif (checkout/voucher/coupon/otp) yang belum ber-throttle."
+    },
+    {
+      "id": "ecommerce-admin-route-auth-guard",
+      "domain": "ecommerce",
+      "file": "ecommerce.js",
+      "pipeline": "route-generation",
+      "kind": "guard",
+      "enabled": true,
+      "description": "Pastikan Route::prefix('admin') memiliki middleware auth agar panel admin tidak terbuka publik."
+    },
+    {
+      "id": "ecommerce-voucher-lock-guard",
+      "domain": "ecommerce",
+      "file": "ecommerce.js",
+      "pipeline": "CRUD_CONSOLIDATION",
+      "kind": "guard",
+      "enabled": true,
+      "description": "Tambahkan ->lockForUpdate() pada query Voucher/Coupon sebelum increment used_count atau decrement quota."
+    },
+    {
+      "id": "ecommerce-upload-validation-guard",
+      "domain": "ecommerce",
+      "file": "ecommerce.js",
+      "pipeline": "CRUD_CONSOLIDATION",
+      "kind": "guard",
+      "enabled": true,
+      "description": "Pastikan aturan validasi upload gambar (produk/ulasan/bukti bayar) memiliki batas ukuran max:2048."
+    },
+    {
+      "id": "ecommerce-consent-checkbox-guard",
+      "domain": "ecommerce",
+      "file": "ecommerce.js",
+      "pipeline": "VIEW_PIPELINE",
+      "kind": "guard",
+      "enabled": true,
+      "description": "Suntikkan checkbox persetujuan Syarat & Ketentuan serta Kebijakan Privasi (UU PDP) pada form registrasi/checkout."
+    },
+    {
+      "id": "ecommerce-webhook-idempotency-guard",
+      "domain": "ecommerce",
+      "file": "ecommerce.js",
+      "pipeline": "CRUD_CONSOLIDATION",
+      "kind": "guard",
+      "enabled": true,
+      "description": "Cegah pemrosesan ulang webhook pembayaran ganda untuk Order yang sudah berstatus paid/processing/completed."
+    },
+    {
+      "id": "ecommerce-flash-sale-stock-guard",
+      "domain": "ecommerce",
+      "file": "ecommerce.js",
+      "pipeline": "CRUD_CONSOLIDATION",
+      "kind": "guard",
+      "enabled": true,
+      "description": "Tambahkan ->lockForUpdate() pada query FlashSale/FlashSaleItem sebelum mutasi stok atau sold_count."
+    },
+    {
+      "id": "ecommerce-cart-qty-min-guard",
+      "domain": "ecommerce",
+      "file": "ecommerce.js",
+      "pipeline": "RECONCILE_LIVEWIRE",
+      "kind": "guard",
+      "enabled": true,
+      "description": "Paksakan batas minimum max(1, (int) $qty) pada method updateQty/updateQuantity keranjang belanja."
+    },
+    {
+      "id": "ecommerce-referrer-privacy-guard",
+      "domain": "ecommerce",
+      "file": "ecommerce.js",
+      "pipeline": "VIEW_PIPELINE",
+      "kind": "guard",
+      "enabled": true,
+      "description": "Suntikkan <meta name='referrer' content='strict-origin-when-cross-origin'> di <head> untuk privasi URL checkout/invoice."
+    },
+    {
+      "id": "ecommerce-loyalty-points-floor-guard",
+      "domain": "ecommerce",
+      "file": "ecommerce.js",
+      "pipeline": "CRUD_CONSOLIDATION",
+      "kind": "guard",
+      "enabled": true,
+      "description": "Cegah saldo poin loyalitas minus dengan validasi kecukupan poin sebelum decrement('points')."
+    },
+    {
+      "id": "ecommerce-checkout-total-floor-guard",
+      "domain": "ecommerce",
+      "file": "ecommerce.js",
+      "pipeline": "CRUD_CONSOLIDATION",
+      "kind": "guard",
+      "enabled": true,
+      "description": "Bungkus kalkulasi total setelah diskon/voucher dengan max(0, ...) agar total bayar tidak pernah negatif."
+    }
+  ]
+}

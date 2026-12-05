@@ -1,0 +1,197 @@
+{
+  "hypotheses": [
+    {
+      "id": "hyp-001",
+      "statement": "Blueprint 'subscription-billing-platform' lolos guard deterministik",
+      "evidence": [
+        "blueprint:subscription-billing-platform",
+        "blueprint_score:89"
+      ],
+      "status": "supported"
+    }
+  ],
+  "information_gaps": [],
+  "verification_plan": [
+    "validator.validate(blueprint)",
+    "blueprint_score >= MIN_BLUEPRINT_SCORE"
+  ],
+  "task_id": "subscription-billing-platform",
+  "problem_summary": "# subscription-billing-platform\n\nSection 5: SaaS-Oriented Projects - Laravel TALL Stack Sandbox.\nTags: saas, billing, multi-tenant, phase-3\n\n## Domain Context\nPrimary domain (derived from name): **subscription billing**.\nInfer the concrete business entity/entities this app manages from the name and ",
+  "strategies": [
+    {
+      "id": "strategy-001",
+      "description": "generate-blueprint + schema-guard + score-gate",
+      "expected_outcome": "NEXUS_BLUEPRINT.json tervalidasi siap scaffolding",
+      "risk": "low"
+    }
+  ],
+  "selected_strategy": "strategy-001",
+  "artifact_type": "blueprint",
+  "artifact": {
+    "project_name": "subscription-billing-platform",
+    "description": "A Laravel TALL Stack application for subscription billing.",
+    "models": [
+      "User",
+      "Subscription",
+      "Invoice",
+      "InvoiceLineItem"
+    ],
+    "schema": {
+      "User": {
+        "name": "string",
+        "email": "string:unique",
+        "password": "text",
+        "role": "string:default(user)"
+      },
+      "Subscription": {
+        "user_id": "foreignId:constrained"
+      },
+      "Invoice": {
+        "number": "string:unique",
+        "total": "decimal:8,2",
+        "status": "string",
+        "due_date": "date"
+      },
+      "InvoiceLineItem": {
+        "description": "string",
+        "quantity": "integer",
+        "unit_price": "decimal",
+        "created_at": "datetime"
+      }
+    },
+    "migrations": [
+      "create_users_table",
+      "create_subscriptions_table",
+      "create_invoices_table",
+      "create_invoice_line_items_table"
+    ],
+    "routes": [
+      "/dashboard",
+      "/subscriptions"
+    ],
+    "livewire_components": [
+      "dashboard",
+      "subscription-table",
+      "subscription-form"
+    ],
+    "seeders": [
+      "UserSeeder",
+      "SubscriptionSeeder",
+      "InvoiceSeeder",
+      "InvoiceLineItemSeeder"
+    ],
+    "factories": [
+      "UserFactory",
+      "SubscriptionFactory",
+      "InvoiceFactory",
+      "InvoiceLineItemFactory"
+    ],
+    "pivot_tables": [],
+    "middleware": [
+      "auth",
+      "verified",
+      "throttle:60,1"
+    ],
+    "relationships": [
+      {
+        "model": "User",
+        "type": "hasMany",
+        "target": "Subscription"
+      },
+      {
+        "model": "User",
+        "type": "hasMany",
+        "target": "Invoice"
+      },
+      {
+        "model": "Invoice",
+        "type": "belongsTo",
+        "target": "User"
+      },
+      {
+        "model": "User",
+        "type": "hasMany",
+        "target": "InvoiceLineItem"
+      },
+      {
+        "model": "InvoiceLineItem",
+        "type": "belongsTo",
+        "target": "User"
+      }
+    ],
+    "api_endpoints": [
+      {
+        "method": "GET",
+        "path": "/api/v1/subscriptions",
+        "controller": "SubscriptionController@index",
+        "middleware": [
+          "auth:sanctum"
+        ]
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/subscriptions",
+        "controller": "SubscriptionController@store",
+        "middleware": [
+          "auth:sanctum"
+        ]
+      }
+    ],
+    "security_policies": {
+      "roles": [
+        "user",
+        "admin"
+      ],
+      "permissions": [
+        "manage-subscriptions",
+        "view-dashboard"
+      ],
+      "rate_limiting": {
+        "api": "60,1",
+        "auth": "5,1"
+      },
+      "middleware_map": {
+        "/admin/*": [
+          "auth",
+          "role:admin"
+        ],
+        "/dashboard": [
+          "auth",
+          "verified"
+        ]
+      }
+    },
+    "async_jobs": [
+      {
+        "name": "ProcessSubscriptionTask",
+        "queue": "default",
+        "retry": 3,
+        "backoff": 60
+      }
+    ],
+    "ui_design_system": {
+      "color_palette": {
+        "primary": "#4f46e5",
+        "secondary": "#64748b",
+        "accent": "#f59e0b",
+        "background": "#f8fafc",
+        "surface": "#ffffff"
+      },
+      "typography": {
+        "heading_font": "Inter",
+        "body_font": "Inter",
+        "scale": "1.25"
+      },
+      "layout": "sidebar-main",
+      "theme": "light",
+      "component_style": "rounded-2xl shadow-sm border border-slate-200"
+    },
+    "_readmeHash": "d5a3f7630630d359bc49d76abf0f9b03",
+    "_repair": {
+      "ts": "2026-10-24T09:21:00.776Z",
+      "harness": "P1"
+    }
+  },
+  "_attempts": 1,
+  "_savedAt": "2026-10-29T05:20:58.944Z"
+}

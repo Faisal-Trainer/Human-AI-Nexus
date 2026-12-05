@@ -1,0 +1,207 @@
+{
+  "hypotheses": [
+    {
+      "id": "hyp-001",
+      "statement": "Blueprint 'notes-app-tagging' lolos guard deterministik",
+      "evidence": [
+        "blueprint:notes-app-tagging",
+        "blueprint_score:89"
+      ],
+      "status": "supported"
+    }
+  ],
+  "information_gaps": [],
+  "verification_plan": [
+    "validator.validate(blueprint)",
+    "blueprint_score >= MIN_BLUEPRINT_SCORE"
+  ],
+  "task_id": "notes-app-tagging",
+  "problem_summary": "# notes-app-tagging\n\nSection 1: Fundamental CRUD & Auth - Laravel TALL Stack Sandbox.\nTags: crud, auth, tagging, phase-1\n\n## Domain Context\nPrimary domain (derived from name): **notes tagging**.\nInfer the concrete business entity/entities this app manages from the name and tags above.\nThe blueprint ",
+  "strategies": [
+    {
+      "id": "strategy-001",
+      "description": "generate-blueprint + schema-guard + score-gate",
+      "expected_outcome": "NEXUS_BLUEPRINT.json tervalidasi siap scaffolding",
+      "risk": "low"
+    }
+  ],
+  "selected_strategy": "strategy-001",
+  "artifact_type": "blueprint",
+  "artifact": {
+    "project_name": "notes-app-tagging",
+    "description": "A Laravel TALL Stack application for managing notes with tagging functionality",
+    "models": [
+      "User",
+      "Note",
+      "Tag",
+      "NotesTagging"
+    ],
+    "schema": {
+      "User": {
+        "name": "string",
+        "email": "string:unique",
+        "password": "text",
+        "role": "string:default(user)"
+      },
+      "Note": {
+        "title": "string",
+        "slug": "string:unique",
+        "body": "text",
+        "user_id": "foreignId:constrained",
+        "created_at": "datetime",
+        "updated_at": "datetime"
+      },
+      "Tag": {
+        "name": "string",
+        "slug": "string:unique",
+        "created_at": "datetime",
+        "updated_at": "datetime"
+      },
+      "NotesTagging": {
+        "title": "string",
+        "description": "text:nullable",
+        "user_id": "foreignId:constrained",
+        "is_active": "boolean:default(true)"
+      }
+    },
+    "migrations": [
+      "create_users_table",
+      "create_notes_table",
+      "create_tags_table",
+      "create_notes_taggings_table"
+    ],
+    "routes": [
+      "/dashboard",
+      "/notes",
+      "/notes/create",
+      "/notes/{id}"
+    ],
+    "livewire_components": [
+      "note-table",
+      "note-form",
+      "note-detail"
+    ],
+    "seeders": [
+      "UserSeeder",
+      "NoteSeeder",
+      "TagSeeder",
+      "NotesTaggingSeeder"
+    ],
+    "factories": [
+      "UserFactory",
+      "NoteFactory",
+      "TagFactory",
+      "NotesTaggingFactory"
+    ],
+    "pivot_tables": [],
+    "middleware": [
+      "auth",
+      "verified"
+    ],
+    "relationships": [
+      {
+        "model": "User",
+        "type": "hasMany",
+        "target": "Note"
+      },
+      {
+        "model": "Note",
+        "type": "belongsTo",
+        "target": "User"
+      },
+      {
+        "model": "Note",
+        "type": "hasMany",
+        "target": "Tag"
+      },
+      {
+        "model": "Tag",
+        "type": "belongsTo",
+        "target": "Note"
+      },
+      {
+        "model": "User",
+        "type": "hasMany",
+        "target": "NotesTagging"
+      },
+      {
+        "model": "NotesTagging",
+        "type": "belongsTo",
+        "target": "User"
+      }
+    ],
+    "api_endpoints": [
+      {
+        "method": "GET",
+        "path": "/api/v1/notes",
+        "controller": "NoteController@index",
+        "middleware": [
+          "auth:sanctum"
+        ]
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/notes",
+        "controller": "NoteController@store",
+        "middleware": [
+          "auth:sanctum"
+        ]
+      }
+    ],
+    "security_policies": {
+      "roles": [
+        "admin",
+        "user"
+      ],
+      "permissions": [
+        "manage-items",
+        "view-dashboard"
+      ],
+      "rate_limiting": {
+        "api": "60,1",
+        "auth": "5,1"
+      },
+      "middleware_map": {
+        "/admin/*": [
+          "auth",
+          "role:admin"
+        ],
+        "/dashboard": [
+          "auth",
+          "verified"
+        ]
+      }
+    },
+    "async_jobs": [
+      {
+        "name": "ProcessNoteTask",
+        "queue": "default",
+        "retry": 3,
+        "backoff": 60
+      }
+    ],
+    "ui_design_system": {
+      "color_palette": {
+        "primary": "#4f46e5",
+        "secondary": "#64748b",
+        "accent": "#f59e0b",
+        "background": "#f8fafc",
+        "surface": "#ffffff"
+      },
+      "typography": {
+        "heading_font": "Inter",
+        "body_font": "Inter",
+        "scale": "1.25"
+      },
+      "layout": "sidebar-main",
+      "theme": "light",
+      "component_style": "rounded-2xl shadow-sm border border-slate-200"
+    },
+    "controllers": [],
+    "architecture": "auto",
+    "_readmeHash": "b4d0b6b1db45a5975fb3a57813994009"
+  },
+  "_attempts": 1,
+  "nalar": "Asumsi utama dalam proyek \"notes-app-tagging\" adalah bahwa kita akan membuat aplikasi notes yang dapat di tagging. Aplikasi ini akan memungkinkan pengguna untuk membuat, mengedit, menghapus dan mengorganisir notes. Keputusan desain terpenting dalam proyek ini adalah menggunakan Laravel TALL Stack, yang adalah arsitek TALL (Template, Architecture, Layer, and Technology) yang menggabungkan beberapa teknologi yang populer seperti Laravel, Vue.js, Tailwind CSS, dan PostgreSQL. Pentingnya untuk mempertimbangkan aspek aspek desain seperti responsiveness, performa, dan efisiensi. Hal ini karena aplik…",
+  "_savedAt": "2026-11-08T07:20:36.128Z"
+}

@@ -1,0 +1,15 @@
+{
+  "criteria": [
+    {
+      "name": "attempt1:no_slot_leaks (token <<...>> masih ada)",
+      "passed": false,
+      "evidence_ref": "3911cee7317f"
+    }
+  ],
+  "failure_kind": "unknown",
+  "next_action": "done",
+  "task_id": "notes-app-tagging.attempts",
+  "status": "partial",
+  "failure_summary": "1 percobaan gagal sebelum hasil akhir",
+  "_savedAt": "2026-10-28T15:13:50.586Z"
+}

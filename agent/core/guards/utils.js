@@ -178,9 +178,47 @@ function extractMethodBody(classCode, methodName) {
   return depth === 0 ? classCode.slice(start, i - 1) : null;
 }
 
+// Normalize a resource key (Model, kebab-case, singular/plural snake_case, or "*")
+// into canonical lowercase plural snake_case (D1), mapped via knownModels when present.
+function normalizeResourceKey(raw, knownModels = []) {
+  const s = String(raw || "").trim();
+  if (!s) return "";
+  if (s === "*") return "*";
+
+  const models = Array.isArray(knownModels) ? knownModels : [];
+  const rawLower = s.toLowerCase();
+  const toSnake = (val) =>
+    String(val)
+      .replace(/([a-z0-9])([A-Z])/g, "$1_$2")
+      .replace(/[-\s]+/g, "_")
+      .toLowerCase()
+      .replace(/^_+|_+$/g, "")
+      .replace(/_+/g, "_");
+
+  const snake = toSnake(s);
+  for (const m of models) {
+    if (!m || typeof m !== "string") continue;
+    const mPlural = toSnakePlural(m);
+    const mSingular = toSnake(m);
+    if (
+      m.toLowerCase() === rawLower ||
+      mPlural === snake ||
+      mSingular === snake
+    ) {
+      return mPlural;
+    }
+  }
+
+  if (snake.endsWith("s") && !/(ss|us|is)$/.test(snake)) {
+    return snake;
+  }
+  return toSnakePlural(snake);
+}
+
 module.exports = {
   camelPlural,
   toSnakePlural,
+  normalizeResourceKey,
   fkToModel,
   isRelationType,
   parseSchemaColumns,

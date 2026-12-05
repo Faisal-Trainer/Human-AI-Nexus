@@ -1,4 +1,7 @@
 # ⚡ LIVEWIRE & ARCHITECTURE STANDARDS
+> **VERSION**: v1 | **Last Updated**: 18/10/2026
+
+
 
 Dokumen ini mencatat standar penulisan komponen Livewire di dalam ekosistem Nexus untuk memastikan kompatibilitas IDE dan performa maksimal.
 
@@ -143,3 +146,10 @@ Seluruh tabel database menggunakan `UUID` sebagai Primary Key. Jangan pernah men
 
 ---
 > **METADATA (NEXUS SEMANTIC TAGS)**: [security, performance, ui-ux, database, nexus_institutionalized]
+
+<!-- NEXUS_RELATED_START -->
+## 🕸️ Related Knowledge (Auto-Linked)
+- [CORE_PRINCIPLES](NEXUS_CORE_PRINCIPLES.md) `5 tags`
+- [DATABASE_STANDARDS](NEXUS_DATABASE_STANDARDS.md) `5 tags`
+- [CONTRACTS](NEXUS_CONTRACTS.MD) `4 tags`
+<!-- NEXUS_RELATED_END -->

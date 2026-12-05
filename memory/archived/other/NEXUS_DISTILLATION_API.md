@@ -1,4 +1,4 @@
-> **VERSION**: v2 | **Last Updated**: 26/05/2026
+> **VERSION**: v3 | **Last Updated**: 18/10/2026
 
 
 
@@ -6,7 +6,7 @@
 > **Protocol**: Autonomous Intelligence Extraction | **Focus**: Actionable Tech Insights
 
 ### 📄 Reparenting open top-layer elements
-> **Origin**: `guides/user-experience/[persistent-top-layer-ui.md](../api/NEXUS_PERSISTENT-TOP-LAYER-UI.MD)` | **Distilled At**: 26/05/2026
+> **Origin**: `guides/user-experience/[persistent-top-layer-ui.md](../../distilled/api/NEXUS_PERSISTENT-TOP-LAYER-UI.MD)` | **Distilled At**: 26/05/2026
 
 #### 💡 Content Summary:
 When moving an open `<dialog>`, `popover`, or fullscreen element in the DOM using traditional methods like `appendChild()` or `insertBefore()`, the browser implicitly removes the element from the DOM and re-inserts it. This removal resets the state, causing open modals, popovers, and fullscreen elements to close abruptly.
@@ -35,7 +35,7 @@ Unsupported in: Safari.
 Since `moveBefore()` is a progressive enhancement, you MUST use feature detection before calling it. For older...
 
 #### 🔗 Traceability:
-- [Source Context]([persistent-top-layer-ui.md](../api/NEXUS_PERSISTENT-TOP-LAYER-UI.MD))
-- [Related Standards](NEXUS_CORE_PRINCIPLES.md)
+- [Source Context](../../distilled/api/NEXUS_PERSISTENT-TOP-LAYER-UI.MD))
+- [Related Standards](../standards/NEXUS_CORE_PRINCIPLES.md)
 
 ---

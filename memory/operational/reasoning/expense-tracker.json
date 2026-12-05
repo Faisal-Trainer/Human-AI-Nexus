@@ -1,0 +1,215 @@
+{
+  "hypotheses": [
+    {
+      "id": "hyp-001",
+      "statement": "Blueprint 'expense-tracker' lolos guard deterministik",
+      "evidence": [
+        "blueprint:expense-tracker",
+        "blueprint_score:85"
+      ],
+      "status": "supported"
+    }
+  ],
+  "information_gaps": [],
+  "verification_plan": [
+    "validator.validate(blueprint)",
+    "blueprint_score >= MIN_BLUEPRINT_SCORE"
+  ],
+  "task_id": "expense-tracker",
+  "problem_summary": "# expense-tracker\n\nSection 1: Fundamental CRUD & Auth - Laravel TALL Stack Sandbox.\nTags: crud, auth, finance, phase-1\n\n## Domain Context\nPrimary domain (derived from name): **expense tracker**.\nInfer the concrete business entity/entities this app manages from the name and tags above.\nThe blueprint ",
+  "strategies": [
+    {
+      "id": "strategy-001",
+      "description": "generate-blueprint + schema-guard + score-gate",
+      "expected_outcome": "NEXUS_BLUEPRINT.json tervalidasi siap scaffolding",
+      "risk": "low"
+    }
+  ],
+  "selected_strategy": "strategy-001",
+  "artifact_type": "blueprint",
+  "artifact": {
+    "project_name": "expense-tracker",
+    "description": "An expense tracker application built using Laravel TALL Stack.",
+    "models": [
+      "User",
+      "Expense",
+      "BudgetCategory",
+      "PaymentMethod"
+    ],
+    "schema": {
+      "User": {
+        "name": "string",
+        "email": "string:unique",
+        "password": "text",
+        "role": "string:default(user)"
+      },
+      "PaymentMethod": {
+        "name": "string",
+        "type": "string",
+        "is_active": "boolean",
+        "created_at": "datetime"
+      },
+      "Expense": {
+        "user_id": "foreignId:constrained"
+      },
+      "BudgetCategory": {
+        "user_id": "foreignId:constrained"
+      }
+    },
+    "migrations": [
+      "create_users_table",
+      "create_expense_table",
+      "create_budget_category_table",
+      "create_payment_methods_table"
+    ],
+    "routes": [
+      "/dashboard",
+      "/expense",
+      "/expense/create",
+      "/expense/{id}"
+    ],
+    "livewire_components": [
+      "expense-summary-cards",
+      "expense-entry-form"
+    ],
+    "seeders": [
+      "UserSeeder",
+      "ExpenseSeeder",
+      "BudgetCategorySeeder",
+      "PaymentMethodSeeder"
+    ],
+    "factories": [
+      "UserFactory",
+      "ExpenseFactory",
+      "BudgetCategoryFactory",
+      "PaymentMethodFactory"
+    ],
+    "pivot_tables": [],
+    "middleware": [
+      "auth",
+      "verified",
+      "throttle:60,1"
+    ],
+    "relationships": [
+      {
+        "model": "User",
+        "type": "hasMany",
+        "target": "Expense"
+      },
+      {
+        "model": "User",
+        "type": "hasMany",
+        "target": "BudgetCategory"
+      },
+      {
+        "model": "User",
+        "type": "hasMany",
+        "target": "PaymentMethod"
+      },
+      {
+        "model": "PaymentMethod",
+        "type": "belongsTo",
+        "target": "User"
+      }
+    ],
+    "api_endpoints": [
+      {
+        "method": "GET",
+        "path": "/api/v1/expense",
+        "controller": "ExpenseController@index",
+        "middleware": [
+          "auth:sanctum"
+        ]
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/expense",
+        "controller": "ExpenseController@store",
+        "middleware": [
+          "auth:sanctum"
+        ]
+      }
+    ],
+    "security_policies": {
+      "roles": [
+        "admin",
+        "user"
+      ],
+      "permissions": [
+        "manage-items",
+        "view-dashboard"
+      ],
+      "rate_limiting": {
+        "api": "60,1",
+        "auth": "5,1"
+      },
+      "middleware_map": {
+        "/admin/*": [
+          "auth",
+          "role:admin"
+        ],
+        "/dashboard": [
+          "auth",
+          "verified"
+        ]
+      }
+    },
+    "async_jobs": [
+      {
+        "name": "ProcessDomainTask",
+        "queue": "default",
+        "retry": 3,
+        "backoff": 60
+      }
+    ],
+    "ui_design_system": {
+      "color_palette": {
+        "primary": "#0f766e",
+        "secondary": "#52525b",
+        "accent": "#d97706",
+        "background": "#fafafa",
+        "surface": "#ffffff",
+        "foreground": "#18181b",
+        "muted": "#52525b"
+      },
+      "typography": {
+        "heading_font": "Outfit",
+        "body_font": "Inter",
+        "scale": "1.25"
+      },
+      "layout": "sidebar-main",
+      "theme": "light",
+      "component_style": "rounded-2xl shadow-sm border border-slate-200",
+      "industry": "FINTECH",
+      "neutral_family": "zinc",
+      "dark_palette": {
+        "primary": "#2dd4bf",
+        "secondary": "#a1a1aa",
+        "accent": "#fbbf24",
+        "background": "#09090b",
+        "surface": "#18181b",
+        "foreground": "#fafafa",
+        "muted": "#d4d4d8"
+      },
+      "semantic_colors": {
+        "success": "#15803d",
+        "warning": "#b45309",
+        "danger": "#b91c1c",
+        "info": "#0369a1"
+      }
+    },
+    "controllers": [],
+    "architecture": "auto",
+    "_typeSafeIssues": [
+      "schema model 'User' dimaterialisasi dari kanonik User",
+      "schema model 'Expense' dimaterialisasi dari relasi",
+      "schema model 'BudgetCategory' dimaterialisasi dari relasi"
+    ],
+    "_shapeIssues": [
+      "schema tipis (<3 kolom): Expense, BudgetCategory"
+    ],
+    "_readmeHash": "61c32f8e344f8d425835a313a0d1fd84"
+  },
+  "_attempts": 1,
+  "_savedAt": "2026-12-02T05:57:58.923Z"
+}

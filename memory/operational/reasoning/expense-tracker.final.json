@@ -1,0 +1,30 @@
+{
+  "criteria": [
+    {
+      "name": "migration_fresh_seeded",
+      "passed": true,
+      "evidence_ref": "ok:php artisan migrate:fresh --force --seed"
+    },
+    {
+      "name": "route_smoke",
+      "passed": true,
+      "evidence_ref": "ok:php artisan route:list"
+    },
+    {
+      "name": "log_clean",
+      "passed": true,
+      "evidence_ref": "ok:storage/logs/laravel.log"
+    },
+    {
+      "name": "tdd_green",
+      "passed": false,
+      "evidence_ref": "failed:\n\nspawnSync C:\\Windows\\system32\\cmd.exe ETIMEDOUT"
+    }
+  ],
+  "failure_kind": "test",
+  "next_action": "stop",
+  "task_id": "expense-tracker.final",
+  "status": "failed",
+  "failure_summary": "Bukti agregat: gagal=tdd_green tanpa bukti=-",
+  "_savedAt": "2026-12-02T06:18:03.807Z"
+}

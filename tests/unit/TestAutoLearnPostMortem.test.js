@@ -8,8 +8,24 @@ const ObsidianBridge = require("../../agent/core/ObsidianBridge");
 const SemanticEngine = require("../../agent/core/SemanticEngine");
 const GraphEngine = require("../../agent/core/GraphEngine");
 
+// Kanonikalisasi lesson (memory: success-path learning) MENAMBAH timestamp pada
+// nama file: NEXUS_LESSON_<X>_<ISO>.md — jadi pencarian harus by-PREFIX, bukan
+// nama eksak. Diisi ulang tiap run; helper ini menstabilkan test dari perubahan itu.
+const LESSON_BASE = "NEXUS_LESSON_ECOMMERCESANDBOX_RELATION_COLLISION";
+async function findByPrefix(dir, prefix) {
+  if (!(await fs.pathExists(dir))) return null;
+  const files = (await fs.readdir(dir)).filter(
+    (f) => f.startsWith(prefix) && f.endsWith(".md"),
+  );
+  if (!files.length) return null;
+  files.sort(); // timestamp ISO lexicographic = kronologis → ambil yang terbaru
+  return path.join(dir, files[files.length - 1]);
+}
+
 async function runAutoLearnTests() {
-  console.log("🧪 Running Autonomous Continuous Learning Loop (Write-Back) Tests...\n");
+  console.log(
+    "🧪 Running Autonomous Continuous Learning Loop (Write-Back) Tests...\n",
+  );
 
   const tempRoot = path.join(__dirname, "temp_autolearn_test");
   const tempMemory = path.join(tempRoot, "memory", "distilled");
@@ -41,7 +57,9 @@ async function runAutoLearnTests() {
     const executionPhase = new ExecutionPhase(mockEngine);
 
     // 2. Trigger Autonomous Post-Mortem Lesson Formulation
-    console.log("🔹 Step 2: Triggering _formulateAndPersistLesson for simulated error...");
+    console.log(
+      "🔹 Step 2: Triggering _formulateAndPersistLesson for simulated error...",
+    );
     const projectName = "ECommerceSandbox";
     const projectPath = path.join(tempRoot, "sandbox", projectName);
     const mockFailureOutput = `
@@ -56,40 +74,45 @@ async function runAutoLearnTests() {
       projectName,
       projectPath,
       mockFailureOutput,
-      { category: "RELATION_COLLISION", targetFile: "app/Models/Order.php" }
+      { category: "RELATION_COLLISION", targetFile: "app/Models/Order.php" },
     );
 
     // 3. Verify Local Memory Persistence
     console.log("🔹 Step 3: Verifying local memory persistence...");
-    const expectedLocalLesson = path.join(
-      tempMemory,
-      "NEXUS_LESSON_ECOMMERCESANDBOX_RELATION_COLLISION.md"
-    );
-    const localExists = await fs.pathExists(expectedLocalLesson);
-    if (!localExists) {
-      throw new Error(`Local lesson file not found at: ${expectedLocalLesson}`);
+    const expectedLocalLesson = await findByPrefix(tempMemory, LESSON_BASE);
+    if (!expectedLocalLesson) {
+      throw new Error(
+        `Local lesson file not found (prefix ${LESSON_BASE}) at: ${tempMemory}`,
+      );
     }
     const localContent = await fs.readFile(expectedLocalLesson, "utf8");
-    if (!localContent.includes("Post-Mortem Lesson") && !localContent.includes("ECOMMERCESANDBOX")) {
+    if (
+      !localContent.includes("Post-Mortem Lesson") &&
+      !localContent.includes("ECOMMERCESANDBOX")
+    ) {
       throw new Error("Local lesson content header mismatch");
     }
     if (!localContent.includes("[[")) {
       throw new Error("Local lesson missing wikilinks");
     }
-    console.log("  ✅ Local lesson file created with valid markdown & wikilinks.");
+    console.log(
+      "  ✅ Local lesson file created with valid markdown & wikilinks.",
+    );
 
     // 4. Verify Obsidian Vault Write-Back Target
-    console.log("🔹 Step 4: Verifying Obsidian Vault Write-Back (NEXUS Update/Lessons/)...");
+    console.log(
+      "🔹 Step 4: Verifying Obsidian Vault Write-Back (NEXUS Update/Lessons/)...",
+    );
     if (bridge.isActive()) {
       const vaultUpdatePath = bridge.getUpdateVaultPath();
-      const expectedVaultFile = path.join(
-        vaultUpdatePath,
-        "Lessons",
-        "NEXUS_LESSON_ECOMMERCESANDBOX_RELATION_COLLISION.md"
+      const expectedVaultFile = await findByPrefix(
+        path.join(vaultUpdatePath, "Lessons"),
+        LESSON_BASE,
       );
-      const vaultExists = await fs.pathExists(expectedVaultFile);
-      if (!vaultExists) {
-        throw new Error(`Vault lesson file not found at: ${expectedVaultFile}`);
+      if (!expectedVaultFile) {
+        throw new Error(
+          `Vault lesson file not found (prefix ${LESSON_BASE}) at: ${path.join(vaultUpdatePath, "Lessons")}`,
+        );
       }
       const vaultContent = await fs.readFile(expectedVaultFile, "utf8");
       if (!vaultContent.includes("BadMethodCallException")) {
@@ -101,7 +124,9 @@ async function runAutoLearnTests() {
       // Clean up test file in vault
       await fs.remove(expectedVaultFile).catch(() => {});
     } else {
-      console.log("  ⚠️ ObsidianBridge is inactive; skipped physical vault check.");
+      console.log(
+        "  ⚠️ ObsidianBridge is inactive; skipped physical vault check.",
+      );
     }
 
     console.log("\n🎉 CONTINUOUS LEARNING LOOP TEST PASSED SUCCESSFULLY!\n");

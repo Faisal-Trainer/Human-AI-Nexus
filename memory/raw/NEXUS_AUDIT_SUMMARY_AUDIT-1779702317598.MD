@@ -1,4 +1,4 @@
-> **VERSION**: v1 | **Last Updated**: 28/05/2026
+> **VERSION**: v2 | **Last Updated**: 18/10/2026
 
 
 # Audit Summary: AUDIT-1779702317598
@@ -52,3 +52,10 @@
 
 ---
 > **METADATA (NEXUS SEMANTIC TAGS)**: [performance, tdd]
+
+<!-- NEXUS_RELATED_START -->
+## 🕸️ Related Knowledge (Auto-Linked)
+- [CONTRACTS](../archived/standards/NEXUS_CONTRACTS.MD) `2 tags`
+- [CORE_PRINCIPLES](../archived/standards/NEXUS_CORE_PRINCIPLES.md) `2 tags`
+- [PROJECT_MATURITY_STANDARDS](../archived/standards/NEXUS_PROJECT_MATURITY_STANDARDS.MD) `2 tags`
+<!-- NEXUS_RELATED_END -->

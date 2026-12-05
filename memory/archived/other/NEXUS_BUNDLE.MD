@@ -1,4 +1,4 @@
-> **VERSION**: v1 | **Last Updated**: 27/05/2026
+> **VERSION**: v3 | **Last Updated**: 18/10/2026
 
 ---
 bundle:
@@ -21,13 +21,13 @@ A disciplined approach to software development that enforces TDD, systematic deb
 
 ## Philosophy
 
-@superpowers:context/[philosophy.md](../ui-ux/NEXUS_PHILOSOPHY.MD)
+@superpowers:context/[philosophy.md](../../distilled/vcs/NEXUS_PHILOSOPHY.MD)
 
 ---
 
 ## Instructions
 
-@superpowers:context/[instructions.md](../tdd/NEXUS_INSTRUCTIONS.MD)
+@superpowers:context/[instructions.md](../../distilled/vcs/NEXUS_INSTRUCTIONS.MD)
 
 ---
 

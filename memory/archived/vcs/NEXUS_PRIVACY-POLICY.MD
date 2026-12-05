@@ -1,5 +1,5 @@
 # Privacy Policy Guidance
-> **VERSION**: v2 | **Last Updated**: 26/05/2026
+> **VERSION**: v7 | **Last Updated**: 18/10/2026
 
 
 
@@ -18,7 +18,7 @@ It demonstrates professionalism and can prevent delays if a reviewer flags your 
 ## Where to Host It
 
 The privacy policy must be at a publicly accessible URL. Options:
-- **GitHub Pages**: Free, version-controlled. Create a `[privacy.md](../security/NEXUS_PRIVACY.MD)` in a `docs/` branch.
+- **GitHub Pages**: Free, version-controlled. Create a `[privacy.md](../../distilled/api/NEXUS_PRIVACY.MD)` in a `docs/` branch.
 - **GitHub Gist**: Quick and dirty. Create a public gist and link to the raw URL.
 - **Project website**: If you have one, add a `/privacy` page.
 - **Notion / Google Sites**: Free hosted pages. Stable URLs.
@@ -133,3 +133,10 @@ If none, state "This extension does not use any third-party services."]
 
 ---
 > **METADATA (NEXUS SEMANTIC TAGS)**: [vcs, api]
+
+<!-- NEXUS_RELATED_START -->
+## 🕸️ Related Knowledge (Auto-Linked)
+- [539 - MAILING LISTS](../../distilled/api/NEXUS_539 - MAILING LISTS.MD) `2 tags`
+- [APP-CUSTOM-TOOLS](../../distilled/api/NEXUS_APP-CUSTOM-TOOLS.MD) `2 tags`
+- [APP-EXECUTE-TOOLS](../../distilled/api/NEXUS_APP-EXECUTE-TOOLS.MD) `2 tags`
+<!-- NEXUS_RELATED_END -->
